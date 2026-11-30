@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>転職紹介｜今より条件のいい仕事、LINEで無料相談 - AKITO SAKAI</title>
-<meta name="description" content="年収・休日・残業・働き方。今の不満をLINEで送るだけで、提携の人材紹介会社におつなぎし、今より条件のいい求人を無料で紹介してもらえます。在職中・転職するか未定でもOK。">
-<meta property="og:title" content="今より、いい条件で働こう。｜LINEで無料転職相談">
-<meta property="og:description" content="今の条件と希望をLINEで送るだけ。提携の人材紹介会社におつなぎし、年収・休日・働き方が良くなる求人を無料で紹介してもらえます。">
+<title>転職サポート案内｜今より条件のいい仕事を、提携の転職エージェントに無料相談 - AKITO SAKAI</title>
+<meta name="description" content="年収・休日・残業・働き方を見直したい方へ。厚生労働大臣の許可を受けた提携の転職エージェントに、LINEから無料で相談できます。在職中・転職するか未定でもOK。【PR】">
+<meta property="og:title" content="今より、いい条件で働こう。｜提携転職エージェントに無料相談【PR】">
+<meta property="og:description" content="厚生労働大臣許可の提携転職エージェントに、LINEから無料で相談できます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akitosite.pages.dev/career/">
 <meta property="og:image" content="https://akitosite.pages.dev/assets/hero-bar-ai.png">
@@ -19,14 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"本当に無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい、求職者の方は相談から入社まで一切費用はかかりません。"}},
-{"@type":"Question","name":"今の会社に在職中でも相談できますか？","acceptedAnswer":{"@type":"Answer","text":"もちろん可能です。相談者の多くが在職中です。面接日程も仕事に合わせて調整します。"}},
-{"@type":"Question","name":"まだ転職するか決めていなくても大丈夫？","acceptedAnswer":{"@type":"Answer","text":"大丈夫です。今の条件が相場と比べてどうかを知るだけでもOKです。"}},
-{"@type":"Question","name":"誰が求人を紹介してくれるの？","acceptedAnswer":{"@type":"Answer","text":"相談内容をもとに、提携している人材紹介会社におつなぎします。求人紹介・書類や面接の対策・条件交渉は、その会社のキャリアアドバイザーが担当します。"}}
-]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。求職者の方が提携エージェントのサービスを利用する際の費用は無料です（法令により、求職者から手数料を受け取れない職種がほとんどです）。"}}, {"@type": "Question", "name": "このページの運営者（AKITO SAKAI）が仕事を紹介するの？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。運営者は職業紹介を行っていません。求人の紹介・書類や面接の対策・条件交渉などは、厚生労働大臣の許可を受けた提携の転職エージェントが行います。"}}, {"@type": "Question", "name": "相談内容や個人情報は誰に届きますか？", "acceptedAnswer": {"@type": "Answer", "text": "ボタンから開くLINEは提携エージェントの公式アカウントです。相談内容は提携エージェントが直接受け取り、同社のプライバシーポリシーに基づいて管理されます。運営者は受け取りません。"}}, {"@type": "Question", "name": "今の会社に在職中でも相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "可能です。面接日程などは今のお仕事に合わせて調整してもらえます。"}}, {"@type": "Question", "name": "まだ転職するか決めていなくても大丈夫？", "acceptedAnswer": {"@type": "Answer", "text": "大丈夫です。「今の条件は相場と比べてどうか」を聞くだけでもOK。相談したからといって転職する義務はありません。"}}, {"@type": "Question", "name": "未経験の業界にも転職できますか？", "acceptedAnswer": {"@type": "Answer", "text": "未経験歓迎の求人もあります。接客・販売・飲食などの経験が活かせる職種もあるので、エージェントに相談してみてください。"}}]}</script>
 <style>
 :root{
   color-scheme:light;
@@ -169,51 +162,61 @@ footer a{font-weight:700}
   .flow li::before{width:44px;height:44px;font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* PR / disclosure */
+.pr-bar{background:var(--ink);color:#fff;font-size:12px;padding:6px var(--gutter);text-align:center}
+.pr-bar b{background:var(--yellow);color:var(--ink);padding:0 6px;margin-right:6px}
+.partner{background:var(--card);border:var(--border);box-shadow:var(--shadow-sm);padding:22px}
+.partner dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0 0 14px}
+.partner dt{font-weight:900;font-size:14px}
+.partner dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+.notice{background:var(--card);border:var(--border);padding:18px 20px;font-size:14px;color:#36404f}
+.notice ul{margin:8px 0 0;padding-left:1.2em}
+.notice li{margin-bottom:6px}
+.role{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.role .card h3::before{content:attr(data-who);display:inline-block;font-size:12px;border:2px solid var(--ink);padding:0 8px;margin-right:8px;vertical-align:middle;background:var(--yellow-soft)}
 </style>
 </head>
 <body>
 
+<p class="pr-bar"><b>PR</b>本ページはプロモーション（広告）を含みます。運営者は提携先から広告料を受け取ることがあります。</p>
+
 <header class="top">
-  <a class="brand" href="../" aria-label="AKITO SAKAI トップへ"><b class="en">AS</b><span>AKITO SAKAI 転職紹介</span></a>
-  <a class="mini" href="https://lin.ee/7hoeWU2" target="_blank" rel="noopener noreferrer" data-cta="header">LINEで相談</a>
+  <a class="brand" href="../" aria-label="AKITO SAKAI トップへ"><b class="en">AS</b><span>転職サポート案内</span></a>
+  <a class="mini" href="https://lin.ee/PARTNER_LINE_URL" target="_blank" rel="noopener noreferrer sponsored" data-cta="header">LINEで相談</a>
 </header>
 
 <main>
-  <!-- HERO -->
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="tag">相談無料・在職中OK・LINEで完結</span>
+        <span class="tag">相談無料・在職中OK・厚生労働大臣許可のエージェント</span>
         <h1>今より、<br><mark>いい条件</mark>で<br>働こう。</h1>
-        <p class="lead">年収、休日、残業、人間関係。<br>今の不満をLINEで送るだけ。信頼できる提携の人材紹介会社におつなぎして、「今より条件のいい求人」を紹介してもらえます。</p>
+        <p class="lead">年収、休日、残業、人間関係。<br>今の働き方にモヤっとしているなら、プロの転職エージェントに無料で相談してみませんか。LINEから気軽に始められます。</p>
         <ul class="chips">
-          <li>完全無料</li><li>まずはLINEで気軽に</li><li>未経験の職種もOK</li><li>条件交渉は代行</li>
+          <li>相談無料</li><li>LINEで気軽に</li><li>未経験の職種も相談OK</li><li>転職するか未定でもOK</li>
         </ul>
-        <a class="btn-line" id="heroCta" href="https://lin.ee/7hoeWU2" target="_blank" rel="noopener noreferrer" data-cta="hero">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5Z"/></svg>
-          LINEで無料相談する
-        </a>
-        <p class="cta-note">友だち追加して、まずは今の状況を一言送ってください。</p>
+        <a class="btn-line" id="heroCta" href="https://lin.ee/PARTNER_LINE_URL" target="_blank" rel="noopener noreferrer sponsored" data-cta="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5Z"/></svg>提携エージェントにLINEで無料相談</a>
+        <p class="cta-note">※提携の転職エージェントの公式LINEが開きます。</p>
       </div>
 
-      <div class="ba" aria-label="条件改善のイメージ">
-        <h3>こんな「条件アップ」を一緒に目指します</h3>
-        <div class="ba-row"><span class="k">年収</span><span class="b">上がらない</span><span class="arr">→</span><span class="a">相場に合わせて交渉</span></div>
-        <div class="ba-row"><span class="k">休日</span><span class="b">シフト不定</span><span class="arr">→</span><span class="a">土日休み・年休120日〜</span></div>
-        <div class="ba-row"><span class="k">残業</span><span class="b">毎日終電</span><span class="arr">→</span><span class="a">定時退社が基本</span></div>
-        <div class="ba-row"><span class="k">働き方</span><span class="b">毎日出社</span><span class="arr">→</span><span class="a">リモート・時短</span></div>
-        <div class="ba-row"><span class="k">職種</span><span class="b">ずっと同じ</span><span class="arr">→</span><span class="a">未経験から異業種へ</span></div>
-        <small>※改善内容は経験・地域・求人状況によって異なります。</small>
+      <div class="ba" aria-label="相談できることの例">
+        <h3>たとえば、こんな相談ができます</h3>
+        <div class="ba-row"><span class="k">年収</span><span class="b">上がらない</span><span class="arr">→</span><span class="a">相場を知りたい</span></div>
+        <div class="ba-row"><span class="k">休日</span><span class="b">シフト不定</span><span class="arr">→</span><span class="a">土日休みで探したい</span></div>
+        <div class="ba-row"><span class="k">残業</span><span class="b">毎日遅い</span><span class="arr">→</span><span class="a">残業少なめがいい</span></div>
+        <div class="ba-row"><span class="k">働き方</span><span class="b">毎日出社</span><span class="arr">→</span><span class="a">リモート可を知りたい</span></div>
+        <div class="ba-row"><span class="k">職種</span><span class="b">ずっと同じ</span><span class="arr">→</span><span class="a">異業種に挑戦したい</span></div>
+        <small>※条件の改善や内定を保証するものではありません。結果は経験・地域・求人状況によって異なります。</small>
       </div>
     </div>
   </div>
 
-  <!-- WORRIES -->
   <section>
     <div class="wrap">
       <div class="sec-head">
         <span class="en">CHECK</span>
-        <h2>ひとつでも当てはまったら、<br>相談のタイミングです。</h2>
+        <h2>ひとつでも当てはまったら、<br>相談してみるタイミングかも。</h2>
       </div>
       <ul class="worries">
         <li>給料が何年も上がっていない</li>
@@ -225,66 +228,59 @@ footer a{font-weight:700}
         <li>転職したいけど何から始めればいいか不明</li>
         <li>忙しくて求人を探す時間がない</li>
       </ul>
-      <p class="answer">探すのも、比べるのも、交渉も。<span>プロに任せよう。</span></p>
+      <p class="answer">ひとりで悩むより、<span>まずはプロに聞いてみよう。</span></p>
     </div>
   </section>
 
-  <!-- FEATURES -->
   <section class="alt">
     <div class="wrap">
       <div class="sec-head">
-        <span class="en">WHY</span>
-        <h2>「今より良い」にこだわる理由</h2>
-        <p>まずはLINEで状況を聞いてから、あなたに合う提携の人材紹介会社におつなぎします。</p>
+        <span class="en">SUPPORT</span>
+        <h2>転職エージェントに相談すると、<br>できること</h2>
+        <p>提携エージェントのキャリアアドバイザーが、無料でサポートします。</p>
       </div>
       <div class="cards">
-        <article class="card"><span class="num">01</span><h3>今の条件と比較して提案</h3><p>年収・休日・残業・通勤時間など、今の働き方と並べて「何が良くなるか」がわかる形で求人を紹介してもらえます。</p></article>
-        <article class="card"><span class="num">02</span><h3>言いにくい条件交渉は代行</h3><p>年収・入社日・勤務条件など、自分では切り出しにくい交渉を、担当のキャリアアドバイザーが代わりに行います。</p></article>
-        <article class="card"><span class="num">03</span><h3>書類・面接までサポート</h3><p>履歴書・職務経歴書の書き方から面接の受け答えまで、プロのアドバイザーが通過率を上げる準備をサポートします。</p></article>
-        <article class="card"><span class="num">04</span><h3>最初の相談はLINEで気軽に</h3><p>いきなり面談や電話ではなく、まずはLINEで状況を送るだけ。仕事終わりや休憩中にサクッと相談できます。</p></article>
-        <article class="card"><span class="num">05</span><h3>在職中・未経験でもOK</h3><p>今の仕事を続けながらの転職活動に対応。飲食・販売・接客など現場経験を活かした異業種転職も相談可能です。</p></article>
-        <article class="card"><span class="num">06</span><h3>相談から入社まで完全無料</h3><p>求職者の方に費用は一切かかりません。「転職するか迷っている」段階の相談も歓迎です。</p></article>
+        <article class="card"><span class="num">01</span><h3>今の条件と比べた求人提案</h3><p>年収・休日・残業・通勤など、今の働き方と比べながら希望に合う求人を紹介してもらえます。</p></article>
+        <article class="card"><span class="num">02</span><h3>言いにくい条件交渉</h3><p>年収や入社日など、自分からは切り出しにくい条件の交渉をアドバイザーに任せられます。</p></article>
+        <article class="card"><span class="num">03</span><h3>書類・面接の対策</h3><p>履歴書・職務経歴書の添削や、面接の準備をサポートしてもらえます。</p></article>
+        <article class="card"><span class="num">04</span><h3>在職中でも進めやすい</h3><p>面接の日程調整などを任せられるので、今の仕事を続けながら転職活動ができます。</p></article>
       </div>
     </div>
   </section>
 
-  <!-- JOBS -->
   <section>
     <div class="wrap">
       <div class="sec-head">
         <span class="en">JOBS</span>
         <h2>相談できる職種の例</h2>
-        <p>経験者のキャリアアップも、未経験からのチャレンジも対応します。</p>
+        <p>経験者のキャリアアップも、未経験からのチャレンジも相談できます。</p>
       </div>
       <ul class="jobs">
         <li>営業・法人営業</li><li>IT・Webエンジニア</li><li>Webマーケ・広告</li><li>事務・バックオフィス</li>
         <li>カスタマーサポート</li><li>販売・接客</li><li>飲食・店長候補</li><li>ホテル・ブライダル</li>
         <li>施工管理・建設</li><li>不動産営業</li><li>製造・工場</li><li>ドライバー・物流</li>
-        <li>介護・福祉</li><li>人材コーディネーター</li><li>第二新卒・既卒</li><li>フリーター→正社員</li>
+        <li>介護・福祉</li><li>第二新卒・既卒</li><li>フリーター→正社員</li>
       </ul>
-      <p class="jobs-note">※ここにない職種でもお気軽にご相談ください。</p>
+      <p class="jobs-note">※取り扱い求人は提携エージェントの状況により異なります。</p>
     </div>
   </section>
 
-  <!-- FLOW -->
   <section class="alt">
     <div class="wrap">
       <div class="sec-head">
         <span class="en">FLOW</span>
-        <h2>相談から入社までの流れ</h2>
+        <h2>相談の流れ</h2>
         <p>最初の一歩は、LINEで今の状況を送るだけ。</p>
       </div>
       <ol class="flow">
-        <li class="hl"><div><h3>LINEを友だち追加</h3><p>下のボタンから公式LINEを追加。登録はこれだけです。</p></div></li>
-        <li class="hl"><div><h3>今の条件と希望を送る</h3><p>下の「相談テンプレ」をコピーして送ればOK。わかる範囲で大丈夫です。</p></div></li>
-        <li><div><h3>提携の人材紹介会社におつなぎ</h3><p>内容を確認して、あなたに合う提携の人材紹介会社をご紹介。担当のキャリアアドバイザーから連絡が来ます。</p></div></li>
-        <li><div><h3>求人提案・書類と面接の対策</h3><p>今の条件と比べて良くなる求人の提案、応募書類の添削、面接対策、日程調整までアドバイザーがサポートします。</p></div></li>
-        <li><div><h3>条件交渉・内定・入社</h3><p>年収や入社日の交渉はアドバイザーが代行。退職の伝え方の相談もできます。</p></div></li>
+        <li class="hl"><div><h3>提携エージェントのLINEを友だち追加</h3><p>このページのボタンから、提携エージェントの公式LINEを追加します。</p></div></li>
+        <li class="hl"><div><h3>今の状況と希望を送る</h3><p>下の「相談テンプレ」をコピーして送ればOK。わかる範囲で大丈夫です。</p></div></li>
+        <li><div><h3>アドバイザーから連絡・求人の提案</h3><p>担当のキャリアアドバイザーから連絡があり、希望に合う求人を提案してもらえます。</p></div></li>
+        <li><div><h3>応募・面接・条件交渉</h3><p>書類や面接の対策、日程調整、条件交渉などをサポートしてもらいながら進めます。</p></div></li>
       </ol>
     </div>
   </section>
 
-  <!-- TEMPLATE -->
   <section id="template">
     <div class="wrap">
       <div class="sec-head">
@@ -294,7 +290,8 @@ footer a{font-weight:700}
       <div class="tpl">
         <div class="bubble">
           <div class="bubble-head">LINE 相談テンプレ</div>
-<pre id="tplText">転職相談お願いします！
+<pre id="tplText">転職の相談をしたいです。
+（AKITO SAKAIのページを見ました）
 
 ①年齢：
 ②今の仕事（職種・業界）：
@@ -305,65 +302,84 @@ footer a{font-weight:700}
 ⑦転職したい時期（未定でもOK）：</pre>
           <div class="bubble-actions">
             <button class="btn-copy" type="button" id="copyBtn">テンプレをコピー</button>
-            <a class="btn-line" href="https://lin.ee/7hoeWU2" target="_blank" rel="noopener noreferrer" data-cta="template" id="copyAndGo" style="padding:10px 18px;font-size:15px;box-shadow:var(--shadow-sm)">コピーしてLINEを開く</a>
+            <a class="btn-line" href="https://lin.ee/PARTNER_LINE_URL" target="_blank" rel="noopener noreferrer sponsored" data-cta="template" id="copyAndGo" style="padding:10px 18px;font-size:15px;box-shadow:var(--shadow-sm)">コピーしてLINEを開く</a>
           </div>
         </div>
         <div>
           <ol class="tpl-steps">
             <li>「<b>コピーしてLINEを開く</b>」をタップ</li>
-            <li>公式LINEを<b>友だち追加</b></li>
+            <li>提携エージェントの公式LINEを<b>友だち追加</b></li>
             <li>トーク画面に<b>貼り付けて、空欄を埋めて送信</b></li>
           </ol>
-          <p class="cta-note" style="font-size:14px">全部埋まっていなくても大丈夫です。「とりあえず話を聞きたい」の一言だけでもOK。内容を確認して、こちらからご連絡します。</p>
+          <p class="cta-note" style="font-size:14px">全部埋まっていなくても大丈夫です。送った内容は提携エージェントが直接受け取ります（このページの運営者には届きません）。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="alt faq">
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="en">PARTNER</span>
+        <h2>提携エージェントについて</h2>
+        <p>相談先は、厚生労働大臣の許可を受けた有料職業紹介事業者です。</p>
+      </div>
+      <div class="partner">
+        <dl>
+          <dt>会社名</dt><dd>【提携先の会社名】</dd>
+          <dt>許可番号</dt><dd>有料職業紹介事業 許可番号 【XX-ユ-XXXXXX】</dd>
+          <dt>所在地</dt><dd>【提携先の所在地】</dd>
+          <dt>公式サイト</dt><dd><a href="#" rel="noopener noreferrer" target="_blank">【提携先の公式サイトURL】</a></dd>
+          <dt>個人情報</dt><dd>相談内容は提携先の<a href="#" rel="noopener noreferrer" target="_blank">プライバシーポリシー</a>に基づき管理されます。</dd>
+        </dl>
+        <p class="cta-note" style="margin:0">許可番号は厚生労働省「人材サービス総合サイト」で確認できます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
     <div class="wrap">
       <div class="sec-head">
         <span class="en">FAQ</span>
         <h2>よくある質問</h2>
       </div>
-      <details><summary>本当に無料ですか？</summary><p>はい。求職者の方は相談から入社まで一切費用はかかりません。</p></details>
-      <details><summary>今の会社に在職中でも相談できますか？</summary><p>もちろん可能です。面接の日程も今のお仕事に合わせて調整します。</p></details>
-      <details><summary>まだ転職するか決めていなくても大丈夫？</summary><p>大丈夫です。「今の条件って相場と比べてどうなの？」を知るだけでもOK。話を聞いてから決めてください。</p></details>
-      <details><summary>誰が求人を紹介してくれるの？</summary><p>LINEでいただいた相談内容をもとに、提携している人材紹介会社におつなぎします。求人紹介・書類や面接の対策・条件交渉は、その会社のキャリアアドバイザーが担当します。</p></details>
-      <details><summary>話を聞くだけでも大丈夫？</summary><p>大丈夫です。おつなぎする前に、LINEで希望を聞いてから進めます。合わないと思ったら途中でやめてもOKです。</p></details>
-      <details><summary>未経験の業界にも転職できますか？</summary><p>未経験歓迎の求人もご紹介できます。接客・販売・飲食などの経験は営業やカスタマーサポートなどで評価されやすいので、強みの伝え方も一緒に考えます。</p></details>
-      <details><summary>地方在住でも相談できますか？</summary><p>はい、LINEで相談できるので住んでいる地域は問いません。リモートワーク可の求人も含めてご提案します。</p></details>
+      <details><summary>本当に無料ですか？</summary><p>はい。求職者の方が提携エージェントのサービスを利用する際の費用は無料です（法令により、求職者から手数料を受け取れない職種がほとんどです）。</p></details>
+      <details><summary>このページの運営者（AKITO SAKAI）が仕事を紹介するの？</summary><p>いいえ。運営者は職業紹介を行っていません。求人の紹介・書類や面接の対策・条件交渉などは、厚生労働大臣の許可を受けた提携の転職エージェントが行います。</p></details>
+      <details><summary>相談内容や個人情報は誰に届きますか？</summary><p>ボタンから開くLINEは提携エージェントの公式アカウントです。相談内容は提携エージェントが直接受け取り、同社のプライバシーポリシーに基づいて管理されます。運営者は受け取りません。</p></details>
+      <details><summary>今の会社に在職中でも相談できますか？</summary><p>可能です。面接日程などは今のお仕事に合わせて調整してもらえます。</p></details>
+      <details><summary>まだ転職するか決めていなくても大丈夫？</summary><p>大丈夫です。「今の条件は相場と比べてどうか」を聞くだけでもOK。相談したからといって転職する義務はありません。</p></details>
+      <details><summary>未経験の業界にも転職できますか？</summary><p>未経験歓迎の求人もあります。接客・販売・飲食などの経験が活かせる職種もあるので、エージェントに相談してみてください。</p></details>
     </div>
   </section>
 
-  <!-- FINAL -->
   <section class="final">
     <div class="wrap">
-      <h2>同じ毎日を続けるか、<br><mark>条件を上げる</mark>か。</h2>
-      <p>相談したからといって、転職しなければいけないわけではありません。<br>まずは今の働き方を、LINEで教えてください。</p>
-      <a class="btn-line" href="https://lin.ee/7hoeWU2" target="_blank" rel="noopener noreferrer" data-cta="final">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5Z"/></svg>
-        LINEで無料相談する
-      </a>
-      <p class="cta-note">相談無料・在職中OK・1分で友だち追加</p>
+      <h2>同じ毎日を続けるか、<br><mark>条件を見直す</mark>か。</h2>
+      <p>相談したからといって、転職しなければいけないわけではありません。<br>まずは今の働き方を、プロに話してみてください。</p>
+      <a class="btn-line" href="https://lin.ee/PARTNER_LINE_URL" target="_blank" rel="noopener noreferrer sponsored" data-cta="final"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5Z"/></svg>提携エージェントにLINEで無料相談</a>
+      <p class="cta-note">相談無料・在職中OK・転職するか未定でもOK</p>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>※本ページは提携する人材紹介会社へのご紹介窓口です。求人のご紹介・選考サポートは提携先の人材紹介会社（有料職業紹介事業者）が行います。</p>
-  <p><a href="../">AKITO SAKAI | Creative Hub</a> ／ 不動産・その他のご相談は<a href="../#job">こちら</a></p>
+  <div class="notice" style="max-width:860px;margin:0 auto 20px;text-align:left">
+    <b>運営者・表記について</b>
+    <ul>
+      <li>本ページは AKITO SAKAI が運営する、転職エージェントの紹介（広告）ページです。</li>
+      <li>運営者は職業紹介事業を行っておらず、求人の紹介・あっせん、選考や条件交渉への関与は行いません。</li>
+      <li>求人の紹介等のサービスは、提携先の有料職業紹介事業者が提供します。サービス内容・条件は提携先にご確認ください。</li>
+      <li>運営者は、本ページを通じて相談者の個人情報を取得しません。</li>
+      <li>本ページはプロモーションを含み、運営者は提携先から広告料を受け取ることがあります。</li>
+    </ul>
+  </div>
+  <p><a href="../">AKITO SAKAI | Creative Hub</a></p>
 </footer>
 
 <div class="sticky" id="sticky">
-  <a class="btn-line" href="https://lin.ee/7hoeWU2" target="_blank" rel="noopener noreferrer" data-cta="sticky">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5Z"/></svg>
-    LINEで無料相談する
-  </a>
+  <a class="btn-line" href="https://lin.ee/PARTNER_LINE_URL" target="_blank" rel="noopener noreferrer sponsored" data-cta="sticky"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.2 3.7 7.7 8.8 8.4.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.3-3.4 2.3-5.4 0-4.7-4.7-8.5-10.5-8.5Z"/></svg>提携エージェントにLINEで無料相談</a>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite">テンプレをコピーしました！LINEに貼り付けてください</div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
   var toast=document.getElementById('toast'),t;
