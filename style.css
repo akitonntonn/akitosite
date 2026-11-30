@@ -1561,3 +1561,8 @@ address {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* AKT Web（ホームページ制作）のカードはLINEではなくサイトへのリンク */
+.support-card.web-card::after {
+  content: "WEB";
+}

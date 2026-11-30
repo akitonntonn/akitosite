@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="月額制のホームページ制作サービス。サーバー・ドメイン・更新作業・セキュリティ対策まで毎月定額でお任せ。">
+<title>AKT Web｜月額ホームページ制作</title>
+<link rel="canonical" href="https://akitosite.pages.dev/web/">
+<meta property="og:title" content="AKT Web｜月額ホームページ制作">
+<meta property="og:description" content="制作費をおさえて、毎月定額でサーバー・ドメイン・更新作業・セキュリティ対策までまとめてお任せ。月額¥5,500〜（税込）。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akitosite.pages.dev/web/">
+<meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 白地に黒の大きな文字。英語の大見出し＋日本語の小見出しで区切り、角丸の大きなカードと広い余白で構成する */
+:root{
+  --bg:#ffffff; --ink:#0d0d0d; --muted:#6e6e73; --line:#e5e5e5; --surface:#f4f4f2; --surface-2:#ebebe8;
+  --accent:#1f4bff; --inverse-bg:#0d0d0d; --inverse-ink:#ffffff;
+  --f-display:"Inter Tight","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --radius:24px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0c0d; --ink:#f2f2f2; --muted:#9a9aa0; --line:#2a2a2d; --surface:#18181a; --surface-2:#222225;
+  --accent:#6f8bff; --inverse-bg:#f2f2f2; --inverse-ink:#0c0c0d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0c0d; --ink:#f2f2f2; --muted:#9a9aa0; --line:#2a2a2d; --surface:#18181a; --surface-2:#222225;
+  --accent:#6f8bff; --inverse-bg:#f2f2f2; --inverse-ink:#0c0c0d; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.9;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-weight:700;line-height:1.4;text-wrap:balance;margin:0;letter-spacing:.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:0}
+mark{background:none;color:inherit}
+.nb{display:inline-block}
+
+/* header */
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px;flex-wrap:wrap}
+.logo{font-family:var(--f-display);font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.logo span{font-weight:500}
+.navlinks{display:flex;gap:28px;flex-wrap:wrap;font-size:.86rem;font-weight:500}
+.navlinks a{text-decoration:none;position:relative}
+.navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .3s ease}
+.navlinks a:hover::after{right:0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,6vw,96px);align-items:end;padding-block:clamp(56px,10vw,140px) clamp(64px,9vw,120px)}
+.hero > *{min-width:0}
+.kicker{font-family:var(--f-display);font-weight:600;font-size:.9rem;color:var(--muted);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(2.3rem,6.2vw,5.2rem);font-weight:900;line-height:1.22;letter-spacing:-.01em}
+.hero h1 mark{color:var(--accent)}
+.hero .lead{margin-top:32px;color:var(--muted);font-size:1.02rem;max-width:32em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:.95rem;
+  text-decoration:none;border:1px solid var(--ink);font-family:var(--f-body);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn::after{content:"→";font-family:var(--f-display);transition:transform .25s}
+.btn:hover::after{transform:translateX(4px)}
+.btn.primary{background:var(--inverse-bg);color:var(--inverse-ink);border-color:var(--inverse-bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:wait}
+.hero-points{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;font-size:.86rem;color:var(--muted)}
+.hero-points b{color:var(--ink);font-family:var(--f-display);font-size:1.15rem;margin-right:4px}
+
+/* receipt → 明細カード */
+.receipt{background:var(--surface);border-radius:var(--radius);padding:32px 30px;font-size:.9rem;position:relative}
+.receipt .r-title{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.receipt .r-sub{color:var(--muted);font-size:.78rem;margin-bottom:18px}
+.r-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.r-line span:last-child{font-weight:500;white-space:nowrap}
+.r-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:20px;font-weight:700}
+.r-total .num{font-size:2rem;font-weight:700}
+.r-note{margin-top:6px;font-size:.75rem;color:var(--muted)}
+.stamp{display:inline-block;margin-top:18px;background:var(--inverse-bg);color:var(--inverse-ink);font-size:.75rem;font-weight:700;padding:6px 14px;border-radius:999px}
+
+/* sections */
+section{padding-block:clamp(80px,11vw,160px);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(40px,6vw,72px);max-width:46em}
+.eyebrow{font-family:var(--f-display);font-weight:700;font-size:clamp(2.8rem,8vw,6rem);line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.sec-head h2{font-size:clamp(1.05rem,2vw,1.25rem);font-weight:700;display:flex;align-items:center;gap:12px}
+.sec-head h2::before{content:"";width:24px;height:1px;background:var(--ink)}
+.sec-head p:not(.eyebrow){color:var(--muted);max-width:38em}
+
+/* included */
+.inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.inc{background:var(--surface);border-radius:var(--radius);padding:32px 28px;display:grid;gap:12px;align-content:start;transition:transform .35s ease,background .35s}
+.inc:hover{transform:translateY(-4px);background:var(--surface-2)}
+.inc h3{font-size:1.08rem}
+.inc .tag{font-size:.75rem;color:var(--muted);font-weight:500;margin-top:6px}
+.inc p{color:var(--muted);font-size:.9rem}
+.inc svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.5;margin-bottom:12px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--surface);border-radius:var(--radius);padding:36px 30px;display:flex;flex-direction:column;gap:22px;position:relative}
+.plan.featured{background:var(--inverse-bg);color:var(--inverse-ink)}
+.plan.featured .for,.plan.featured .price small,.plan.featured .init{color:color-mix(in srgb,var(--inverse-ink) 65%,transparent)}
+.plan.featured .init b{color:var(--inverse-ink)}
+.plan.featured .init{border-color:color-mix(in srgb,var(--inverse-ink) 20%,transparent)}
+.plan.featured .btn.primary{background:var(--inverse-ink);color:var(--inverse-bg);border-color:var(--inverse-ink)}
+.plan .badge{position:absolute;top:28px;right:24px;border:1px solid currentColor;font-size:.72rem;font-weight:700;padding:2px 12px;border-radius:999px}
+.plan h3{font-family:var(--f-display);font-size:1.5rem}
+.plan .for{color:var(--muted);font-size:.86rem}
+.price{display:flex;align-items:baseline;gap:6px}
+.price .num{font-size:2.8rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.price small{color:var(--muted);font-size:.8rem}
+.init{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.init b{color:var(--ink);font-family:var(--f-display)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:.9rem;flex:1}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:6px;height:6px;margin-top:.8em;border-radius:50%;background:currentColor}
+.plan li.off{opacity:.4;text-decoration:line-through}
+.fineprint{margin-top:20px;font-size:.8rem;color:var(--muted)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;margin-top:48px;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th,td{padding:18px 16px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-size:.8rem;color:var(--muted);font-weight:500}
+td.c,th.c{text-align:center}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.compare > *{min-width:0}
+.calc{background:var(--surface);border-radius:var(--radius);padding:36px 32px;display:grid;gap:24px}
+.calc label{font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.calc select,.calc input[type=range]{width:100%;font:inherit;accent-color:var(--ink)}
+.calc select{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bars{display:grid;gap:18px}
+.bar-row{display:grid;gap:8px}
+.bar-row .lbl{display:flex;justify-content:space-between;gap:10px;font-size:.86rem}
+.bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.sub i{background:var(--accent)}
+.bar.own i{background:var(--muted)}
+.verdict{border-top:1px solid var(--line);padding-top:18px;font-size:.92rem}
+.pc{display:grid;gap:20px}
+.pc div{border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.pc h3{margin-bottom:10px;font-size:1.02rem}
+.pc ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.9rem}
+
+/* flow */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:s}
+.flow li{counter-increment:s;display:grid;gap:8px;align-content:start;padding-top:20px;border-top:1px solid var(--ink)}
+.flow li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-display);font-weight:700;font-size:2.2rem;line-height:1;letter-spacing:-.03em;margin-bottom:8px}
+.flow b{font-size:1rem}
+.flow p{font-size:.84rem;color:var(--muted)}
+.flow .when{font-size:.76rem;color:var(--muted);font-family:var(--f-display);font-weight:600}
+
+/* faq */
+.faq{display:grid;max-width:880px;border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:26px 0;font-weight:700;list-style:none;display:flex;gap:16px;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+  background:linear-gradient(var(--ink),var(--ink)) center/10px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 10px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:26px;color:var(--muted);font-size:.92rem;max-width:42em}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.contact > *{min-width:0}
+form{background:var(--surface);border-radius:var(--radius);padding:36px 32px;display:grid;gap:20px}
+.field{display:grid;gap:8px}
+.field label{font-weight:700;font-size:.88rem}
+.field input,.field select,.field textarea{font:inherit;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+.field textarea{min-height:130px;resize:vertical}
+.req{font-size:.68rem;color:var(--accent);margin-left:8px;font-weight:700}
+.form-msg{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:.9rem}
+.tel{font-family:var(--f-display);font-weight:700;font-size:1.8rem;letter-spacing:-.01em;user-select:all}
+footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero,.compare,.contact{grid-template-columns:1fr}
+  .inc-grid,.plans{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .inc-grid,.plans,.flow{grid-template-columns:1fr}
+  .navlinks{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top" aria-label="AKT Web（アクトウェブ）">AKT<span> Web</span></a>
+    <div class="navlinks">
+      <a href="#included">月額に含まれるもの</a>
+      <a href="#plans">料金プラン</a>
+      <a href="#compare">買い切りとの比較</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <p class="kicker">Subscription Website</p>
+      <h1><span class="nb">ホームページは、</span><br><span class="nb"><mark>作ってから</mark>が</span><span class="nb">本番です。</span></h1>
+      <p class="lead">制作費をおさえて、毎月定額でサーバー・ドメイン・更新作業・セキュリティ対策までまとめてお任せ。公開後も「頼める相手がいる」ホームページ制作です。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#plans">料金プランを見る</a>
+        <a class="btn ghost" href="#contact">無料で相談する</a>
+      </div>
+      <div class="hero-points">
+        <span><b>¥5,500</b>/月〜（税込）</span>
+        <span><b>最短3週間</b>で公開</span>
+        <span><b>修正</b>は月額内で対応</span>
+      </div>
+    </div>
+
+    <aside class="receipt" aria-label="スタンダードプランの月額明細の例">
+      <p class="r-title">月額ご利用明細</p>
+      <p class="r-sub">スタンダードプランの場合／1か月あたり</p>
+      <div class="r-line"><span>サーバー利用料</span><span>含む</span></div>
+      <div class="r-line"><span>独自ドメイン（.com / .jp）</span><span>含む</span></div>
+      <div class="r-line"><span>SSL証明書（https化）</span><span>含む</span></div>
+      <div class="r-line"><span>テキスト・画像の修正</span><span>月3回</span></div>
+      <div class="r-line"><span>WordPress・プラグイン更新</span><span>含む</span></div>
+      <div class="r-line"><span>毎日の自動バックアップ</span><span>含む</span></div>
+      <div class="r-line"><span>アクセス解析レポート</span><span>月1回</span></div>
+      <div class="r-total"><span>合計（税込）</span><span class="num">¥11,000</span></div>
+      <p class="r-note">※別途 初期費用 ¥55,000（税込）</p>
+      <span class="stamp">追加費用なし</span>
+    </aside>
+  </header>
+
+  <section id="included">
+    <div class="sec-head">
+      <p class="eyebrow">What's included</p>
+      <h2>月額費用に含まれるもの</h2>
+      <p>ホームページの運用に必要なものを、ひとつの料金にまとめています。業者ごとの契約や更新手続きを管理する必要はありません。</p>
+    </div>
+    <div class="inc-grid">
+      <div class="inc">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+        <h3>サーバー・ドメイン管理</h3>
+        <p>国内の高速サーバーと独自ドメインをこちらで契約・更新。更新忘れでサイトが止まる心配がありません。</p>
+        <span class="tag">年間 約¥20,000 相当</span>
+      </div>
+      <div class="inc">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <h3>セキュリティ対策</h3>
+        <p>SSL化、WordPress本体・プラグインの定期アップデート、不正ログイン対策を継続的に実施します。</p>
+        <span class="tag">月1回 定期点検</span>
+      </div>
+      <div class="inc">
+        <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+        <h3>更新・修正作業</h3>
+        <p>お知らせ追加、営業時間の変更、写真の差し替えなど。メールやLINEで送るだけで反映します。</p>
+        <span class="tag">プランにより月1〜無制限</span>
+      </div>
+      <div class="inc">
+        <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg>
+        <h3>アクセス解析レポート</h3>
+        <p>訪問者数や検索キーワードをまとめたレポートを毎月お届け。改善の提案もあわせてお伝えします。</p>
+        <span class="tag">スタンダード以上</span>
+      </div>
+      <div class="inc">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+        <h3>毎日の自動バックアップ</h3>
+        <p>サイト全体を毎日保存し、過去14日分を保持。万一のトラブル時も前日の状態へ戻せます。</p>
+        <span class="tag">14日分 保持</span>
+      </div>
+      <div class="inc">
+        <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+        <h3>専任担当のサポート</h3>
+        <p>ホームページのことなら何でもご相談ください。平日10時〜18時、原則1営業日以内にお返事します。</p>
+        <span class="tag">メール・LINE・電話</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="sec-head">
+      <p class="eyebrow">Plans</p>
+      <h2>料金プラン</h2>
+      <p>事業の規模や更新頻度に合わせてお選びください。契約後のプラン変更も、翌月から反映できます。</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <div><h3>ライト</h3><p class="for">名刺代わりのサイトを持ちたい方に</p></div>
+        <div class="price"><span class="num">¥5,500</span><small>/月（税込）</small></div>
+        <p class="init">初期費用 <b>¥33,000</b>／5ページまで</p>
+        <ul>
+          <li>サーバー・ドメイン・SSL</li>
+          <li>スマホ対応デザイン</li>
+          <li>お問い合わせフォーム</li>
+          <li>修正 月1回まで</li>
+          <li>セキュリティ更新</li>
+          <li class="off">アクセス解析レポート</li>
+          <li class="off">ブログ・お知らせ機能</li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-plan="ライト">このプランで相談</a>
+      </article>
+      <article class="plan featured">
+        <span class="badge">いちばん選ばれています</span>
+        <div><h3>スタンダード</h3><p class="for">集客にも使いたい店舗・事業者の方に</p></div>
+        <div class="price"><span class="num">¥11,000</span><small>/月（税込）</small></div>
+        <p class="init">初期費用 <b>¥55,000</b>／10ページまで</p>
+        <ul>
+          <li>ライトプランの内容すべて</li>
+          <li>修正 月3回まで</li>
+          <li>ブログ・お知らせ機能</li>
+          <li>Googleマップ・SNS連携</li>
+          <li>基本的なSEO設定</li>
+          <li>アクセス解析レポート（月1回）</li>
+          <li class="off">原稿作成・写真撮影</li>
+        </ul>
+        <a class="btn primary" href="#contact" data-plan="スタンダード">このプランで相談</a>
+      </article>
+      <article class="plan">
+        <div><h3>プレミアム</h3><p class="for">採用・予約まで任せたい企業の方に</p></div>
+        <div class="price"><span class="num">¥22,000</span><small>/月（税込）</small></div>
+        <p class="init">初期費用 <b>¥110,000</b>／20ページまで</p>
+        <ul>
+          <li>スタンダードプランの内容すべて</li>
+          <li>修正 回数無制限（1回30分以内）</li>
+          <li>オンライン予約・採用ページ</li>
+          <li>原稿作成サポート</li>
+          <li>写真撮影（年1回・出張2時間）</li>
+          <li>月1回のオンライン改善ミーティング</li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-plan="プレミアム">このプランで相談</a>
+      </article>
+    </div>
+    <p class="fineprint">※最低契約期間は12か月です。13か月目以降は1か月単位で解約できます。ページの追加は1ページ ¥11,000（税込）から承ります。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th class="c">ライト</th><th class="c">スタンダード</th><th class="c">プレミアム</th></tr></thead>
+        <tbody>
+          <tr><td>ページ数（初期制作）</td><td class="c num">5</td><td class="c num">10</td><td class="c num">20</td></tr>
+          <tr><td>修正回数</td><td class="c">月1回</td><td class="c">月3回</td><td class="c">無制限</td></tr>
+          <tr><td>公開までの目安</td><td class="c">約3週間</td><td class="c">約1か月</td><td class="c">約1.5か月</td></tr>
+          <tr><td>ブログ・お知らせ</td><td class="c">—</td><td class="c">○</td><td class="c">○</td></tr>
+          <tr><td>アクセス解析レポート</td><td class="c">—</td><td class="c">月1回</td><td class="c">月1回＋面談</td></tr>
+          <tr><td>予約・採用フォーム</td><td class="c">—</td><td class="c">—</td><td class="c">○</td></tr>
+          <tr><td>写真撮影</td><td class="c">—</td><td class="c">—</td><td class="c">年1回</td></tr>
+          <tr><td>初年度の総額（税込）</td><td class="c num">¥99,000</td><td class="c num">¥187,000</td><td class="c num">¥374,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="sec-head">
+      <p class="eyebrow">Subscription vs. One-time</p>
+      <h2>買い切り型と、どちらがお得？</h2>
+      <p>買い切り型は初期費用が大きく、公開後のサーバー代や修正費が別にかかります。利用年数を選んで、総額を比べてみてください。</p>
+    </div>
+    <div class="compare">
+      <div class="calc">
+        <div class="field">
+          <label for="plan-sel">比べるプラン</label>
+          <select id="plan-sel">
+            <option value="light">ライト（初期¥33,000＋月¥5,500）</option>
+            <option value="standard" selected>スタンダード（初期¥55,000＋月¥11,000）</option>
+            <option value="premium">プレミアム（初期¥110,000＋月¥22,000）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="years">利用年数 <span class="num" id="years-out">3年</span></label>
+          <input type="range" id="years" min="1" max="7" value="3">
+        </div>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="lbl"><span>月額型（AKT Web）</span><span class="num" id="sub-total"></span></div>
+            <div class="bar sub"><i id="sub-bar"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="lbl"><span>一般的な買い切り型</span><span class="num" id="own-total"></span></div>
+            <div class="bar own"><i id="own-bar"></i></div>
+          </div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <p class="fineprint" id="own-note" style="margin:0"></p>
+      </div>
+      <div class="pc">
+        <div>
+          <h3>月額型が向いている方</h3>
+          <ul>
+            <li>開業したばかりで、初期費用をおさえたい</li>
+            <li>営業時間やメニューなど、情報をこまめに更新したい</li>
+            <li>サーバーやセキュリティの管理を任せたい</li>
+            <li>経費として毎月一定額で計上したい</li>
+          </ul>
+        </div>
+        <div>
+          <h3>買い切り型が向いている方</h3>
+          <ul>
+            <li>社内に更新・管理できる担当者がいる</li>
+            <li>公開後ほとんど内容を変えない予定</li>
+            <li>大規模な独自システムを組み込みたい</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="sec-head">
+      <p class="eyebrow">Flow</p>
+      <h2>公開までの流れ</h2>
+      <p>スタンダードプランの場合、お申し込みから約1か月で公開できます。</p>
+    </div>
+    <ol class="flow">
+      <li><b>無料相談</b><span class="when">1日目</span><p>オンラインまたは対面で、事業内容やご希望をうかがいます。</p></li>
+      <li><b>お見積り・ご契約</b><span class="when">〜3日目</span><p>プランと初期費用を確定し、契約書を取り交わします。</p></li>
+      <li><b>構成・デザイン</b><span class="when">〜2週目</span><p>ページ構成とデザイン案をご提案。修正は2回まで。</p></li>
+      <li><b>制作・ご確認</b><span class="when">〜4週目</span><p>テスト環境で実際の画面を確認していただきます。</p></li>
+      <li><b>公開・運用開始</b><span class="when">公開日〜</span><p>公開した月の翌月から月額費用が発生します。</p></li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>よくある質問</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>最低契約期間はありますか？</summary><p>12か月です。13か月目以降は、解約希望月の前月末までにご連絡いただければ1か月単位で解約できます。</p></details>
+      <details><summary>解約したら、ホームページはどうなりますか？</summary><p>サイトは公開を停止します。ドメインはお客様名義へ無償で移管できますので、引き続き同じURLをお使いいただけます。サイトデータの引き渡し（¥33,000・税込）にも対応しています。</p></details>
+      <details><summary>修正回数を超えたらどうなりますか？</summary><p>超えた分は1回 ¥3,300（税込）で承ります。毎月のように超える場合は、上位プランへの変更をご提案します。</p></details>
+      <details><summary>今あるホームページから乗り換えできますか？</summary><p>できます。既存サイトの内容を引き継いでリニューアルし、ドメインもそのまま移管します。移管手続きは当社が代行します。</p></details>
+      <details><summary>原稿や写真は用意する必要がありますか？</summary><p>ライト・スタンダードでは基本的にご用意をお願いしています。写真はフリー素材での代用も可能です。プレミアムでは原稿作成と撮影もお任せいただけます。</p></details>
+      <details><summary>支払い方法を教えてください。</summary><p>初期費用は銀行振込、月額費用はクレジットカードまたは口座振替です。年払いにすると月額の1か月分を割り引きます。</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div class="sec-head" style="margin:0">
+        <p class="eyebrow">Contact</p>
+        <h2>まずは無料でご相談ください</h2>
+        <p>「どのプランが合うかわからない」という段階でも大丈夫です。今のホームページのURLや、参考にしたいサイトがあればお知らせください。</p>
+        <p style="margin-top:12px;color:var(--ink)">お電話でのご相談<br><span class="tel">03-0000-0000</span><br><small style="color:var(--muted)">平日 10:00〜18:00</small></p>
+      </div>
+      <form id="form" novalidate>
+        <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" required autocomplete="name"></div>
+        <div class="field"><label for="f-company">会社名・屋号</label><input id="f-company" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">メールアドレス<span class="req">必須</span></label><input id="f-email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-plan">気になるプラン</label>
+          <select id="f-plan"><option>まだ決めていない</option><option>ライト</option><option>スタンダード</option><option>プレミアム</option></select></div>
+        <div class="field"><label for="f-msg">ご相談内容</label><textarea id="f-msg" placeholder="例）来年3月に美容室を開業予定です。予約ボタンのあるサイトを作りたいです。"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-website">ウェブサイト（入力しないでください）</label><input id="f-website" tabindex="-1" autocomplete="off"></div>
+        <p class="form-msg" id="form-msg" role="status" hidden></p>
+        <button class="btn primary" type="submit" style="justify-content:center">相談内容を送る</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>© AKT Web ／ <a href="../">AKITO SAKAI | Creative Hub</a></span>
+    <span>表示価格はすべて税込です。</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const plans={light:{init:33000,mo:5500,pages:5},standard:{init:55000,mo:11000,pages:10},premium:{init:110000,mo:22000,pages:20}};
+  // 買い切り型の想定: 制作費1ページ¥40,000 + サーバー・ドメイン年¥20,000 + 修正 年6回×¥11,000 + 保守 年¥30,000
+  const yen=n=>"¥"+n.toLocaleString("ja-JP");
+  const sel=document.getElementById("plan-sel"), yr=document.getElementById("years");
+  function calc(){
+    const p=plans[sel.value], y=+yr.value;
+    const sub=p.init+p.mo*12*y;
+    const build=p.pages*40000, yearly=20000+66000+30000;
+    const own=build+yearly*y;
+    const max=Math.max(sub,own);
+    document.getElementById("years-out").textContent=y+"年";
+    document.getElementById("sub-total").textContent=yen(sub);
+    document.getElementById("own-total").textContent=yen(own);
+    document.getElementById("sub-bar").style.width=(sub/max*100)+"%";
+    document.getElementById("own-bar").style.width=(own/max*100)+"%";
+    const diff=own-sub;
+    document.getElementById("verdict").innerHTML = diff>=0
+      ? y+"年間で、月額型のほうが <b class='num'>"+yen(diff)+"</b> おさえられる見込みです。"
+      : y+"年間では買い切り型のほうが <b class='num'>"+yen(-diff)+"</b> 安くなる見込みです。長く使うほど差が縮まる点もご検討ください。";
+    document.getElementById("own-note").textContent="買い切り型の想定：制作費 "+yen(build)+"（"+p.pages+"ページ×¥40,000）＋年間 "+yen(yearly)+"（サーバー・ドメイン¥20,000、修正6回¥66,000、保守¥30,000）。一般的な相場をもとにした目安です。";
+  }
+  sel.addEventListener("change",calc); yr.addEventListener("input",calc); calc();
+
+  document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("f-plan").value=a.dataset.plan;}));
+
+  const form=document.getElementById("form"), msg=document.getElementById("form-msg"), btn=form.querySelector("button[type=submit]");
+  const show=t=>{msg.textContent=t;msg.hidden=false;};
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const name=document.getElementById("f-name"), mail=document.getElementById("f-email");
+    if(!name.value.trim()){show("お名前を入力してください。");name.focus();return;}
+    if(!mail.value||!mail.checkValidity()){show("メールアドレスを「name@example.com」の形式で入力してください。");mail.focus();return;}
+    btn.disabled=true; show("送信しています…");
+    try{
+      const res=await fetch("/api/inquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        name:name.value,company:document.getElementById("f-company").value,email:mail.value,
+        plan:document.getElementById("f-plan").value,message:document.getElementById("f-msg").value,
+        website:document.getElementById("f-website").value})});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(data.error||"送信できませんでした。");
+      form.reset(); show("お問い合わせを受け付けました。1営業日以内にメールでご連絡します。");
+    }catch(err){
+      show(err.message+" 時間をおいて再度お試しいただくか、お電話でご連絡ください。");
+    }finally{btn.disabled=false;}
+  });
+})();
+</script>
+
+</body>
+</html>
