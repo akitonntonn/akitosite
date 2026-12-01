@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "BAR AI Poster｜あなたを今夜の主役にする、来店記念AIポスター",
   description:
-    "写真1枚から、BARの来店記念AIポスターを生成。ファンタジー・K-POP・漫画風・ネオンポスターなど、SNSに載せたくなる記念画像をその場で作成できます。（プロトタイプ版）",
+    "写真1枚から、BARの来店記念AIポスターを生成。ファンタジー・K-POP・漫画風・ネオンポスターなど、SNSに載せたくなる記念画像をその場で作成できます。",
 };
 
 export const viewport: Viewport = {

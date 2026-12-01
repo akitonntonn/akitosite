@@ -73,6 +73,7 @@ const config: Config = {
         shimmer: "shimmer 2.5s linear infinite",
         "fade-up": "fade-up 0.6s ease-out both",
         progress: "progress 2s ease-in-out forwards",
+        "progress-slow": "progress 30s cubic-bezier(0.1, 0.7, 0.3, 1) forwards",
       },
     },
   },

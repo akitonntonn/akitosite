@@ -8,7 +8,7 @@ interface UploadScreenProps {
   onImageChange: (dataUrl: string | null) => void;
   onBack: () => void;
   onNext: () => void;
-  /** 写真なしで「デモ画像で進む」 */
+  /** 写真なしで作る */
   onSkip: () => void;
 }
 
@@ -114,7 +114,7 @@ export default function UploadScreen({
 
       <GlassPanel className="mt-4 px-4 py-3">
         <p className="text-center text-[11px] text-white/55">
-          ※ 写真はこの端末のブラウザ内でのみ表示され、サーバーには保存されません。
+          ※ 写真はポスターの生成にだけ使い、サーバーには保存されません。
         </p>
       </GlassPanel>
 
@@ -138,7 +138,7 @@ export default function UploadScreen({
             onClick={onSkip}
             className="btn-glass flex-1 rounded-2xl py-3 text-sm font-medium text-white/90"
           >
-            デモ画像で進む
+            写真なしで作る
           </button>
         </div>
       </div>

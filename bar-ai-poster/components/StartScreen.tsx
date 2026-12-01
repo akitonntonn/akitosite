@@ -60,23 +60,13 @@ export default function StartScreen({ onStart }: StartScreenProps) {
           onClick={onStart}
           className="btn-neon w-full rounded-2xl py-4 text-base font-bold text-white"
         >
-          デモをはじめる
+          ポスターを作る
         </button>
         <p className="mt-3 text-center text-[11px] text-white/40">
-          現在はプロトタイプ版です。画像生成APIは未接続です。
+          所要時間は1分ほど。写真は生成にだけ使い、保存しません。
         </p>
       </div>
 
-      {/* 社長向け訴求 */}
-      <GlassPanel className="mt-6 px-5 py-4">
-        <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-neon-rose/80">
-          For Business
-        </p>
-        <p className="text-[11px] leading-relaxed text-white/65">
-          本番版では、画像生成APIを接続することで、お客様の写真をもとに実際のAIポスターを生成できます。
-          まずは小規模テストでSNS投稿率・お客様反応・1枚あたりコストを検証します。
-        </p>
-      </GlassPanel>
     </div>
   );
 }

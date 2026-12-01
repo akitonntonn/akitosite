@@ -34,6 +34,7 @@ const INITIAL_FORM: PosterForm = {
   nickname: "",
   title: "",
   mood: null,
+  generatedImage: null,
 };
 
 export default function Home() {
@@ -75,7 +76,7 @@ export default function Home() {
           onBack={() => setStep("start")}
           onNext={() => setStep("style")}
           onSkip={() => {
-            // 写真なしでもデモを止めない
+            // 写真なしでも作れる
             update("imagePreview", null);
             setStep("style");
           }}
@@ -105,7 +106,14 @@ export default function Home() {
       )}
 
       {step === "generating" && (
-        <GeneratingScreen onDone={() => setStep("result")} />
+        <GeneratingScreen
+          form={form}
+          onDone={(image) => {
+            update("generatedImage", image);
+            setStep("result");
+          }}
+          onBack={() => setStep("profile")}
+        />
       )}
 
       {step === "result" && (
