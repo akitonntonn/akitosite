@@ -14,8 +14,9 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://akitosite.pages.dev/consult/">
-<meta name="theme-color" content="#0f2747">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2b7de9">
+<link rel="icon" href="connectia-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="connectia-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
@@ -271,6 +272,33 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
 .who div{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-s);padding:20px;text-align:center;font-weight:700}
 .who .ic{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center}
 .who .ic svg{width:28px;height:28px}
+
+:root{--blue:#2b7de9;--blue-l:#5aa2f2;--cg-green:#7fcf45;--cg-grad:linear-gradient(120deg,#86d13d 0%,#3fae8f 45%,#2b7de9 100%)}
+.hero{background:linear-gradient(160deg,#f1fbe9 0%,#e6f1fd 55%,#eef5ff 100%)}
+.hero::after{background:radial-gradient(circle,rgba(134,209,61,.22),transparent 70%)}
+.eyebrow::before{display:none}
+h1 em{background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;box-shadow:inset 0 -.18em 0 rgba(134,209,61,.25)}
+.brand .logo{width:40px;height:40px;border-radius:50%}
+.brand .cg{background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Inter,"Noto Sans JP"}
+.stats{background:linear-gradient(120deg,#123a2a 0%,#0f2747 55%,#103a7a 100%)}
+.stats li{background:transparent}
+.stats ul{background:rgba(255,255,255,.1)}
+.stats ul li{background:rgba(15,39,71,.35)}
+.head .en{background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc article:nth-child(1) .ic{background:linear-gradient(135deg,#5aa2f2,#1f56c8)}
+.svc article:nth-child(2) .ic{background:linear-gradient(135deg,#ffb36b,#ff8a3d)}
+.svc article:nth-child(3) .ic{background:linear-gradient(135deg,#9be05a,#4fae2a)}
+.flow li::before{background:var(--blue)}
+.flow li:nth-child(-n+2)::before{background:#4fae2a}
+.partner-logo{display:flex;align-items:center;gap:18px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.partner-logo img{width:84px;height:84px;border-radius:50%}
+.partner-logo b{display:block;font-family:Inter;font-size:24px;background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.partner-logo span{font-size:14px;color:var(--mute);font-weight:700}
+.final{background:linear-gradient(140deg,#1d5c2e 0%,#0f2747 45%,#1f56c8 100%)}
+.final h2 span{color:#b6ec7f}
+.final-logo{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn-sm{white-space:nowrap}
+@media(max-width:480px){.brand{font-size:13px;gap:8px;white-space:normal;line-height:1.3}.brand .logo{width:34px;height:34px}.brand small{font-size:9px;margin-top:2px}.top .btn-sm{padding:8px 14px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -312,7 +340,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="AKITO SAKAI トップへ"><i>AS</i><span>なんでも相談<small>by AKITO SAKAI</small></span></a>
+    <a class="brand" href="../" aria-label="AKITO SAKAI トップへ"><img class="logo" src="connectia-logo.png" alt="" width="40" height="40"><span>なんでも相談 <span class="cg">Connectia</span><small>紹介ページ by AKITO SAKAI</small></span></a>
     <nav class="nav" aria-label="ページ内ナビ">
       <a href="#service">相談できること</a><a href="#check">固定費チェック</a><a href="#flow">相談の流れ</a><a href="#faq">よくある質問</a>
     </nav>
@@ -324,7 +352,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">暮らしとお金の「なんでも相談」窓口</span>
+        <span class="eyebrow"><img src="connectia-logo.png" alt="" width="22" height="22" style="margin:-2px 0">暮らしとお金の「なんでも相談」Connectia</span>
         <h1>毎月の<em>固定費</em>、<br>まとめて<br>見直そう。</h1>
         <p class="lead">保険、福利厚生、スマホ代や光熱費。<br>「なんとなく払い続けているお金」を、まとめて相談できる窓口です。<br>何を相談したらいいかわからなくても大丈夫。</p>
         <ul class="badges">
@@ -339,11 +367,11 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
       <div class="hero-visual">
         <svg viewBox="0 0 460 440" role="img" aria-label="固定費をまとめて相談するイメージ">
           <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0f2747" flood-opacity=".18"/></filter></defs>
-          <circle cx="230" cy="220" r="170" fill="#fff" opacity=".6"/>
+          <defs><linearGradient id="cgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86d13d"/><stop offset="1" stop-color="#2b7de9"/></linearGradient></defs><circle cx="230" cy="220" r="176" fill="none" stroke="url(#cgg)" stroke-width="3" opacity=".7"/><circle cx="230" cy="220" r="170" fill="#fff" opacity=".6"/>
           <g filter="url(#sh)"><rect x="140" y="28" width="190" height="384" rx="30" fill="#0f2747"/><rect x="150" y="40" width="170" height="360" rx="22" fill="#8cabd9"/></g>
           <rect x="150" y="40" width="170" height="44" rx="22" fill="#26406b"/><rect x="150" y="62" width="170" height="22" fill="#26406b"/>
-          <circle cx="176" cy="62" r="11" fill="#fff"/>
-          <text x="194" y="67" font-size="13" font-weight="700" fill="#fff" font-family="Noto Sans JP, sans-serif">なんでも相談</text>
+          <circle cx="176" cy="62" r="13" fill="#fff"/><image href="connectia-logo.png" x="163" y="49" width="26" height="26"/>
+          <text x="196" y="67" font-size="13" font-weight="700" fill="#fff" font-family="Noto Sans JP, sans-serif">Connectia</text>
           <rect x="176" y="100" width="132" height="34" rx="14" fill="#06c755"/>
           <text x="188" y="122" font-size="12" font-weight="700" fill="#fff" font-family="Noto Sans JP, sans-serif">保険を見直したい</text>
           <rect x="166" y="142" width="142" height="34" rx="14" fill="#06c755"/>
@@ -474,7 +502,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
       </div>
       <div>
         <div class="chat">
-          <div class="chat-head"><i></i>なんでも相談（公式LINE）</div>
+          <div class="chat-head"><img src="connectia-logo.png" alt="" width="28" height="28" style="border-radius:50%;background:#fff">Connectia（公式LINE）</div>
 <pre id="tplText">相談したいです。
 （AKITO SAKAIのページを見ました）
 
@@ -495,6 +523,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
     <div class="wrap">
       <div class="head"><span class="en">PARTNER</span><h2>相談先について</h2></div>
       <div class="partner">
+        <div class="partner-logo"><img src="connectia-logo.png" alt="Connectia ロゴ" width="96" height="96"><div><b>Connectia</b><span>暮らしとお金のなんでも相談</span></div></div>
         <dl>
           <dt>相談窓口</dt><dd>Connectia（なんでも相談）</dd>
           <dt>相談できること</dt><dd>保険・福利厚生・生活費の見直しなど</dd>
@@ -520,6 +549,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
 
   <section class="final">
     <div class="wrap">
+      <img class="final-logo" src="connectia-logo.png" alt="" width="72" height="72">
       <h2>なんとなく払っているお金、<br><span>一度まとめて見直そう。</span></h2>
       <p>相談したからといって、何かを契約しなければいけないわけではありません。<br>まずは気になっていることを、LINEで送ってみてください。</p>
       <a class="btn btn-line" href="https://lin.ee/TvwhE047" target="_blank" rel="noopener noreferrer sponsored" data-cta="final"><svg><use href="#i-line"/></svg><span>LINEで無料相談する<span class="sub">提携先（Connectia）の公式LINEが開きます</span></span></a>
