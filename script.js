@@ -82,6 +82,14 @@ const workCategories = [
         external: false,
       },
       {
+        title: "BAR AIポスター",
+        description: "写真1枚から、bar &の来店記念ポスターを作る体験デモ。スタイルや称号を選んで今夜の主役に。",
+        tag: "Web / Tools",
+        url: "/ai-poster/",
+        buttonText: "作る",
+        external: false,
+      },
+      {
         title: "bar & card collection",
         description: "bar &の世界観をカードコレクションとして楽しめるWebコンテンツ。",
         tag: "Web / Tools",

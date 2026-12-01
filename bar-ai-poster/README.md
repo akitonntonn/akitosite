@@ -59,6 +59,9 @@ npm run dev          # http://localhost:3000（開発）
 
 ```bash
 npm run build        # out/ に静的ファイルを出力
+
+# akitosite の /ai-poster/ に反映するとき（リポジトリ直下で実行）
+(cd bar-ai-poster && NEXT_BASE_PATH=/ai-poster npx next build) && rm -rf ai-poster && cp -r bar-ai-poster/out ai-poster
 ```
 
 ## スタイルを追加するには
