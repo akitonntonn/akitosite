@@ -7,7 +7,7 @@ import type { PosterStyle } from "@/types/poster";
  *   1. この配列に新しいオブジェクトを1つ追加するだけで、
  *      スタイル選択画面・結果画面に自動で反映されます。
  *   2. `gradient` は結果ポスターの背景に使う CSS linear-gradient 文字列。
- *   3. `mockPrompt` は将来 画像生成API に渡すプロンプトの雛形（現在は未使用）。
+ *   3. `mockPrompt` は参考用。実際の生成プロンプトは functions/api/poster.js の STYLE_PROMPTS に、同じ id で追加してください。
  */
 export const posterStyles: PosterStyle[] = [
   {

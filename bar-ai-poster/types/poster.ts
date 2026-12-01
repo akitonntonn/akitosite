@@ -30,8 +30,8 @@ export interface PosterStyle {
   /** 背景グラデーション（CSS の linear-gradient 文字列） */
   gradient: string;
   /**
-   * 将来 画像生成APIに渡すためのプロンプト雛形。
-   * 今回は使用せず、結果画面で「AI生成指示例」として参照表示するのみ。
+   * プロンプトの概要（参考用）。実際に使うプロンプトは
+   * functions/api/poster.js の STYLE_PROMPTS（サーバー側）にあります。
    */
   mockPrompt: string;
 }
@@ -51,4 +51,6 @@ export interface PosterForm {
   title: string;
   /** 雰囲気。未選択なら null */
   mood: Mood | null;
+  /** AIが生成したポスター背景（Data URL）。未生成なら null */
+  generatedImage: string | null;
 }
