@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AKT献立｜体調と減量に合わせた献立・レシピ・買い物リストを自動作成</title>
 <meta name="description" content="ニキビ・口内炎・便秘など今日の体調と、身長・体重・目標体重から1日のカロリーとPFCを計算し、体調を整える献立を自動で作成。レシピと買い物リスト、作り置き3日分・家族の人数分にも対応。登録不要・無料。">
 <meta property="og:title" content="AKT献立｜体調と減量に合わせた献立を自動作成">
@@ -18,6 +18,12 @@
 <link rel="canonical" href="https://akitosite.pages.dev/kondate/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AKT献立", "url": "https://akitosite.pages.dev/kondate/", "description": "ニキビ・口内炎・便秘など今日の体調と、身長・体重・目標体重から1日のカロリーとPFCを計算し、体調を整える献立を自動で作成。レシピと買い物リスト、作り置き3日分・家族の人数分にも対応。登録不要・無料。", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.pages.dev/kondate/og.png"}</script>
 <meta name="theme-color" content="#1d5a3a">
+<link rel="manifest" href="/kondate/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/kondate/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AKT献立">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d5a3a'/%3E%3Cpath d='M30 40 58 14M40 42 68 18' stroke='%23fbfaf5' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 50h68a34 34 0 0 1-68 0z' fill='%23fbfaf5'/%3E%3Ccircle cx='72' cy='34' r='8' fill='%23ffe08a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
@@ -43,7 +49,8 @@ h2{font-size:22px;font-weight:900}
 h3{font-size:17px;font-weight:700}
 .small{font-size:14px;color:var(--mute);margin:6px 0 0}
 .back{display:inline-block;color:var(--greenInk);opacity:.85;font-size:14px;text-decoration:none;margin-bottom:14px}.back:hover{opacity:1;text-decoration:underline}
-.top{background:var(--green);color:var(--greenInk);padding-bottom:clamp(60px,7vw,96px)}
+.top{background:var(--green);color:var(--greenInk);padding-bottom:clamp(60px,7vw,96px);padding-top:calc(clamp(24px,4vw,56px) + env(safe-area-inset-top));padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+footer{padding-bottom:calc(clamp(24px,4vw,56px) + env(safe-area-inset-bottom))}
 .top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 .top p{margin:0 0 6px;font-weight:500;opacity:.9}
 .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--egg);margin-left:.15em;vertical-align:.45em}
@@ -123,6 +130,14 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .opts{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
 footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer p{margin:0 0 6px;max-width:70ch}
+.hs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inst{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:6px 16px;border-radius:99px;border:2px solid var(--egg);background:var(--egg);color:#2a2200;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:50;display:grid;align-items:end;background:rgba(0,0,0,.45)}
+.sheet[hidden]{display:none}
+.sheet>div{background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto}
+.sheet ol{margin:12px 0 0;padding-left:1.4em;font-size:16px}.sheet li{margin:8px 0}
+.sheet .ico{display:inline-block;vertical-align:-4px;width:20px;height:20px}
+@media(display-mode:standalone){.inst,.back{display:none}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:13px}}
 @media(prefers-reduced-motion:reduce){.m i::after{transition:none}}
@@ -132,7 +147,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 <body>
 <header class="top band"><div class="wrap"><a class="back" href="/">← トップへ</a></div><div class="wrap">
   <div><p>体調と減量に合わせて、今日食べるものを決める</p><h1>AKT献立<span class="dot"></span></h1></div>
-  <div class="sync" id="sync">この端末に保存</div>
+  <div class="hs"><button type="button" class="inst" id="inst" hidden>ホーム画面に追加</button><div class="sync" id="sync">この端末に保存</div></div>
 </div></header>
 
 <main>
@@ -223,6 +238,12 @@ footer p{margin:0 0 6px;max-width:70ch}
   <div class="hist" id="hist"></div>
 </section>
 </main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div>
+  <h2 id="shT">ホーム画面に追加する</h2>
+  <div id="shBody"></div>
+  <div class="btns"><button type="button" class="pri" id="shClose">閉じる</button></div>
+</div></div>
 
 <footer class="band"><div class="wrap">
   <p>カロリーと栄養素の値は一般的な食品成分をもとにした目安です。目標カロリーは基礎代謝（Mifflin-St Jeor式）と活動量から計算しています。</p>
@@ -569,6 +590,29 @@ daysは${nD}個。kpは冷蔵で保存できる日数（作りたてで食べる
     if(e?.code==='not_granted')btn.hidden=true;
   }finally{clearInterval(tick);btn.disabled=false}
 });
+
+/* ---------- ホーム画面に追加 ---------- */
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const inApp=/Line\/|Instagram|FBAN|FBAV|Twitter/i.test(ua);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let bip=null;
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('/kondate/sw.js',{scope:'/kondate/'}).catch(()=>{});
+if(!standalone&&/^https?:/.test(location.protocol)&&(isIOS||/Android/.test(ua)))$('#inst').hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(!standalone)$('#inst').hidden=false});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true;bip=null});
+const SHARE='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="共有"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+$('#inst').addEventListener('click',async()=>{
+  if(bip){bip.prompt();try{await bip.userChoice}catch(e){}bip=null;return}
+  let h;
+  if(inApp)h='<p>LINEやInstagramの中のブラウザでは追加できません。右上（または右下）のメニューから「ブラウザで開く」を選び、'+(isIOS?'Safari':'Chrome')+'で開いてからもう一度このボタンを押してください。</p>';
+  else if(isIOS)h=`<ol><li>Safariの画面下（iPadは右上）の共有ボタン ${SHARE} を押す</li><li>メニューを下にスクロールして「ホーム画面に追加」を押す</li><li>右上の「追加」を押す</li></ol><p class="small">Safari以外のブラウザでは、Safariで開き直してください。</p>`;
+  else h='<ol><li>Chromeの右上の「︙」メニューを押す</li><li>「ホーム画面に追加」または「アプリをインストール」を押す</li><li>「インストール」を押す</li></ol>';
+  $('#shBody').innerHTML=h+'<p class="small">ホーム画面のアイコンから開くと、アプリのように全画面で使えます。記録はこのスマホに保存されます。</p>';
+  $('#sheet').hidden=false;$('#shClose').focus();
+});
+$('#shClose').addEventListener('click',()=>{$('#sheet').hidden=true});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
 
 renderAll();
 if(!log().plan){log().plan=gen(1);renderTargets();renderPlan();renderHist()}
