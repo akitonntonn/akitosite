@@ -18,6 +18,7 @@
 <link rel="canonical" href="https://akitosite.com/korean/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "하루 열 단어", "url": "https://akitosite.com/korean/", "description": "韓国語の単語とよく使うフレーズを、忘却曲線と間隔反復でゲーム感覚で覚える基本無料のアプリ。終わりなく続くエンドレス学習、学習済みのシャッフル復習、発音の読み上げ、レベル・称号・実績つき。登録不要。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.com/korean/og.png"}</script>
 <meta name="theme-color" content="#0B7E72">
+<meta name="google-adsense-account" content="ca-pub-7692472736078099">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B7E72'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
 <style>
 /* Base reset the claude.ai viewer adds around artifact pages; the site page carries it itself. */
@@ -432,7 +433,7 @@ const lockedCount = () => isPremium() ? 0 : EXTRA.reduce((n,it)=>n+(it.pro && !S
 const PREM_KEY = "haru10-prem", API = "/api/korean/";
 const PRICE = {month:"月額 480円", year:"年額 3,800円"};
 /* Google AdSense：運営者ID（ca-pub-...）と広告ユニットIDを入れると広告が出る。空のあいだは何も表示しない */
-const ADSENSE_CLIENT = "", ADSENSE_SLOT = "";
+const ADSENSE_CLIENT = "ca-pub-7692472736078099", ADSENSE_SLOT = "";
 let PREM = (()=>{ try{ return JSON.parse(localStorage.getItem(PREM_KEY)) || {}; }catch(e){ return {}; } })();
 let premBusy = false, restoreOpen = false;
 function savePrem(){ try{ localStorage.setItem(PREM_KEY, JSON.stringify(PREM)); }catch(e){} }
@@ -508,7 +509,7 @@ async function premBoot(){
 let adLoaded = false;
 function updateAds(){
   const slot = document.getElementById("adSlot"); if(!slot) return;
-  const show = !IN_CLAUDE && !!ADSENSE_CLIENT && !isPremium() && (view==="home" || (view==="session" && sess && sess.done));
+  const show = !IN_CLAUDE && !!ADSENSE_CLIENT && !!ADSENSE_SLOT && !isPremium() && (view==="home" || (view==="session" && sess && sess.done));
   slot.hidden = !show;
   if(!show || adLoaded) return;
   adLoaded = true;
