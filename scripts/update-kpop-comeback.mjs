@@ -8,7 +8,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const DIR = new URL("../kpop-comeback/", import.meta.url);
-const UA = "akitosite-kpop-comeback/1.0 ( https://akitosite.pages.dev/kpop-comeback/ )";
+const UA = "akitosite-kpop-comeback/1.0 ( https://akitosite.com/kpop-comeback/ )";
 const PAST_DAYS = 60, FUTURE_DAYS = 240;
 const SKIP_SECONDARY = ["Compilation", "Live", "Remix", "DJ-mix", "Mixtape/Street", "Interview", "Spokenword", "Demo", "Audiobook"];
 
