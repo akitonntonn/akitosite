@@ -90,6 +90,14 @@ const workCategories = [
         external: false,
       },
       {
+        title: "하루 열 단어",
+        description: "韓国語の単語とよく使うフレーズを、忘却曲線と間隔反復でゲーム感覚で覚えるアプリ。エンドレス学習・シャッフル復習・発音の読み上げ・レベルと称号つき。",
+        tag: "Web / Tools",
+        url: "/korean/",
+        buttonText: "使う",
+        external: false,
+      },
+      {
         title: "bar & card collection",
         description: "bar &の世界観をカードコレクションとして楽しめるWebコンテンツ。",
         tag: "Web / Tools",
