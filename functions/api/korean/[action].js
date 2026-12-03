@@ -5,19 +5,24 @@
 //   POST /api/korean/status   {key}                    → 会員キーが有効か（サブスクが続いているか）
 //   POST /api/korean/portal   {key}                    → 解約・カード変更の画面（Stripe）のURL
 //   POST /api/korean/words    {key, exclude[]}         → 会員だけ：AIで新しい単語・フレーズを10件
+//   POST /api/korean/webhook  （Stripe から）           → 契約の変更・支払い失敗・返金・不審請求の通知を受ける
 //
 // 必要な環境変数（Cloudflare の akitosite プロジェクト > 設定 > 変数とシークレット）:
 //   STRIPE_SECRET_KEY   : Stripe のシークレットキー（sk_live_... / テスト中は sk_test_...）
 //   STRIPE_PRICE_MONTH  : 月額480円の価格ID（price_...）
 //   STRIPE_PRICE_YEAR   : 年額3,800円の価格ID（price_...）
 //   LICENSE_SECRET      : 会員キーの署名に使う長いランダム文字列（一度決めたら変えない）
+//   STRIPE_WEBHOOK_SECRET: Webhook の署名シークレット（whsec_...）
 //   ANTHROPIC_API_KEY   : Claude API のキー（AIで単語を増やす機能に使う）
 // 任意:
 //   CLAUDE_MODEL        : 使うモデル（既定 claude-opus-5-5）
 //   AI_DAILY_LIMIT      : 1人1日あたりのAI生成回数の上限（既定 10回＝100語）
-//   KOREAN_KV（KVの割り当て）: あると AI_DAILY_LIMIT を守れる。ないと上限は数えられない
+//   KOREAN_KV（KVの割り当て）: あると AI_DAILY_LIMIT を守れる。ないと上限は数えられない。
+//                        会員状態も1時間だけ覚えておき（Webhook が来たら消す）、Stripe への問い合わせを減らす
 
 const STRIPE = "https://api.stripe.com/v1";
+const STRIPE_VERSION = "2026-11-18.endive"; // 返ってくるデータの形が変わらないよう固定
+const INTEGRATION_ID = "haru_premium_checkout_qkzmtvra"; // ダッシュボードで購入の流れを見分ける目印
 const ACTIVE = new Set(["active", "trialing", "past_due"]);
 
 const json = (body, status = 200) =>
@@ -51,6 +56,7 @@ async function stripe(env, path, { method = "GET", form } = {}) {
     method,
     headers: {
       Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+      "Stripe-Version": STRIPE_VERSION,
       ...(form ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
     },
     body: form ? new URLSearchParams(form).toString() : undefined,
@@ -59,8 +65,18 @@ async function stripe(env, path, { method = "GET", form } = {}) {
   if (!res.ok) throw new Error(`stripe ${res.status}: ${data?.error?.message || "error"}`);
   return data;
 }
-// サブスクの状態（いちばん新しい有効なもの）
+// サブスクの状態。KV があれば1時間覚えておく（契約が変わると Webhook で消える）
 async function membership(env, customer) {
+  const ck = `mem:${customer}`;
+  if (env.KOREAN_KV) {
+    const hit = await env.KOREAN_KV.get(ck);
+    if (hit) { try { return JSON.parse(hit); } catch {} }
+  }
+  const m = await fetchMembership(env, customer);
+  if (env.KOREAN_KV) await env.KOREAN_KV.put(ck, JSON.stringify(m), { expirationTtl: 3600 });
+  return m;
+}
+async function fetchMembership(env, customer) {
   const list = await stripe(env, `/subscriptions?customer=${encodeURIComponent(customer)}&status=all&limit=10`);
   const subs = (list.data || []).filter((s) => ACTIVE.has(s.status));
   if (!subs.length) return { active: false };
@@ -152,8 +168,58 @@ async function underDailyLimit(env, customer) {
   return true;
 }
 
+/* ---------- Webhook（Stripe からの通知） ---------- */
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function verifyStripeSignature(secret, header, raw, toleranceSec = 300) {
+  const v1 = [];
+  let t = null;
+  for (const kv of String(header || "").split(",")) {
+    const i = kv.indexOf("="); if (i < 0) continue;
+    const k = kv.slice(0, i).trim(), v = kv.slice(i + 1).trim();
+    if (k === "t") t = v; else if (k === "v1") v1.push(v);
+  }
+  if (!t || !v1.length || !/^\d+$/.test(t)) return false;
+  if (Math.abs(Date.now() / 1000 - Number(t)) > toleranceSec) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const want = hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${raw}`)));
+  return v1.some((sig) => {
+    if (sig.length !== want.length) return false;
+    let d = 0; for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ sig.charCodeAt(i);
+    return d === 0;
+  });
+}
+// 通知のたびに、その顧客の覚えておいた会員状態を消す（次の確認で Stripe から読み直す）
+const WATCHED = new Set([
+  "checkout.session.completed", "customer.subscription.created", "customer.subscription.updated",
+  "customer.subscription.deleted", "customer.subscription.paused", "customer.subscription.resumed",
+  "invoice.paid", "invoice.payment_failed", "charge.refunded", "charge.dispute.created", "radar.early_fraud_warning.created",
+]);
+async function handleWebhook(request, env) {
+  if (!env.STRIPE_WEBHOOK_SECRET) return json({ error: "not_configured" }, 503);
+  const raw = await request.text();
+  if (!(await verifyStripeSignature(env.STRIPE_WEBHOOK_SECRET, request.headers.get("Stripe-Signature"), raw)))
+    return json({ error: "bad_signature" }, 400);
+  let event; try { event = JSON.parse(raw); } catch { return json({ error: "bad_request" }, 400); }
+  if (!WATCHED.has(event.type)) return json({ received: true });
+  const obj = event.data?.object || {};
+  let customer = typeof obj.customer === "string" ? obj.customer : obj.customer?.id;
+  // 不審請求の警告には顧客IDが直接ないので、請求から調べる
+  if (!customer && event.type === "radar.early_fraud_warning.created" && typeof obj.charge === "string") {
+    try { customer = (await stripe(env, `/charges/${obj.charge}`)).customer || null; } catch {}
+  }
+  if (customer && env.KOREAN_KV) await env.KOREAN_KV.delete(`mem:${customer}`);
+  // 返金・異議申し立て・不審請求はログに残す（Cloudflare のログと Stripe ダッシュボードで確認して対応）
+  if (/^(charge\.|radar\.)/.test(event.type) || event.type === "invoice.payment_failed")
+    console.log("stripe webhook", event.type, event.id, customer || "-");
+  return json({ received: true });
+}
+
 /* ---------- ルーティング ---------- */
 export async function onRequestPost({ request, env, params }) {
+  if (params.action === "webhook") {
+    try { return await handleWebhook(request, env); }
+    catch (e) { console.log("korean webhook error", String(e && e.message)); return json({ error: "server_error" }, 500); }
+  }
   const origin = request.headers.get("Origin");
   const self = new URL(request.url);
   if (origin && new URL(origin).host !== self.host) return json({ error: "forbidden" }, 403);
@@ -178,6 +244,7 @@ export async function onRequestPost({ request, env, params }) {
           cancel_url: base,
           locale: "ja",
           allow_promotion_codes: "true",
+          integration_identifier: INTEGRATION_ID,
         },
       });
       return json({ url: s.url });
@@ -187,7 +254,8 @@ export async function onRequestPost({ request, env, params }) {
       const id = String(body.session_id || "");
       if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return json({ error: "bad_request" }, 400);
       const s = await stripe(env, `/checkout/sessions/${id}`);
-      if (s.status !== "complete" || !s.customer) return json({ error: "not_paid" }, 402);
+      if (s.status !== "complete" || !["paid", "no_payment_required"].includes(s.payment_status) || !s.customer)
+        return json({ error: "not_paid" }, 402);
       const customer = typeof s.customer === "string" ? s.customer : s.customer.id;
       return json({ key: await makeKey(env, customer), ...(await membership(env, customer)) });
     }
