@@ -197,11 +197,13 @@ footer p{margin:0 0 6px;max-width:70ch}
     </details>
 
     <div class="row opts">
-      <label>食事の回数<select id="meals"><option value="3">3食（朝・昼・夕）</option><option value="2b">2食（昼・夕）</option><option value="2l">2食（朝・夕）</option></select></label>
-      <label>つくる日数<select id="days"><option value="1">今日の1日分</option><option value="3">作り置き 3日分</option></select></label>
+      <label>食事の回数<select id="meals"><option value="3">3食</option><option value="2b">2食・昼と夜</option><option value="2l">2食・朝と夜</option></select></label>
+      <label>つくる日数<select id="days"><option value="1">1日分</option><option value="3">作り置き3日分</option></select></label>
       <label>人数（家族分）<select id="people"><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option><option value="6">6人</option></select></label>
+      <label>予算<select id="budget"><option value="normal">ふつう</option><option value="cheap">安く</option></select></label>
+      <label>品数<select id="dishes"><option value="normal">ふつう</option><option value="few">少なめ</option><option value="min">最少</option></select></label>
     </div>
-    <p class="small">カロリーと栄養はあなた1人分で計算し、材料と買い物リストを人数分にします。</p>
+    <p class="small">品数「ふつう」は主菜＋副菜、「少なめ」はおかず1品、「最少」は昼と夜を同じおかずにして作る回数を減らします。「安く」は鶏むね肉・豆腐・卵など安い食材を優先します。カロリーと栄養はあなた1人分で計算し、材料と買い物リストを人数分にします。</p>
     <div class="btns">
       <button class="pri" id="gen">献立をつくる</button>
       <button class="sec" id="ai" hidden>Claudeにくわしく考えてもらう</button>
@@ -221,6 +223,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 
 <section class="band wrap" id="planSec">
   <div class="phead"><h2 id="planTitle">今日の献立</h2><button class="ghost" id="again">別の組み合わせにする</button></div>
+  <p class="small" id="costLine"></p>
   <div class="adv" id="adv"></div>
   <div id="prep"></div>
   <div id="dayList"></div>
@@ -276,39 +279,39 @@ const SYMM=Object.fromEntries(SYM.map(s=>[s.id,s]));
 const TAGN={b1:'ビタミンB1',b2:'ビタミンB2',b6:'ビタミンB6',zn:'亜鉛',vc:'ビタミンC',fe:'鉄',va:'ビタミンA',ve:'ビタミンE',o3:'オメガ3',k:'カリウム',mg:'マグネシウム',fer:'発酵食品',fib:'食物繊維',soft:'やわらかい料理',trp:'トリプトファン'};
 const AVN={fat:'脂っこいもの',hgi:'甘いもの・白い糖質',dairy:'乳製品のとりすぎ',spicy:'辛いもの',acid:'酸味の強いもの',salt:'塩分'};
 const CAT={V:'野菜・果物',M:'肉・魚',E:'卵・大豆・乳製品',G:'主食・乾物・その他',S:'調味料'};
-const STAPLE={white:{n:'ごはん',k:156,p:2.5,f:.3,c:37.1,fb:.3},mochi:{n:'もち麦ごはん',k:150,p:2.6,f:.5,c:34,fb:1.6},brown:{n:'玄米ごはん',k:152,p:2.8,f:1,c:35.6,fb:1.4}};
+const STAPLE={white:{n:'ごはん',y:.4,k:156,p:2.5,f:.3,c:37.1,fb:.3},mochi:{n:'もち麦ごはん',y:.6,k:150,p:2.6,f:.5,c:34,fb:1.6},brown:{n:'玄米ごはん',y:.45,k:152,p:2.8,f:1,c:35.6,fb:1.4}};
 
 const R=[
-{id:'b1',kp:0,s:'b',n:'納豆たまごごはんとわかめの味噌汁',k:470,p:24,f:12,c:64,fb:6,min:5,t:'b2 b6 zn fe fer fib k',av:'',ing:[['ごはん','150g','G'],['納豆','1パック','E'],['卵','1個','E'],['乾燥わかめ','2g','G'],['長ねぎ','5cm','V'],['味噌','大さじ1','S'],['だしの素','少々','S']],st:['鍋に水200mlとだしの素を入れて温め、わかめと刻んだねぎを入れる。','火を止めて味噌を溶く。','ごはんに納豆と卵をのせ、付属のたれで味をつける。']},
-{id:'b2',kp:2,s:'b',n:'オートミールのヨーグルトボウル',k:380,p:22,f:8,c:56,fb:8,min:5,t:'fib vc b2 mg fer',av:'dairy',ing:[['オートミール','40g','G'],['ギリシャヨーグルト（無糖）','150g','E'],['キウイ','1個','V'],['冷凍ベリー','50g','V'],['くるみ','2粒','G'],['はちみつ','小さじ1','S']],st:['オートミールに水60mlをかけ、電子レンジ600Wで1分加熱して冷ます。','ヨーグルトをのせ、切ったキウイ、ベリー、砕いたくるみを散らす。','はちみつをかける。']},
-{id:'b3',kp:0,s:'b',n:'鮭おにぎりと具だくさん味噌汁',k:450,p:24,f:9,c:66,fb:5,min:15,t:'o3 b6 b2 fer k fib',av:'',ing:[['ごはん','150g','G'],['甘塩鮭','1/2切れ','M'],['焼きのり','1枚','G'],['豆腐','50g','E'],['にんじん','2cm','V'],['大根','2cm','V'],['しめじ','1/4パック','V'],['味噌','大さじ1','S']],st:['鮭を焼いてほぐす。','ごはんに鮭を混ぜて握り、のりを巻く。','いちょう切りの大根・にんじん、しめじを水200mlで5分煮て、豆腐を加え、味噌を溶く。']},
-{id:'b4',kp:2,s:'b',n:'全粒粉トーストとツナ卵サラダ',k:420,p:28,f:14,c:44,fb:7,min:10,t:'vc b6 fib b2',av:'',ing:[['全粒粉食パン','6枚切り1枚','G'],['ツナ缶（水煮）','1缶','M'],['卵','1個','E'],['ブロッコリー','4房','V'],['ミニトマト','4個','V'],['マヨネーズ（カロリーハーフ）','小さじ2','S']],st:['卵をゆでて（沸騰後9分）殻をむく。ブロッコリーは電子レンジ600Wで1分30秒加熱。','ツナ、刻んだゆで卵、マヨネーズを混ぜる。','トーストを焼き、サラダとブロッコリー、ミニトマトを添える。']},
-{id:'b5',kp:0,s:'b',n:'卵とほうれん草のやさしい雑炊',k:360,p:18,f:9,c:50,fb:3,min:10,t:'soft fe b2 va k',av:'',ing:[['ごはん','130g','G'],['卵','1個','E'],['ほうれん草','2株','V'],['鶏ささみ','1本','M'],['しょうゆ','小さじ1','S'],['だしの素','少々','S']],st:['鍋に水300mlとだしの素、そぎ切りのささみを入れて煮る。','ごはんを加えて3分煮て、刻んだほうれん草を入れる。','溶き卵を回し入れ、しょうゆで味を整える。']},
-{id:'b6',kp:0,s:'b',n:'豆乳バナナスムージーとゆで卵',k:340,p:20,f:10,c:44,fb:4,min:5,t:'k mg trp b6 soft',av:'',ing:[['無調整豆乳','200ml','E'],['バナナ','1本','V'],['きな粉','大さじ1','G'],['卵','1個','E']],st:['卵をゆでる（沸騰後9分）。','豆乳、バナナ、きな粉をミキサーにかける。']},
-{id:'m1',kp:3,s:'m',pr:'鶏',n:'鶏むね肉のレンジ蒸し 香味ねぎだれ',k:230,p:33,f:5,c:10,fb:1,min:15,t:'b6 trp',av:'',ing:[['鶏むね肉（皮なし）','150g','M'],['長ねぎ','10cm','V'],['しょうが','1かけ','V'],['酒','大さじ1','S'],['しょうゆ','小さじ2','S'],['ごま油','小さじ1/2','S']],st:['鶏肉にフォークで穴をあけ、酒をふってラップをし、600Wで3分、裏返して2分加熱。そのまま5分おく。','みじん切りのねぎ・しょうが、しょうゆ、ごま油を混ぜてたれにする。','鶏肉を切り、たれをかける。']},
-{id:'m2',kp:2,s:'m',pr:'鮭',n:'鮭ときのこのホイル焼き',k:250,p:26,f:11,c:8,fb:3,min:20,t:'o3 ve b6 b2 fib',av:'',ing:[['生鮭','1切れ','M'],['しめじ','1/2パック','V'],['えのき','1/4袋','V'],['玉ねぎ','1/4個','V'],['バター','5g','E'],['しょうゆ','小さじ1','S']],st:['アルミホイルに薄切りの玉ねぎ、鮭、きのこを重ねる。','バターをのせて包み、フライパンに水50mlを入れてふたをし、中火で12分蒸し焼きにする。','食べる直前にしょうゆをかける。']},
-{id:'m3',kp:3,s:'m',pr:'豚',n:'豚ヒレとピーマンの生姜焼き',k:270,p:28,f:8,c:16,fb:2,min:15,t:'b1 vc zn',av:'',ing:[['豚ヒレ肉','120g','M'],['ピーマン','2個','V'],['玉ねぎ','1/4個','V'],['しょうが','1かけ','V'],['しょうゆ','大さじ1','S'],['みりん','大さじ1','S'],['片栗粉','小さじ1','S'],['油','小さじ1','S']],st:['豚ヒレを7mm厚に切り、片栗粉をまぶす。','油を熱して豚肉を両面焼き、細切りのピーマンと玉ねぎを炒める。','すりおろしたしょうが、しょうゆ、みりんを加えて絡める。']},
-{id:'m4',kp:2,s:'m',pr:'牛',n:'牛赤身とブロッコリーのオイスター炒め',k:300,p:27,f:13,c:14,fb:4,min:15,t:'zn fe vc b6',av:'',ing:[['牛もも薄切り','120g','M'],['ブロッコリー','1/3株','V'],['パプリカ（赤）','1/4個','V'],['にんにく','1片','V'],['オイスターソース','小さじ2','S'],['しょうゆ','小さじ1','S'],['油','小さじ1','S']],st:['ブロッコリーは小房に分けて600Wで1分30秒加熱する。','油でにんにくを炒め、牛肉を炒める。','野菜を加え、オイスターソースとしょうゆで味をつける。']},
-{id:'m5',kp:3,s:'m',pr:'さば',n:'さばの味噌煮',k:320,p:24,f:18,c:12,fb:1,min:20,t:'o3 ve fe b2 b6',av:'salt',ing:[['さば','1切れ','M'],['しょうが','1かけ','V'],['味噌','大さじ1','S'],['砂糖','小さじ2','S'],['酒','大さじ2','S']],st:['小鍋に水100ml、酒、砂糖、薄切りのしょうがを入れて煮立てる。','さばの皮を上にして入れ、落としぶたで8分煮る。','味噌を溶き入れ、煮汁をかけながら5分煮詰める。']},
-{id:'m6',kp:2,s:'m',pr:'豆腐',n:'豆腐と鶏ひき肉のあんかけ',k:260,p:24,f:12,c:12,fb:2,min:15,t:'soft mg trp zn',av:'',ing:[['絹ごし豆腐','200g','E'],['鶏ひき肉','60g','M'],['しいたけ','2枚','V'],['しょうが','1かけ','V'],['しょうゆ','小さじ2','S'],['だしの素','少々','S'],['片栗粉','小さじ2','S']],st:['豆腐を4等分し、600Wで2分温める。','鍋でひき肉と刻んだしいたけ・しょうがを炒め、水150ml、だしの素、しょうゆを加えて煮る。','水溶き片栗粉でとろみをつけ、豆腐にかける。']},
-{id:'m7',kp:2,s:'m',pr:'レバー',n:'レバニラ炒め',k:260,p:24,f:11,c:13,fb:3,min:15,t:'fe va b2 zn b6',av:'',ing:[['豚レバー','100g','M'],['にら','1/2束','V'],['もやし','1/2袋','V'],['にんにく','1片','V'],['しょうゆ','小さじ2','S'],['オイスターソース','小さじ1','S'],['片栗粉','小さじ1','S'],['油','小さじ1','S']],st:['レバーを水に10分さらして水気をふき、片栗粉をまぶす。','油でにんにくとレバーを焼き、色が変わったらもやし、にらを加える。','しょうゆ、オイスターソースで手早く炒める。']},
-{id:'m8',kp:3,s:'m',pr:'たら',n:'たらと野菜のやさしい煮物',k:200,p:24,f:2,c:18,fb:4,min:20,t:'soft k b6',av:'',ing:[['生たら','1切れ','M'],['大根','3cm','V'],['にんじん','1/3本','V'],['小松菜','1株','V'],['しょうゆ','小さじ2','S'],['みりん','小さじ2','S'],['だしの素','少々','S']],st:['大根とにんじんを薄めのいちょう切りにし、水250mlとだしの素で8分煮る。','しょうゆ、みりん、たらを入れて5分煮る。','ざく切りの小松菜を加えて1分煮る。']},
-{id:'m9',kp:1,s:'m',pr:'鶏',n:'ささみと小松菜の卵とじ',k:230,p:31,f:7,c:8,fb:2,min:10,t:'fe soft b2 va b6',av:'',ing:[['鶏ささみ','2本','M'],['小松菜','2株','V'],['卵','1個','E'],['しょうゆ','小さじ2','S'],['みりん','小さじ1','S'],['だしの素','少々','S']],st:['ささみをそぎ切りにする。','水100ml、だしの素、しょうゆ、みりんでささみを3分煮て、小松菜を入れる。','溶き卵を回し入れ、ふたをして半熟で火を止める。']},
-{id:'m10',kp:2,s:'m',pr:'豚',n:'豚しゃぶと温野菜のごまだれ',k:300,p:26,f:15,c:12,fb:4,min:15,t:'b1 mg k b6',av:'',ing:[['豚ロースしゃぶしゃぶ用','100g','M'],['キャベツ','2枚','V'],['にんじん','1/4本','V'],['もやし','1/2袋','V'],['練りごま','小さじ2','S'],['しょうゆ','小さじ2','S']],st:['野菜をゆでて取り出す。','火を弱めて湯が沸騰しない程度にし、豚肉を1枚ずつゆでる。','練りごまとしょうゆ、湯小さじ1を混ぜてたれにする。']},
-{id:'m11',kp:2,s:'m',pr:'えび',n:'えびとブロッコリーの塩炒め',k:210,p:24,f:7,c:10,fb:4,min:10,t:'vc zn ve',av:'',ing:[['むきえび','150g','M'],['ブロッコリー','1/3株','V'],['にんにく','1片','V'],['鶏がらスープの素','小さじ1/2','S'],['片栗粉','小さじ1','S'],['油','小さじ1','S']],st:['えびに片栗粉をもみ込む。ブロッコリーは600Wで1分30秒加熱する。','油でにんにく、えびを炒める。','ブロッコリーを加え、スープの素と水大さじ2で炒め合わせる。']},
-{id:'m12',kp:2,s:'m',pr:'豆腐',n:'キムチ豆腐チゲ',k:260,p:22,f:12,c:14,fb:4,min:15,t:'fer zn b1',av:'spicy salt',ing:[['木綿豆腐','150g','E'],['豚もも薄切り','60g','M'],['白菜キムチ','80g','V'],['にら','1/4束','V'],['えのき','1/4袋','V'],['鶏がらスープの素','小さじ1','S'],['味噌','小さじ1','S']],st:['鍋で豚肉とキムチを炒める。','水300mlとスープの素を入れ、豆腐、えのきを加えて5分煮る。','味噌を溶き、にらを入れて火を止める。']},
-{id:'s1',kp:3,s:'s',n:'ほうれん草のごま和え',k:70,p:3,f:4,c:6,fb:3,min:5,t:'fe va mg',av:'',ing:[['ほうれん草','1/2束','V'],['すりごま','大さじ1','G'],['しょうゆ','小さじ1','S'],['砂糖','小さじ1/2','S']],st:['ほうれん草をゆでて水にとり、絞って4cmに切る。','すりごま、しょうゆ、砂糖で和える。']},
-{id:'s2',kp:2,s:'s',n:'ブロッコリーとゆで卵のサラダ',k:120,p:9,f:7,c:5,fb:3,min:10,t:'vc b2 ve',av:'',ing:[['ブロッコリー','4房','V'],['卵','1個','E'],['マヨネーズ（カロリーハーフ）','小さじ2','S']],st:['卵をゆでる。ブロッコリーは600Wで1分30秒加熱する。','卵を粗く切り、マヨネーズで和える。']},
-{id:'s3',kp:4,s:'s',n:'わかめと切り干し大根の酢の物',k:50,p:2,f:0,c:10,fb:3,min:10,t:'fib k mg',av:'acid',ing:[['切り干し大根','10g','G'],['乾燥わかめ','2g','G'],['きゅうり','1/3本','V'],['酢','大さじ1','S'],['砂糖','小さじ1','S']],st:['切り干し大根とわかめを水で戻して絞る。','薄切りのきゅうりと合わせ、酢と砂糖で和える。']},
-{id:'s4',kp:4,s:'s',n:'かぼちゃの煮物',k:110,p:2,f:0,c:25,fb:3,min:15,t:'va ve vc k soft',av:'',ing:[['かぼちゃ','100g','V'],['しょうゆ','小さじ1','S'],['みりん','小さじ1','S']],st:['かぼちゃを一口大に切り、水80ml、しょうゆ、みりんと鍋に入れる。','ふたをして弱めの中火で10分煮る。']},
-{id:'s5',kp:2,s:'s',n:'きのこと根菜の味噌汁',k:60,p:3,f:2,c:8,fb:3,min:10,t:'fib fer k',av:'',ing:[['しめじ','1/4パック','V'],['ごぼう','1/4本','V'],['大根','2cm','V'],['味噌','大さじ1','S'],['だしの素','少々','S']],st:['ささがきごぼう、いちょう切りの大根を水200mlとだしの素で6分煮る。','しめじを入れて1分煮て、味噌を溶く。']},
-{id:'s6',kp:0,s:'s',n:'トマトとアボカドのサラダ',k:140,p:2,f:11,c:8,fb:4,min:5,t:'ve vc k va',av:'fat acid',ing:[['トマト','1/2個','V'],['アボカド','1/3個','V'],['レモン汁','小さじ1','S'],['オリーブ油','小さじ1/2','S'],['塩','少々','S']],st:['トマトとアボカドを角切りにする。','レモン汁、オリーブ油、塩で和える。']},
-{id:'s7',kp:3,s:'s',n:'小松菜と油揚げのさっと煮',k:80,p:5,f:5,c:4,fb:2,min:10,t:'fe soft mg va',av:'',ing:[['小松菜','2株','V'],['油揚げ','1/2枚','E'],['しょうゆ','小さじ1','S'],['だしの素','少々','S']],st:['油揚げは熱湯をかけて細切り、小松菜は4cmに切る。','水80ml、だしの素、しょうゆで2分煮る。']},
-{id:'s8',kp:0,s:'s',n:'オクラ納豆',k:100,p:8,f:5,c:7,fb:4,min:5,t:'fer fib b2 zn',av:'',ing:[['納豆','1パック','E'],['オクラ','3本','V']],st:['オクラを塩もみしてさっとゆで、小口切りにする。','納豆と混ぜ、付属のたれで味をつける。']},
-{id:'k1',kp:0,s:'k',n:'ギリシャヨーグルトとキウイ',k:130,p:11,f:0,c:20,fb:2,min:2,t:'vc fer b2',av:'dairy',ing:[['ギリシャヨーグルト（無糖）','100g','E'],['キウイ','1個','V']],st:['キウイを切ってヨーグルトにのせる。']},
-{id:'k2',kp:0,s:'k',n:'素焼きアーモンドとみかん',k:140,p:4,f:9,c:13,fb:3,min:1,t:'ve mg vc',av:'',ing:[['素焼きアーモンド','15粒','G'],['みかん','1個','V']],st:['そのまま食べる。']},
-{id:'k3',kp:0,s:'k',n:'ゆで卵とバナナ',k:130,p:7,f:5,c:14,fb:1,min:10,t:'b6 k trp soft',av:'',ing:[['卵','1個','E'],['バナナ','1/2本','V']],st:['卵をゆでる（沸騰後9分）。']},
-{id:'k4',kp:0,s:'k',n:'塩ゆで枝豆',k:120,p:11,f:6,c:8,fb:5,min:5,t:'fib mg fe b1',av:'',ing:[['冷凍枝豆（さや付き）','200g','V']],st:['電子レンジで解凍するか、さっとゆでる。']}
+{id:'b1',kp:0,y:130,s:'b',n:'納豆たまごごはんとわかめの味噌汁',k:470,p:24,f:12,c:64,fb:6,min:5,t:'b2 b6 zn fe fer fib k',av:'',ing:[['ごはん','150g','G'],['納豆','1パック','E'],['卵','1個','E'],['乾燥わかめ','2g','G'],['長ねぎ','5cm','V'],['味噌','大さじ1','S'],['だしの素','少々','S']],st:['鍋に水200mlとだしの素を入れて温め、わかめと刻んだねぎを入れる。','火を止めて味噌を溶く。','ごはんに納豆と卵をのせ、付属のたれで味をつける。']},
+{id:'b2',kp:2,y:330,s:'b',n:'オートミールのヨーグルトボウル',k:380,p:22,f:8,c:56,fb:8,min:5,t:'fib vc b2 mg fer',av:'dairy',ing:[['オートミール','40g','G'],['ギリシャヨーグルト（無糖）','150g','E'],['キウイ','1個','V'],['冷凍ベリー','50g','V'],['くるみ','2粒','G'],['はちみつ','小さじ1','S']],st:['オートミールに水60mlをかけ、電子レンジ600Wで1分加熱して冷ます。','ヨーグルトをのせ、切ったキウイ、ベリー、砕いたくるみを散らす。','はちみつをかける。']},
+{id:'b3',kp:0,y:220,s:'b',n:'鮭おにぎりと具だくさん味噌汁',k:450,p:24,f:9,c:66,fb:5,min:15,t:'o3 b6 b2 fer k fib',av:'',ing:[['ごはん','150g','G'],['甘塩鮭','1/2切れ','M'],['焼きのり','1枚','G'],['豆腐','50g','E'],['にんじん','2cm','V'],['大根','2cm','V'],['しめじ','1/4パック','V'],['味噌','大さじ1','S']],st:['鮭を焼いてほぐす。','ごはんに鮭を混ぜて握り、のりを巻く。','いちょう切りの大根・にんじん、しめじを水200mlで5分煮て、豆腐を加え、味噌を溶く。']},
+{id:'b4',kp:2,y:260,s:'b',n:'全粒粉トーストとツナ卵サラダ',k:420,p:28,f:14,c:44,fb:7,min:10,t:'vc b6 fib b2',av:'',ing:[['全粒粉食パン','6枚切り1枚','G'],['ツナ缶（水煮）','1缶','M'],['卵','1個','E'],['ブロッコリー','4房','V'],['ミニトマト','4個','V'],['マヨネーズ（カロリーハーフ）','小さじ2','S']],st:['卵をゆでて（沸騰後9分）殻をむく。ブロッコリーは電子レンジ600Wで1分30秒加熱。','ツナ、刻んだゆで卵、マヨネーズを混ぜる。','トーストを焼き、サラダとブロッコリー、ミニトマトを添える。']},
+{id:'b5',kp:0,y:160,s:'b',n:'卵とほうれん草のやさしい雑炊',k:360,p:18,f:9,c:50,fb:3,min:10,t:'soft fe b2 va k',av:'',ing:[['ごはん','130g','G'],['卵','1個','E'],['ほうれん草','2株','V'],['鶏ささみ','1本','M'],['しょうゆ','小さじ1','S'],['だしの素','少々','S']],st:['鍋に水300mlとだしの素、そぎ切りのささみを入れて煮る。','ごはんを加えて3分煮て、刻んだほうれん草を入れる。','溶き卵を回し入れ、しょうゆで味を整える。']},
+{id:'b6',kp:0,y:160,s:'b',n:'豆乳バナナスムージーとゆで卵',k:340,p:20,f:10,c:44,fb:4,min:5,t:'k mg trp b6 soft',av:'',ing:[['無調整豆乳','200ml','E'],['バナナ','1本','V'],['きな粉','大さじ1','G'],['卵','1個','E']],st:['卵をゆでる（沸騰後9分）。','豆乳、バナナ、きな粉をミキサーにかける。']},
+{id:'m1',kp:3,y:180,s:'m',pr:'鶏',n:'鶏むね肉のレンジ蒸し 香味ねぎだれ',k:230,p:33,f:5,c:10,fb:1,min:15,t:'b6 trp',av:'',ing:[['鶏むね肉（皮なし）','150g','M'],['長ねぎ','10cm','V'],['しょうが','1かけ','V'],['酒','大さじ1','S'],['しょうゆ','小さじ2','S'],['ごま油','小さじ1/2','S']],st:['鶏肉にフォークで穴をあけ、酒をふってラップをし、600Wで3分、裏返して2分加熱。そのまま5分おく。','みじん切りのねぎ・しょうが、しょうゆ、ごま油を混ぜてたれにする。','鶏肉を切り、たれをかける。']},
+{id:'m2',kp:2,y:300,s:'m',pr:'鮭',n:'鮭ときのこのホイル焼き',k:250,p:26,f:11,c:8,fb:3,min:20,t:'o3 ve b6 b2 fib',av:'',ing:[['生鮭','1切れ','M'],['しめじ','1/2パック','V'],['えのき','1/4袋','V'],['玉ねぎ','1/4個','V'],['バター','5g','E'],['しょうゆ','小さじ1','S']],st:['アルミホイルに薄切りの玉ねぎ、鮭、きのこを重ねる。','バターをのせて包み、フライパンに水50mlを入れてふたをし、中火で12分蒸し焼きにする。','食べる直前にしょうゆをかける。']},
+{id:'m3',kp:3,y:330,s:'m',pr:'豚',n:'豚ヒレとピーマンの生姜焼き',k:270,p:28,f:8,c:16,fb:2,min:15,t:'b1 vc zn',av:'',ing:[['豚ヒレ肉','120g','M'],['ピーマン','2個','V'],['玉ねぎ','1/4個','V'],['しょうが','1かけ','V'],['しょうゆ','大さじ1','S'],['みりん','大さじ1','S'],['片栗粉','小さじ1','S'],['油','小さじ1','S']],st:['豚ヒレを7mm厚に切り、片栗粉をまぶす。','油を熱して豚肉を両面焼き、細切りのピーマンと玉ねぎを炒める。','すりおろしたしょうが、しょうゆ、みりんを加えて絡める。']},
+{id:'m4',kp:2,y:450,s:'m',pr:'牛',n:'牛赤身とブロッコリーのオイスター炒め',k:300,p:27,f:13,c:14,fb:4,min:15,t:'zn fe vc b6',av:'',ing:[['牛もも薄切り','120g','M'],['ブロッコリー','1/3株','V'],['パプリカ（赤）','1/4個','V'],['にんにく','1片','V'],['オイスターソース','小さじ2','S'],['しょうゆ','小さじ1','S'],['油','小さじ1','S']],st:['ブロッコリーは小房に分けて600Wで1分30秒加熱する。','油でにんにくを炒め、牛肉を炒める。','野菜を加え、オイスターソースとしょうゆで味をつける。']},
+{id:'m5',kp:3,y:250,s:'m',pr:'さば',n:'さばの味噌煮',k:320,p:24,f:18,c:12,fb:1,min:20,t:'o3 ve fe b2 b6',av:'salt',ing:[['さば','1切れ','M'],['しょうが','1かけ','V'],['味噌','大さじ1','S'],['砂糖','小さじ2','S'],['酒','大さじ2','S']],st:['小鍋に水100ml、酒、砂糖、薄切りのしょうがを入れて煮立てる。','さばの皮を上にして入れ、落としぶたで8分煮る。','味噌を溶き入れ、煮汁をかけながら5分煮詰める。']},
+{id:'m6',kp:2,y:160,s:'m',pr:'豆腐',n:'豆腐と鶏ひき肉のあんかけ',k:260,p:24,f:12,c:12,fb:2,min:15,t:'soft mg trp zn',av:'',ing:[['絹ごし豆腐','200g','E'],['鶏ひき肉','60g','M'],['しいたけ','2枚','V'],['しょうが','1かけ','V'],['しょうゆ','小さじ2','S'],['だしの素','少々','S'],['片栗粉','小さじ2','S']],st:['豆腐を4等分し、600Wで2分温める。','鍋でひき肉と刻んだしいたけ・しょうがを炒め、水150ml、だしの素、しょうゆを加えて煮る。','水溶き片栗粉でとろみをつけ、豆腐にかける。']},
+{id:'m7',kp:2,y:180,s:'m',pr:'レバー',n:'レバニラ炒め',k:260,p:24,f:11,c:13,fb:3,min:15,t:'fe va b2 zn b6',av:'',ing:[['豚レバー','100g','M'],['にら','1/2束','V'],['もやし','1/2袋','V'],['にんにく','1片','V'],['しょうゆ','小さじ2','S'],['オイスターソース','小さじ1','S'],['片栗粉','小さじ1','S'],['油','小さじ1','S']],st:['レバーを水に10分さらして水気をふき、片栗粉をまぶす。','油でにんにくとレバーを焼き、色が変わったらもやし、にらを加える。','しょうゆ、オイスターソースで手早く炒める。']},
+{id:'m8',kp:3,y:300,s:'m',pr:'たら',n:'たらと野菜のやさしい煮物',k:200,p:24,f:2,c:18,fb:4,min:20,t:'soft k b6',av:'',ing:[['生たら','1切れ','M'],['大根','3cm','V'],['にんじん','1/3本','V'],['小松菜','1株','V'],['しょうゆ','小さじ2','S'],['みりん','小さじ2','S'],['だしの素','少々','S']],st:['大根とにんじんを薄めのいちょう切りにし、水250mlとだしの素で8分煮る。','しょうゆ、みりん、たらを入れて5分煮る。','ざく切りの小松菜を加えて1分煮る。']},
+{id:'m9',kp:1,y:200,s:'m',pr:'鶏',n:'ささみと小松菜の卵とじ',k:230,p:31,f:7,c:8,fb:2,min:10,t:'fe soft b2 va b6',av:'',ing:[['鶏ささみ','2本','M'],['小松菜','2株','V'],['卵','1個','E'],['しょうゆ','小さじ2','S'],['みりん','小さじ1','S'],['だしの素','少々','S']],st:['ささみをそぎ切りにする。','水100ml、だしの素、しょうゆ、みりんでささみを3分煮て、小松菜を入れる。','溶き卵を回し入れ、ふたをして半熟で火を止める。']},
+{id:'m10',kp:2,y:280,s:'m',pr:'豚',n:'豚しゃぶと温野菜のごまだれ',k:300,p:26,f:15,c:12,fb:4,min:15,t:'b1 mg k b6',av:'',ing:[['豚ロースしゃぶしゃぶ用','100g','M'],['キャベツ','2枚','V'],['にんじん','1/4本','V'],['もやし','1/2袋','V'],['練りごま','小さじ2','S'],['しょうゆ','小さじ2','S']],st:['野菜をゆでて取り出す。','火を弱めて湯が沸騰しない程度にし、豚肉を1枚ずつゆでる。','練りごまとしょうゆ、湯小さじ1を混ぜてたれにする。']},
+{id:'m11',kp:2,y:400,s:'m',pr:'えび',n:'えびとブロッコリーの塩炒め',k:210,p:24,f:7,c:10,fb:4,min:10,t:'vc zn ve',av:'',ing:[['むきえび','150g','M'],['ブロッコリー','1/3株','V'],['にんにく','1片','V'],['鶏がらスープの素','小さじ1/2','S'],['片栗粉','小さじ1','S'],['油','小さじ1','S']],st:['えびに片栗粉をもみ込む。ブロッコリーは600Wで1分30秒加熱する。','油でにんにく、えびを炒める。','ブロッコリーを加え、スープの素と水大さじ2で炒め合わせる。']},
+{id:'m12',kp:2,y:250,s:'m',pr:'豆腐',n:'キムチ豆腐チゲ',k:260,p:22,f:12,c:14,fb:4,min:15,t:'fer zn b1',av:'spicy salt',ing:[['木綿豆腐','150g','E'],['豚もも薄切り','60g','M'],['白菜キムチ','80g','V'],['にら','1/4束','V'],['えのき','1/4袋','V'],['鶏がらスープの素','小さじ1','S'],['味噌','小さじ1','S']],st:['鍋で豚肉とキムチを炒める。','水300mlとスープの素を入れ、豆腐、えのきを加えて5分煮る。','味噌を溶き、にらを入れて火を止める。']},
+{id:'s1',kp:3,y:90,s:'s',n:'ほうれん草のごま和え',k:70,p:3,f:4,c:6,fb:3,min:5,t:'fe va mg',av:'',ing:[['ほうれん草','1/2束','V'],['すりごま','大さじ1','G'],['しょうゆ','小さじ1','S'],['砂糖','小さじ1/2','S']],st:['ほうれん草をゆでて水にとり、絞って4cmに切る。','すりごま、しょうゆ、砂糖で和える。']},
+{id:'s2',kp:2,y:100,s:'s',n:'ブロッコリーとゆで卵のサラダ',k:120,p:9,f:7,c:5,fb:3,min:10,t:'vc b2 ve',av:'',ing:[['ブロッコリー','4房','V'],['卵','1個','E'],['マヨネーズ（カロリーハーフ）','小さじ2','S']],st:['卵をゆでる。ブロッコリーは600Wで1分30秒加熱する。','卵を粗く切り、マヨネーズで和える。']},
+{id:'s3',kp:4,y:60,s:'s',n:'わかめと切り干し大根の酢の物',k:50,p:2,f:0,c:10,fb:3,min:10,t:'fib k mg',av:'acid',ing:[['切り干し大根','10g','G'],['乾燥わかめ','2g','G'],['きゅうり','1/3本','V'],['酢','大さじ1','S'],['砂糖','小さじ1','S']],st:['切り干し大根とわかめを水で戻して絞る。','薄切りのきゅうりと合わせ、酢と砂糖で和える。']},
+{id:'s4',kp:4,y:70,s:'s',n:'かぼちゃの煮物',k:110,p:2,f:0,c:25,fb:3,min:15,t:'va ve vc k soft',av:'',ing:[['かぼちゃ','100g','V'],['しょうゆ','小さじ1','S'],['みりん','小さじ1','S']],st:['かぼちゃを一口大に切り、水80ml、しょうゆ、みりんと鍋に入れる。','ふたをして弱めの中火で10分煮る。']},
+{id:'s5',kp:2,y:80,s:'s',n:'きのこと根菜の味噌汁',k:60,p:3,f:2,c:8,fb:3,min:10,t:'fib fer k',av:'',ing:[['しめじ','1/4パック','V'],['ごぼう','1/4本','V'],['大根','2cm','V'],['味噌','大さじ1','S'],['だしの素','少々','S']],st:['ささがきごぼう、いちょう切りの大根を水200mlとだしの素で6分煮る。','しめじを入れて1分煮て、味噌を溶く。']},
+{id:'s6',kp:0,y:180,s:'s',n:'トマトとアボカドのサラダ',k:140,p:2,f:11,c:8,fb:4,min:5,t:'ve vc k va',av:'fat acid',ing:[['トマト','1/2個','V'],['アボカド','1/3個','V'],['レモン汁','小さじ1','S'],['オリーブ油','小さじ1/2','S'],['塩','少々','S']],st:['トマトとアボカドを角切りにする。','レモン汁、オリーブ油、塩で和える。']},
+{id:'s7',kp:3,y:70,s:'s',n:'小松菜と油揚げのさっと煮',k:80,p:5,f:5,c:4,fb:2,min:10,t:'fe soft mg va',av:'',ing:[['小松菜','2株','V'],['油揚げ','1/2枚','E'],['しょうゆ','小さじ1','S'],['だしの素','少々','S']],st:['油揚げは熱湯をかけて細切り、小松菜は4cmに切る。','水80ml、だしの素、しょうゆで2分煮る。']},
+{id:'s8',kp:0,y:100,s:'s',n:'オクラ納豆',k:100,p:8,f:5,c:7,fb:4,min:5,t:'fer fib b2 zn',av:'',ing:[['納豆','1パック','E'],['オクラ','3本','V']],st:['オクラを塩もみしてさっとゆで、小口切りにする。','納豆と混ぜ、付属のたれで味をつける。']},
+{id:'k1',kp:0,y:170,s:'k',n:'ギリシャヨーグルトとキウイ',k:130,p:11,f:0,c:20,fb:2,min:2,t:'vc fer b2',av:'dairy',ing:[['ギリシャヨーグルト（無糖）','100g','E'],['キウイ','1個','V']],st:['キウイを切ってヨーグルトにのせる。']},
+{id:'k2',kp:0,y:90,s:'k',n:'素焼きアーモンドとみかん',k:140,p:4,f:9,c:13,fb:3,min:1,t:'ve mg vc',av:'',ing:[['素焼きアーモンド','15粒','G'],['みかん','1個','V']],st:['そのまま食べる。']},
+{id:'k3',kp:0,y:50,s:'k',n:'ゆで卵とバナナ',k:130,p:7,f:5,c:14,fb:1,min:10,t:'b6 k trp soft',av:'',ing:[['卵','1個','E'],['バナナ','1/2本','V']],st:['卵をゆでる（沸騰後9分）。']},
+{id:'k4',kp:0,y:100,s:'k',n:'塩ゆで枝豆',k:120,p:11,f:6,c:8,fb:5,min:5,t:'fib mg fe b1',av:'',ing:[['冷凍枝豆（さや付き）','200g','V']],st:['電子レンジで解凍するか、さっとゆでる。']}
 ];
 
 /* ---------- state ---------- */
@@ -316,7 +319,7 @@ const LS='karada-kondate-v1';
 let S;
 try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
 if(!S||!S.prof){S={prof:{sex:'f',age:32,h:160,w:62,goal:56,act:'1.375',pace:'0.5'},pref:{staple:'white',snack:'1',ng:''},logs:{},checked:{},sample:true,ts:0};S.logs[today()]={w:62,sym:['acne'],memo:''}}
-S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],...S.pref};
+S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],budget:'normal',dishes:'normal',...S.pref};
 let cur=today();
 let dbRef=null,pushT=null,SAMPLE=null;
 const log=()=>S.logs[cur]||(S.logs[cur]={w:null,sym:[],memo:''});
@@ -356,19 +359,23 @@ const ALLING=(()=>{const m=new Map();for(const d of R)for(const [n,,c] of d.ing)
 const hits=(d,W)=>d.t?d.t.split(' ').filter(x=>W.has(x)):[];
 const fitDish=(d,W,A)=>d.t?hits(d,W).length*3-d.av.split(' ').filter(x=>x&&A.has(x)).length*8:0;
 function banF(){const ng=S.pref.ng.split(/[、,，\s]+/).filter(Boolean),un=new Set(S.pref.un||[]);return d=>d.ing.some(i=>un.has(i[0]))||ng.some(t=>d.n.includes(t)||d.ing.some(i=>i[0].includes(t)))}
-function riceDish(st,g){return{n:`${st.n} ${g}g`,k:Math.round(st.k*g/100),p:+(st.p*g/100).toFixed(1),f:+(st.f*g/100).toFixed(1),c:+(st.c*g/100).toFixed(1),fb:+(st.fb*g/100).toFixed(1),ing:[[st.n,g+'g','G']],st:[],rice:true}}
+function riceDish(st,g){return{n:`${st.n} ${g}g`,y:Math.round(st.y*g),k:Math.round(st.k*g/100),p:+(st.p*g/100).toFixed(1),f:+(st.f*g/100).toFixed(1),c:+(st.c*g/100).toFixed(1),fb:+(st.fb*g/100).toFixed(1),ing:[[st.n,g+'g','G']],st:[],rice:true}}
 const daysOf=plan=>plan?(plan.days||(plan.meals?[{meals:plan.meals}]:[])):[];
 const sumD=meals=>meals.flatMap(m=>m.dishes).reduce((a,d)=>{for(const k of['k','p','f','c','fb'])a[k]+=+d[k]||0;return a},{k:0,p:0,f:0,c:0,fb:0});
+const costD=meals=>meals.flatMap(m=>m.dishes).reduce((a,d)=>a+(+d.y||0),0);
+const costOf=plan=>{const D=daysOf(plan),P=+(plan?.people)||1,t=D.reduce((a,d)=>a+costD(d.meals),0);return{avg:t/(D.length||1),total:t*P,days:D.length,P}};
+const yen=n=>(Math.round(n/10)*10).toLocaleString();
 const tot=plan=>{const ds=daysOf(plan),a={k:0,p:0,f:0,c:0,fb:0};for(const d of ds){const t=sumD(d.meals);for(const k in a)a[k]+=t[k]}for(const k in a)a[k]/=ds.length||1;return a};
 function attempt(rnd,T,W,A,ban,nDays){
   const slots=MEALSET[S.pref.meals]||MEALSET['3'],ld=slots.filter(s=>s!=='朝食');
-  const sidesPer=slots.length===3?1:2,batch=nDays>1,used=new Set(),prs=new Set();
-  const sc=d=>{if(ban(d))return -999;let s=hits(d,W).length*3-d.av.split(' ').filter(x=>x&&A.has(x)).length*6+rnd()*6;
-    if(d.s==='m')s+=d.p/12;if(batch&&(d.s==='m'||d.s==='s')){if(d.kp<2)return -999;if(d.kp>=3)s+=2}return s};
+  const few=S.pref.dishes!=='normal',minM=S.pref.dishes==='min',cheap=S.pref.budget==='cheap';
+  const sidesPer=few?0:slots.length===3?1:2,batch=nDays>1,used=new Set(),prs=new Set();
+  const sc=d=>{if(ban(d)||(minM&&d.pr==='レバー'))return -999;let s=hits(d,W).length*3-d.av.split(' ').filter(x=>x&&A.has(x)).length*6+rnd()*6;
+    if(cheap)s-=(d.y||0)/35;if(d.s==='m')s+=d.p/12;if(batch&&(d.s==='m'||d.s==='s')){if(d.kp<2)return -999;if(d.kp>=3)s+=2}return s};
   const pick=slot=>{const c=R.filter(d=>d.s===slot&&!used.has(d.id)&&!(d.pr&&prs.has(d.pr))).map(d=>[sc(d),d]).sort((a,b)=>b[0]-a[0]);
     if(!c.length||c[0][0]<-900)return null;const d=c[0][1];used.add(d.id);if(d.pr)prs.add(d.pr);return d};
-  const nC=batch?3:ld.length,combos=[];
-  const big=d=>d&&ld.length===1?{...d,n:d.n+'（1.5人前）',k:Math.round(d.k*1.5),p:d.p*1.5,f:d.f*1.5,c:d.c*1.5,fb:d.fb*1.5,ing:d.ing.map(i=>[i[0],scaleQ(i[1],1.5),i[2]])}:d;
+  const nC=minM?(batch?2:1):batch?3:ld.length,combos=[];
+  const big=d=>d&&(ld.length===1||(few&&slots.length===2))?{...d,n:d.n+'（1.5人前）',y:Math.round((d.y||0)*1.5),k:Math.round(d.k*1.5),p:d.p*1.5,f:d.f*1.5,c:d.c*1.5,fb:d.fb*1.5,ing:d.ing.map(i=>[i[0],scaleQ(i[1],1.5),i[2]])}:d;
   for(let i=0;i<nC;i++){const ds=[big(pick('m'))];for(let j=0;j<sidesPer;j++)ds.push(pick('s'));combos.push(ds.filter(Boolean))}
   const st=STAPLE[S.pref.staple]||STAPLE.white,days=[];let ci=0;
   for(let dd=0;dd<nDays;dd++){
@@ -384,7 +391,7 @@ function attempt(rnd,T,W,A,ban,nDays){
 function gen(seed){
   const T=targets(),{W,A}=wants(),ban=banF(),nDays=+S.pref.days||1;let best=null,bf=-1e9;
   for(let i=0;i<80;i++){const pl=attempt(rng(seed*977+i),T,W,A,ban,nDays);let f=0;
-    for(const day of pl.days){const t=sumD(day.meals);f+=day.meals.flatMap(m=>m.dishes).reduce((a,d)=>a+fitDish(d,W,A),0)-Math.abs(t.k-T.k)/15-Math.max(0,T.p-t.p)/1.5-Math.max(0,T.fb-t.fb)}
+    for(const day of pl.days){const t=sumD(day.meals);f+=day.meals.flatMap(m=>m.dishes).reduce((a,d)=>a+fitDish(d,W,A),0)-Math.abs(t.k-T.k)/15-Math.max(0,T.p-t.p)/1.5-Math.max(0,T.fb-t.fb)-(S.pref.budget==='cheap'?costD(day.meals)/20:0)}
     if(f>bf){bf=f;best=pl}}
   const conv=d=>d.rice?d:{...d,why:hits(d,W).length?hits(d,W).map(x=>TAGN[x]).join('・')+'がとれる':''};
   best.days.forEach(day=>day.meals.forEach(m=>m.dishes=m.dishes.map(conv)));
@@ -407,7 +414,7 @@ function renderInputs(){
   const l=log(),p=S.prof;
   $('#date').value=cur;$('#wt').value=l.w??'';$('#wt').placeholder=String(curW());$('#memo').value=l.memo||'';
   for(const k of['sex','age','h','goal','act','pace'])$('#'+k).value=p[k];
-  for(const k of['staple','snack','ng','meals','days','people','store'])$('#'+k).value=S.pref[k];
+  for(const k of['staple','snack','ng','meals','days','people','store','budget','dishes'])$('#'+k).value=S.pref[k];
   renderStore();
   $('#sampleTag').hidden=!S.sample;$('#profBox').open=!!S.sample;
   $('#chips').innerHTML=SYM.map(s=>`<button type="button" class="chip" data-id="${s.id}" aria-pressed="${l.sym.includes(s.id)}">${esc(s.n)}</button>`).join('');
@@ -448,6 +455,7 @@ function renderPlan(){
   const l=log(),plan=l.plan,T=targets(),D=daysOf(plan),P=+(plan?.people)||1,multi=D.length>1;
   $('#planTitle').textContent=(multi?`${md(cur)}から${D.length}日分の作り置き献立`:`${md(cur)} の献立`)+(P>1?`（${P}人分）`:'')+(plan?.src==='ai'?'・Claudeの提案':'');
   $('#again').hidden=!plan;
+  {const c=costOf(plan);$('#costLine').textContent=plan&&c.total?`食材費の目安：1人1日 約${yen(c.avg)}円`+(c.days>1||c.P>1?`・合計 約${yen(c.total)}円（${c.days}日・${c.P}人分）`:'')+'。調味料はのぞいています。':''}
   if(!plan){$('#adv').innerHTML='';$('#prep').innerHTML='';$('#dayList').innerHTML='<p class="small">体調を選んで「献立をつくる」を押してください。</p>';$('#warn').innerHTML='';renderShop();return}
   const {W,A}=wants();
   let adv=l.sym.map(id=>SYMM[id]).filter(Boolean).map(s=>`<div><h3>${esc(s.n)}</h3><p>${esc(s.tip)}</p></div>`).join('');
@@ -475,9 +483,9 @@ function renderPlan(){
       body=`<details><summary>材料と作り方（${f}人分${d.min?`・約${+d.min}分`:''}）</summary>${e&&e.n>1?`<p class="small">${e.n}回分${P>1?`×${P}人`:''}をまとめて作ります。</p>`:''}
       <ul>${(d.ing||[]).map(i=>`<li>${esc(i[0])}<span>${esc(scaleQ(i[1],f))}</span></li>`).join('')}</ul>
       <ol>${d.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`}
-    else if(!d.rice&&!first)body=`<p class="reuse">${e.di+1}日目に作った作り置きを温めて食べる</p>`;
+    else if(!d.rice&&!first)body=`<p class="reuse">${e.di===di?esc(e.slot)+'に多めに作った分を食べる':(e.di+1)+'日目に作った作り置きを温めて食べる'}</p>`;
     return `<div class="dish"><h3>${esc(d.n)}</h3>
-      <p class="nut">${P>1?'1人分 ':''}${Math.round(d.k)} kcal ・ P ${+d.p} g ・ F ${+d.f} g ・ C ${+d.c} g ・ 食物繊維 ${+d.fb} g</p>
+      <p class="nut">${P>1?'1人分 ':''}${Math.round(d.k)} kcal ・ P ${+d.p} g ・ F ${+d.f} g ・ C ${+d.c} g ・ 食物繊維 ${+d.fb} g${d.y?` ・ 約${Math.round(d.y)}円`:''}</p>
       ${d.why?`<p class="why">${esc(d.why)}</p>`:''}${body}</div>`};
   $('#dayList').innerHTML=D.map((day,di)=>{
     const dt=sumD(day.meals),dd=new Date(cur+'T00:00');dd.setDate(dd.getDate()+di);
@@ -485,6 +493,7 @@ function renderPlan(){
     return head+`<div class="meals">${day.meals.map(m=>`<article class="meal"><header><h3>${esc(m.slot)}</h3><span>${Math.round(sumD([m]).k)} kcal</span></header>${m.dishes.map(d=>dish(d,di,m.slot)).join('')}</article>`).join('')}</div>`}).join('');
   const t=tot(plan),w=[];
   if(t.p<T.p*.9)w.push(`たんぱく質が${multi?'1日平均で':''}あと${Math.round(T.p-t.p)}g足りません。ゆで卵1個（約6g）やギリシャヨーグルト100g（約10g）を足すと届きます。`);
+  if(t.fb<T.fb*.85)w.push(`食物繊維が${multi?'1日平均で':''}あと${Math.round(T.fb-t.fb)}g足りません。カット野菜、冷凍ブロッコリー、きのこをおかずや味噌汁に足すと手間なく補えます。`);
   if(t.k>T.k*1.08)w.push(`目標より${Math.round(t.k-T.k)} kcal多めです。ごはんを少し減らすか、間食を「入れない」にしてください。`);
   if(t.k<T.k*.9)w.push(`目標より${Math.round(T.k-t.k)} kcal少なめです。買えない食材や苦手な食材の設定で、選べる料理が少なくなっているかもしれません。`);
   if(A.has('hgi')&&S.pref.staple==='white')w.push('ニキビが気になる日は、主食を白米からもち麦ごはんか玄米にすると血糖値が上がりにくくなります（食事の好みで変えられます）。');
@@ -504,7 +513,7 @@ function shopItems(){
   return [...map.values()].map(e=>{const ps=[...e.parts.values()];let q=[...ps.map(o=>{if(o.pre==='小さじ'&&!o.u&&o.n>=3){const tb=Math.floor(o.n/3+1e-6),r=o.n-tb*3;return '大さじ'+tb+(r>.1?'と小さじ'+fq(r,''):'')}return o.pre+fq(o.n,o.u)+o.u}),...e.raw].join(' + ');
     const g=ps.find(o=>o.u==='g');if(/ごはん/.test(e.n)&&g)q+=`（米 約${Math.max(.5,Math.round(g.n/330*2)/2)}合）`;return{n:e.n,c:e.c,q}});
 }
-function shopHead(){const plan=log().plan;return plan?`${daysOf(plan).length}日分・${+plan.people||1}人分${S.pref.store?`・${S.pref.store}で買う物`:''}。`:''}
+function shopHead(){const plan=log().plan;if(!plan)return'';const c=costOf(plan);return `${c.days}日分・${c.P}人分${S.pref.store?`・${S.pref.store}で買う物`:''}${c.total?`・食材費の目安 約${yen(c.total)}円`:''}。`}
 function renderShop(){
   const items=shopItems(),box=$('#shop');$('#shopInfo').textContent=shopHead();
   if(!items){box.innerHTML='<p class="small">献立をつくると、必要な食材がここにまとまります。</p>';return}
@@ -525,7 +534,7 @@ $('#wt').addEventListener('input',e=>{log().w=e.target.value?+e.target.value:nul
 $('#memo').addEventListener('change',e=>{log().memo=e.target.value;save()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const l=log(),id=b.dataset.id;l.sym=l.sym.includes(id)?l.sym.filter(x=>x!==id):[...l.sym,id];b.setAttribute('aria-pressed',l.sym.includes(id));save();renderHist()});
 for(const k of['sex','age','h','goal','act','pace'])$('#'+k).addEventListener('change',e=>{const v=e.target.value;if(v==='')return;S.prof[k]=['age','h','goal'].includes(k)?+v:v;S.sample=false;$('#sampleTag').hidden=true;save();renderTargets()});
-for(const k of['staple','snack','ng','meals','days','people','store'])$('#'+k).addEventListener('change',e=>{S.pref[k]=k==='people'?+e.target.value:e.target.value;save();if(k==='store')renderShop()});
+for(const k of['staple','snack','ng','meals','days','people','store','budget','dishes'])$('#'+k).addEventListener('change',e=>{S.pref[k]=k==='people'?+e.target.value:e.target.value;save();if(k==='store')renderShop()});
 $('#ingChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const un=new Set(S.pref.un||[]),n=b.dataset.ing;un.has(n)?un.delete(n):un.add(n);S.pref.un=[...un];b.setAttribute('aria-pressed',un.has(n));$('#unCount').textContent=`買えない食材 ${un.size}品`;$('#unCount').hidden=!un.size;save()});
 $('#stAll').addEventListener('click',()=>{S.pref.un=[];renderStore();save()});
 $('#stSmall').addEventListener('click',()=>{S.pref.un=[...SMALL];renderStore();save()});
@@ -546,7 +555,7 @@ function normAI(v){
   const num=x=>Math.max(0,Math.round((+x||0)*10)/10);
   const nm=ms=>(Array.isArray(ms)?ms:[]).map(m=>({slot:String(m?.slot||'食事'),dishes:(Array.isArray(m?.dishes)?m.dishes:[]).map(d=>{
     const st=(Array.isArray(d.st)?d.st:[]).map(String),n=String(d.n||'料理');
-    return{n,k:num(d.k),p:num(d.p),f:num(d.f),c:num(d.c),fb:num(d.fb),min:num(d.min),why:String(d.why||''),kp:d.kp==null||d.kp===''?null:num(d.kp),
+    return{n,k:num(d.k),p:num(d.p),f:num(d.f),c:num(d.c),fb:num(d.fb),min:num(d.min),why:String(d.why||''),kp:d.kp==null||d.kp===''?null:num(d.kp),y:num(d.y),
       ing:(Array.isArray(d.ing)?d.ing:[]).filter(Array.isArray).map(i=>[String(i[0]||''),String(i[1]||''),String(i[2]||'G')]),st,
       rice:/^(ごはん|白米|玄米|もち麦|雑穀)/.test(n)&&!st.length}})})).filter(m=>m.dishes.length);
   let days=Array.isArray(v?.days)?v.days.map(d=>({meals:nm(d?.meals)})).filter(d=>d.meals.length):[];
@@ -570,6 +579,8 @@ $('#ai').addEventListener('click',async()=>{
 苦手・アレルギー（絶対に使わない）: ${S.pref.ng||'なし'}
 よく行く店で買えない食材（使わない）: ${(S.pref.un||[]).join('、')||'なし'}。ふつうの日本のスーパーで買える食材だけを使う
 主食の好み: ${STAPLE[S.pref.staple].n}
+予算: ${S.pref.budget==='cheap'?'できるだけ安く（鶏むね肉・豚こま・豆腐・卵・納豆・もやし・キャベツ・旬の野菜など安い食材を中心に）':'特になし'}
+品数: ${S.pref.dishes==='min'?'作る料理を最少に。1食はおかず1品＋主食、昼と夜は同じおかずを多めに作って使い回す（同じ料理名にする）':S.pref.dishes==='few'?'1食はおかず1品＋主食だけ。おかずは野菜もとれる一皿料理にする':'主菜＋副菜＋主食'}
 条件:
 - 体調の改善に役立つ栄養素を多く含む食材を選び、悪化させやすい食品は避ける
 - 各日の合計を目標の±5%以内にする
@@ -577,8 +588,8 @@ $('#ai').addEventListener('click',async()=>{
 - 1品30分以内。調味料も材料に含める
 ${nD>1?'- 作り置き: 昼食・夕食の主菜と副菜は3セットだけ考えて1日目にまとめて作り、まったく同じ料理名で別の日にも使い回す。冷蔵で日持ちする料理を選ぶ。朝食は毎日5〜10分で作れる別のもの\n':''}- 栄養値は日本食品標準成分表に基づく現実的な概算
 JSONだけを返す。形式:
-{"advice":"体調に合わせた食べ方のコツを2文","avoid":["控える食品"],"days":[{"meals":[{"slot":"朝食","dishes":[{"n":"料理名","k":0,"p":0,"f":0,"c":0,"fb":0,"min":10,"kp":2,"why":"この体調にどう役立つか1文","ing":[["食材名","分量","V"]],"st":["作り方の手順"]}]}]}]}
-daysは${nD}個。kpは冷蔵で保存できる日数（作りたてで食べる料理は0）。ingの3番目は V=野菜・果物 M=肉・魚 E=卵・大豆・乳製品 G=主食・乾物 S=調味料。`;
+{"advice":"体調に合わせた食べ方のコツを2文","avoid":["控える食品"],"days":[{"meals":[{"slot":"朝食","dishes":[{"n":"料理名","k":0,"p":0,"f":0,"c":0,"fb":0,"min":10,"kp":2,"y":200,"why":"この体調にどう役立つか1文","ing":[["食材名","分量","V"]],"st":["作り方の手順"]}]}]}]}
+daysは${nD}個。yは1人分の食材費の目安（円、調味料をのぞく）。kpは冷蔵で保存できる日数（作りたてで食べる料理は0）。ingの3番目は V=野菜・果物 M=肉・魚 E=卵・大豆・乳製品 G=主食・乾物 S=調味料。`;
   btn.disabled=true;let s=0;stat.textContent='Claudeが考えています…';
   const tick=setInterval(()=>{s++;stat.textContent=`Claudeが考えています… ${s}秒${nD>1?'（3日分は1分ほどかかります）':''}`},1000);
   try{
@@ -628,7 +639,7 @@ if(!log().plan){log().plan=gen(1);renderTargets();renderPlan();renderHist()}
     const snap=await Promise.race([dbRef.get(),new Promise(r=>setTimeout(()=>r('timeout'),10000))]);
     if(snap==='timeout')return;
     let d=snap;if(d&&typeof d.data==='function')d=d.data();else if(d&&d.data&&typeof d.data==='object')d=d.data;
-    if(d&&d.json&&(+d.ts||0)>(S.ts||0)){const n=JSON.parse(d.json);if(n&&n.prof){S=n;S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],...S.pref};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}renderAll()}}
+    if(d&&d.json&&(+d.ts||0)>(S.ts||0)){const n=JSON.parse(d.json);if(n&&n.prof){S=n;S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],budget:'normal',dishes:'normal',...S.pref};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}renderAll()}}
     else if(S.ts)push();
     $('#sync').textContent='アカウントに保存済み';
   }catch(e){}
