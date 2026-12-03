@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>하루 열 단어｜韓国語の単語・フレーズをゲーム感覚で覚える</title>
-<meta name="description" content="韓国語の単語とよく使うフレーズを、忘却曲線と間隔反復でゲーム感覚で覚える無料アプリ。終わりなく続くエンドレス学習、学習済みのシャッフル復習、発音の読み上げ、レベル・称号・実績つき。登録不要。">
+<meta name="description" content="韓国語の単語とよく使うフレーズを、忘却曲線と間隔反復でゲーム感覚で覚える基本無料のアプリ。終わりなく続くエンドレス学習、学習済みのシャッフル復習、発音の読み上げ、レベル・称号・実績つき。登録不要。">
 <meta property="og:title" content="하루 열 단어｜韓国語をゲーム感覚で覚える">
 <meta property="og:description" content="忘却曲線と間隔反復で、韓国語の単語とフレーズがどんどん身につく。エンドレス学習・シャッフル復習・称号つき。">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://akitosite.pages.dev/korean/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "하루 열 단어", "url": "https://akitosite.pages.dev/korean/", "description": "韓国語の単語とよく使うフレーズを、忘却曲線と間隔反復でゲーム感覚で覚える無料アプリ。終わりなく続くエンドレス学習、学習済みのシャッフル復習、発音の読み上げ、レベル・称号・実績つき。登録不要。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.pages.dev/korean/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "하루 열 단어", "url": "https://akitosite.pages.dev/korean/", "description": "韓国語の単語とよく使うフレーズを、忘却曲線と間隔反復でゲーム感覚で覚える基本無料のアプリ。終わりなく続くエンドレス学習、学習済みのシャッフル復習、発音の読み上げ、レベル・称号・実績つき。登録不要。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.pages.dev/korean/og.png"}</script>
 <meta name="theme-color" content="#0B7E72">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B7E72'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
 <style>
@@ -192,6 +192,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .toasts{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:50;padding-inline:16px}
 .toast{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
 .toast.gold{background:var(--gold);color:#fff}
+.toast.bad{background:var(--bad);color:#fff}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 .levelup{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;background:color-mix(in srgb,var(--bg) 80%,transparent);z-index:60;overflow-y:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .levelup-box{margin-block:auto}
@@ -297,6 +298,33 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .howto p{margin:6px 0 0}
 .banner{display:flex;align-items:center;gap:10px;background:var(--gold-soft);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700}
 .banner .btn{padding:6px 12px;font-size:13px;margin-left:auto;flex:none}
+/* プレミアム・広告・規約リンク（Webサイト版だけで表示） */
+.banner.prem{background:var(--jade-soft)}
+.prem{display:flex;flex-direction:column;gap:12px}
+.prem .crown{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--gold)}
+.prem ul.perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.prem ul.perks li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.prem ul.perks li b{display:block}
+.prem ul.perks li span{font-size:12px;color:var(--ink-3)}
+.prem ul.perks .ic{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);font-size:15px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan{border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:2px;font:inherit;cursor:pointer}
+.plan b{font-size:20px;font-weight:900}
+.plan small{font-size:11px;color:var(--ink-3);font-weight:700}
+.plan.best{border-color:var(--gold)}
+.plan .save{align-self:flex-start;background:var(--gold);color:#fff;font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px}
+.plan:disabled{opacity:.5;cursor:wait}
+.keybox{display:flex;gap:6px;align-items:center}
+.keybox code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:12px}
+.keybox input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 10px;font-size:14px}
+.btn.sm{padding:8px 12px;font-size:13px;flex:none}
+.fine{font-size:11px;color:var(--ink-3);margin:0;line-height:1.6}
+.fine a,.legal a{color:var(--ink-3)}
+.lockline{font-size:12px;color:var(--ink-3);font-weight:700;margin:0}
+.ad-slot{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:8px 10px 10px;min-height:60px}
+.ad-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.1em;margin-bottom:6px}
+.ad-off{border:0;background:none;color:var(--jade);font-size:11px;font-weight:800;padding:2px 0;cursor:pointer}
+.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:11px;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -326,7 +354,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
   </header>
 
   <main id="view"></main>
+  <aside class="ad-slot" id="adSlot" hidden aria-label="広告"><div class="ad-head"><span>広告</span><button class="ad-off" id="adOff">広告を消す</button></div><div id="adBox"></div></aside>
   <p class="save-note" id="saveNote" data-st="local">進捗はこのブラウザに保存されています</p>
+  <nav class="legal" id="legal" hidden><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法に基づく表記</a></nav>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -386,14 +416,111 @@ async function loadExtra(){
       if(!r.ok) throw new Error("HTTP "+r.status);
       const j = await r.json();
       const seen = new Set(BANK.map(x=>x.ko.replace(/[\s?!.,~]/g,"")));
-      EXTRA = j.items.filter(a=>!seen.has(a[1].replace(/[\s?!.,~]/g,""))).map(a=>({id:a[0],ko:a[1],ja:a[2],t:a[3],theme:j.themes[a[4]]}));
+      EXTRA = j.items.filter(a=>!seen.has(a[1].replace(/[\s?!.,~]/g,""))).map(a=>({id:a[0],ko:a[1],ja:a[2],t:a[3],theme:j.themes[a[4]],pro:a[5]===1}));
       extraState = "ok"; _idx = null; return true;
     }catch(e){ await new Promise(r=>setTimeout(r, 1500*(k+1))); }
   }
   extraState = "error"; return false;
 }
 const learnedItems = () => allItems().filter(it=>S.cards[it.id]);
-const newPool = () => allItems().filter(it=>!S.cards[it.id]);
+const newPool = () => { const p=isPremium(); return allItems().filter(it=>!S.cards[it.id] && (p || !it.pro)); };
+const lockedCount = () => isPremium() ? 0 : EXTRA.reduce((n,it)=>n+(it.pro && !S.cards[it.id] ? 1 : 0), 0);
+
+/* ================= プレミアム会員（Webサイト版。claude.ai の中では全部の機能がそのまま使える） =================
+   購入は Stripe。サーバー側は /api/korean/*（functions/api/korean/[action].js）。
+   会員キーはこの端末に保存し、別の端末ではキーを入力して復元する */
+const PREM_KEY = "haru10-prem", API = "/api/korean/";
+const PRICE = {month:"月額 480円", year:"年額 3,800円"};
+/* Google AdSense：運営者ID（ca-pub-...）と広告ユニットIDを入れると広告が出る。空のあいだは何も表示しない */
+const ADSENSE_CLIENT = "", ADSENSE_SLOT = "";
+let PREM = (()=>{ try{ return JSON.parse(localStorage.getItem(PREM_KEY)) || {}; }catch(e){ return {}; } })();
+let premBusy = false, restoreOpen = false;
+function savePrem(){ try{ localStorage.setItem(PREM_KEY, JSON.stringify(PREM)); }catch(e){} }
+// 期限が過ぎても、通信できないときのために3日だけ猶予（6時間ごとにサーバーで確かめ直す）
+const isPremium = () => IN_CLAUDE || !!(PREM.key && PREM.active && (!PREM.until || Date.now() < PREM.until + 3*86400e3));
+async function api(action, body){
+  const r = await fetch(API+action, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body||{})});
+  let j = {}; try{ j = await r.json(); }catch(e){}
+  return Object.assign(j, {ok:r.ok, code:r.status});
+}
+function setPrem(key, m){
+  const was = isPremium();
+  PREM = {key, active:!!m.active, plan:m.plan||null, until:m.until||null, cancelAtEnd:!!m.cancelAtEnd, checkedAt:Date.now()};
+  savePrem(); _idx = null;
+  if(was !== isPremium()) aiFailAt = 0;
+}
+async function buy(plan){
+  if(premBusy) return; premBusy = true; safeRender();
+  try{
+    const r = await api("checkout", {plan});
+    if(r.ok && r.url){ location.href = r.url; return; }
+    toast(r.code===503 ? "ただいま準備中です。しばらくお待ちください" : "購入ページを開けませんでした。時間をおいてお試しください", "bad");
+  }catch(e){ toast("通信できませんでした。電波の良いところでお試しください", "bad"); }
+  premBusy = false; safeRender();
+}
+async function managePlan(){
+  if(premBusy || !PREM.key) return; premBusy = true; safeRender();
+  try{
+    const r = await api("portal", {key:PREM.key});
+    if(r.ok && r.url){ location.href = r.url; return; }
+    toast("管理画面を開けませんでした。時間をおいてお試しください", "bad");
+  }catch(e){ toast("通信できませんでした", "bad"); }
+  premBusy = false; safeRender();
+}
+async function restoreKey(key){
+  key = String(key||"").trim(); if(!key || premBusy) return;
+  premBusy = true; safeRender();
+  try{
+    const r = await api("status", {key});
+    if(r.code===401) toast("会員キーが正しくありません。コピーしたキーをそのまま貼り付けてください", "bad");
+    else if(!r.ok) toast("確認できませんでした。時間をおいてお試しください", "bad");
+    else { setPrem(key, r); restoreOpen = false; toast(r.active ? "👑 プレミアムを復元しました" : "このキーの会員期間は終了しています", r.active ? "gold" : ""); }
+  }catch(e){ toast("通信できませんでした", "bad"); }
+  premBusy = false; safeRender();
+}
+// Stripe の購入ページから戻ってきたとき（?session_id=...）と、6時間ごとの会員状態の確認
+async function premBoot(){
+  if(IN_CLAUDE) return;
+  const q = new URLSearchParams(location.search), sid = q.get("session_id");
+  if(sid){
+    history.replaceState(null, "", location.pathname + location.hash);
+    for(let k=0;k<3;k++){
+      try{
+        const r = await api("claim", {session_id:sid});
+        if(r.ok && r.key){ setPrem(r.key, r); toast("👑 プレミアム会員になりました！ ありがとうございます", "gold"); view = "me"; safeRender(); return; }
+        if(r.code===400) break;
+      }catch(e){}
+      await new Promise(res=>setTimeout(res, 2000*(k+1)));
+    }
+    toast("購入の確認に時間がかかっています。少したってから再読み込みしてください", "bad");
+    return;
+  }
+  if(PREM.key && Date.now() - (PREM.checkedAt||0) > 6*3600e3){
+    try{
+      const r = await api("status", {key:PREM.key});
+      if(r.ok){ const was=isPremium(); setPrem(PREM.key, r); if(was && !r.active) toast("プレミアムの期間が終了しました"); safeRender(); }
+      else if(r.code===401){ PREM.active = false; savePrem(); safeRender(); }
+    }catch(e){}
+  }
+}
+
+/* 広告：ホームと結果画面だけ（学習中は出さない）。プレミアム会員と claude.ai の中では出さない */
+let adLoaded = false;
+function updateAds(){
+  const slot = document.getElementById("adSlot"); if(!slot) return;
+  const show = !IN_CLAUDE && !!ADSENSE_CLIENT && !isPremium() && (view==="home" || (view==="session" && sess && sess.done));
+  slot.hidden = !show;
+  if(!show || adLoaded) return;
+  adLoaded = true;
+  const s = document.createElement("script"); s.async = true; s.crossOrigin = "anonymous";
+  s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADSENSE_CLIENT);
+  document.head.appendChild(s);
+  const ins = document.createElement("ins"); ins.className = "adsbygoogle"; ins.style.display = "block";
+  ins.setAttribute("data-ad-client", ADSENSE_CLIENT); ins.setAttribute("data-ad-slot", ADSENSE_SLOT);
+  ins.setAttribute("data-ad-format", "auto"); ins.setAttribute("data-full-width-responsive", "true");
+  document.getElementById("adBox").appendChild(ins);
+  try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+}
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -644,7 +771,7 @@ function refill(){
       mixed.splice(Math.min(mixed.length,pos+3),0,{id:it.id,kind:"quiz",fresh:true});
     });
     if(newPool().length < 6 && extraState!=="loading") aiFetch();
-    if(!fresh.length && !sess.soldOutTold && !sampleFn && extraState!=="loading"){ sess.soldOutTold=true; toast("新しい言葉は出し切りました。学習済みのシャッフルで続けます"); }
+    if(!fresh.length && !sess.soldOutTold && !canAI() && extraState!=="loading"){ sess.soldOutTold=true; toast(lockedCount() ? `無料の言葉は出し切りました。上級の${lockedCount()}件とAIの追加はプレミアムで` : "新しい言葉は出し切りました。学習済みのシャッフルで続けます"); }
     sess.q.push(...mixed);
   } else {
     const pool = sess.kind==="weak" ? (weakItems().length ? weakItems() : null) : null;
@@ -718,19 +845,31 @@ function finishSession(){
 /* 新しい言葉をAIで補充（単語バンクを使い切ったあと、裏で自動実行） */
 let aiBusy=false, aiFailAt=0;
 const AI_THEMES=["日常会話","カフェ・レストラン","ショッピング","K-POP・推し活","韓国ドラマのセリフ","恋愛","友達とのLINE","職場","学校","旅行・観光","交通","天気と季節","感情表現","趣味","健康・病院","家・家事","料理","スラング・若者言葉","あいづち","お願い・断り"];
+// claude.ai の中では sample 機能、Webサイト版ではプレミアム会員だけサーバー（Claude API）で作る
+const canAI = () => !!sampleFn || (!IN_CLAUDE && isPremium() && !!PREM.key);
 async function aiFetch(){
-  if(!sampleFn || aiBusy || Date.now()-aiFailAt<60000) return 0;
+  if(!canAI() || aiBusy || Date.now()-aiFailAt<60000) return 0;
   aiBusy=true;
   try{
     const have = allItems().map(x=>x.ko);
-    const theme = AI_THEMES[Math.floor(Math.random()*AI_THEMES.length)];
-    const lvl = have.length<300 ? "初級〜初中級" : have.length<600 ? "初中級〜中級" : "中級";
-    const res = await sampleFn.json(`日本語話者向けの韓国語学習アプリ用に、テーマ「${theme}」で実際によく使う韓国語の単語またはフレーズを10件作ってください。レベルは${lvl}。
+    let theme, arr;
+    if(sampleFn){
+      theme = AI_THEMES[Math.floor(Math.random()*AI_THEMES.length)];
+      const lvl = have.length<300 ? "初級〜初中級" : have.length<600 ? "初中級〜中級" : "中級";
+      const res = await sampleFn.json(`日本語話者向けの韓国語学習アプリ用に、テーマ「${theme}」で実際によく使う韓国語の単語またはフレーズを10件作ってください。レベルは${lvl}。
 次の既存の語と重複しないこと: ${have.slice(-400).join(", ")}
 単語とフレーズを半々程度。日本語訳は短く自然に。
 JSON配列のみで回答: [{"ko":"韓国語","ja":"日本語訳","t":"w か p（w=単語, p=フレーズ）"}]`, {modelTier:"default"});
+      arr = Array.isArray(res) ? res : [];
+    } else {
+      const r = await api("words", {key:PREM.key, exclude:have.slice(-300)});
+      if(r.code===429){ aiFailAt = Date.now() + 3*3600e3; toast("今日のAI追加の上限に達しました。明日また追加されます"); return 0; }
+      if(r.code===402 || r.code===401){ PREM.active=false; savePrem(); toast("プレミアムの期間が終了しています"); safeRender(); return 0; }
+      if(!r.ok) throw new Error("api "+r.code);
+      theme = r.theme || "AI"; arr = Array.isArray(r.items) ? r.items : [];
+    }
     const seen = new Set(have.map(norm));
-    const arr = (Array.isArray(res)?res:[]).filter(x=>x && typeof x.ko==="string" && typeof x.ja==="string" && x.ko.trim() && x.ko.length<40 && x.ja.length<60 && /[가-힣]/.test(x.ko) && !seen.has(norm(x.ko))).slice(0,10);
+    arr = arr.filter(x=>x && typeof x.ko==="string" && typeof x.ja==="string" && x.ko.trim() && x.ko.length<40 && x.ja.length<60 && /[가-힣]/.test(x.ko) && !seen.has(norm(x.ko))).slice(0,10);
     if(!arr.length) throw new Error("empty");
     const stamp=Date.now().toString(36);
     arr.forEach((x,k)=>S.custom.push({id:"c"+stamp+"_"+k,ko:x.ko.trim(),ja:x.ja.trim(),t:x.t==="p"?"p":"w",theme}));
@@ -792,6 +931,7 @@ function render(){
     : view==="session" ? (sess.done ? summaryHTML() : sessionHTML()) : "";
   // 中身が変わらないときは差し替えない（押している最中のボタンが消えてタップが無効になるのを防ぐ）
   if(html!==lastHTML || !v.firstElementChild){ v.innerHTML=html; lastHTML=html; bind(); }
+  updateAds();
   if(view==="session" && !sess.done && !sess.answered && sess.shownIdx!==sess.idx+":"+sess.q.length){ sess.shownIdx=sess.idx+":"+sess.q.length; sess.shownAt=performance.now(); }
 }
 function spkBtn(ko, lg){ return audioOK() ? `<button class="play${lg?' lg':''}" data-say="${esc(ko)}" aria-label="発音を聞く">${ICON_SPK}</button>` : "" }
@@ -806,8 +946,10 @@ function homeHTML(){
     {t:"復習待ちを0にする", done: due.length===0, pg:`残り${due.length}`},
     {t:"5連続正解する", done: S.quest.combo>=5, pg:`最高${S.quest.combo}`}
   ];
-  const newLabel = pool.length ? `未学習 ${pool.length} 件` : sampleFn ? "新しい言葉はAIが自動で追加" : "新しい言葉は出し切りました";
+  const newLabel = pool.length ? `未学習 ${pool.length} 件` : canAI() ? "新しい言葉はAIが自動で追加" : "新しい言葉は出し切りました";
+  const locked = lockedCount();
   return `${audioOK()?"":`<div class="banner"><span>🔇 いまは音声が出ない設定です</span><button class="btn alt" id="goHow">音声を設定</button></div>`}
+  ${!IN_CLAUDE && !isPremium() && extraState==="ok" ? `<div class="banner prem"><span>👑 上級の言葉 ${locked.toLocaleString()} 件・AIで無限に追加・広告なし</span><button class="btn" id="goPrem">プレミアム</button></div>` : ""}
   <section class="panel hero">
     <div class="eyebrow">${new Date().toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})} · ${esc(newLabel)}</div>
     <h2>${due.length ? `復習待ち ${due.length} 件からスタート。そのあと新しい言葉とシャッフル復習が終わりなく続きます` : "新しい言葉と学習済みのシャッフル復習が、終えるまで続きます"}</h2>
@@ -930,12 +1072,46 @@ function invHTML(){
   return `<div class="inv">${Object.entries(ITEMS).map(([k,[ic,name]])=>`<span class="inv-i" title="${esc(ITEMS[k][2])}">${ic} ${name} <b>${S.items[k]||0}</b></span>`).join("")}
     ${S.boostLeft>0?`<span class="inv-i boost">⚡ 発動中 残り${S.boostLeft}問</span>`:(S.items.boost?`<button class="btn gold sm" id="useBoost">⚡ ブーストを使う</button>`:"")}</div>`;
 }
+function premHTML(){
+  if(IN_CLAUDE) return "";
+  const dt = t => new Date(t).toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"});
+  const perks = [
+    ["🚫","広告なし","ホームと結果画面の広告が消えます"],
+    ["📚",`上級の言葉 ${lockedCount()?lockedCount().toLocaleString()+" 件":"すべて"}`,"上級の名詞・形容詞・動詞・慣用表現が学習に加わります"],
+    ["✨","AIで単語が無限に増える","単語帳を使い切ったら、AIが新しい単語とフレーズを自動で追加します"]
+  ];
+  const perkList = `<ul class="perks">${perks.map(([ic,b,t])=>`<li><span class="ic">${ic}</span><div><b>${esc(b)}</b><span>${esc(t)}</span></div></li>`).join("")}</ul>`;
+  const fine = `<p class="fine">いつでも解約できます（次の更新日まで使えます）。お支払いは Stripe で安全に処理され、カード情報はこのサイトに保存されません。<a href="terms.html">利用規約</a>・<a href="privacy.html">プライバシーポリシー</a>・<a href="tokushoho.html">特定商取引法に基づく表記</a></p>`;
+  if(isPremium()){
+    return `<section class="panel prem" id="prem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:18px"><span class="crown">👑 プレミアム会員</span></h2><span class="hint">${PRICE[PREM.plan]||""}</span></div>
+      <p class="lockline">${PREM.until ? (PREM.cancelAtEnd ? `${dt(PREM.until)} まで使えます（自動更新はオフ）` : `次の更新日：${dt(PREM.until)}`) : ""}</p>
+      ${perkList}
+      <div class="eyebrow">会員キー（別の端末で使うときに入力）</div>
+      <div class="keybox"><code id="keyText">${esc(PREM.key)}</code><button class="btn alt sm" id="copyKey">コピー</button></div>
+      <button class="btn alt" id="manage" ${premBusy?"disabled":""}>プランの変更・解約・お支払い方法</button>
+      <p class="fine">会員キーはこの端末に保存されています。機種変更のときのために、キーをメモしておいてください。</p>
+    </section>`;
+  }
+  const lapsed = PREM.key && !PREM.active;
+  return `<section class="panel prem" id="prem">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:18px"><span class="crown">👑 プレミアム</span></h2><span class="hint">${lapsed?"期間が終了しています":"いつでも解約OK"}</span></div>
+    ${perkList}
+    <div class="plans">
+      <button class="plan" data-buy="month" ${premBusy?"disabled":""}><small>月額プラン</small><b>480円</b><small>毎月自動更新</small></button>
+      <button class="plan best" data-buy="year" ${premBusy?"disabled":""}><span class="save">2か月分以上おトク</span><small>年額プラン</small><b>3,800円</b><small>月あたり約317円</small></button>
+    </div>
+    ${restoreOpen ? `<div class="keybox"><input id="keyIn" placeholder="hk1.cus_..." autocomplete="off" spellcheck="false" aria-label="会員キー"><button class="btn sm" id="restore" ${premBusy?"disabled":""}>復元</button></div>`
+      : `<button class="btn alt" id="openRestore">購入済みの方：会員キーで復元</button>`}
+    ${fine}
+  </section>`;
+}
 function meHTML(){
   const L=levelInfo(S.xp), eq=equippedTitle().k;
   const got = Object.keys(S.badges).length;
   const nextLv = L.lv+1, nr = rewardsFor(nextLv);
   const nextItems = Object.entries(nr.items).map(([k,n])=>`${ITEMS[k][0]}${ITEMS[k][1]}×${n}`).join("・");
-  return `<section class="panel" style="display:flex;flex-direction:column;gap:12px">
+  return `${premHTML()}<section class="panel" style="display:flex;flex-direction:column;gap:12px">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:18px">称号 · 칭호</h2><span class="hint">タップで付け替え</span></div>
     <div class="next-reward"><span class="eyebrow">次のレベル Lv.${nextLv} の報酬</span><div>${nextItems}${nr.title?` ＋ 称号「${esc(nr.title[1])}」`:""}</div><div class="hint" style="text-align:left">あと ${L.need-L.rest} XP</div></div>
     <div class="titles">${TITLES.map((t,i)=>{ const open=L.lv>=t[0]; return `<button class="ttl ${open?"":"locked"} ${i===eq?"on":""}" ${open?`data-title="${i}"`:"disabled"} aria-pressed="${i===eq}">
@@ -1054,6 +1230,13 @@ function bind(){
     if(cur.kind==="intro"){ const j=sess.q.findIndex((x,i)=>i>sess.idx && i<sess.idx+6 && x.id===cur.id && x.kind==="quiz"); if(j>0) sess.q.splice(j,1); }
     nextItem(); });
   on("useHint",useHint); on("useBoost",useBoost);
+  const toPrem=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); };
+  on("goPrem",toPrem);
+  document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+  on("manage",managePlan);
+  on("openRestore",()=>{ restoreOpen=true; render(); const i=document.getElementById("keyIn"); if(i) i.focus(); });
+  on("restore",()=>restoreKey(document.getElementById("keyIn").value));
+  on("copyKey",async()=>{ try{ await navigator.clipboard.writeText(PREM.key); toast("会員キーをコピーしました"); }catch(e){ const r=document.createRange(); r.selectNodeContents(document.getElementById("keyText")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("キーを選択しました。コピーしてください"); } });
   document.querySelectorAll("[data-title]").forEach(b=>b.onclick=()=>{ S.title=+b.dataset.title; persist(); toast(`称号「${TITLES[S.title][1]}」を付けました`); render(); });
   on("quit",()=>finishSession());
   on("home",()=>{ sess=null; view="home"; render(); });
@@ -1160,6 +1343,7 @@ grantLevels(levelInfo(S.xp).lv, true);
 dailyUnlock();
 render();
 loadExtra().then(()=>safeRender());
+if(!IN_CLAUDE){ document.getElementById("legal").hidden=false; document.getElementById("adOff").onclick=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }; premBoot(); }
 if('speechSynthesis' in window){ try{ let lastVoice=null; speechSynthesis.onvoiceschanged=()=>{ const v=koVoice(); const key=v?v.name:""; if(key!==lastVoice){ lastVoice=key; safeRender(); } } }catch(e){} }
 (async()=>{
   if(!IN_CLAUDE){ dict = webSpeechDict(); safeRender(); return; }
