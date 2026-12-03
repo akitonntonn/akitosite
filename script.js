@@ -82,6 +82,14 @@ const workCategories = [
         external: false,
       },
       {
+        title: "AKT献立",
+        description: "ニキビや口内炎など今日の体調と減量中のカロリーに合わせて、献立・レシピ・買い物リストを自動で作成。作り置き3日分や家族の人数分にも対応。",
+        tag: "Web / Tools",
+        url: "/kondate/",
+        buttonText: "使う",
+        external: false,
+      },
+      {
         title: "bar & card collection",
         description: "bar &の世界観をカードコレクションとして楽しめるWebコンテンツ。",
         tag: "Web / Tools",
