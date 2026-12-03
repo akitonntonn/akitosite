@@ -128,6 +128,27 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .chip.x{font-size:14px;min-height:36px;padding:4px 12px}
 .chip.x[aria-pressed=true]{background:transparent;color:var(--tomato);border-color:var(--tomato);text-decoration:line-through;font-weight:500}
 .opts{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
+*{--mo:light-dark(#e3f1e8,#1f3a2a);--mt:light-dark(#fff1c2,#4a3c10);--mx:light-dark(#fde3dc,#4a1f16)}
+.nbox{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.score{font-weight:700;font-size:17px;margin:0;display:flex;align-items:center;gap:6px}
+.mk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:900;font-size:16px;flex:none}
+.mk.o{background:var(--mo);color:var(--leaf)}.mk.t{background:var(--mt);color:light-dark(#7a5b00,#f3d27a)}.mk.x{background:var(--mx);color:var(--tomato)}
+.score .mk{width:26px;height:26px;font-size:14px;margin-left:6px}
+.nt td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nt tr.r-x td:first-child{color:var(--tomato);font-weight:700}
+.bar{display:inline-block;width:90px;height:8px;border-radius:99px;background:var(--soft);vertical-align:middle;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--leaf);border-radius:99px}
+.r-t .bar i{background:light-dark(#d9a21b,#e9c55a)}.r-x .bar i{background:var(--tomato)}
+.sth{margin-top:26px;font-size:19px}
+@media(max-width:600px){.nt thead{display:none}.nt tr{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;column-gap:10px;row-gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
+.nt td{border:0;padding:0}.nt td:nth-child(1){grid-area:1/1;font-weight:700}.nt td:nth-child(2){grid-area:1/2}
+.nt td:nth-child(3){grid-area:2/2;font-size:12px;color:var(--mute)}.nt td:nth-child(3)::before{content:"目安 "}
+.nt td:nth-child(4){grid-area:2/1;align-self:center}.nt td:nth-child(5){grid-area:1/3/3/4;align-self:center}
+.nt td:nth-child(6){grid-area:3/1/4/4;font-size:13px;color:var(--mute)}.nt td:nth-child(6):empty{display:none}.nt .bar{width:100%}}
+.snk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.snk article{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.snk ul{margin:6px 0 12px;padding-left:1.2em;font-size:14px}
+.rm{font:inherit;font-size:13px;margin-top:8px;background:none;border:1px solid var(--line);border-radius:99px;padding:4px 14px;min-height:34px;color:var(--mute);cursor:pointer}
 footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer p{margin:0 0 6px;max-width:70ch}
 .hs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -228,6 +249,7 @@ footer p{margin:0 0 6px;max-width:70ch}
   <div id="prep"></div>
   <div id="dayList"></div>
   <div id="warn"></div>
+  <div id="nutri"></div>
 </section>
 
 <section class="band wrap">
@@ -375,7 +397,7 @@ function attempt(rnd,T,W,A,ban,nDays){
   const pick=slot=>{const c=R.filter(d=>d.s===slot&&!used.has(d.id)&&!(d.pr&&prs.has(d.pr))).map(d=>[sc(d),d]).sort((a,b)=>b[0]-a[0]);
     if(!c.length||c[0][0]<-900)return null;const d=c[0][1];used.add(d.id);if(d.pr)prs.add(d.pr);return d};
   const nC=minM?(batch?2:1):batch?3:ld.length,combos=[];
-  const big=d=>d&&(ld.length===1||(few&&slots.length===2))?{...d,n:d.n+'（1.5人前）',y:Math.round((d.y||0)*1.5),k:Math.round(d.k*1.5),p:d.p*1.5,f:d.f*1.5,c:d.c*1.5,fb:d.fb*1.5,ing:d.ing.map(i=>[i[0],scaleQ(i[1],1.5),i[2]])}:d;
+  const big=d=>d&&(ld.length===1||(few&&slots.length===2))?{...d,n:d.n+'（1.5人前）',mult:1.5,y:Math.round((d.y||0)*1.5),k:Math.round(d.k*1.5),p:d.p*1.5,f:d.f*1.5,c:d.c*1.5,fb:d.fb*1.5,ing:d.ing.map(i=>[i[0],scaleQ(i[1],1.5),i[2]])}:d;
   for(let i=0;i<nC;i++){const ds=[big(pick('m'))];for(let j=0;j<sidesPer;j++)ds.push(pick('s'));combos.push(ds.filter(Boolean))}
   const st=STAPLE[S.pref.staple]||STAPLE.white,days=[];let ci=0;
   for(let dd=0;dd<nDays;dd++){
@@ -389,9 +411,10 @@ function attempt(rnd,T,W,A,ban,nDays){
   return{days};
 }
 function gen(seed){
-  const T=targets(),{W,A}=wants(),ban=banF(),nDays=+S.pref.days||1;let best=null,bf=-1e9;
+  const T=targets(),{W,A}=wants(),ban=banF(),nDays=+S.pref.days||1,RQm=reqs().filter(r=>r.ty==='min'&&MK.includes(r.k));let best=null,bf=-1e9;
   for(let i=0;i<80;i++){const pl=attempt(rng(seed*977+i),T,W,A,ban,nDays);let f=0;
-    for(const day of pl.days){const t=sumD(day.meals);f+=day.meals.flatMap(m=>m.dishes).reduce((a,d)=>a+fitDish(d,W,A),0)-Math.abs(t.k-T.k)/15-Math.max(0,T.p-t.p)/1.5-Math.max(0,T.fb-t.fb)-(S.pref.budget==='cheap'?costD(day.meals)/20:0)}
+    for(const day of pl.days){const t=sumD(day.meals);f+=day.meals.flatMap(m=>m.dishes).reduce((a,d)=>a+fitDish(d,W,A),0)-Math.abs(t.k-T.k)/15-Math.max(0,T.p-t.p)/1.5-Math.max(0,T.fb-t.fb)-(S.pref.budget==='cheap'?costD(day.meals)/20:0);
+      const ns=nsum(day.meals.flatMap(m=>m.dishes));f-=Math.max(0,ns.f-T.f*1.1)/2+RQm.reduce((a,r)=>a+Math.max(0,.9-ns[r.k]/r.t)*4,0)+(ns.va>2700?3:0)}
     if(f>bf){bf=f;best=pl}}
   const conv=d=>d.rice?d:{...d,why:hits(d,W).length?hits(d,W).map(x=>TAGN[x]).join('・')+'がとれる':''};
   best.days.forEach(day=>day.meals.forEach(m=>m.dishes=m.dishes.map(conv)));
@@ -402,7 +425,118 @@ function pq(q){const m=String(q).match(/^(.*?)(\d+(?:\.\d+)?)(?:\/(\d+))?([^\d]*
 function fq(n,u){if(/^(g|ml|kg)$/.test(u.trim())||n>=10)return String(Math.round(n));const w=Math.floor(n+1e-6),r=n-w;if(r<.04)return String(w);
   for(const den of[2,3,4]){const k=Math.round(r*den);if(k>0&&k<den&&Math.abs(r-k/den)<.04){const fr=k+'/'+den;return w?w+'と'+fr:fr}}return n.toFixed(1)}
 function scaleQ(q,f){if(f===1)return String(q);const p=pq(q);return p?p.pre+fq(p.n*f,p.u)+p.u:String(q)}
-function usage(plan){const m=new Map();daysOf(plan).forEach((day,di)=>day.meals.forEach(ml=>ml.dishes.forEach(d=>{if(d.rice)return;let e=m.get(d.n);if(!e){e={n:0,di,slot:ml.slot,days:[],d};m.set(d.n,e)}e.n++;e.days.push(di)})));return m}
+function usage(plan){const m=new Map();daysOf(plan).forEach((day,di)=>day.meals.forEach(ml=>ml.dishes.forEach(d=>{if(d.rice||/間食/.test(ml.slot))return;let e=m.get(d.n);if(!e){e={n:0,di,slot:ml.slot,days:[],d};m.set(d.n,e)}e.n++;e.days.push(di)})));return m}
+
+/* ---------- 栄養素チェック ---------- */
+// m の並び: 食塩g,カリウムmg,カルシウムmg,マグネシウムmg,鉄mg,亜鉛mg,ビタミンAµgRAE,ビタミンDµg,ビタミンEmg,B1mg,B2mg,B6mg,B12µg,葉酸µg,ビタミンCmg（1人分の概算）
+const MK=['na','kk','ca','mg','fe','zn','va','vd','ve','b1','b2','b6','b12','fol','vc'];
+const MN={
+b1:[2.6,600,110,90,2.6,2.8,90,1.9,1.5,.15,.45,.35,.6,110,3],b2:[.1,650,200,90,1.9,1.9,10,0,2,.15,.3,.25,.4,60,75],
+b3:[2.8,550,80,60,1.4,1.6,150,9,1.2,.12,.12,.3,2.4,60,6],b4:[1.6,500,70,60,2,1.8,120,1.5,2.5,.2,.3,.45,1.6,130,70],
+b5:[1.5,550,50,60,2,1.6,280,1,1.8,.1,.35,.4,.6,140,15],b6:[.3,900,60,100,2.7,1.6,75,1,1.5,.15,.3,.5,.6,90,16],
+m1:[1.9,600,15,45,.6,1,15,.2,.5,.15,.17,1,.3,25,7],m2:[1,650,20,40,.8,.8,50,26,1.1,.25,.35,.7,4.5,45,4],
+m3:[2.4,600,20,40,1.3,2.6,25,.4,1,1.5,.35,.65,.6,30,60],m4:[1.8,700,40,45,3.2,5,60,0,2.8,.2,.35,.7,1.6,130,110],
+m5:[2.3,330,20,35,1.5,1,30,4,1.3,.15,.25,.45,10,15,1],m6:[1.9,450,120,120,2,1.6,20,.5,.6,.25,.2,.4,.2,40,2],
+m7:[1.8,500,40,40,13.5,7,13000,1.3,1.5,.4,3.7,.7,25,900,30],m8:[1.8,700,90,45,1,.6,250,1,1.3,.1,.15,.2,1,60,20],
+m9:[1.8,800,140,55,2.5,1.3,240,1,1.5,.15,.35,.75,.6,110,30],m10:[1.4,700,120,70,1.5,2.2,220,.1,1,.75,.2,.5,.4,90,40],
+m11:[1.3,500,90,60,1,2,50,0,4,.1,.15,.25,1.5,120,75],m12:[3.2,550,160,90,2.2,1.8,40,.1,1,.5,.2,.3,.2,50,12],
+s1:[.9,750,120,90,2.5,1,350,0,2.1,.12,.2,.15,0,210,35],s2:[.4,250,40,20,1.2,.9,90,1,1.9,.08,.25,.15,.5,120,60],
+s3:[.5,450,70,30,.5,.2,5,0,0,.03,.03,.05,0,15,5],s4:[.9,450,15,25,.5,.3,330,0,4.9,.07,.09,.2,0,42,43],
+s5:[2,450,40,35,.9,.6,0,.3,.3,.07,.1,.1,0,45,5],s6:[.5,500,10,25,.4,.4,50,0,2.3,.07,.08,.2,0,50,18],
+s7:[.8,450,210,35,2.3,.6,220,0,.9,.07,.1,.1,0,90,30],s8:[.6,350,70,60,1.6,1,15,0,.6,.06,.25,.17,0,90,3],
+k1:[.1,450,140,30,.3,.6,5,0,1.3,.05,.15,.12,.3,35,70],k2:[0,300,50,55,.7,.6,85,0,6.5,.1,.2,.1,0,30,30],
+k3:[.2,250,25,20,.9,.7,70,1,.6,.05,.23,.25,.6,50,8],k4:[.5,590,58,62,2.5,1.3,22,0,.9,.24,.13,.08,0,260,15]};
+const RICE_M={white:[0,29,3,7,.1,.6,0,0,0,.02,.01,.02,0,3,0],mochi:[0,60,5,25,.4,.7,0,0,.1,.07,.01,.1,0,6,0],brown:[0,95,7,49,.6,.8,0,0,.5,.16,.02,.21,0,10,0]};
+const SNK=R.filter(d=>d.s==='k').map(d=>({...d,m:MN[d.id]})).concat([
+{id:'x1',n:'牛乳 コップ1杯',k:134,p:6.6,f:7.6,c:9.6,fb:0,y:50,av:'dairy',m:[.2,300,220,20,0,.8,76,.6,.2,.08,.3,.06,.6,10,2],ing:[['牛乳','200ml','E']],st:[]},
+{id:'x2',n:'プロセスチーズとミニトマト',k:95,p:5,f:5.5,c:5,fb:1,y:70,av:'dairy',m:[.6,200,140,12,.3,.7,90,0,.7,.05,.1,.07,.6,30,25],ing:[['プロセスチーズ','1個','E'],['ミニトマト','5個','V']],st:[]},
+{id:'x3',n:'さば水煮缶 1/2缶',k:170,p:19,f:10,c:0,fb:0,y:150,av:'',m:[.8,230,230,28,1.4,1.5,0,10,2.9,.14,.36,.32,11,11,0],ing:[['さば水煮缶','1/2缶','M']],st:[]},
+{id:'x4',n:'焼きいも（小1本）',k:150,p:1.4,f:.2,c:36,fb:3.5,y:120,av:'hgi',m:[0,540,34,23,.7,.2,2,0,1.3,.12,.06,.32,0,47,23],ing:[['焼きいも','小1本（100g）','V']],st:[]},
+{id:'x5',n:'無調整豆乳 コップ1杯',k:90,p:7,f:4,c:6,fb:.4,y:60,av:'',m:[0,380,30,50,2.4,.6,0,0,.2,.06,.04,.1,0,56,0],ing:[['無調整豆乳','200ml','E']],st:[]},
+{id:'x6',n:'サラダチキン',k:105,p:23,f:1.5,c:.5,fb:0,y:230,av:'salt',m:[1.2,370,5,30,.3,.7,5,.1,.3,.1,.1,.6,.2,10,2],ing:[['サラダチキン','1パック','M']],st:[]},
+{id:'x7',n:'キウイ2個',k:100,p:2,f:.4,c:27,fb:5,y:160,av:'acid',m:[0,580,50,26,.6,.2,8,0,2.6,.02,.04,.26,0,72,142],ing:[['キウイ','2個','V']],st:[]},
+{id:'x8',n:'小魚アーモンド 1袋',k:50,p:2.8,f:3.2,c:2,fb:.6,y:60,av:'',m:[.1,60,85,25,.3,.3,5,1,1.4,.01,.06,.02,.5,3,0],ing:[['小魚アーモンド','1袋（10g）','G']],st:[]},
+{id:'x9',n:'レンジ蒸しブロッコリー',k:50,p:4.5,f:1.5,c:5,fb:5,y:60,av:'',m:[.3,460,50,30,1.3,.8,80,0,3,.17,.23,.3,0,220,140],ing:[['冷凍ブロッコリー','100g','V'],['ごまドレッシング','小さじ1','S']],st:['冷凍ブロッコリーを600Wで2分加熱し、ドレッシングをかける。']}]);
+function mOf(d){
+  if(Array.isArray(d.m)&&d.m.length===15)return d.m;
+  if(d.rice){const g=+((String(d.n).match(/(\d+)g/)||[])[1]||0),key=/玄米/.test(d.n)?'brown':/もち麦/.test(d.n)?'mochi':'white';return RICE_M[key].map(x=>x*g/100)}
+  if(d.id&&MN[d.id]){const f=d.mult||(/1\.5人前/.test(d.n)?1.5:1);return MN[d.id].map(x=>x*f)}
+  return null;
+}
+function nsum(ds){const a={k:0,p:0,f:0,c:0,fb:0,miss:0};MK.forEach(x=>a[x]=0);
+  for(const d of ds){for(const k of['k','p','f','c','fb'])a[k]+=+d[k]||0;const m=mOf(d);if(m)MK.forEach((x,i)=>a[x]+=+m[i]||0);else a.miss++}return a}
+function navg(plan){const D=daysOf(plan),a=nsum([]);for(const day of D){const t=nsum(day.meals.flatMap(m=>m.dishes));for(const k in a)a[k]+=t[k]}
+  for(const k in a)if(k!=='miss')a[k]/=D.length||1;a.fpct=a.k?a.f*9/a.k*100:0;a.cpct=a.k?a.c*4/a.k*100:0;return a}
+const SRC={p:'卵、サラダチキン、ギリシャヨーグルト',fb:'野菜、きのこ、海藻、もち麦',kk:'バナナ、いも、野菜、豆乳',ca:'牛乳、ヨーグルト、小魚、小松菜',mg:'ナッツ、豆腐、納豆、玄米',fe:'赤身肉、小松菜、豆乳、枝豆',zn:'牛赤身、卵、納豆、えび',va:'にんじん、かぼちゃ、ほうれん草',vd:'鮭、さば缶、卵、きのこ',ve:'アーモンド、かぼちゃ、アボカド',b1:'豚肉、玄米、枝豆',b2:'納豆、卵、乳製品',b6:'鶏むね、鮭、バナナ',b12:'魚、卵、乳製品',fol:'枝豆、ブロッコリー、ほうれん草',vc:'キウイ、ブロッコリー、みかん'};
+function reqs(){const m=S.prof.sex==='m',T=targets();return[
+ {k:'k',n:'エネルギー',u:'kcal',ty:'range',t:T.k},{k:'p',n:'たんぱく質',u:'g',ty:'min',t:T.p},
+ {k:'f',n:'脂質',u:'g',ty:'range',t:T.f,tol:[.15,.3],pk:'fpct'},{k:'c',n:'炭水化物',u:'g',ty:'range',t:T.c,tol:[.15,.3],pk:'cpct'},
+ {k:'fb',n:'食物繊維',u:'g',ty:'min',t:T.fb},{k:'na',n:'食塩相当量',u:'g',ty:'max',t:m?7.5:6.5},
+ {k:'kk',n:'カリウム',u:'mg',ty:'min',t:m?3000:2600},{k:'ca',n:'カルシウム',u:'mg',ty:'min',t:m?800:650},
+ {k:'mg',n:'マグネシウム',u:'mg',ty:'min',t:m?370:290},{k:'fe',n:'鉄',u:'mg',ty:'min',t:m?7.5:10.5},
+ {k:'zn',n:'亜鉛',u:'mg',ty:'min',t:m?10:8},{k:'va',n:'ビタミンA',u:'µg',ty:'min',t:m?900:700,ul:2700},
+ {k:'vd',n:'ビタミンD',u:'µg',ty:'min',t:9},{k:'ve',n:'ビタミンE',u:'mg',ty:'min',t:m?6.5:5.5},
+ {k:'b1',n:'ビタミンB1',u:'mg',ty:'min',t:m?1.4:1.1},{k:'b2',n:'ビタミンB2',u:'mg',ty:'min',t:m?1.6:1.2},
+ {k:'b6',n:'ビタミンB6',u:'mg',ty:'min',t:m?1.4:1.1},{k:'b12',n:'ビタミンB12',u:'µg',ty:'min',t:2.4},
+ {k:'fol',n:'葉酸',u:'µg',ty:'min',t:240},{k:'vc',n:'ビタミンC',u:'mg',ty:'min',t:100}]}
+const nf=(v,u)=>u==='%'||v>=100||(v>=10&&u!=='g')?String(Math.round(v)):v>=10?v.toFixed(0):v.toFixed(1);
+function judge(r,v){
+  if(r.ty==='range'){const q=v/r.t,d=Math.abs(1-q),[a,b]=r.tol||[.08,.15];const nt=r.k==='f'?(q>1?'多め。揚げ物や脂の多い肉を控える':'少なめ'):r.k==='c'?(q>1?'多め。ごはんを少し減らす':'少なめ。ごはんを少し増やす'):(q>1?'多め。ごはんか間食を減らす':'少なめ。ごはんか間食を足す');return{mk:d<=a?'o':d<=b?'t':'x',w:Math.min(q,1),note:d<=a?'':nt}}
+  if(r.ty==='pct'){const ok=v>=r.lo&&v<=r.hi,near=v>=r.lo-5&&v<=r.hi+5;return{mk:ok?'o':near?'t':'x',w:Math.min(v/r.hi,1),note:ok?'':v<r.lo?'少なめ':'多め'}}
+  if(r.ty==='max'){const q=v/r.t;return{mk:q<=1?'o':q<=1.2?'t':'x',w:Math.min(q,1),note:q<=1?'':'とりすぎ。汁物は1日1杯にして、しょうゆは量って使う'}}
+  const q=v/r.t;
+  if(r.ul&&v>r.ul)return{mk:'t',w:1,note:'とりすぎ。レバーは週1回までに'};
+  return{mk:q>=.9?'o':q>=.6?'t':'x',w:Math.min(q,1),note:q>=.9?'':`${SRC[r.k]||''}でとれる`};
+}
+const MKS={o:'○',t:'△',x:'×'};
+function sval(s,k){if(k==='p'||k==='fb'||k==='k')return +s[k]||0;const i=MK.indexOf(k),m=mOf(s);return i>=0&&m?+m[i]||0:0}
+function suggest(plan){
+  const T=targets(),base=navg(plan),RQ=reqs().filter(r=>r.ty==='min'),ban=banF(),{A}=wants();
+  const lacks=RQ.filter(r=>base[r.k]/r.t<.9);if(!lacks.length)return{lacks:[],picks:[],rem:T.k-base.k};
+  const inPlan=new Set(daysOf(plan).flatMap(d=>d.meals.flatMap(m=>m.dishes.map(x=>x.n))));
+  const cur={...base},picks=[];let rem=T.k-base.k;
+  const naMax=S.prof.sex==='m'?7.5:6.5;
+  for(let n=0;n<3;n++){
+    let best=null,bs=-1e9,bg=null;
+    for(const s of SNK){
+      if(picks.includes(s)||inPlan.has(s.n)||ban(s))continue;
+      let sc=0;const g=[];
+      for(const r of lacks){const need=Math.max(0,r.t*.95-cur[r.k]);if(!need)continue;const v=sval(s,r.k),gain=Math.min(v,need)/r.t;
+        if(gain>.04)g.push({r,v,gain});sc+=gain*(cur[r.k]/r.t<.6?1.5:1)}
+      const over=s.k-Math.max(rem,0)-80;if(over>0)sc-=over/150;
+      if(cur.na+sval(s,'na')>naMax)sc-=.3;
+      if(s.av&&s.av.split(' ').some(x=>A.has(x)))sc-=.5;
+      if(S.pref.budget==='cheap')sc-=(s.y||0)/800;
+      if(sc>bs){bs=sc;best=s;bg=g}
+    }
+    if(!best||bs<.08)break;
+    picks.push(best);best._g=bg.sort((a,b)=>b.gain-a.gain);rem-=best.k;
+    for(const k of['p','fb','k',...MK])cur[k]+=sval(best,k);
+  }
+  return{lacks,picks,rem:T.k-base.k};
+}
+function renderNutri(){
+  const plan=log().plan,box=$('#nutri');if(!plan){box.innerHTML='';return}
+  const v=navg(plan),RQ=reqs(),rows=RQ.map(r=>({r,v:v[r.k],j:judge(r,v[r.k])}));
+  const cnt={o:0,t:0,x:0};rows.forEach(x=>cnt[x.j.mk]++);
+  const multi=daysOf(plan).length>1;
+  const tgt=r=>r.ty==='min'?`${nf(r.t,r.u)}${r.u}以上`:r.ty==='max'?`${nf(r.t,r.u)}${r.u}未満`:r.ty==='range'?`${r.t.toLocaleString()}${r.u}前後`:`${r.lo}〜${r.hi}%`;
+  const val=x=>x.r.pk?`${Math.round(x.v)}g（${Math.round(v[x.r.pk])}%）`:`${nf(x.v,x.r.u)}${x.r.u}`;
+  const sg=suggest(plan);
+  let sh;
+  if(!sg.lacks.length)sh='<p>不足している栄養素はありません。間食は足さなくて大丈夫です。</p>';
+  else if(!sg.picks.length)sh='<p>条件に合う間食が見つかりませんでした。苦手な食材や買えない食材の設定を見直してください。</p>';
+  else sh=`<p class="small">${sg.rem>0?`カロリーはあと約${Math.round(sg.rem)} kcal入ります。`:'カロリーは目標に達しているので、少量のものを選んでいます。'}${multi?'追加すると毎日の間食に入ります。':''}</p><div class="snk">${sg.picks.map(s=>`<article><h3>${esc(s.n)}</h3>
+    <p class="nut">${s.k} kcal ・ P ${s.p} g ・ 約${s.y}円${s.st&&s.st.length>1||(s.st&&s.st[0]&&!/そのまま/.test(s.st[0]))?'':' ・ 買うだけ'}</p>
+    <ul>${s._g.slice(0,4).map(g=>`<li>${esc(g.r.n)} +${nf(g.v,g.r.u)}${g.r.u}（目安の${Math.round(g.v/g.r.t*100)}%）</li>`).join('')}</ul>
+    <button type="button" class="ghost" data-add="${esc(s.id)}">間食に追加</button></article>`).join('')}</div>`;
+  box.innerHTML=`<div class="nbox"><div class="phead"><h2>栄養素チェック</h2><p class="score"><span class="mk o">○</span>${cnt.o} <span class="mk t">△</span>${cnt.t} <span class="mk x">×</span>${cnt.x}</p></div>
+  <p class="small">${multi?`${daysOf(plan).length}日間の1日平均を`:'1日の合計を'}、日本人の食事摂取基準をもとにした18〜49歳の目安とくらべています。○は目安の9割以上、△は6〜9割、×は6割未満です。エネルギー・脂質・炭水化物は、このページの減量用の目標量（たんぱく質を多めにした配分）とくらべています。値は一般的な食品成分からの概算です。${v.miss?`一部の料理（${v.miss}品）にビタミン・ミネラルの値がないため、実際より低く出ている可能性があります。`:''}</p>
+  <table class="nt"><thead><tr><th>栄養素</th><th>献立</th><th>目安</th><th>達成度</th><th>判定</th><th>ひとこと</th></tr></thead><tbody>
+  ${rows.map(x=>`<tr class="r-${x.j.mk}"><td>${x.r.n}</td><td class="num">${val(x)}</td><td class="num">${tgt(x.r)}</td><td><span class="bar"><i style="--w:${Math.round(x.j.w*100)}%"></i></span></td><td><span class="mk ${x.j.mk}" aria-label="${{o:'よい',t:'もう少し',x:'足りない'}[x.j.mk]}">${MKS[x.j.mk]}</span></td><td>${esc(x.j.note)}</td></tr>`).join('')}
+  </tbody></table>
+  <h3 class="sth">足りない栄養を補う間食</h3>${sh}</div>`;
+}
 
 /* ---------- render ---------- */
 function renderStore(){
@@ -456,7 +590,7 @@ function renderPlan(){
   $('#planTitle').textContent=(multi?`${md(cur)}から${D.length}日分の作り置き献立`:`${md(cur)} の献立`)+(P>1?`（${P}人分）`:'')+(plan?.src==='ai'?'・Claudeの提案':'');
   $('#again').hidden=!plan;
   {const c=costOf(plan);$('#costLine').textContent=plan&&c.total?`食材費の目安：1人1日 約${yen(c.avg)}円`+(c.days>1||c.P>1?`・合計 約${yen(c.total)}円（${c.days}日・${c.P}人分）`:'')+'。調味料はのぞいています。':''}
-  if(!plan){$('#adv').innerHTML='';$('#prep').innerHTML='';$('#dayList').innerHTML='<p class="small">体調を選んで「献立をつくる」を押してください。</p>';$('#warn').innerHTML='';renderShop();return}
+  if(!plan){$('#adv').innerHTML='';$('#prep').innerHTML='';$('#dayList').innerHTML='<p class="small">体調を選んで「献立をつくる」を押してください。</p>';$('#warn').innerHTML='';$('#nutri').innerHTML='';renderShop();return}
   const {W,A}=wants();
   let adv=l.sym.map(id=>SYMM[id]).filter(Boolean).map(s=>`<div><h3>${esc(s.n)}</h3><p>${esc(s.tip)}</p></div>`).join('');
   if(!adv)adv='<div><h3>体調の入力なし</h3><p>減量中でも筋肉を落とさないよう、たんぱく質をしっかりとるバランス献立です。</p></div>';
@@ -486,7 +620,7 @@ function renderPlan(){
     else if(!d.rice&&!first)body=`<p class="reuse">${e.di===di?esc(e.slot)+'に多めに作った分を食べる':(e.di+1)+'日目に作った作り置きを温めて食べる'}</p>`;
     return `<div class="dish"><h3>${esc(d.n)}</h3>
       <p class="nut">${P>1?'1人分 ':''}${Math.round(d.k)} kcal ・ P ${+d.p} g ・ F ${+d.f} g ・ C ${+d.c} g ・ 食物繊維 ${+d.fb} g${d.y?` ・ 約${Math.round(d.y)}円`:''}</p>
-      ${d.why?`<p class="why">${esc(d.why)}</p>`:''}${body}</div>`};
+      ${d.why?`<p class="why">${esc(d.why)}</p>`:''}${body}${slot==='追加の間食'?`<button type="button" class="rm" data-rm="${esc(d.n)}">外す</button>`:''}</div>`};
   $('#dayList').innerHTML=D.map((day,di)=>{
     const dt=sumD(day.meals),dd=new Date(cur+'T00:00');dd.setDate(dd.getDate()+di);
     const head=multi?`<h3 class="dayh">${di+1}日目<span>${dd.getMonth()+1}/${dd.getDate()}・${Math.round(dt.k).toLocaleString()} kcal</span></h3>`:'';
@@ -499,7 +633,7 @@ function renderPlan(){
   if(A.has('hgi')&&S.pref.staple==='white')w.push('ニキビが気になる日は、主食を白米からもち麦ごはんか玄米にすると血糖値が上がりにくくなります（食事の好みで変えられます）。');
   if(A.has('dairy')&&plan.src!=='ai'&&D.some(day=>day.meals.some(m=>m.dishes.some(d=>/ヨーグルト|バター/.test(d.n+(d.ing||[]).map(i=>i[0]).join())))))w.push('乳製品が少し入っています。気になる場合は「苦手な食材」に「ヨーグルト、バター」と入れてください。');
   $('#warn').innerHTML=w.map(x=>`<p class="warn">${esc(x)}</p>`).join('');
-  renderShop();
+  renderShop();renderNutri();
 }
 function shopItems(){
   const plan=log().plan;if(!plan)return null;
@@ -550,12 +684,28 @@ $('#copy').addEventListener('click',async()=>{
   setTimeout(()=>$('#copy').textContent='リストをコピー',2000);
 });
 
+$('#nutri').addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]');if(!b)return;const plan=log().plan,s=SNK.find(x=>x.id===b.dataset.add);if(!plan||!s)return;
+  if(!plan.days){plan.days=daysOf(plan);delete plan.meals}
+  const sg=(s._g||[]).slice(0,3).map(g=>g.r.n).join('・');
+  for(const day of plan.days){let m=day.meals.find(x=>x.slot==='追加の間食');if(!m){m={slot:'追加の間食',dishes:[]};day.meals.push(m)}
+    if(!m.dishes.some(d=>d.n===s.n)){const{_g,...c}=s;m.dishes.push({...c,why:sg?sg+'を補う':''})}}
+  save();renderTargets();renderPlan();
+  const nb=document.querySelector('#nutri .nbox');if(nb)nb.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+$('#dayList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm]');if(!b)return;const plan=log().plan;if(!plan)return;
+  if(!plan.days){plan.days=daysOf(plan);delete plan.meals}
+  for(const day of plan.days){for(const m of day.meals)if(m.slot==='追加の間食')m.dishes=m.dishes.filter(d=>d.n!==b.dataset.rm);day.meals=day.meals.filter(m=>m.dishes.length)}
+  save();renderTargets();renderPlan();
+});
+
 /* ---------- Claude ---------- */
 function normAI(v){
   const num=x=>Math.max(0,Math.round((+x||0)*10)/10);
   const nm=ms=>(Array.isArray(ms)?ms:[]).map(m=>({slot:String(m?.slot||'食事'),dishes:(Array.isArray(m?.dishes)?m.dishes:[]).map(d=>{
     const st=(Array.isArray(d.st)?d.st:[]).map(String),n=String(d.n||'料理');
-    return{n,k:num(d.k),p:num(d.p),f:num(d.f),c:num(d.c),fb:num(d.fb),min:num(d.min),why:String(d.why||''),kp:d.kp==null||d.kp===''?null:num(d.kp),y:num(d.y),
+    return{n,k:num(d.k),p:num(d.p),f:num(d.f),c:num(d.c),fb:num(d.fb),min:num(d.min),why:String(d.why||''),kp:d.kp==null||d.kp===''?null:num(d.kp),y:num(d.y),m:Array.isArray(d.m)&&d.m.length===15?d.m.map(x=>Math.max(0,+x||0)):null,
       ing:(Array.isArray(d.ing)?d.ing:[]).filter(Array.isArray).map(i=>[String(i[0]||''),String(i[1]||''),String(i[2]||'G')]),st,
       rice:/^(ごはん|白米|玄米|もち麦|雑穀)/.test(n)&&!st.length}})})).filter(m=>m.dishes.length);
   let days=Array.isArray(v?.days)?v.days.map(d=>({meals:nm(d?.meals)})).filter(d=>d.meals.length):[];
@@ -588,8 +738,8 @@ $('#ai').addEventListener('click',async()=>{
 - 1品30分以内。調味料も材料に含める
 ${nD>1?'- 作り置き: 昼食・夕食の主菜と副菜は3セットだけ考えて1日目にまとめて作り、まったく同じ料理名で別の日にも使い回す。冷蔵で日持ちする料理を選ぶ。朝食は毎日5〜10分で作れる別のもの\n':''}- 栄養値は日本食品標準成分表に基づく現実的な概算
 JSONだけを返す。形式:
-{"advice":"体調に合わせた食べ方のコツを2文","avoid":["控える食品"],"days":[{"meals":[{"slot":"朝食","dishes":[{"n":"料理名","k":0,"p":0,"f":0,"c":0,"fb":0,"min":10,"kp":2,"y":200,"why":"この体調にどう役立つか1文","ing":[["食材名","分量","V"]],"st":["作り方の手順"]}]}]}]}
-daysは${nD}個。yは1人分の食材費の目安（円、調味料をのぞく）。kpは冷蔵で保存できる日数（作りたてで食べる料理は0）。ingの3番目は V=野菜・果物 M=肉・魚 E=卵・大豆・乳製品 G=主食・乾物 S=調味料。`;
+{"advice":"体調に合わせた食べ方のコツを2文","avoid":["控える食品"],"days":[{"meals":[{"slot":"朝食","dishes":[{"n":"料理名","k":0,"p":0,"f":0,"c":0,"fb":0,"min":10,"kp":2,"y":200,"m":[1.2,400,50,30,1,1,50,0,1,0.1,0.1,0.2,0.5,50,10],"why":"この体調にどう役立つか1文","ing":[["食材名","分量","V"]],"st":["作り方の手順"]}]}]}]}
+daysは${nD}個。yは1人分の食材費の目安（円、調味料をのぞく）。mは1人分の栄養素で、順に[食塩相当量g,カリウムmg,カルシウムmg,マグネシウムmg,鉄mg,亜鉛mg,ビタミンAµgRAE,ビタミンDµg,ビタミンEmg,ビタミンB1mg,ビタミンB2mg,ビタミンB6mg,ビタミンB12µg,葉酸µg,ビタミンCmg]。kpは冷蔵で保存できる日数（作りたてで食べる料理は0）。ingの3番目は V=野菜・果物 M=肉・魚 E=卵・大豆・乳製品 G=主食・乾物 S=調味料。`;
   btn.disabled=true;let s=0;stat.textContent='Claudeが考えています…';
   const tick=setInterval(()=>{s++;stat.textContent=`Claudeが考えています… ${s}秒${nD>1?'（3日分は1分ほどかかります）':''}`},1000);
   try{
