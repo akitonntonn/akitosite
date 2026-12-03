@@ -140,6 +140,8 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .bar i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--leaf);border-radius:99px}
 .r-t .bar i{background:light-dark(#d9a21b,#e9c55a)}.r-x .bar i{background:var(--tomato)}
 .sth{margin-top:26px;font-size:19px}
+.pbtn{display:flex;gap:10px;flex-wrap:wrap}
+.locked{margin:12px 0 0;padding:12px 16px;border-radius:12px;background:var(--mo);color:var(--leaf);font-weight:700;font-size:15px}
 .uses{font-size:14px;margin:6px 0 0;color:var(--leaf);font-weight:700}
 .homebox{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px}
 .shop label.hm{color:var(--mute);cursor:default}
@@ -252,7 +254,8 @@ footer p{margin:0 0 6px;max-width:70ch}
 </section>
 
 <section class="band wrap" id="planSec">
-  <div class="phead"><h2 id="planTitle">今日の献立</h2><button class="ghost" id="again">別の組み合わせにする</button></div>
+  <div class="phead"><h2 id="planTitle">今日の献立</h2><div class="pbtn"><button class="ghost" id="again">別の組み合わせにする</button><button class="pri" id="lock">この献立でいく</button><button class="ghost" id="unlock" hidden>決定を取り消す</button></div></div>
+  <p class="locked" id="lockNote" hidden></p>
   <p class="small" id="costLine"></p>
   <div class="adv" id="adv"></div>
   <div id="prep"></div>
@@ -352,16 +355,38 @@ try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
 if(!S||!S.prof){S={prof:{sex:'f',age:32,h:160,w:62,goal:56,act:'1.375',pace:'0.5'},pref:{staple:'white',snack:'1',ng:''},logs:{},checked:{},sample:true,ts:0};S.logs[today()]={w:62,sym:['acne'],memo:''}}
 S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],budget:'normal',dishes:'normal',home:'',...S.pref};
 let cur=today();
-let dbRef=null,pushT=null,SAMPLE=null;
+let dbCol=null,pushT=null,SAMPLE=null,pushing=false,pushAgain=false;const sent={};
 const log=()=>S.logs[cur]||(S.logs[cur]={w:null,sym:[],memo:''});
-function save(){
+const addDays=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+/* 表示する献立：今日の献立が決定済みならそれ。なければ、前に「この献立でいく」で決めた献立のうち、今日をふくむ作り置きか、決めてから24時間以内のもの */
+function planDate(){
+  const own=S.logs[cur]?.plan;if(own?.locked)return cur;
+  const ds=Object.keys(S.logs).filter(d=>d<cur&&S.logs[d].plan?.locked).sort().reverse();
+  for(const d of ds){const pl=S.logs[d].plan,n=daysOf(pl).length||1;if(addDays(d,n-1)>=cur||(cur===today()&&Date.now()-(pl.lockedAt||0)<864e5))return d}
+  return cur;
+}
+const curPlan=()=>S.logs[planDate()]?.plan||null;
+function save(now){
   S.ts=Date.now();
   const cut=new Date();cut.setDate(cut.getDate()-45);
   for(const [d,l] of Object.entries(S.logs)){if(new Date(d+'T00:00')<cut)delete l.plan;if(!l.w&&!l.sym.length&&!l.memo&&!l.plan&&d!==cur)delete S.logs[d]}
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
-  if(dbRef){clearTimeout(pushT);pushT=setTimeout(push,1200)}
+  if(dbCol){clearTimeout(pushT);pushT=setTimeout(push,now?0:1200)}
 }
-async function push(){try{await dbRef.set({json:JSON.stringify(S),ts:S.ts});$('#sync').textContent='アカウントに保存済み'}catch(e){$('#sync').textContent='この端末に保存'}}
+/* アカウントへの保存：設定と日ごとの記録を別々の文書にして、1つの文書が大きくなりすぎないようにする */
+async function push(){
+  if(!dbCol)return;if(pushing){pushAgain=true;return}pushing=true;
+  try{
+    const st=JSON.stringify({...S,logs:{}});
+    if(sent.__s!==st){await dbCol.doc('state').set({json:st,ts:S.ts,v:2});sent.__s=st}
+    for(const [d,l] of Object.entries(S.logs)){const k=JSON.stringify({...l,ts:0});if(sent[d]===k)continue;l.ts=Date.now();await dbCol.doc('d-'+d).set({json:JSON.stringify(l),ts:l.ts});sent[d]=k}
+    try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+    $('#sync').textContent='アカウントに保存済み';
+  }catch(e){$('#sync').textContent='この端末に保存（アカウントへの保存に失敗）'}
+  finally{pushing=false;if(pushAgain){pushAgain=false;push()}}
+}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dbCol){clearTimeout(pushT);push()}});
+addEventListener('pagehide',()=>{if(dbCol){clearTimeout(pushT);push()}});
 
 /* ---------- targets ---------- */
 function curW(){
@@ -534,7 +559,7 @@ function suggest(plan){
   return{lacks,picks,rem:T.k-base.k};
 }
 function renderNutri(){
-  const plan=log().plan,box=$('#nutri');if(!plan){box.innerHTML='';return}
+  const plan=curPlan(),box=$('#nutri');if(!plan){box.innerHTML='';return}
   const v=navg(plan),RQ=reqs(),rows=RQ.map(r=>({r,v:v[r.k],j:judge(r,v[r.k])}));
   const cnt={o:0,t:0,x:0};rows.forEach(x=>cnt[x.j.mk]++);
   const multi=daysOf(plan).length>1;
@@ -573,7 +598,7 @@ function renderInputs(){
   $('#chips').innerHTML=SYM.map(s=>`<button type="button" class="chip" data-id="${s.id}" aria-pressed="${l.sym.includes(s.id)}">${esc(s.n)}</button>`).join('');
 }
 function renderTargets(){
-  const T=targets(),plan=log().plan,t=plan?tot(plan):null;
+  const T=targets(),plan=curPlan(),t=plan?tot(plan):null;
   $('#kcal').textContent=T.k.toLocaleString();
   $('#kcalNote').textContent=`基礎代謝 ${T.bmr.toLocaleString()} kcal × 活動量 = 消費の目安 ${T.tdee.toLocaleString()} kcal`+(T.def?`。ここから1日${T.def} kcal減らしています`:'')+(T.floored?'（基礎代謝を下回らないよう下限を設定）':'')+'。';
   const rows=[['たんぱく質','p','g','var(--leaf)'],['脂質','f','g','var(--leaf)'],['炭水化物','c','g','var(--leaf)'],['食物繊維','fb','g以上','var(--leaf)']];
@@ -605,9 +630,10 @@ function drawW(){
 const ro=new ResizeObserver(drawW);ro.observe(wsvg);
 
 function renderPlan(){
-  const l=log(),plan=l.plan,T=targets(),D=daysOf(plan),P=+(plan?.people)||1,multi=D.length>1;
-  $('#planTitle').textContent=(multi?`${md(cur)}から${D.length}日分の作り置き献立`:`${md(cur)} の献立`)+(P>1?`（${P}人分）`:'')+(plan?.src==='ai'?'・Claudeの提案':'');
-  $('#again').hidden=!plan;
+  const l=log(),plan=curPlan(),pd=planDate(),T=targets(),D=daysOf(plan),P=+(plan?.people)||1,multi=D.length>1;
+  $('#planTitle').textContent=(multi?`${md(pd)}から${D.length}日分の作り置き献立`:pd!==cur?`${md(pd)}に決めた献立`:`${md(cur)} の献立`)+(P>1?`（${P}人分）`:'')+(plan?.src==='ai'?'・Claudeの提案':'');
+  $('#again').hidden=!plan||!!plan.locked;$('#lock').hidden=!plan||!!plan.locked;$('#unlock').hidden=!plan?.locked;$('#lockNote').hidden=!plan?.locked;
+  if(plan?.locked){const t=new Date(plan.lockedAt||Date.now());$('#lockNote').textContent=`この献立に決めています（${t.getMonth()+1}/${t.getDate()} ${t.getHours()}:${pad(t.getMinutes())}に決定）。${multi?`${D.length}日間`:'少なくとも24時間'}はアプリを閉じてもこの献立が出ます。作り直すときは「決定を取り消す」を押してください。`}
   {const c=costOf(plan);$('#costLine').textContent=plan&&c.total?`食材費の目安：1人1日 約${yen(c.avg)}円`+(c.days>1||c.P>1?`・合計 約${yen(c.total)}円（${c.days}日・${c.P}人分）`:'')+'。調味料はのぞいています。':''}
   if(!plan){$('#adv').innerHTML='';$('#prep').innerHTML='';$('#dayList').innerHTML='<p class="small">体調を選んで「献立をつくる」を押してください。</p>';$('#warn').innerHTML='';$('#nutri').innerHTML='';renderShop();return}
   const {W,A}=wants();
@@ -642,8 +668,8 @@ function renderPlan(){
       <p class="nut">${P>1?'1人分 ':''}${Math.round(d.k)} kcal ・ P ${+d.p} g ・ F ${+d.f} g ・ C ${+d.c} g ・ 食物繊維 ${+d.fb} g${d.y?` ・ 約${Math.round(d.y)}円`:''}</p>
       ${d.why?`<p class="why">${esc(d.why)}</p>`:''}${(()=>{const x=homeHits(d,H);return x.length&&!d.rice?`<p class="uses">家にある${esc(x.join('・'))}を使う</p>`:''})()}${body}${slot==='追加の間食'?`<button type="button" class="rm" data-rm="${esc(d.n)}">外す</button>`:''}</div>`};
   $('#dayList').innerHTML=D.map((day,di)=>{
-    const dt=sumD(day.meals),dd=new Date(cur+'T00:00');dd.setDate(dd.getDate()+di);
-    const head=multi?`<h3 class="dayh">${di+1}日目<span>${dd.getMonth()+1}/${dd.getDate()}・${Math.round(dt.k).toLocaleString()} kcal</span></h3>`:'';
+    const dt=sumD(day.meals),dd=new Date(pd+'T00:00');dd.setDate(dd.getDate()+di);
+    const head=multi?`<h3 class="dayh">${di+1}日目<span>${dd.getMonth()+1}/${dd.getDate()}${addDays(pd,di)===today()?'（今日）':''}・${Math.round(dt.k).toLocaleString()} kcal</span></h3>`:'';
     return head+`<div class="meals">${day.meals.map(m=>`<article class="meal"><header><h3>${esc(m.slot)}</h3><span>${Math.round(sumD([m]).k)} kcal</span></header>${m.dishes.map(d=>dish(d,di,m.slot)).join('')}</article>`).join('')}</div>`}).join('');
   const t=tot(plan),w=[];
   if(t.p<T.p*.9)w.push(`たんぱく質が${multi?'1日平均で':''}あと${Math.round(T.p-t.p)}g足りません。ゆで卵1個（約6g）やギリシャヨーグルト100g（約10g）を足すと届きます。`);
@@ -659,7 +685,7 @@ function renderPlan(){
   renderShop();renderNutri();
 }
 function shopItems(){
-  const plan=log().plan;if(!plan)return null;
+  const plan=curPlan();if(!plan)return null;
   const P=+plan.people||1,map=new Map();
   for(const day of daysOf(plan))for(const m of day.meals)for(const d of m.dishes)for(const [n,q,c] of d.ing||[]){
     const k=String(n);let e=map.get(k);
@@ -670,11 +696,11 @@ function shopItems(){
   return [...map.values()].map(e=>{const ps=[...e.parts.values()];let q=[...ps.map(o=>{if(o.pre==='小さじ'&&!o.u&&o.n>=3){const tb=Math.floor(o.n/3+1e-6),r=o.n-tb*3;return '大さじ'+tb+(r>.1?'と小さじ'+fq(r,''):'')}return o.pre+fq(o.n,o.u)+o.u}),...e.raw].join(' + ');
     const g=ps.find(o=>o.u==='g');if(/ごはん/.test(e.n)&&g)q+=`（米 約${Math.max(.5,Math.round(g.n/330*2)/2)}合）`;return{n:e.n,c:e.c,q}});
 }
-function shopHead(){const plan=log().plan;if(!plan)return'';const c=costOf(plan);return `${c.days}日分・${c.P}人分${S.pref.store?`・${S.pref.store}で買う物`:''}${c.total?`・食材費の目安 約${yen(c.total)}円`:''}。`}
+function shopHead(){const plan=curPlan();if(!plan)return'';const c=costOf(plan);return `${c.days}日分・${c.P}人分${S.pref.store?`・${S.pref.store}で買う物`:''}${c.total?`・食材費の目安 約${yen(c.total)}円`:''}。`}
 function renderShop(){
   const items=shopItems(),box=$('#shop');$('#shopInfo').textContent=shopHead();
   if(!items){box.innerHTML='<p class="small">献立をつくると、必要な食材がここにまとまります。</p>';return}
-  const ck=S.checked[cur]||{},H=homeRe(),hm=items.filter(i=>isHomeItem(i,H));
+  const ck=S.checked[planDate()]||{},H=homeRe(),hm=items.filter(i=>isHomeItem(i,H));
   box.innerHTML=Object.keys(CAT).map(c=>{const its=items.filter(i=>i.c===c&&!isHomeItem(i,H));if(!its.length)return'';
     return `<div><h3>${CAT[c]}</h3>${its.map(i=>`<label class="${ck[i.n]?'done':''}"><input type="checkbox" data-n="${esc(i.n)}" ${ck[i.n]?'checked':''}>${esc(i.n)}<em>${esc(i.q)}</em></label>`).join('')}</div>`}).join('')+(hm.length?`<div><h3>家にある（買わなくてOK）</h3>${hm.map(i=>`<label class="hm">${esc(i.n)}<em>${esc(i.q)}</em></label>`).join('')}</div>`:'');
 }
@@ -697,11 +723,13 @@ $('#home').addEventListener('input',renderHChips);
 $('#ingChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const un=new Set(S.pref.un||[]),n=b.dataset.ing;un.has(n)?un.delete(n):un.add(n);S.pref.un=[...un];b.setAttribute('aria-pressed',un.has(n));$('#unCount').textContent=`買えない食材 ${un.size}品`;$('#unCount').hidden=!un.size;save()});
 $('#stAll').addEventListener('click',()=>{S.pref.un=[];renderStore();save()});
 $('#stSmall').addEventListener('click',()=>{S.pref.un=[...SMALL];renderStore();save()});
-const make=()=>{const l=log();l.plan=gen((l.plan?.seed||0)+1+Math.floor(Math.random()*1000));save();renderTargets();renderPlan();renderHist();$('#planSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const make=()=>{if(curPlan()?.locked){$('#aiStat').textContent='決定した献立があります。作り直すときは、献立の「決定を取り消す」を押してください。';$('#planSec').scrollIntoView({behavior:'smooth'});return}const l=log();l.plan=gen((l.plan?.seed||0)+1+Math.floor(Math.random()*1000));save();renderTargets();renderPlan();renderHist();$('#planSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('#gen').addEventListener('click',make);
+$('#lock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.locked=true;pl.lockedAt=Date.now();$('#aiStat').textContent='';save(true);renderPlan();renderHist()});
+$('#unlock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.locked=false;delete pl.lockedAt;save(true);renderTargets();renderPlan();renderHist()});
 $('#again').addEventListener('click',make);
 $('#hist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.d;renderAll()}});
-$('#shop').addEventListener('change',e=>{const n=e.target.dataset.n;if(!n)return;const ck=S.checked[cur]||(S.checked[cur]={});ck[n]=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked);save()});
+$('#shop').addEventListener('change',e=>{const n=e.target.dataset.n;if(!n)return;const pk=planDate(),ck=S.checked[pk]||(S.checked[pk]={});ck[n]=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked);save()});
 $('#copy').addEventListener('click',async()=>{
   const items=shopItems();if(!items)return;
   const txt=`買い物リスト（${md(cur)}から ${shopHead()}）\n`+Object.keys(CAT).map(c=>{const its=items.filter(i=>i.c===c&&!isHomeItem(i,homeRe()));return its.length?`■${CAT[c]}\n`+its.map(i=>`・${i.n} ${i.q}`).join('\n'):''}).filter(Boolean).join('\n');
@@ -710,7 +738,7 @@ $('#copy').addEventListener('click',async()=>{
 });
 
 $('#nutri').addEventListener('click',e=>{
-  const b=e.target.closest('[data-add]');if(!b)return;const plan=log().plan,s=SNK.find(x=>x.id===b.dataset.add);if(!plan||!s)return;
+  const b=e.target.closest('[data-add]');if(!b)return;const plan=curPlan(),s=SNK.find(x=>x.id===b.dataset.add);if(!plan||!s)return;
   if(!plan.days){plan.days=daysOf(plan);delete plan.meals}
   const sg=(s._g||[]).slice(0,3).map(g=>g.r.n).join('・');
   for(const day of plan.days){let m=day.meals.find(x=>x.slot==='追加の間食');if(!m){m={slot:'追加の間食',dishes:[]};day.meals.push(m)}
@@ -719,7 +747,7 @@ $('#nutri').addEventListener('click',e=>{
   const nb=document.querySelector('#nutri .nbox');if(nb)nb.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 $('#dayList').addEventListener('click',e=>{
-  const b=e.target.closest('[data-rm]');if(!b)return;const plan=log().plan;if(!plan)return;
+  const b=e.target.closest('[data-rm]');if(!b)return;const plan=curPlan();if(!plan)return;
   if(!plan.days){plan.days=daysOf(plan);delete plan.meals}
   for(const day of plan.days){for(const m of day.meals)if(m.slot==='追加の間食')m.dishes=m.dishes.filter(d=>d.n!==b.dataset.rm);day.meals=day.meals.filter(m=>m.dishes.length)}
   save();renderTargets();renderPlan();
@@ -740,6 +768,7 @@ function normAI(v){
 }
 $('#ai').addEventListener('click',async()=>{
   if(!SAMPLE)return;
+  if(curPlan()?.locked){$('#aiStat').textContent='決定した献立があります。作り直すときは、献立の「決定を取り消す」を押してください。';return}
   const T=targets(),l=log(),p=S.prof,btn=$('#ai'),stat=$('#aiStat');
   const nD=+S.pref.days||1,P=+S.pref.people||1,slots=MEALSET[S.pref.meals]||MEALSET['3'];
   const sym=l.sym.map(id=>SYMM[id]?.n).filter(Boolean).join('、')||'特になし';
@@ -802,7 +831,7 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hi
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
 
 renderAll();
-if(!log().plan){log().plan=gen(1);renderTargets();renderPlan();renderHist()}
+if(!curPlan()){log().plan=gen(1);save();renderTargets();renderPlan();renderHist()}
 
 (async()=>{
   if(!window.claude?.use)return;
@@ -811,12 +840,22 @@ if(!log().plan){log().plan=gen(1);renderTargets();renderPlan();renderHist()}
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
     if(!db||!user)return;
     const id=await user.id();if(!id)return;
-    dbRef=db.collection('data/users/'+id).doc('state');
-    const snap=await Promise.race([dbRef.get(),new Promise(r=>setTimeout(()=>r('timeout'),10000))]);
-    if(snap==='timeout')return;
-    let d=snap;if(d&&typeof d.data==='function')d=d.data();else if(d&&d.data&&typeof d.data==='object')d=d.data;
-    if(d&&d.json&&(+d.ts||0)>(S.ts||0)){const n=JSON.parse(d.json);if(n&&n.prof){S=n;S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],budget:'normal',dishes:'normal',home:'',...S.pref};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}renderAll()}}
-    else if(S.ts)push();
+    const col=db.collection('data/users/'+id);
+    const qs=await Promise.race([col.get(),new Promise(r=>setTimeout(()=>r('timeout'),10000))]);
+    if(qs==='timeout'||!qs)return;
+    let changed=false;const old=addDays(today(),-60);
+    const take=(day,o,force)=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o.sym))o.sym=[];const loc=S.logs[day];
+      if(force||!loc||(+o.ts||0)>(+loc.ts||0)){S.logs[day]=o;sent[day]=JSON.stringify({...o,ts:0});changed=true}};
+    for(const doc of qs.docs||[]){
+      const d=typeof doc.data==='function'?doc.data():doc.data;if(!d||!d.json)continue;let o;try{o=JSON.parse(d.json)}catch(e){continue}
+      if(doc.id==='state'){
+        if(o.logs)for(const [day,l] of Object.entries(o.logs)){const loc=S.logs[day];if(!loc||(!loc.plan&&l.plan)||(l.plan?.locked&&!loc.plan?.locked))take(day,l,true)}
+        if((+d.ts||0)>(S.ts||0)&&o.prof){const logs=S.logs;S={...o,logs};S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],budget:'normal',dishes:'normal',home:'',...S.pref};S.checked=S.checked||{};changed=true}
+      }else if(doc.id.startsWith('d-')){const day=doc.id.slice(2);if(day<old){col.doc(doc.id).delete().catch(()=>{});continue}take(day,o)}
+    }
+    dbCol=col;
+    if(changed){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}renderAll()}
+    push();
     $('#sync').textContent='アカウントに保存済み';
   }catch(e){}
 })();
