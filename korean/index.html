@@ -331,7 +331,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
-/* ================= 単語データ（20テーマ × 10件。使い切ったらAIで自動追加） ================= */
+/* ================= 単語データ（基本の200件。続きは words.json の約1万件、使い切ったらAIで自動追加） ================= */
 const DAYS = [
  ["あいさつ",[["안녕하세요","こんにちは","p"],["감사합니다","ありがとうございます","p"],["고마워요","ありがとう（親しみのある丁寧）","p"],["죄송합니다","申し訳ありません","p"],["괜찮아요","大丈夫です","p"],["네","はい","w"],["아니요","いいえ","w"],["안녕히 가세요","さようなら（去る人へ）","p"],["안녕히 계세요","さようなら（残る人へ）","p"],["반가워요","会えてうれしいです","p"]]],
  ["自己紹介",[["저","私（へりくだった言い方）","w"],["이름","名前","w"],["저는 일본 사람이에요","私は日本人です","p"],["처음 뵙겠습니다","はじめまして","p"],["잘 부탁드립니다","よろしくお願いします","p"],["학생","学生","w"],["회사원","会社員","w"],["친구","友達","w"],["나이","年齢","w"],["만나서 반갑습니다","お会いできてうれしいです","p"]]],
@@ -370,8 +370,28 @@ let view = "home", sess = null, bookFilter = "all", bookQuery = "", confirmReset
 
 const dayNum = (d=new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset()*60000)/86400000);
 const TODAY = () => dayNum();
-const allItems = () => BANK.concat(S.custom||[]);
-const itemById = id => allItems().find(x=>x.id===id);
+/* 追加の単語帳（words.json・約1万件）。読み込み前は上の200件だけで動く */
+let EXTRA = [], extraState = "loading";
+let _idx = null, _idxKey = "";
+const allItems = () => BANK.concat(EXTRA, S.custom||[]);
+function itemById(id){
+  const key = EXTRA.length+"|"+(S.custom||[]).length+"|"+((S.custom||[])[0]||{}).id;
+  if(!_idx || key!==_idxKey){ _idx = new Map(allItems().map(x=>[x.id,x])); _idxKey = key; }
+  return _idx.get(id);
+}
+async function loadExtra(){
+  for(let k=0;k<3;k++){
+    try{
+      const r = await fetch("words.json", {cache:"force-cache"});
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      const j = await r.json();
+      const seen = new Set(BANK.map(x=>x.ko.replace(/[\s?!.,~]/g,"")));
+      EXTRA = j.items.filter(a=>!seen.has(a[1].replace(/[\s?!.,~]/g,""))).map(a=>({id:a[0],ko:a[1],ja:a[2],t:a[3],theme:j.themes[a[4]]}));
+      extraState = "ok"; _idx = null; return true;
+    }catch(e){ await new Promise(r=>setTimeout(r, 1500*(k+1))); }
+  }
+  extraState = "error"; return false;
+}
 const learnedItems = () => allItems().filter(it=>S.cards[it.id]);
 const newPool = () => allItems().filter(it=>!S.cards[it.id]);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -489,6 +509,10 @@ const BADGES = [
   ["learn50","50語の壁","50件学ぶ",100,()=>learnedItems().length>=50],
   ["learn100","100語マスター","100件学ぶ",200,()=>learnedItems().length>=100],
   ["learn200","単語バンク制覇","200件学ぶ",300,()=>learnedItems().length>=200],
+  ["learn500","ことば500","500件学ぶ",400,()=>learnedItems().length>=500],
+  ["learn1000","千語の壁","1000件学ぶ",600,()=>learnedItems().length>=1000],
+  ["learn3000","三千語マスター","3000件学ぶ",900,()=>learnedItems().length>=3000],
+  ["learn10000","만 단어의 달인","10000件学ぶ",2000,()=>learnedItems().length>=10000],
   ["learn500","語彙の鬼","500件学ぶ",500,()=>learnedItems().length>=500],
   ["combo10","コンボ職人","10連続正解",50,()=>S.bestCombo>=10],
   ["combo25","止まらない","25連続正解",120,()=>S.bestCombo>=25],
@@ -619,8 +643,8 @@ function refill(){
       mixed.splice(pos,0,{id:it.id,kind:"intro"});
       mixed.splice(Math.min(mixed.length,pos+3),0,{id:it.id,kind:"quiz",fresh:true});
     });
-    if(newPool().length < 6) aiFetch();
-    if(!fresh.length && !sess.soldOutTold && !sampleFn){ sess.soldOutTold=true; toast("新しい言葉は出し切りました。学習済みのシャッフルで続けます"); }
+    if(newPool().length < 6 && extraState!=="loading") aiFetch();
+    if(!fresh.length && !sess.soldOutTold && !sampleFn && extraState!=="loading"){ sess.soldOutTold=true; toast("新しい言葉は出し切りました。学習済みのシャッフルで続けます"); }
     sess.q.push(...mixed);
   } else {
     const pool = sess.kind==="weak" ? (weakItems().length ? weakItems() : null) : null;
@@ -841,7 +865,8 @@ function introHTML(it){
 function distractors(it, n){
   const pool = allItems().filter(x=>x.ko!==it.ko && x.ja!==it.ja);
   const pri = shuffle(pool.filter(x=>x.t===it.t && !!S.cards[x.id]));
-  const rest = shuffle(pool);
+  // 1万件を毎回シャッフルしないよう、ランダムに少しだけ抜き出す
+  const rest = []; for(let k=0;k<n*6 && pool.length;k++){ const x=pool[Math.floor(Math.random()*pool.length)]; if(x.t===it.t||k>n*3) rest.push(x); }
   const out=[]; for(const x of pri.concat(rest)){ if(out.length>=n) break; if(!out.includes(x)) out.push(x); } return out;
 }
 function mcHTML(it, mode){
@@ -862,7 +887,7 @@ function mcHTML(it, mode){
 const syl = s => [...String(s).replace(/[\s?!.,~…]/g,"")];
 function tilesHTML(it){
   const cur=current();
-  if(!cur.tiles){ const target=syl(it.ko); const extra=[]; const others=shuffle(allItems().filter(x=>x.id!==it.id));
+  if(!cur.tiles){ const target=syl(it.ko); const extra=[]; const all=allItems(); const others=[]; for(let k=0;k<300;k++){ const x=all[Math.floor(Math.random()*all.length)]; if(x.id!==it.id) others.push(x); }
     for(const o of others){ for(const ch of syl(o.ko)){ if(extra.length<Math.min(3,Math.max(2,Math.ceil(target.length/2))) && !target.includes(ch) && !extra.includes(ch)) extra.push(ch); } if(extra.length>=3) break; }
     cur.tiles = shuffle(target.concat(extra)).map((ch,i)=>({ch,i})); cur.built=[]; }
   const builtSet=new Set(cur.built);
@@ -1134,6 +1159,7 @@ adopt(loadLocal());
 grantLevels(levelInfo(S.xp).lv, true);
 dailyUnlock();
 render();
+loadExtra().then(()=>safeRender());
 if('speechSynthesis' in window){ try{ let lastVoice=null; speechSynthesis.onvoiceschanged=()=>{ const v=koVoice(); const key=v?v.name:""; if(key!==lastVoice){ lastVoice=key; safeRender(); } } }catch(e){} }
 (async()=>{
   if(!IN_CLAUDE){ dict = webSpeechDict(); safeRender(); return; }
