@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T07:18:17.290Z",
+ "updated": "2026-12-05T02:49:25.423Z",
  "items": [
   {
    "date": "2026-10-06",
@@ -440,6 +440,14 @@
    "type": "Other",
    "src": "wikipedia",
    "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music"
+  },
+  {
+   "date": "2026-12-01",
+   "artist": "TOMORROW X TOGETHER",
+   "title": "Sweet Dreams",
+   "type": "Single",
+   "src": "musicbrainz",
+   "url": "https://musicbrainz.org/release-group/9bb76ad0-2fc6-424c-afd3-c36128f95363"
   },
   {
    "date": "2026-12-02",
