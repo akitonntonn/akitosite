@@ -18,6 +18,14 @@ const workCategories = [
     description: "体験として使えるWebサイトやツール。",
     items: [
       {
+        title: "AI切り抜き設計図",
+        description: "長尺動画の文字起こしから、縦型ショートにして伸びる切り抜き候補を、タイムスタンプ・バズり度・タイトル・フック・ハッシュタグ・ffmpegコマンドつきでAIが一括提案。",
+        tag: "Web / Tools",
+        url: "/tools/clip-finder.html",
+        buttonText: "使う",
+        external: false,
+      },
+      {
         title: "どこでも飲みゲー",
         description: "飲み会やBarで使えるゲームをまとめたポータルサイト。",
         tag: "Web / Tools",

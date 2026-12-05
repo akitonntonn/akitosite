@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI切り抜き設計図 | AKITO SAKAI</title>
+  <meta name="description" content="長尺動画の文字起こしから、縦型ショート（YouTube Shorts / TikTok / リール）にして伸びる切り抜き候補を、タイムスタンプ・タイトル・フック・ハッシュタグつきでAIが一括提案。" />
+  <meta name="google-adsense-account" content="ca-pub-7692472736078099">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070707;
+      --ink: #18243a;
+      --surface: #fbfbf9;
+      --surface-warm: #fff2b8;
+      --primary: #fdc800;
+      --secondary: #5637d8;
+      --accent: #ff2f6d;
+      --text: #fbfbf9;
+      --muted: #8b93a3;
+      --font-heading: "Space Grotesk", "Noto Sans JP", system-ui, sans-serif;
+      --font-body: "Noto Sans JP", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --border: 3px solid var(--ink);
+      --shadow: 8px 8px 0 var(--ink);
+      --shadow-sm: 4px 4px 0 var(--ink);
+      --x: clamp(16px, 5vw, 64px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      background:
+        linear-gradient(rgba(253,200,0,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(253,200,0,.055) 1px, transparent 1px),
+        var(--bg);
+      background-size: 42px 42px;
+      color: var(--text); font-family: var(--font-body); line-height: 1.7;
+      overflow-wrap: break-word;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px var(--x); border-bottom: var(--border);
+      background: var(--surface); color: var(--ink); box-shadow: 0 6px 0 var(--ink);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 900; letter-spacing: .1em; font-size: .78rem; }
+    .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--ink); background: var(--primary); box-shadow: var(--shadow-sm); }
+    .back { font-family: var(--font-mono); font-weight: 900; font-size: .74rem; text-transform: uppercase; border: 2px solid var(--ink); background: var(--surface); padding: 7px 12px; box-shadow: var(--shadow-sm); }
+    .back:hover { background: var(--secondary); color: var(--surface); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 44px var(--x) 90px; }
+
+    .eyebrow {
+      display: inline-flex; margin: 0 0 16px; border: 2px solid var(--ink); padding: 6px 10px;
+      background: var(--primary); color: var(--ink); box-shadow: var(--shadow-sm);
+      font-family: var(--font-mono); font-size: .76rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+    }
+    h1 {
+      font-family: var(--font-heading); font-weight: 900; line-height: .98; text-transform: uppercase;
+      font-size: clamp(2.2rem, 7vw, 4.6rem); margin: 0 0 18px; letter-spacing: 0;
+    }
+    .lead {
+      max-width: 760px; border: var(--border); padding: 14px 16px; background: var(--surface-warm);
+      color: var(--ink); box-shadow: var(--shadow); font-weight: 900; font-size: .96rem;
+    }
+
+    .panel { border: var(--border); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); padding: 22px; margin-top: 30px; }
+    .panel::before { content: ""; display: block; height: 10px; background: var(--primary); margin: -22px -22px 18px; border-bottom: var(--border); }
+    .field { margin-bottom: 16px; }
+    .lbl { display: block; font-family: var(--font-mono); font-weight: 900; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; color: var(--ink); }
+    .lbl .hint { font-family: var(--font-body); font-weight: 700; color: #6a7384; font-size: .72rem; margin-left: 6px; text-transform: none; letter-spacing: 0; }
+    textarea, input, select {
+      width: 100%; border: var(--border); background: var(--surface); color: var(--ink);
+      padding: 11px 13px; font-family: var(--font-body); font-size: 15px; font-weight: 600; resize: vertical;
+    }
+    textarea { min-height: 150px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; }
+    textarea:focus, input:focus, select:focus { outline: 0; box-shadow: var(--shadow-sm); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+
+    .divider { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; font-family: var(--font-mono); font-weight: 900; font-size: .72rem; color: #6a7384; text-transform: uppercase; letter-spacing: .08em; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 2px; background: rgba(24,36,58,.2); }
+
+    .picker { display: flex; flex-wrap: wrap; gap: 9px; }
+    .pf {
+      cursor: pointer; user-select: none; border: 2px solid var(--ink); background: var(--surface); color: var(--ink);
+      padding: 7px 13px; font-family: var(--font-mono); font-weight: 800; font-size: .76rem; text-transform: uppercase;
+      box-shadow: 2px 2px 0 var(--ink); transition: transform .1s, box-shadow .1s, background .1s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .pf:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+    .pf .dot { width: 10px; height: 10px; border: 2px solid var(--ink); background: var(--pc); }
+    .pf.on { background: var(--pc); color: #fff; border-color: var(--ink); }
+    .pf.on .dot { background: #fff; }
+
+    .go {
+      margin-top: 6px; width: 100%; cursor: pointer; border: var(--border); background: var(--primary); color: var(--ink);
+      font-family: var(--font-mono); font-weight: 900; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em;
+      padding: 15px 20px; box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s;
+    }
+    .go:hover { transform: translate(-3px,-3px); box-shadow: 11px 11px 0 var(--ink); }
+    .go:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: var(--shadow); }
+    .consent { font-family: var(--font-mono); font-size: .7rem; color: #6a7384; text-align: center; margin-top: 12px; }
+    .quota { font-family: var(--font-mono); font-size: .72rem; color: #6a7384; text-align: center; margin-top: 8px; font-weight: 800; }
+    .quota b { color: var(--secondary); }
+
+    #status { text-align: center; margin: 28px 0 0; min-height: 22px; font-family: var(--font-mono); font-weight: 800; font-size: .82rem; color: var(--text); text-transform: uppercase; letter-spacing: .03em; }
+    #status.err { color: #ff5c7a; text-transform: none; }
+
+    #summary { display: none; margin-top: 22px; border: var(--border); border-left: 10px solid var(--primary); background: var(--surface); color: var(--ink); padding: 14px 16px; box-shadow: var(--shadow-sm); font-weight: 700; font-size: 14px; }
+    #summary b { font-family: var(--font-mono); text-transform: uppercase; font-size: .72rem; }
+
+    .clips { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 22px; }
+
+    .clip { border: var(--border); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overflow: hidden; }
+    .clip .top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: var(--border); background: var(--secondary); color: #fff; flex-wrap: wrap; }
+    .rank { display: grid; place-items: center; min-width: 34px; height: 34px; border: 2px solid var(--ink); background: #fff; color: var(--secondary); font-family: var(--font-mono); font-weight: 900; font-size: .9rem; padding: 0 6px; }
+    .time { font-family: var(--font-mono); font-weight: 900; font-size: .82rem; border: 2px solid var(--ink); background: #fff; color: var(--ink); padding: 4px 9px; }
+    .dur { font-family: var(--font-mono); font-size: .68rem; opacity: .9; text-transform: uppercase; letter-spacing: .04em; }
+    .score { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+    .score .bar { width: 90px; height: 12px; border: 2px solid var(--ink); background: #fff; overflow: hidden; }
+    .score .bar span { display: block; height: 100%; background: var(--accent); }
+    .score .num { font-family: var(--font-mono); font-weight: 900; font-size: .9rem; }
+    .clip .body { padding: 6px 16px 16px; }
+
+    .seg { padding: 12px 0; border-bottom: 2px dashed rgba(24,36,58,.22); }
+    .seg:last-child { border-bottom: none; }
+    .seg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; gap: 8px; }
+    .seg-title { font-family: var(--font-mono); font-weight: 900; font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; color: #6a7384; }
+    .txt { font-size: 14px; white-space: pre-wrap; word-break: break-word; font-weight: 600; }
+    .txt.title { font-weight: 900; font-size: 16px; }
+    .txt.hook { font-weight: 900; color: var(--accent); font-size: 15px; }
+    .txt.meta { color: #6a7384; font-size: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #fff; background: var(--secondary); border: 2px solid var(--ink); padding: 2px 7px; }
+    .cmd { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; background: #0f1830; color: #cfe4ff; border: 2px solid var(--ink); padding: 10px 11px; white-space: pre-wrap; word-break: break-all; }
+
+    .copy { cursor: pointer; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-family: var(--font-mono); font-weight: 900; font-size: .62rem; text-transform: uppercase; padding: 4px 9px; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
+    .copy:hover { background: var(--primary); }
+    .copy.done { background: var(--secondary); color: #fff; }
+
+    .shimmer { position: relative; overflow: hidden; height: 14px; margin: 8px 0; background: rgba(24,36,58,.08); border: 2px solid rgba(24,36,58,.15); }
+    .shimmer::after { content:""; position:absolute; inset:0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(24,36,58,.12), transparent); animation: sh 1.2s infinite; }
+    @keyframes sh { 100% { transform: translateX(100%); } }
+
+    footer { margin-top: 48px; text-align: center; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+    footer .note { display: block; margin-top: 6px; color: #5c6473; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../#top"><span class="brand-mark">AS</span><span>AKITO SAKAI</span></a>
+    <a class="back" href="../">← サイトへ戻る</a>
+  </header>
+
+  <main>
+    <p class="eyebrow">Tools / AI</p>
+    <h1>AI 切り抜き設計図</h1>
+    <p class="lead">長尺動画の文字起こしから、縦型ショートにして伸びる"切り抜き候補"をAIが提案。タイムスタンプ・バズり度・縦型タイトル・最初のフック・キャプション・ハッシュタグ、さらに切り出し用の ffmpeg コマンドまで一発で出します。動画はアップロード不要・テキスト解析だけなので高速です。</p>
+
+    <section class="panel">
+      <div class="field">
+        <label class="lbl" for="url">YouTube URL <span class="hint">字幕を自動取得します（公開字幕がある動画）</span></label>
+        <input id="url" placeholder="例）https://www.youtube.com/watch?v=xxxxxxxxxxx" />
+      </div>
+
+      <div class="divider">または 文字起こしを貼り付け（確実）</div>
+
+      <div class="field">
+        <label class="lbl" for="transcript">文字起こし <span class="hint">YouTubeの「文字起こしを表示」からコピペ。時間つきが理想</span></label>
+        <textarea id="transcript" placeholder="0:00 今日はワイヤレスイヤホンのレビューです&#10;0:12 まず結論から言うと、この価格帯では&#10;0:45 ノイキャンが前モデルより体感で3割くらい…"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="lbl" for="niche">ジャンル・発信者像 <span class="hint">任意</span></label>
+          <input id="niche" placeholder="例）ガジェット系レビュアー / 20代向け" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="count">切り抜き本数</label>
+          <select id="count">
+            <option value="3">3本</option>
+            <option value="5" selected>5本</option>
+            <option value="8">8本</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">狙うプラットフォーム</label>
+        <div class="picker" id="picker"></div>
+      </div>
+
+      <button class="go" id="go">切り抜きを見つける</button>
+      <p class="quota" id="quota"></p>
+      <p class="consent" id="consent">文字起こしはAI解析のためサーバー経由でAnthropic APIに送信されます。動画ファイルはアップロードされません。</p>
+    </section>
+
+    <div id="status"></div>
+    <div id="summary"></div>
+    <div class="clips" id="results"></div>
+
+    <footer>
+      1本の長尺から、伸びる縦型ショートを量産するための設計図ツール。
+      <span class="note">ffmpegコマンドは入力ファイル名を <code>input.mp4</code> と仮定しています。環境に合わせて書き換えてください。</span>
+    </footer>
+  </main>
+
+  <script>
+    const PLATFORMS = [
+      { key:"youtube_shorts", name:"YouTube Shorts", color:"#ff0033" },
+      { key:"tiktok", name:"TikTok", color:"#111111" },
+      { key:"instagram", name:"Instagram リール", color:"#e1306c" },
+    ];
+    const FREE_PER_DAY = 3;
+
+    let platform = "youtube_shorts";
+    let busy = false;
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s==null?"":s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    // --- 無料の1日上限（簡易・端末ごと） ---
+    function usage() {
+      const today = new Date().toISOString().slice(0,10);
+      let u; try { u = JSON.parse(localStorage.getItem("cf_usage") || "{}"); } catch { u = {}; }
+      if (u.date !== today) u = { date: today, n: 0 };
+      return u;
+    }
+    function remaining() { return Math.max(0, FREE_PER_DAY - usage().n); }
+    function bumpUsage() {
+      const u = usage(); u.n += 1;
+      localStorage.setItem("cf_usage", JSON.stringify(u));
+      renderQuota();
+    }
+    function renderQuota() {
+      $("quota").innerHTML = `本日の無料生成：残り <b>${remaining()}</b> / ${FREE_PER_DAY} 回　— 無制限プランは準備中`;
+    }
+
+    // プラットフォーム選択（単一）
+    const picker = $("picker");
+    PLATFORMS.forEach((p, i) => {
+      const b = document.createElement("div");
+      b.className = "pf" + (i===0 ? " on" : "");
+      b.style.setProperty("--pc", p.color);
+      b.innerHTML = `<span class="dot"></span>${esc(p.name)}`;
+      b.onclick = () => {
+        platform = p.key;
+        [...picker.children].forEach(x => x.classList.remove("on"));
+        b.classList.add("on");
+      };
+      picker.appendChild(b);
+    });
+
+    renderQuota();
+    $("go").onclick = run;
+
+    function setStatus(msg, err) { const s = $("status"); s.textContent = msg; s.classList.toggle("err", !!err); }
+
+    function clockToSec(str) {
+      const parts = String(str).trim().split(":").map(n => parseInt(n, 10));
+      if (parts.some(isNaN)) return null;
+      let s = 0; for (const p of parts) s = s * 60 + p;
+      return s;
+    }
+    function ffmpegCmd(start, end) {
+      const a = clockToSec(start), b = clockToSec(end);
+      if (a == null || b == null || b <= a) return null;
+      // 中央を縦9:16にクロップして1080x1920で書き出す
+      return `ffmpeg -ss ${a} -to ${b} -i input.mp4 \\\n  -vf "crop=ih*9/16:ih,scale=1080:1920" \\\n  -c:v libx264 -preset veryfast -crf 20 -c:a aac clip.mp4`;
+    }
+
+    function renderSkeleton(n) {
+      const cards = [];
+      for (let i=0;i<n;i++) cards.push(`
+        <div class="clip">
+          <div class="top"><div class="rank">${i+1}</div><div class="shimmer" style="width:120px;margin:0"></div></div>
+          <div class="body"><div class="shimmer" style="width:70%"></div><div class="shimmer"></div><div class="shimmer" style="width:85%"></div></div>
+        </div>`);
+      $("results").innerHTML = cards.join("");
+    }
+
+    async function run() {
+      if (busy) return;
+      const transcript = $("transcript").value.trim();
+      const url = $("url").value.trim();
+      if (transcript.length < 40 && !url) {
+        setStatus("YouTubeのURLを入力するか、文字起こしを貼り付けてください。", true); return;
+      }
+      if (remaining() <= 0) {
+        setStatus("本日の無料生成の上限に達しました。日付が変わるとリセットされます。", true); return;
+      }
+
+      const count = parseInt($("count").value, 10) || 5;
+      busy = true; $("go").disabled = true; $("summary").style.display = "none";
+      renderSkeleton(count);
+      setStatus(transcript.length < 40 ? "字幕を取得して解析中…（10〜30秒）" : "伸びる切り抜きを解析中…（10〜30秒）");
+
+      try {
+        const res = await fetch("/api/clip-finder", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            transcript, url, niche: $("niche").value.trim(),
+            platform, count,
+          }),
+        });
+        const data = await res.json().catch(()=>null);
+        if (!res.ok || !data || data.error) {
+          if (data && data.needPaste) $("transcript").focus();
+          throw new Error((data && data.error) || "生成に失敗しました。");
+        }
+        bumpUsage();
+        renderResults(data.result, data.meta);
+        setStatus("");
+      } catch (e) {
+        setStatus(e.message || "生成に失敗しました。もう一度お試しください。", true);
+        $("results").innerHTML = "";
+      } finally { busy = false; $("go").disabled = false; }
+    }
+
+    function seg(title, inner, copyText) {
+      const btn = copyText ? `<button class="copy" data-copy="${esc(copyText)}">コピー</button>` : "";
+      return `<div class="seg"><div class="seg-head"><span class="seg-title">${esc(title)}</span>${btn}</div>${inner}</div>`;
+    }
+
+    function renderResults(data, meta) {
+      if (!data || !Array.isArray(data.clips) || data.clips.length === 0) {
+        setStatus("切り抜き候補を生成できませんでした。文字起こしを増やして再試行してください。", true); return;
+      }
+      if (data.summary) {
+        const src = meta && meta.transcriptSource === "youtube" ? "（字幕を自動取得）" : "";
+        $("summary").innerHTML = `<b>動画の要点：</b> ${esc(data.summary)} <span style="color:#6a7384;font-size:12px">${src}</span>`;
+        $("summary").style.display = "block";
+      }
+
+      const out = data.clips.map((c, i) => {
+        const score = Math.max(0, Math.min(100, parseInt(c.score,10) || 0));
+        const cmd = ffmpegCmd(c.start, c.end);
+        const segs = [];
+        if (c.title) segs.push(seg("縦型タイトル", `<div class="txt title">${esc(c.title)}</div>`, c.title));
+        if (c.hook) segs.push(seg("最初のフック（テロップ）", `<div class="txt hook">${esc(c.hook)}</div>`, c.hook));
+        if (c.score_reason) segs.push(seg("伸びる理由", `<div class="txt meta">${esc(c.score_reason)}</div>`, null));
+        if (c.caption) segs.push(seg("キャプション", `<div class="txt">${esc(c.caption)}</div>`, c.caption));
+        if (Array.isArray(c.hashtags) && c.hashtags.length) {
+          const tagsHtml = `<div class="tags">${c.hashtags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+          segs.push(seg("ハッシュタグ", tagsHtml, c.hashtags.join(" ")));
+        }
+        if (c.edit_note) segs.push(seg("編集・演出のヒント", `<div class="txt meta">${esc(c.edit_note)}</div>`, null));
+        if (cmd) segs.push(seg("切り出しコマンド（ffmpeg）", `<div class="cmd">${esc(cmd)}</div>`, cmd));
+
+        const full = [
+          c.title ? "【タイトル】"+c.title : "",
+          c.hook ? "【フック】"+c.hook : "",
+          c.caption || "",
+          Array.isArray(c.hashtags) ? "\n"+c.hashtags.join(" ") : "",
+        ].filter(Boolean).join("\n").trim();
+
+        return `
+          <div class="clip">
+            <div class="top">
+              <div class="rank">${i+1}</div>
+              <div class="time">${esc(c.start||"?")} – ${esc(c.end||"?")}</div>
+              <div class="dur">${esc(c.duration||"")}</div>
+              <div class="score"><span class="bar"><span style="width:${score}%"></span></span><span class="num">${score}</span></div>
+              <button class="copy" data-copy="${esc(full)}" style="background:#fff">投稿文コピー</button>
+            </div>
+            <div class="body">${segs.join("")}</div>
+          </div>`;
+      });
+      $("results").innerHTML = out.join("");
+
+      document.querySelectorAll(".copy[data-copy]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.getAttribute("data-copy"));
+            const old = btn.textContent; btn.textContent = "✓ コピー済"; btn.classList.add("done");
+            setTimeout(()=>{ btn.textContent = old; btn.classList.remove("done"); }, 1500);
+          } catch(e) {}
+        });
+      });
+    }
+  </script>
+</body>
+</html>
