@@ -156,6 +156,28 @@
 
     footer { margin-top: 48px; text-align: center; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
     footer .note { display: block; margin-top: 6px; color: #5c6473; }
+
+    /* Pro bar */
+    .probar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      border: var(--border); background: var(--surface); color: var(--ink);
+      box-shadow: var(--shadow); padding: 14px 16px; margin-top: 30px;
+    }
+    .probar .pt { font-family: var(--font-heading); font-weight: 900; text-transform: uppercase; font-size: .9rem; display: flex; align-items: center; gap: 9px; }
+    .probar .badge { font-family: var(--font-mono); font-weight: 900; font-size: .64rem; letter-spacing: .06em; border: 2px solid var(--ink); padding: 3px 7px; box-shadow: 2px 2px 0 var(--ink); }
+    .badge.free { background: var(--surface); color: var(--ink); }
+    .badge.pro { background: var(--accent); color: #fff; }
+    .probar .desc { font-size: .8rem; font-weight: 700; color: #4a5366; }
+    .probar .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .pbtn {
+      cursor: pointer; border: 2px solid var(--ink); background: var(--primary); color: var(--ink);
+      font-family: var(--font-mono); font-weight: 900; font-size: .72rem; text-transform: uppercase;
+      padding: 8px 12px; box-shadow: 2px 2px 0 var(--ink); transition: transform .1s, box-shadow .1s;
+    }
+    .pbtn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+    .pbtn.ghost { background: var(--surface); }
+    .pbtn.year { background: var(--secondary); color: #fff; }
+    .pbtn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: 2px 2px 0 var(--ink); }
   </style>
 </head>
 <body>
@@ -168,6 +190,12 @@
     <p class="eyebrow">Tools / AI</p>
     <h1>AI 切り抜き設計図</h1>
     <p class="lead">長尺動画の文字起こしから、縦型ショートにして伸びる"切り抜き候補"をAIが提案。タイムスタンプ・バズり度・縦型タイトル・最初のフック・キャプション・ハッシュタグ、さらに切り出し用の ffmpeg コマンドまで一発で出します。動画はアップロード不要・テキスト解析だけなので高速です。</p>
+
+    <section class="probar" id="probar">
+      <div class="pt"><span id="planBadge" class="badge free">FREE</span><span id="planTitle">無料プラン</span></div>
+      <div class="desc" id="planDesc">1日3本まで・文字起こしは短めで解析。Proなら1日の上限なし・1回8本まで・長い文字起こしもフル解析。</div>
+      <div class="actions" id="planActions"></div>
+    </section>
 
     <section class="panel">
       <div class="field">
@@ -224,28 +252,119 @@
       { key:"instagram", name:"Instagram リール", color:"#e1306c" },
     ];
     const FREE_PER_DAY = 3;
+    const PRICE_MONTH = "月額 ¥1,480";
+    const PRICE_YEAR = "年額 ¥14,800";
 
     let platform = "youtube_shorts";
     let busy = false;
+    let isPro = false;
 
     const $ = id => document.getElementById(id);
     const esc = s => String(s==null?"":s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+    // localStorage は無効（シークレットモード等）でも落ちないよう安全に扱う
+    const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+    const lsSet = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
+    const lsDel = k => { try { localStorage.removeItem(k); } catch {} };
+    let proKey = lsGet("cf_key") || "";
+
     // --- 無料の1日上限（簡易・端末ごと） ---
     function usage() {
       const today = new Date().toISOString().slice(0,10);
-      let u; try { u = JSON.parse(localStorage.getItem("cf_usage") || "{}"); } catch { u = {}; }
+      let u; try { u = JSON.parse(lsGet("cf_usage") || "{}"); } catch { u = {}; }
       if (u.date !== today) u = { date: today, n: 0 };
       return u;
     }
     function remaining() { return Math.max(0, FREE_PER_DAY - usage().n); }
     function bumpUsage() {
       const u = usage(); u.n += 1;
-      localStorage.setItem("cf_usage", JSON.stringify(u));
+      lsSet("cf_usage", JSON.stringify(u));
       renderQuota();
     }
     function renderQuota() {
-      $("quota").innerHTML = `本日の無料生成：残り <b>${remaining()}</b> / ${FREE_PER_DAY} 回　— 無制限プランは準備中`;
+      if (isPro) { $("quota").innerHTML = `Proプラン：生成は無制限・1回最大8本`; return; }
+      $("quota").innerHTML = `本日の無料生成：残り <b>${remaining()}</b> / ${FREE_PER_DAY} 回　— Proなら上限なし`;
+    }
+
+    /* ---------- Pro（Stripeサブスク） ---------- */
+    async function api(action, payload) {
+      const res = await fetch(`/api/clip/${action}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload || {}),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data || data.error) throw new Error((data && data.error) || "通信に失敗しました。");
+      return data;
+    }
+    function fmtUntil(ms) {
+      if (!ms) return "";
+      try { return new Date(ms).toLocaleDateString("ja-JP", { year:"numeric", month:"long", day:"numeric" }); } catch { return ""; }
+    }
+    function renderPlan(m) {
+      isPro = !!(m && m.active);
+      const badge = $("planBadge"), title = $("planTitle"), desc = $("planDesc"), actions = $("planActions");
+      if (isPro) {
+        badge.className = "badge pro"; badge.textContent = "PRO";
+        title.textContent = m.plan === "year" ? "Proプラン（年額）" : "Proプラン（月額）";
+        const until = fmtUntil(m.until);
+        desc.textContent = m.cancelAtEnd
+          ? `${until} で解約予定。それまではPro機能を使えます。`
+          : (until ? `次回更新：${until}　/　いつでも解約できます。` : "Pro機能が有効です。");
+        actions.innerHTML = `<button class="pbtn ghost" id="btnPortal">契約の管理・解約</button>`;
+        $("btnPortal").onclick = openPortal;
+      } else {
+        badge.className = "badge free"; badge.textContent = "FREE";
+        title.textContent = "無料プラン";
+        desc.textContent = "1日3本まで・文字起こしは短めで解析。Proなら1日の上限なし・1回8本まで・長い文字起こしもフル解析。";
+        actions.innerHTML =
+          `<button class="pbtn" id="btnMonth">Proにする（${PRICE_MONTH}）</button>` +
+          `<button class="pbtn year" id="btnYear">${PRICE_YEAR}</button>`;
+        $("btnMonth").onclick = () => startCheckout("month");
+        $("btnYear").onclick = () => startCheckout("year");
+      }
+      renderQuota();
+    }
+    async function startCheckout(plan) {
+      const btns = document.querySelectorAll("#planActions .pbtn");
+      btns.forEach(b => { b.disabled = true; });
+      try {
+        const { url } = await api("checkout", { plan });
+        location.href = url;
+      } catch (e) {
+        alert(e.message || "購入ページを開けませんでした。設定が未完了の可能性があります。");
+        btns.forEach(b => { b.disabled = false; });
+      }
+    }
+    async function openPortal() {
+      const b = $("btnPortal"); if (b) b.disabled = true;
+      try { const { url } = await api("portal", { key: proKey }); location.href = url; }
+      catch (e) { alert(e.message || "管理画面を開けませんでした。"); if (b) b.disabled = false; }
+    }
+    async function initPro() {
+      // 購入完了で戻ってきた場合（?session_id=...）
+      const sid = new URLSearchParams(location.search).get("session_id");
+      if (sid) {
+        try {
+          const d = await api("claim", { session_id: sid });
+          if (d.key) { proKey = d.key; lsSet("cf_key", proKey); }
+          history.replaceState(null, "", location.pathname);
+          renderPlan(d);
+          setStatus("Proプランが有効になりました。ありがとうございます！");
+          return;
+        } catch (e) {
+          history.replaceState(null, "", location.pathname);
+        }
+      }
+      // 既存キーの有効性を確認
+      if (proKey) {
+        try { renderPlan(await api("status", { key: proKey })); return; }
+        catch (e) {
+          // bad_key なら保存キーを破棄
+          if (String(e.message).includes("bad_key")) { proKey = ""; lsDel("cf_key"); }
+        }
+      }
+      renderPlan({ active: false });
     }
 
     // プラットフォーム選択（単一）
@@ -265,6 +384,7 @@
 
     renderQuota();
     $("go").onclick = run;
+    initPro();
 
     function setStatus(msg, err) { const s = $("status"); s.textContent = msg; s.classList.toggle("err", !!err); }
 
@@ -298,8 +418,8 @@
       if (transcript.length < 40 && !url) {
         setStatus("YouTubeのURLを入力するか、文字起こしを貼り付けてください。", true); return;
       }
-      if (remaining() <= 0) {
-        setStatus("本日の無料生成の上限に達しました。日付が変わるとリセットされます。", true); return;
+      if (!isPro && remaining() <= 0) {
+        setStatus("本日の無料生成の上限に達しました。日付が変わるとリセット、またはProで上限なしに。", true); return;
       }
 
       const count = parseInt($("count").value, 10) || 5;
@@ -308,12 +428,12 @@
       setStatus(transcript.length < 40 ? "字幕を取得して解析中…（10〜30秒）" : "伸びる切り抜きを解析中…（10〜30秒）");
 
       try {
-        const res = await fetch("/api/clip-finder", {
+        const res = await fetch("/api/clip/generate", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
             transcript, url, niche: $("niche").value.trim(),
-            platform, count,
+            platform, count, key: proKey || undefined,
           }),
         });
         const data = await res.json().catch(()=>null);
@@ -321,7 +441,7 @@
           if (data && data.needPaste) $("transcript").focus();
           throw new Error((data && data.error) || "生成に失敗しました。");
         }
-        bumpUsage();
+        if (!isPro) bumpUsage();
         renderResults(data.result, data.meta);
         setStatus("");
       } catch (e) {
@@ -341,7 +461,11 @@
       }
       if (data.summary) {
         const src = meta && meta.transcriptSource === "youtube" ? "（字幕を自動取得）" : "";
-        $("summary").innerHTML = `<b>動画の要点：</b> ${esc(data.summary)} <span style="color:#6a7384;font-size:12px">${src}</span>`;
+        let nudge = "";
+        if (meta && meta.truncated && !meta.pro) {
+          nudge = `<div style="margin-top:8px;color:var(--accent);font-weight:900;font-size:12px">※ 文字起こしが長いため途中までで解析しました。Proなら全体をフル解析できます。</div>`;
+        }
+        $("summary").innerHTML = `<b>動画の要点：</b> ${esc(data.summary)} <span style="color:#6a7384;font-size:12px">${src}</span>${nudge}`;
         $("summary").style.display = "block";
       }
 
