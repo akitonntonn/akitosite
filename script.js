@@ -106,6 +106,14 @@ const workCategories = [
         external: false,
       },
       {
+        title: "7つの力ジム",
+        description: "成功につながる7つの非認知能力（自己認識・自制心・やり抜く力・レジリエンス・共感性・コミュ力・成長マインド）を、ストループや感情ログ、共感クイズなどのミニゲームでゲーム感覚で鍛えるアプリ。XP・レベル・連続記録つき。",
+        tag: "Web / Tools",
+        url: "/hininchi/",
+        buttonText: "使う",
+        external: false,
+      },
+      {
         title: "bar & card collection",
         description: "bar &の世界観をカードコレクションとして楽しめるWebコンテンツ。",
         tag: "Web / Tools",

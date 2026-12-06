@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>7つの力ジム｜非認知能力をゲームで鍛える無料トレーニング</title>
+<meta name="description" content="自己認識・自制心・やり抜く力・レジリエンス・共感性・コミュ力・成長マインドの7つの非認知能力を、ミニゲームと日々のワークでゲーム感覚で鍛えるアプリ。XP・レベル・連続記録つき。登録不要・無料。">
+<meta property="og:title" content="7つの力ジム｜非認知能力をゲームで鍛える">
+<meta property="og:description" content="成功につながる7つの非認知能力を、ミニゲームと日々のワークでレベル上げ。ストループ・感情ログ・共感クイズなど。登録不要・無料。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akitosite.com/hininchi/">
+<meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://akitosite.com/hininchi/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"7つの力ジム","url":"https://akitosite.com/hininchi/","description":"7つの非認知能力をゲーム感覚で鍛える無料トレーニングアプリ。","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<meta name="theme-color" content="#4c6ef5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234c6ef5'/%3E%3Cpath d='M50 16l29 17v34L50 84 21 67V33z' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2eee6,#17151f);--card:light-dark(#fffdf8,#221f2c);--ink:light-dark(#20202b,#f3f0ea);
+--mute:light-dark(#6b6676,#b4aec0);--line:light-dark(#20202b,#f3f0ea);--soft:light-dark(#e7e0d3,#322e3c);
+--a:#4c6ef5;--aD:#2f4fd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:540px;margin:0 auto;padding:18px 15px 56px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.logo{font:400 clamp(19px,5.2vw,24px)/1.1 "Dela Gothic One",sans-serif;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--a)}
+.top .right{display:flex;gap:8px;align-items:center}
+.icon-btn,.back{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;padding:9px 13px;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:2px 2px 0 var(--line)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--line);padding:16px;margin-bottom:16px}
+.card h2{font:900 16px/1.3 "Zen Kaku Gothic New",sans-serif;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.muted{color:var(--mute)}
+.hero{display:flex;gap:12px;align-items:stretch}
+.hero .stat{flex:1;background:var(--soft);border-radius:14px;padding:10px 8px;text-align:center}
+.hero .stat b{display:block;font:400 clamp(22px,7vw,30px)/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.hero .stat span{font-size:11px;color:var(--mute);font-weight:700}
+.rank{text-align:center;margin:12px 0 2px;font:900 15px/1.3 "Zen Kaku Gothic New",sans-serif}
+.rank em{font-style:normal;color:var(--a);font-size:18px}
+#radar{display:block;width:min(86vw,320px);margin:4px auto 0}
+.quest{border:2.5px dashed var(--a);background:color-mix(in srgb,var(--a) 10%,transparent)}
+.quest .q-row{display:flex;align-items:center;gap:12px}
+.quest .q-emoji{font-size:34px;line-height:1}
+.quest .q-body{flex:1}
+.quest .q-body b{display:block;font-weight:900}
+.abil-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.abil{--a:#888;text-align:left;border:2.5px solid var(--line);background:var(--card);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:12px;cursor:pointer;transition:transform .08s,box-shadow .08s;color:inherit;font:inherit}
+.abil:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}
+.abil .ah{display:flex;align-items:center;justify-content:space-between}
+.abil .emoji{font-size:26px;line-height:1}
+.lv{background:var(--a);color:#fff;font:900 12px/1 "Zen Kaku Gothic New",sans-serif;padding:5px 9px;border-radius:999px;border:2px solid var(--line)}
+.abil .name{font-weight:900;margin:8px 0 2px;font-size:15px}
+.abil .d{font-size:11.5px;color:var(--mute);line-height:1.45;min-height:2.9em}
+.bar{height:9px;border-radius:999px;background:var(--soft);overflow:hidden;border:2px solid var(--line);margin-top:9px}
+.bar>div{height:100%;background:var(--a);width:0;transition:width .5s}
+.screen{display:none}
+.screen.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.sc-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sc-head .emoji{font-size:30px}
+.sc-head h1{font:400 clamp(20px,5.6vw,26px)/1.15 "Dela Gothic One",sans-serif;margin:0}
+.sc-head .sub{font-size:12px;color:var(--mute);font-weight:700;margin-top:2px}
+.btn{border:2.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:900 15px/1 "Zen Kaku Gothic New",sans-serif;padding:14px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.btn.main{background:var(--a);color:#fff;width:100%}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none;transform:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.opts{display:grid;gap:10px;margin-top:4px}
+.opt{text-align:left;border:2.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 15px;font:700 14.5px/1.5 "Zen Kaku Gothic New",sans-serif;color:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:.1s}
+.opt:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.opt.ok{background:#2f9e74;color:#fff;border-color:var(--line)}
+.opt.ng{background:#e2553b;color:#fff;border-color:var(--line)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.feedback{margin-top:12px;padding:13px 15px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.6;display:none}
+.feedback.show{display:block;animation:fade .2s}
+.feedback b{color:var(--a)}
+.prog-line{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:12px}
+.prog-line .fill{flex:1;height:8px;border-radius:999px;background:var(--soft);overflow:hidden;border:2px solid var(--line)}
+.prog-line .fill>div{height:100%;background:var(--a);width:0;transition:width .3s}
+input[type=text],textarea{width:100%;font:700 15px "Zen Kaku Gothic New",sans-serif;padding:11px 13px;border:2.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea{line-height:1.6}
+label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin:12px 0 5px}
+/* emotion wheel */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;font:700 13.5px/1 "Zen Kaku Gothic New",sans-serif;cursor:pointer;box-shadow:2px 2px 0 var(--line)}
+.chip[aria-pressed=true]{background:var(--a);color:#fff}
+.range{width:100%;accent-color:var(--a);height:26px}
+.rangeval{font:900 15px "Zen Kaku Gothic New";text-align:center}
+/* stroop */
+.stroop-word{font:400 clamp(44px,15vw,72px)/1.2 "Dela Gothic One",sans-serif;text-align:center;margin:10px 0 4px;min-height:1.3em;letter-spacing:.04em}
+.stroop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stroop-grid .btn{padding:16px 4px;font-size:15px}
+.big-timer{font:400 clamp(30px,10vw,44px)/1 "Dela Gothic One";font-variant-numeric:tabular-nums;text-align:center}
+.center{text-align:center}
+.score-row{display:flex;gap:10px;justify-content:center;margin:6px 0 14px}
+.score-row .s{background:var(--soft);border-radius:12px;padding:8px 14px;text-align:center;min-width:72px}
+.score-row .s b{display:block;font:400 24px/1 "Dela Gothic One";font-variant-numeric:tabular-nums}
+.score-row .s span{font-size:11px;color:var(--mute);font-weight:700}
+/* habit calendar */
+.hcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.hcal i{aspect-ratio:1;border-radius:7px;background:var(--soft);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mute)}
+.hcal i.done{background:var(--a);color:#fff;border-color:var(--line)}
+.hcal i.today{box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 50%,transparent)}
+.list{margin-top:10px;display:grid;gap:8px}
+.list .it{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.list .it .dt{font-size:11px;color:var(--mute);font-weight:700}
+.good3 input{margin-bottom:8px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:900;color:var(--mute);margin-left:6px}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0;line-height:1.6}
+.result-big{text-align:center;padding:10px 0}
+.result-big .n{font:400 clamp(40px,13vw,60px)/1 "Dela Gothic One";color:var(--a)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.28s;max-width:92vw;text-align:center;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer-links{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+.footer-links a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-7692472736078099">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1 class="logo">7つの力<b>ジム</b></h1>
+    <div class="right">
+      <button class="icon-btn" id="resetBtn" title="記録をリセット">リセット</button>
+      <a class="back" href="/">← トップ</a>
+    </div>
+  </header>
+
+  <!-- ========== HOME ========== -->
+  <section class="screen on" id="screen-home">
+    <div class="card">
+      <div class="hero">
+        <div class="stat"><b id="totalLv">0</b><span>総レベル</span></div>
+        <div class="stat"><b id="streakCur">0</b><span>連続日数</span></div>
+        <div class="stat"><b id="streakBest">0</b><span>最高連続</span></div>
+      </div>
+      <p class="rank">今の称号：<em id="rankName">かけだし</em></p>
+      <svg id="radar" viewBox="0 0 300 300" aria-label="7つの力のレーダーチャート"></svg>
+    </div>
+
+    <div class="card quest" id="questCard"></div>
+
+    <h2 style="font:900 15px/1.3 'Zen Kaku Gothic New';margin:0 0 10px 2px">鍛える力をえらぶ</h2>
+    <div class="abil-grid" id="abilGrid"></div>
+
+    <p class="note">※ 記録はこの端末のブラウザにだけ保存されます（サーバー送信なし）。毎日ひとつでも取り組むと連続日数がのびます。</p>
+    <p class="footer-links"><a href="/">AKITO SAKAI トップへ</a></p>
+  </section>
+
+  <!-- ========== ABILITY SCREENS ========== -->
+  <section class="screen" id="screen-self"></section>
+  <section class="screen" id="screen-control"></section>
+  <section class="screen" id="screen-grit"></section>
+  <section class="screen" id="screen-resil"></section>
+  <section class="screen" id="screen-empathy"></section>
+  <section class="screen" id="screen-comm"></section>
+  <section class="screen" id="screen-growth"></section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const todayStr=()=>new Date().toLocaleDateString('sv-SE');
+const addDays=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE');};
+
+/* ---------- ability meta ---------- */
+const ABIL=[
+ {key:'self',    emoji:'🧭',name:'自己認識',    color:'#2f80ed',desc:'自分の感情・強み・クセを客観的に知る力',act:'きもちチェックイン'},
+ {key:'control', emoji:'✋',name:'自制心',      color:'#e2553b',desc:'目先の誘惑を我慢し目標に向かう力',    act:'ストループ・チャレンジ'},
+ {key:'grit',    emoji:'🔥',name:'やり抜く力',  color:'#f2a33c',desc:'コツコツ続けて最後までやり通す力',    act:'連続チャレンジ'},
+ {key:'resil',   emoji:'🌱',name:'レジリエンス',color:'#2f9e74',desc:'失敗や挫折から立ち直る力',          act:'3つの良いこと ＋ 変換'},
+ {key:'empathy', emoji:'💗',name:'共感性',      color:'#e96aa0',desc:'相手の気持ちや立場を想像する力',      act:'きもちあてクイズ'},
+ {key:'comm',    emoji:'💬',name:'コミュ力',    color:'#8b5cf6',desc:'考えを伝え、人と協力する力',          act:'アサーティブ・クイズ'},
+ {key:'growth',  emoji:'🚀',name:'成長マインド',color:'#4c6ef5',desc:'学び続け「伸びる」と信じる力',        act:'マインドセット仕分け'},
+];
+const M=Object.fromEntries(ABIL.map(a=>[a.key,a]));
+
+/* ---------- state ---------- */
+const KEY='hininchi_v1';
+const DEF={xp:{self:0,control:0,grit:0,resil:0,empathy:0,comm:0,growth:0},
+ log:{},streak:{cur:0,best:0,last:''},
+ emotion:[],good:[],learn:[],habit:{name:'',days:[],best:0},best:{stroop:0,mind:0}};
+function deepFill(def,src){for(const k in src){if(src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k])&&def[k]&&typeof def[k]==='object')deepFill(def[k],src[k]);else def[k]=src[k];}return def;}
+let S;
+try{S=deepFill(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY))||{});}catch(e){S=structuredClone(DEF);}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+
+/* ---------- leveling ---------- */
+const needFor=lv=>40+(lv-1)*22;
+function level(xp){let lv=1,rem=xp,need=needFor(1);while(rem>=need){rem-=need;lv++;need=needFor(lv);}return{lv,rem,need};}
+const totalLevel=()=>ABIL.reduce((s,a)=>s+level(S.xp[a.key]).lv,0);
+function rankName(t){return t<=10?'かけだし':t<=16?'見習い':t<=23?'修行中':t<=31?'一人前':t<=41?'達人':t<=53?'師範':'マスター';}
+
+/* ---------- day / streak / award ---------- */
+function touchDay(key){const t=todayStr();if(!S.log[t])S.log[t]=[];if(key&&!S.log[t].includes(key))S.log[t].push(key);
+ const st=S.streak;if(st.last!==t){st.cur=(st.last===addDays(t,-1))?st.cur+1:1;st.last=t;st.best=Math.max(st.best,st.cur);}}
+function award(key,amt,msg){
+ const before=level(S.xp[key]).lv;
+ S.xp[key]+=amt;touchDay(key);save();
+ const after=level(S.xp[key]).lv;
+ if(after>before)toast(`🎉 ${M[key].name} が Lv.${after} に！`);
+ else toast(`+${amt}XP ${M[key].emoji}${msg?' '+msg:''}`);
+ renderHome();
+}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1900);}
+
+/* ---------- navigation ---------- */
+let gameCleanup=null;
+function go(id){
+ if(gameCleanup){gameCleanup();gameCleanup=null;}
+ $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+ window.scrollTo(0,0);
+}
+function home(){go('screen-home');renderHome();}
+
+/* ========== HOME RENDER ========== */
+function renderHome(){
+ $('#totalLv').textContent=totalLevel();
+ $('#streakCur').textContent=S.streak.cur;
+ $('#streakBest').textContent=S.streak.best;
+ $('#rankName').textContent=rankName(totalLevel());
+ drawRadar();
+ renderQuest();
+ renderGrid();
+}
+function drawRadar(){
+ const cx=150,cy=150,R=108,n=ABIL.length;
+ const maxLv=Math.max(6,...ABIL.map(a=>level(S.xp[a.key]).lv));
+ const ang=i=>(-90+i*360/n)*Math.PI/180;
+ const pt=(i,r)=>[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];
+ let g='';
+ for(let ring=1;ring<=4;ring++){const r=R*ring/4;let p='';for(let i=0;i<n;i++){const[x,y]=pt(i,r);p+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}
+  g+=`<path d="${p}Z" fill="none" stroke="var(--soft)" stroke-width="2"/>`;}
+ for(let i=0;i<n;i++){const[x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--soft)" stroke-width="2"/>`;}
+ let poly='';
+ ABIL.forEach((a,i)=>{const lv=level(S.xp[a.key]).lv;const r=R*Math.max(.12,Math.min(1,lv/maxLv));const[x,y]=pt(i,r);poly+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';});
+ g+=`<path d="${poly}Z" fill="color-mix(in srgb,var(--a) 22%,transparent)" stroke="var(--a)" stroke-width="3" stroke-linejoin="round"/>`;
+ ABIL.forEach((a,i)=>{const lv=level(S.xp[a.key]).lv;const r=R*Math.max(.12,Math.min(1,lv/maxLv));const[x,y]=pt(i,r);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${a.color}" stroke="var(--line)" stroke-width="1.5"/>`;});
+ ABIL.forEach((a,i)=>{const[x,y]=pt(i,R+22);const an=(-90+i*360/n+360)%360;const anchor=(an>95&&an<265)?'end':(an<85||an>275)?'start':'middle';
+  g+=`<text x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="${anchor}" font-size="15">${a.emoji}</text>`;
+  g+=`<text x="${x.toFixed(1)}" y="${(y+11).toFixed(1)}" text-anchor="${anchor}" font-size="9" font-weight="900" fill="var(--mute)">Lv${level(S.xp[a.key]).lv}</text>`;});
+ $('#radar').innerHTML=g;
+}
+function renderQuest(){
+ const t=todayStr(),done=S.log[t]||[];
+ const pending=ABIL.filter(a=>!done.includes(a.key));
+ const card=$('#questCard');
+ if(pending.length===0){
+  card.innerHTML=`<div class="q-row"><div class="q-emoji">🏅</div><div class="q-body"><b>今日のクエスト、全制覇！</b><span class="muted">7つすべてにタッチしました。連続${S.streak.cur}日目！</span></div></div>`;
+  return;
+ }
+ const target=pending.map(a=>({a,lv:level(S.xp[a.key]).lv})).sort((x,y)=>x.lv-y.lv)[0].a;
+ card.innerHTML=`<div class="q-row">
+   <div class="q-emoji">${target.emoji}</div>
+   <div class="q-body"><b>今日のおすすめ：${target.name}</b><span class="muted">${target.act}（残り${pending.length}/7）</span></div>
+   <button class="btn" style="--a:${target.color}" data-go="${target.key}">やる</button>
+ </div>`;
+ $('[data-go]',card).onclick=()=>openAbil(target.key);
+}
+function renderGrid(){
+ const t=todayStr(),done=S.log[t]||[];
+ $('#abilGrid').innerHTML=ABIL.map(a=>{
+  const L=level(S.xp[a.key]);const pct=Math.round(L.rem/L.need*100);
+  return `<button class="abil" style="--a:${a.color}" data-key="${a.key}">
+   <div class="ah"><span class="emoji">${a.emoji}</span><span class="lv">Lv.${L.lv}${done.includes(a.key)?' ✓':''}</span></div>
+   <div class="name">${a.name}</div>
+   <div class="d">${a.desc}</div>
+   <div class="bar"><div style="width:${pct}%"></div></div>
+  </button>`;}).join('');
+ $$('#abilGrid .abil').forEach(b=>b.onclick=()=>openAbil(b.dataset.key));
+}
+
+/* ========== screen helpers ========== */
+function head(a,sub){return `<div class="sc-head"><button class="back" onclick="home()" style="padding:9px 12px">←</button><span class="emoji">${a.emoji}</span><div><h1>${a.name}</h1><div class="sub">${sub}</div></div></div>`;}
+function lvBar(key){const L=level(S.xp[key]);return `<div class="prog-line"><span>Lv.${L.lv}</span><span class="fill"><div style="width:${Math.round(L.rem/L.need*100)}%"></div></span><span>${L.rem}/${L.need}XP</span></div>`;}
+function openAbil(key){({self:openSelf,control:openControl,grit:openGrit,resil:openResil,empathy:openEmpathy,comm:openComm,growth:openGrowth})[key]();}
+function fmtDate(d){const[y,m,da]=d.split('-');return `${+m}/${+da}`;}
+const shuffle=arr=>arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+/* ========== 1. 自己認識 : きもちチェックイン ========== */
+const EMOS=['嬉しい','楽しい','落ち着き','誇らしい','感謝','わくわく','ほっと','不安','いらいら','悲しい','疲れた','さびしい','緊張','退屈','もやもや','くやしい'];
+function openSelf(){
+ const a=M.self;const el=$('#screen-self');let pick='';
+ const recent=S.emotion.slice(-5).reverse();
+ el.innerHTML=head(a,'今の気持ちに名前をつけると、感情に飲まれにくくなります')+
+ lvBar('self')+
+ `<div class="card" style="--a:${a.color}">
+   <h2>いま、どんな気持ち？</h2>
+   <div class="chips" id="emoChips">${EMOS.map(e=>`<button class="chip" data-e="${e}">${e}</button>`).join('')}</div>
+   <label class="fl">強さ：<span id="intv">3</span> / 5</label>
+   <input type="range" class="range" id="intensity" min="1" max="5" value="3">
+   <label class="fl">きっかけ・ひとこと（任意）</label>
+   <input type="text" id="emoNote" placeholder="例：発表が近くてソワソワする" maxlength="60">
+   <button class="btn main" id="emoSave" style="margin-top:14px" disabled>記録する（+15XP）</button>
+ </div>`+
+ `<div class="card">
+   <h2>さいきんの気持ち <span class="pill">${S.emotion.length}件</span></h2>
+   <div class="list" id="emoList">${recent.length?recent.map(r=>`<div class="it"><span class="dt">${fmtDate(r.d)}・強さ${r.i}</span><div>${r.e}${r.n?'｜'+esc(r.n):''}</div></div>`).join(''):'<p class="muted" style="margin:0">まだ記録がありません。今の気持ちをえらんでみましょう。</p>'}</div>
+ </div>`;
+ go('screen-self');
+ const chips=$('#emoChips');
+ $$('.chip',chips).forEach(c=>c.onclick=()=>{pick=c.dataset.e;$$('.chip',chips).forEach(x=>x.setAttribute('aria-pressed',x===c));$('#emoSave').disabled=false;});
+ $('#intensity').oninput=e=>$('#intv').textContent=e.target.value;
+ $('#emoSave').onclick=()=>{
+  if(!pick)return;
+  S.emotion.push({d:todayStr(),e:pick,i:+$('#intensity').value,n:$('#emoNote').value.trim()});
+  if(S.emotion.length>200)S.emotion=S.emotion.slice(-200);
+  award('self',15,'気持ちを記録');
+  openSelf();
+ };
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ========== 2. 自制心 : ストループ ========== */
+const COLORS=[{n:'あか',h:'#e2553b'},{n:'あお',h:'#2f80ed'},{n:'みどり',h:'#2f9e74'},{n:'きいろ',h:'#f2a33c'},{n:'むらさき',h:'#8b5cf6'},{n:'ぴんく',h:'#e96aa0'}];
+function openControl(){
+ const a=M.control;const el=$('#screen-control');
+ el.innerHTML=head(a,'「文字の意味」ではなく「文字の色」を答える。慣れを抑える訓練です')+
+ lvBar('control')+
+ `<div class="card" style="--a:${a.color}">
+   <div class="center" id="stroopIntro">
+     <p style="margin:4px 0 2px">出てくる言葉の<b>“色”</b>を、下のボタンで選んでください。<br>言葉の<u>意味につられない</u>のがコツ。制限時間は30秒。</p>
+     <p class="muted" style="font-size:13px">自己ベスト：${S.best.stroop} 問正解</p>
+     <button class="btn main" id="stroopStart" style="margin-top:12px">スタート</button>
+   </div>
+   <div id="stroopPlay" style="display:none">
+     <div class="big-timer" id="stroopTime">30</div>
+     <div class="score-row"><div class="s"><b id="scOk">0</b><span>正解</span></div><div class="s"><b id="scCombo">0</b><span>コンボ</span></div></div>
+     <div class="stroop-word" id="stroopWord">　</div>
+     <div class="stroop-grid" id="stroopBtns"></div>
+   </div>
+ </div>`;
+ go('screen-control');
+ $('#stroopStart').onclick=startStroop;
+}
+function startStroop(){
+ $('#stroopIntro').style.display='none';
+ const play=$('#stroopPlay');play.style.display='block';
+ let ok=0,ng=0,combo=0,best=0,left=30,ink=null;
+ const wordEl=$('#stroopWord'),btns=$('#stroopBtns'),timeEl=$('#stroopTime');
+ btns.innerHTML=COLORS.map((c,i)=>`<button class="btn" data-i="${i}">${c.n}</button>`).join('');
+ function next(){
+  let w=Math.floor(Math.random()*COLORS.length);let k;do{k=Math.floor(Math.random()*COLORS.length);}while(k===w);
+  ink=k;wordEl.textContent=COLORS[w].n;wordEl.style.color=COLORS[k].h;
+ }
+ function answer(i){
+  if(i===ink){ok++;combo++;best=Math.max(best,combo);$('#scOk').textContent=ok;flash(true);}
+  else{ng++;combo=0;flash(false);}
+  $('#scCombo').textContent=combo;next();
+ }
+ function flash(good){wordEl.animate?wordEl.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:140}):0;}
+ $$('.btn',btns).forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+ next();
+ const tick=setInterval(()=>{left--;timeEl.textContent=left;if(left<=0)end();},1000);
+ gameCleanup=()=>clearInterval(tick);
+ function end(){
+  clearInterval(tick);gameCleanup=null;
+  const xp=Math.min(60,ok*2+best);
+  if(ok>S.best.stroop)S.best.stroop=ok;
+  play.innerHTML=`<div class="result-big"><div class="n">${ok}</div><p style="margin:0 0 2px;font-weight:900">正解！（最高コンボ ${best}）</p><p class="muted" style="margin:0">自己ベスト ${S.best.stroop} 問</p></div>
+   <button class="btn main" onclick="openControl()" style="margin-top:6px">もう一回</button>
+   <button class="btn full" onclick="home()" style="margin-top:10px">ホームにもどる</button>`;
+  award('control',xp,`${ok}問正解`);
+ }
+}
+
+/* ========== 3. やり抜く力 : 連続チャレンジ ========== */
+function openGrit(){
+ const a=M.grit;const el=$('#screen-grit');const h=S.habit;const t=todayStr();const doneToday=h.days.includes(t);
+ if(!h.name){
+  el.innerHTML=head(a,'小さな習慣をひとつ決めて、毎日タッチ。続けるほど連続記録がのびます')+
+  lvBar('grit')+
+  `<div class="card" style="--a:${a.color}"><h2>続ける習慣をひとつ決める</h2>
+   <p class="muted" style="margin-top:0;font-size:13.5px">「ハードルは低く」が続けるコツ。5分以内でできることに。</p>
+   <input type="text" id="habitName" placeholder="例：本を5分読む／スクワット10回／日記1行" maxlength="40">
+   <button class="btn main" id="habitSet" style="margin-top:14px" disabled>この習慣にする</button></div>`;
+  go('screen-grit');
+  const inp=$('#habitName');inp.oninput=()=>$('#habitSet').disabled=!inp.value.trim();
+  $('#habitSet').onclick=()=>{h.name=inp.value.trim();save();openGrit();};
+  return;
+ }
+ const cur=streakOf(h.days),best=Math.max(h.best,cur);
+ el.innerHTML=head(a,'今日の分にタッチして、連続記録をのばそう')+
+ lvBar('grit')+
+ `<div class="card" style="--a:${a.color}">
+   <h2>🔥 ${esc(h.name)}</h2>
+   <div class="score-row"><div class="s"><b>${cur}</b><span>連続日</span></div><div class="s"><b>${best}</b><span>最高連続</span></div><div class="s"><b>${h.days.length}</b><span>のべ日数</span></div></div>
+   ${doneToday?`<button class="btn full" disabled>今日は達成ずみ ✓</button>`:`<button class="btn main" id="habitDo">今日やった！（+25XP）</button>`}
+   <div class="hcal" id="hcal"></div>
+   <p class="note">※ 1日あいても大丈夫。また今日からのばしていきましょう。</p>
+   <button class="btn full" id="habitEdit" style="margin-top:12px">習慣を変える</button>
+ </div>`;
+ go('screen-grit');
+ drawHcal();
+ if(!doneToday)$('#habitDo').onclick=()=>{h.days.push(t);h.best=Math.max(h.best,streakOf(h.days));save();award('grit',25,'今日の習慣クリア');openGrit();};
+ $('#habitEdit').onclick=()=>{if(confirm('習慣を変更しますか？連続記録はリセットされます。')){h.name='';h.days=[];h.best=0;save();openGrit();}};
+}
+function streakOf(days){if(!days.length)return 0;const set=new Set(days);let t=todayStr();if(!set.has(t)&&!set.has(addDays(t,-1)))return 0;let d=set.has(t)?t:addDays(t,-1),c=0;while(set.has(d)){c++;d=addDays(d,-1);}return c;}
+function drawHcal(){const set=new Set(S.habit.days);const t=todayStr();let h='';for(let i=20;i>=0;i--){const d=addDays(t,-i);h+=`<i class="${set.has(d)?'done':''} ${d===t?'today':''}">${+d.split('-')[2]}</i>`;}$('#hcal').innerHTML=h;}
+
+/* ========== 4. レジリエンス : 3つの良いこと + 変換 ========== */
+const REFRAME=[
+ {q:'プレゼンでかんでしまった。もう最悪だ',o:['自分は何をやってもダメだ','全然平気！ノーダメージ！','今回はうまくいかなかっただけ。次に活かせる点を1つ探そう'],b:2,w:'悲観も「無理ポジ」も続かない。事実を認めつつ次につなげる見方が回復力。'},
+ {q:'告白してフラれた。自分には価値がない',o:['一生だれにも好かれない','むしろラッキーだった！','ふられたのはつらい。でも勇気を出して伝えた自分はえらい'],b:2,w:'出来事の評価と、自分の価値を切り離すのがポイント。'},
+ {q:'仕事でミスして怒られた',o:['自分は無能だ、終わりだ','ミスなんて気にしない','ミスは事実。原因を直せば同じ失敗は減らせる'],b:2,w:'「人格」ではなく「行動」に注目すると立ち直りやすい。'},
+ {q:'ダイエットが続かない。意志が弱い',o:['一生やせられない','明日から本気出す','完璧じゃなくていい。今日できた一歩に目を向けよう'],b:2,w:'オール・オア・ナッシングをやめると継続しやすい。'},
+ {q:'友だちに既読スルーされた。嫌われたかも',o:['みんな自分を嫌っている','どうでもいい','忙しいだけかも。事実はまだ分からない'],b:2,w:'決めつけ（心の読みすぎ）に気づくのが大事。'},
+];
+function openResil(){
+ const a=M.resil;const el=$('#screen-resil');const t=todayStr();
+ const goodToday=S.good.some(g=>g.d===t);
+ el.innerHTML=head(a,'よかったことに目を向け、つらい出来事は見方を変える練習')+
+ lvBar('resil')+
+ `<div class="card good3" style="--a:${a.color}">
+   <h2>🌱 今日の「3つの良いこと」</h2>
+   <p class="muted" style="margin-top:0;font-size:13px">小さなことでOK。寝る前に書くと効果的と言われています。</p>
+   ${goodToday?`<p style="font-weight:900;margin:6px 0">今日はもう記録ずみ ✓</p>`:`
+   <input type="text" id="g1" placeholder="① 例：コーヒーがおいしかった" maxlength="50">
+   <input type="text" id="g2" placeholder="② 例：友だちが笑ってくれた" maxlength="50">
+   <input type="text" id="g3" placeholder="③ 例：早起きできた" maxlength="50">
+   <button class="btn main" id="goodSave" style="margin-top:6px">記録する（+20XP）</button>`}
+   <span class="pill">これまで${S.good.length}日</span>
+ </div>`+
+ `<div class="card" id="reframeCard"><h2>🔄 ネガポジ変換クイズ</h2><div id="reframeBody"></div></div>`;
+ go('screen-resil');
+ if(!goodToday)$('#goodSave').onclick=()=>{
+  const items=[$('#g1').value,$('#g2').value,$('#g3').value].map(x=>x.trim()).filter(Boolean);
+  if(!items.length){toast('ひとつでも書いてみよう');return;}
+  S.good.push({d:t,items});award('resil',20,'3つの良いこと');openResil();
+ };
+ reframeQuiz();
+}
+function reframeQuiz(){
+ const item=REFRAME[Math.floor(Math.random()*REFRAME.length)];
+ const order=shuffle(item.o.map((t,i)=>({t,i})));
+ const body=$('#reframeBody');
+ body.innerHTML=`<p style="font-weight:900;margin:4px 0 12px">「${item.q}」<br><span class="muted" style="font-weight:700;font-size:13px">…どう考え直すのが“しなやか”？</span></p>
+  <div class="opts">${order.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>
+  <div class="feedback" id="rfFb"></div>`;
+ $$('.opt',body).forEach(btn=>btn.onclick=()=>{
+  const chosen=+btn.dataset.i;
+  $$('.opt',body).forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(bi===item.b)b.classList.add('ok');else if(bi===chosen)b.classList.add('ng');else b.classList.add('dim');});
+  const fb=$('#rfFb');fb.classList.add('show');
+  const ok=chosen===item.b;
+  fb.innerHTML=`<b>${ok?'ナイス！':'おしい！'}</b> ${item.w}<div style="margin-top:10px"><button class="btn" onclick="reframeQuiz()">次の問題</button></div>`;
+  award('resil',ok?12:5,ok?'変換せいかい':'変換トライ');
+ });
+}
+
+/* ========== 5. 共感性 : きもちあて ========== */
+const EMPATHY=[
+ {s:'友だち「あんなにがんばったのにテスト落ちた…」',o:['それは勉強不足だったんじゃない？','次はこうしなよ、まず計画立てて…','それはくやしいよね。がんばってたの知ってるよ'],b:2},
+ {s:'同僚「上司に怒られて、めっちゃ落ち込んでる」',o:['気にしすぎだよ、忘れな','こう言い返せばよかったのに','それはつらかったね。どんな感じだった？'],b:2},
+ {s:'家族「もう仕事やめたいかも…」',o:['甘えじゃない？みんな我慢してる','転職サイト見た？すぐ動けば？','そう思うくらい限界なんだね。話きかせて'],b:2},
+ {s:'後輩「失敗して、自信なくしました」',o:['そのくらいで落ち込まないで','次はこう、で、原因はたぶん…','自信なくすほどショックだったんだね'],b:2},
+ {s:'友だち「推しが活動休止で、つらい」',o:['ただのアイドルでしょ','別の推し作れば？','大事な存在だもんね、つらいよね'],b:2},
+ {s:'友だち「親とケンカして、家に帰りたくない」',o:['あなたが悪いんじゃないの？','とりあえず謝っときなよ','それは帰りづらいよね。何があったの？'],b:2},
+];
+function openEmpathy(){quizScreen('empathy','相手の気持ちをくみ取る「声かけ」をえらぶ','いちばん寄りそえる返事は？',EMPATHY,
+ (ok)=>ok?'相手の気持ちを否定せず、まず受けとめる言葉が共感。':'アドバイスや否定の前に、まず気持ちを受けとめてみよう。');}
+
+/* ========== 6. コミュ力 : アサーティブ ========== */
+const COMM=[
+ {s:'約束にいつも遅刻してくる友だち。どう伝える？',o:['いつも遅いよ！やる気あるの？','（何も言わず我慢する）','待つ時間が長いと少し困るな。次は時間通りだと助かる'],b:2},
+ {s:'予定があるのに残業を頼まれた',o:['なんで自分ばっかり！','…はい、やります（無理して引き受け）','今日は予定があり難しいです。明日の午前なら対応できます'],b:2},
+ {s:'貸したお金がなかなか返ってこない',o:['金にルーズだな、最低','（言えずにモヤモヤ）','この前の◯円、そろそろ返してもらえると助かるな'],b:2},
+ {s:'飲みたくないのにお酒をすすめられる',o:['しつこい！ほっといて','嫌々だけど飲む','今日は飲まないって決めてるんだ。これで楽しむね'],b:2},
+ {s:'会議で、自分とちがう意見が出た',o:['その案はダメ、ありえない','反対だけど黙っておく','なるほど。自分は別の視点で◯だと思う。比べてみない？'],b:2},
+ {s:'頼みごとばかりしてくる相手',o:['いい加減、利用するなよ！','また引き受けてしまう','今は手一杯で、今回は難しいな。ごめんね'],b:2},
+];
+function openComm(){quizScreen('comm','攻撃でも我慢でもない「アサーティブ」な伝え方をえらぶ','いちばん健やかな伝え方は？',COMM,
+ (ok)=>ok?'相手を責めず、自分の気持ちと希望を正直に伝えるのがアサーティブ。':'攻撃＝相手を責める／受け身＝自分を押し殺す。その中間をねらおう。');}
+
+/* generic 1-best quiz (empathy / comm) */
+function quizScreen(key,sub,ask,DATA,explain){
+ const a=M[key];const el=$('#screen-'+key);
+ const deck=shuffle(DATA.slice());let idx=0,score=0;
+ el.innerHTML=head(a,sub)+lvBar(key)+`<div class="card" style="--a:${a.color}"><div id="qBody"></div></div>`;
+ go('screen-'+key);
+ render();
+ function render(){
+  const q=deck[idx];const order=shuffle(q.o.map((t,i)=>({t,i})));
+  $('#qBody').innerHTML=`<div class="prog-line"><span>${idx+1}/${deck.length}</span><span class="fill"><div style="width:${idx/deck.length*100}%"></div></span><span>${score}正解</span></div>
+   <p style="font-weight:900;margin:2px 0 12px;line-height:1.6">${q.s}</p>
+   <p class="muted" style="font-size:13px;margin:0 0 10px">${ask}</p>
+   <div class="opts">${order.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>
+   <div class="feedback" id="qFb"></div>`;
+  $$('#qBody .opt').forEach(btn=>btn.onclick=()=>{
+   const chosen=+btn.dataset.i,ok=chosen===q.b;
+   $$('#qBody .opt').forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(bi===q.b)b.classList.add('ok');else if(bi===chosen)b.classList.add('ng');else b.classList.add('dim');});
+   if(ok)score++;
+   const fb=$('#qFb');fb.classList.add('show');
+   const last=idx>=deck.length-1;
+   fb.innerHTML=`<b>${ok?'ナイス！':'うーん…'}</b> ${explain(ok)}<div style="margin-top:10px"><button class="btn" id="qNext">${last?'結果を見る':'次へ'}</button></div>`;
+   $('#qNext').onclick=()=>{if(last)finish();else{idx++;render();}};
+  });
+ }
+ function finish(){
+  const xp=10+score*6;
+  $('#qBody').innerHTML=`<div class="result-big"><div class="n">${score}/${deck.length}</div><p style="font-weight:900;margin:0">正解！</p></div>
+   <button class="btn main" onclick="openAbil('${key}')">もう一回</button>
+   <button class="btn full" onclick="home()" style="margin-top:10px">ホームにもどる</button>`;
+  award(key,xp,`${score}問せいかい`);
+ }
+}
+
+/* ========== 7. 成長マインド : 仕分け + 今日の学び ========== */
+const MIND=[
+ {t:'失敗は、成長のチャンスだ',g:true},
+ {t:'才能は生まれつきで、努力しても変わらない',g:false},
+ {t:'今はできないだけ。練習すればできるようになる',g:true},
+ {t:'うまい人を見ると、自分はダメだと感じる',g:false},
+ {t:'難しい課題のほうが、力がつく',g:true},
+ {t:'努力してもムダになることのほうが多い',g:false},
+ {t:'批判やダメ出しは、改善のヒントになる',g:true},
+ {t:'一度苦手だと感じたものは、ずっと苦手だ',g:false},
+ {t:'やり方を変えれば、できるかもしれない',g:true},
+ {t:'結果が出ないのは、頭が悪いからだ',g:false},
+];
+function openGrowth(){
+ const a=M.growth;const el=$('#screen-growth');const t=todayStr();
+ const learnToday=S.learn.some(l=>l.d===t);
+ const recent=S.learn.slice(-4).reverse();
+ el.innerHTML=head(a,'「伸びる」と信じる見方を見分け、今日の学びを1つ残す')+
+ lvBar('growth')+
+ `<div class="card" style="--a:${a.color}"><h2>🚀 マインドセット仕分け</h2><div id="mindBody"></div></div>`+
+ `<div class="card">
+   <h2>💡 今日学んだこと（1つ）</h2>
+   ${learnToday?`<p style="font-weight:900;margin:6px 0">今日はもう記録ずみ ✓</p>`:`
+   <input type="text" id="learnInp" placeholder="例：◯◯のやり方が少し分かった" maxlength="60">
+   <button class="btn main" id="learnSave" style="margin-top:12px">記録する（+15XP）</button>`}
+   <div class="list" id="learnList" style="margin-top:12px">${recent.length?recent.map(l=>`<div class="it"><span class="dt">${fmtDate(l.d)}</span><div>${esc(l.text)}</div></div>`).join(''):''}</div>
+   <span class="pill">これまで${S.learn.length}件</span>
+ </div>`;
+ go('screen-growth');
+ if(!learnToday)$('#learnSave').onclick=()=>{const v=$('#learnInp').value.trim();if(!v){toast('ひとことでOK！');return;}S.learn.push({d:t,text:v});if(S.learn.length>200)S.learn=S.learn.slice(-200);award('growth',15,'今日の学び');openGrowth();};
+ mindGame();
+}
+function mindGame(){
+ const deck=shuffle(MIND.slice());let idx=0,score=0;
+ const body=$('#mindBody');
+ render();
+ function render(){
+  const q=deck[idx];
+  body.innerHTML=`<div class="prog-line"><span>${idx+1}/${deck.length}</span><span class="fill"><div style="width:${idx/deck.length*100}%"></div></span><span>${score}正解</span></div>
+   <p style="font-weight:900;margin:2px 0 14px;line-height:1.6;min-height:3em">「${q.t}」</p>
+   <div class="two"><button class="btn" id="mG" style="--a:#2f9e74;background:var(--a);color:#fff">🌱 成長マインド</button><button class="btn" id="mF">🔒 固定マインド</button></div>
+   <div class="feedback" id="mFb"></div>`;
+  const answer=(chose)=>{
+   const ok=chose===q.g;if(ok)score++;
+   $('#mG').disabled=$('#mF').disabled=true;
+   const fb=$('#mFb');fb.classList.add('show');const last=idx>=deck.length-1;
+   fb.innerHTML=`<b>${ok?'せいかい！':'ちがうよ'}</b> これは<b>${q.g?'成長':'固定'}マインド</b>の考え方。${q.g?'能力は努力で伸ばせる、という前提に立っています。':'能力は変わらない、という前提。ここに気づけたら半分クリア！'}<div style="margin-top:10px"><button class="btn" id="mNext">${last?'結果を見る':'次へ'}</button></div>`;
+   $('#mNext').onclick=()=>{if(last)finish();else{idx++;render();}};
+  };
+  $('#mG').onclick=()=>answer(true);$('#mF').onclick=()=>answer(false);
+ }
+ function finish(){
+  const xp=8+score*5;if(score>(S.best.mind||0))S.best.mind=score;
+  body.innerHTML=`<div class="result-big"><div class="n">${score}/${deck.length}</div><p style="font-weight:900;margin:0">見分けられた！</p></div>
+   <button class="btn main" onclick="mindGame2()">もう一回</button>`;
+  award('growth',xp,`${score}問せいかい`);
+ }
+}
+function mindGame2(){mindGame();}
+
+/* ---------- reset ---------- */
+$('#resetBtn').onclick=()=>{if(confirm('すべての記録（レベル・連続日数・ログ）を消しますか？この操作は取り消せません。')){localStorage.removeItem(KEY);S=structuredClone(DEF);home();toast('記録をリセットしました');}};
+
+/* ---------- boot ---------- */
+renderHome();
+</script>
+</body>
+</html>
