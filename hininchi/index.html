@@ -116,6 +116,10 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
 .result-big{text-align:center;padding:10px 0}
 .result-big .n{font:400 clamp(40px,13vw,60px)/1 "Dela Gothic One";color:var(--a)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-stats{display:flex;gap:7px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.q-stats span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--mute)}
+.q-stats b{color:var(--ink);font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}
+.endless-note{font-size:11.5px;color:var(--mute);text-align:center;margin:12px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.28s;max-width:92vw;text-align:center;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .footer-links{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
@@ -215,6 +219,15 @@ function award(key,amt,msg){
  else toast(`+${amt}XP ${M[key].emoji}${msg?' '+msg:''}`);
  renderHome();
 }
+/* endless-mode XP: add XP + mark day, update the on-screen Lv bar live, toast only on level-up (no home re-render) */
+function grantXP(key,amt){
+ const before=level(S.xp[key]).lv;
+ S.xp[key]+=amt;touchDay(key);save();
+ const after=level(S.xp[key]).lv;
+ const lb=document.querySelector('.screen.on #scLv');if(lb)lb.innerHTML=lvBarInner(key);
+ if(after>before)toast(`🎉 ${M[key].name} が Lv.${after} に！`);
+ return after>before;
+}
 let toastT;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1900);}
 
@@ -286,7 +299,8 @@ function renderGrid(){
 
 /* ========== screen helpers ========== */
 function head(a,sub){return `<div class="sc-head"><button class="back" onclick="home()" style="padding:9px 12px">←</button><span class="emoji">${a.emoji}</span><div><h1>${a.name}</h1><div class="sub">${sub}</div></div></div>`;}
-function lvBar(key){const L=level(S.xp[key]);return `<div class="prog-line"><span>Lv.${L.lv}</span><span class="fill"><div style="width:${Math.round(L.rem/L.need*100)}%"></div></span><span>${L.rem}/${L.need}XP</span></div>`;}
+function lvBarInner(key){const L=level(S.xp[key]);return `<span>Lv.${L.lv}</span><span class="fill"><div style="width:${Math.round(L.rem/L.need*100)}%"></div></span><span>${L.rem}/${L.need}XP</span>`;}
+function lvBar(key){return `<div class="prog-line" id="scLv">${lvBarInner(key)}</div>`;}
 function openAbil(key){({self:openSelf,control:openControl,grit:openGrit,resil:openResil,empathy:openEmpathy,comm:openComm,growth:openGrowth})[key]();}
 function fmtDate(d){const[y,m,da]=d.split('-');return `${+m}/${+da}`;}
 const shuffle=arr=>arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -333,49 +347,41 @@ function openControl(){
  lvBar('control')+
  `<div class="card" style="--a:${a.color}">
    <div class="center" id="stroopIntro">
-     <p style="margin:4px 0 2px">出てくる言葉の<b>“色”</b>を、下のボタンで選んでください。<br>言葉の<u>意味につられない</u>のがコツ。制限時間は30秒。</p>
-     <p class="muted" style="font-size:13px">自己ベスト：${S.best.stroop} 問正解</p>
+     <p style="margin:4px 0 2px">出てくる言葉の<b>“色”</b>を、下のボタンで選んでください。<br>言葉の<u>意味につられない</u>のがコツ。<b>時間制限なし・エンドレス</b>なので、好きなだけどうぞ。</p>
+     <p class="muted" style="font-size:13px">最高コンボ：${S.best.stroop}</p>
      <button class="btn main" id="stroopStart" style="margin-top:12px">スタート</button>
    </div>
-   <div id="stroopPlay" style="display:none">
-     <div class="big-timer" id="stroopTime">30</div>
-     <div class="score-row"><div class="s"><b id="scOk">0</b><span>正解</span></div><div class="s"><b id="scCombo">0</b><span>コンボ</span></div></div>
-     <div class="stroop-word" id="stroopWord">　</div>
-     <div class="stroop-grid" id="stroopBtns"></div>
-   </div>
+   <div id="stroopPlay" style="display:none"></div>
  </div>`;
  go('screen-control');
  $('#stroopStart').onclick=startStroop;
 }
 function startStroop(){
- $('#stroopIntro').style.display='none';
- const play=$('#stroopPlay');play.style.display='block';
- let ok=0,ng=0,combo=0,best=0,left=30,ink=null;
- const wordEl=$('#stroopWord'),btns=$('#stroopBtns'),timeEl=$('#stroopTime');
+ const play=$('#stroopPlay');$('#stroopIntro').style.display='none';play.style.display='block';
+ let ok=0,combo=0,best=S.best.stroop||0,ink=null;
+ const DNOTE='文字の<b>色</b>を答えてね。エンドレス！ やめるときは上の ← でホームへ。';
+ play.innerHTML=`
+   <div class="score-row"><div class="s"><b id="scOk">0</b><span>正解</span></div><div class="s"><b id="scCombo">0</b><span>コンボ</span></div><div class="s"><b id="scBest">${best}</b><span>最高コンボ</span></div></div>
+   <div class="stroop-word" id="stroopWord">　</div>
+   <div class="stroop-grid" id="stroopBtns"></div>
+   <p class="endless-note" id="stroopNote">${DNOTE}</p>`;
+ const wordEl=$('#stroopWord'),btns=$('#stroopBtns'),noteEl=$('#stroopNote');
  btns.innerHTML=COLORS.map((c,i)=>`<button class="btn" data-i="${i}">${c.n}</button>`).join('');
- function next(){
-  let w=Math.floor(Math.random()*COLORS.length);let k;do{k=Math.floor(Math.random()*COLORS.length);}while(k===w);
-  ink=k;wordEl.textContent=COLORS[w].n;wordEl.style.color=COLORS[k].h;
- }
+ let noteT;
+ function say(msg){noteEl.innerHTML=msg;clearTimeout(noteT);noteT=setTimeout(()=>{noteEl.innerHTML=DNOTE;},1300);}
+ function next(){let w=Math.floor(Math.random()*COLORS.length),k;do{k=Math.floor(Math.random()*COLORS.length);}while(k===w);ink=k;wordEl.textContent=COLORS[w].n;wordEl.style.color=COLORS[k].h;}
  function answer(i){
-  if(i===ink){ok++;combo++;best=Math.max(best,combo);$('#scOk').textContent=ok;flash(true);}
-  else{ng++;combo=0;flash(false);}
+  if(i===ink){ok++;combo++;$('#scOk').textContent=ok;
+   if(combo>best){best=combo;S.best.stroop=best;$('#scBest').textContent=best;}
+   const bonus=(combo%5===0)?5:0;grantXP('control',3+bonus);
+   if(bonus)say(`🔥 <b>${combo}連続！</b> +${bonus}XP`);
+   if(wordEl.animate)wordEl.animate([{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:140});
+  }else{if(combo>=3)say('おしい！コンボが途切れた');combo=0;}
   $('#scCombo').textContent=combo;next();
  }
- function flash(good){wordEl.animate?wordEl.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:140}):0;}
  $$('.btn',btns).forEach(b=>b.onclick=()=>answer(+b.dataset.i));
  next();
- const tick=setInterval(()=>{left--;timeEl.textContent=left;if(left<=0)end();},1000);
- gameCleanup=()=>clearInterval(tick);
- function end(){
-  clearInterval(tick);gameCleanup=null;
-  const xp=Math.min(60,ok*2+best);
-  if(ok>S.best.stroop)S.best.stroop=ok;
-  play.innerHTML=`<div class="result-big"><div class="n">${ok}</div><p style="margin:0 0 2px;font-weight:900">正解！（最高コンボ ${best}）</p><p class="muted" style="margin:0">自己ベスト ${S.best.stroop} 問</p></div>
-   <button class="btn main" onclick="openControl()" style="margin-top:6px">もう一回</button>
-   <button class="btn full" onclick="home()" style="margin-top:10px">ホームにもどる</button>`;
-  award('control',xp,`${ok}問正解`);
- }
+ gameCleanup=()=>{clearTimeout(noteT);};
 }
 
 /* ========== 3. やり抜く力 : 連続チャレンジ ========== */
@@ -456,8 +462,8 @@ function reframeQuiz(){
   $$('.opt',body).forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(bi===item.b)b.classList.add('ok');else if(bi===chosen)b.classList.add('ng');else b.classList.add('dim');});
   const fb=$('#rfFb');fb.classList.add('show');
   const ok=chosen===item.b;
-  fb.innerHTML=`<b>${ok?'ナイス！':'おしい！'}</b> ${item.w}<div style="margin-top:10px"><button class="btn" onclick="reframeQuiz()">次の問題</button></div>`;
-  award('resil',ok?12:5,ok?'変換せいかい':'変換トライ');
+  fb.innerHTML=`<b>${ok?'ナイス！':'おしい！'}</b> ${item.w}<div style="margin-top:10px"><button class="btn" onclick="reframeQuiz()">次の問題 ▶</button></div>`;
+  grantXP('resil',ok?12:5);
  });
 }
 
@@ -488,33 +494,30 @@ function openComm(){quizScreen('comm','攻撃でも我慢でもない「アサ�
 /* generic 1-best quiz (empathy / comm) */
 function quizScreen(key,sub,ask,DATA,explain){
  const a=M[key];const el=$('#screen-'+key);
- const deck=shuffle(DATA.slice());let idx=0,score=0;
- el.innerHTML=head(a,sub)+lvBar(key)+`<div class="card" style="--a:${a.color}"><div id="qBody"></div></div>`;
+ let deck=[],last=-1,done=0,correct=0,streak=0;
+ el.innerHTML=head(a,sub)+lvBar(key)+`<div class="card" style="--a:${a.color}"><div id="qStats" class="q-stats"></div><div id="qBody"></div><p class="endless-note">エンドレスです。やめたいときは上の ← でホームへ。</p></div>`;
  go('screen-'+key);
  render();
+ function pick(){if(!deck.length){deck=shuffle(DATA.map((d,i)=>i));if(deck[0]===last&&deck.length>1)deck.push(deck.shift());}last=deck.shift();return last;}
+ function stats(){$('#qStats').innerHTML=`<span>解いた<b>${done}</b></span><span>正解<b>${correct}</b></span><span>連続<b>${streak}</b></span>`;}
  function render(){
-  const q=deck[idx];const order=shuffle(q.o.map((t,i)=>({t,i})));
-  $('#qBody').innerHTML=`<div class="prog-line"><span>${idx+1}/${deck.length}</span><span class="fill"><div style="width:${idx/deck.length*100}%"></div></span><span>${score}正解</span></div>
-   <p style="font-weight:900;margin:2px 0 12px;line-height:1.6">${q.s}</p>
+  const q=DATA[pick()];const order=shuffle(q.o.map((t,i)=>({t,i})));
+  stats();
+  $('#qBody').innerHTML=`<p style="font-weight:900;margin:2px 0 12px;line-height:1.6">${q.s}</p>
    <p class="muted" style="font-size:13px;margin:0 0 10px">${ask}</p>
    <div class="opts">${order.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>
    <div class="feedback" id="qFb"></div>`;
   $$('#qBody .opt').forEach(btn=>btn.onclick=()=>{
    const chosen=+btn.dataset.i,ok=chosen===q.b;
    $$('#qBody .opt').forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(bi===q.b)b.classList.add('ok');else if(bi===chosen)b.classList.add('ng');else b.classList.add('dim');});
-   if(ok)score++;
+   done++;if(ok){correct++;streak++;}else streak=0;
+   const bonus=(ok&&streak>0&&streak%5===0)?10:0;
+   grantXP(key,(ok?6:2)+bonus);
+   stats();
    const fb=$('#qFb');fb.classList.add('show');
-   const last=idx>=deck.length-1;
-   fb.innerHTML=`<b>${ok?'ナイス！':'うーん…'}</b> ${explain(ok)}<div style="margin-top:10px"><button class="btn" id="qNext">${last?'結果を見る':'次へ'}</button></div>`;
-   $('#qNext').onclick=()=>{if(last)finish();else{idx++;render();}};
+   fb.innerHTML=`<b>${ok?'ナイス！':'うーん…'}</b> ${explain(ok)}${bonus?`<br>🔥 <b>${streak}連続ボーナス</b> +${bonus}XP`:''}<div style="margin-top:10px"><button class="btn" id="qNext">次へ ▶</button></div>`;
+   $('#qNext').onclick=()=>render();
   });
- }
- function finish(){
-  const xp=10+score*6;
-  $('#qBody').innerHTML=`<div class="result-big"><div class="n">${score}/${deck.length}</div><p style="font-weight:900;margin:0">正解！</p></div>
-   <button class="btn main" onclick="openAbil('${key}')">もう一回</button>
-   <button class="btn full" onclick="home()" style="margin-top:10px">ホームにもどる</button>`;
-  award(key,xp,`${score}問せいかい`);
  }
 }
 
@@ -537,7 +540,7 @@ function openGrowth(){
  const recent=S.learn.slice(-4).reverse();
  el.innerHTML=head(a,'「伸びる」と信じる見方を見分け、今日の学びを1つ残す')+
  lvBar('growth')+
- `<div class="card" style="--a:${a.color}"><h2>🚀 マインドセット仕分け</h2><div id="mindBody"></div></div>`+
+ `<div class="card" style="--a:${a.color}"><h2>🚀 マインドセット仕分け</h2><div id="mindBody"></div><p class="endless-note">エンドレスです。やめたいときは上の ← でホームへ。</p></div>`+
  `<div class="card">
    <h2>💡 今日学んだこと（1つ）</h2>
    ${learnToday?`<p style="font-weight:900;margin:6px 0">今日はもう記録ずみ ✓</p>`:`
@@ -551,32 +554,27 @@ function openGrowth(){
  mindGame();
 }
 function mindGame(){
- const deck=shuffle(MIND.slice());let idx=0,score=0;
+ let deck=[],last=-1,done=0,correct=0,streak=0;
  const body=$('#mindBody');
  render();
+ function pick(){if(!deck.length){deck=shuffle(MIND.map((d,i)=>i));if(deck[0]===last&&deck.length>1)deck.push(deck.shift());}last=deck.shift();return last;}
  function render(){
-  const q=deck[idx];
-  body.innerHTML=`<div class="prog-line"><span>${idx+1}/${deck.length}</span><span class="fill"><div style="width:${idx/deck.length*100}%"></div></span><span>${score}正解</span></div>
+  const q=MIND[pick()];
+  body.innerHTML=`<div class="q-stats"><span>解いた<b>${done}</b></span><span>正解<b>${correct}</b></span><span>連続<b>${streak}</b></span></div>
    <p style="font-weight:900;margin:2px 0 14px;line-height:1.6;min-height:3em">「${q.t}」</p>
    <div class="two"><button class="btn" id="mG" style="--a:#2f9e74;background:var(--a);color:#fff">🌱 成長マインド</button><button class="btn" id="mF">🔒 固定マインド</button></div>
    <div class="feedback" id="mFb"></div>`;
   const answer=(chose)=>{
-   const ok=chose===q.g;if(ok)score++;
+   const ok=chose===q.g;done++;if(ok){correct++;streak++;}else streak=0;
    $('#mG').disabled=$('#mF').disabled=true;
-   const fb=$('#mFb');fb.classList.add('show');const last=idx>=deck.length-1;
-   fb.innerHTML=`<b>${ok?'せいかい！':'ちがうよ'}</b> これは<b>${q.g?'成長':'固定'}マインド</b>の考え方。${q.g?'能力は努力で伸ばせる、という前提に立っています。':'能力は変わらない、という前提。ここに気づけたら半分クリア！'}<div style="margin-top:10px"><button class="btn" id="mNext">${last?'結果を見る':'次へ'}</button></div>`;
-   $('#mNext').onclick=()=>{if(last)finish();else{idx++;render();}};
+   const bonus=(ok&&streak>0&&streak%5===0)?10:0;grantXP('growth',(ok?5:2)+bonus);
+   const fb=$('#mFb');fb.classList.add('show');
+   fb.innerHTML=`<b>${ok?'せいかい！':'ちがうよ'}</b> これは<b>${q.g?'成長':'固定'}マインド</b>の考え方。${q.g?'能力は努力で伸ばせる、という前提に立っています。':'能力は変わらない、という前提。ここに気づけたら半分クリア！'}${bonus?`<br>🔥 <b>${streak}連続ボーナス</b> +${bonus}XP`:''}<div style="margin-top:10px"><button class="btn" id="mNext">次へ ▶</button></div>`;
+   $('#mNext').onclick=()=>render();
   };
   $('#mG').onclick=()=>answer(true);$('#mF').onclick=()=>answer(false);
  }
- function finish(){
-  const xp=8+score*5;if(score>(S.best.mind||0))S.best.mind=score;
-  body.innerHTML=`<div class="result-big"><div class="n">${score}/${deck.length}</div><p style="font-weight:900;margin:0">見分けられた！</p></div>
-   <button class="btn main" onclick="mindGame2()">もう一回</button>`;
-  award('growth',xp,`${score}問せいかい`);
- }
 }
-function mindGame2(){mindGame();}
 
 /* ---------- reset ---------- */
 $('#resetBtn').onclick=()=>{if(confirm('すべての記録（レベル・連続日数・ログ）を消しますか？この操作は取り消せません。')){localStorage.removeItem(KEY);S=structuredClone(DEF);home();toast('記録をリセットしました');}};
