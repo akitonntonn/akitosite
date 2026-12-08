@@ -188,21 +188,6 @@ const mediaLinks = [
   },
 ];
 
-const aiVideos = [
-  {
-    title: "barは動物園？",
-    description: "Barの賑やかさをショート動画化したAI作品。",
-    tag: "AI Video",
-    src: "assets/videos/bar-zoo.mp4",
-  },
-  {
-    title: "まるで宗教",
-    description: "Barの熱量や一体感を少し誇張して見せる、AI生成ショート。",
-    tag: "AI Short",
-    src: "assets/videos/cult-like.mp4",
-  },
-];
-
 const musicTracks = [
   {
     title: "Blurred Lines",
@@ -256,7 +241,6 @@ const createImages = [
 const workContainer = document.querySelector("#workContainer");
 const mobilePortfolioTabs = document.querySelector("#mobilePortfolioTabs");
 const createTrack = document.querySelector("#createTrack");
-const videoShowcase = document.querySelector("#videoShowcase");
 const mediaLinksContainer = document.querySelector("#mediaLinks");
 const musicTracksContainer = document.querySelector("#musicTracks");
 const year = document.querySelector("#year");
@@ -433,24 +417,6 @@ const renderCreateGallery = () => {
   });
 };
 
-const renderVideoShowcase = () => {
-  aiVideos.forEach((video) => {
-    const article = document.createElement("article");
-    article.className = "video-card";
-    article.innerHTML = `
-      <div class="video-frame">
-        <video src="${video.src}" muted loop playsinline autoplay preload="metadata"></video>
-      </div>
-      <div class="video-card__body">
-        <span class="tag">${video.tag}</span>
-        <h3>${video.title}</h3>
-        <p>${video.description}</p>
-      </div>
-    `;
-    videoShowcase.appendChild(article);
-  });
-};
-
 const renderMusicTracks = () => {
   musicTracks.forEach((track, index) => {
     const card = createMusicTrackCard(track, index);
@@ -502,7 +468,6 @@ const syncMobileNavTargets = () => {
 year.textContent = new Date().getFullYear();
 renderWork();
 renderMobilePortfolioTabs();
-renderVideoShowcase();
 renderCreateGallery();
 renderMusicTracks();
 renderMediaLinks();
