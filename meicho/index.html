@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>名著クイズ道場｜ベストセラー・ビジネス書・名著を4択クイズで学ぶ無料アプリ</title>
+<meta name="description" content="心理学・経営・科学・哲学・自己啓発・お金の分野の“本当に有名な名著”を、4択クイズでサクッと学べる無料アプリ。『影響力の武器』『7つの習慣』『サピエンス全史』などの要点を、著者当て・考え方当て・キーワード・要約の4形式でエンドレス出題。XP・レベル・連続正解つき。登録不要。">
+<meta property="og:title" content="名著クイズ道場｜名著の要点を4択で学ぶ">
+<meta property="og:description" content="ベストセラー・ビジネス書・古典的名著の要点を、著者当て・考え方当て・キーワード・要約の4択クイズでゲーム感覚に学習。XP・レベル・連続正解つき。登録不要・無料。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akitosite.com/meicho/">
+<meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://akitosite.com/meicho/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"名著クイズ道場","url":"https://akitosite.com/meicho/","description":"心理学・経営・科学・哲学・自己啓発・お金の名著の要点を4択クイズで学ぶ無料アプリ。","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<meta name="theme-color" content="#c2410c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2410c'/%3E%3Cpath d='M26 24h30c6 0 10 4 10 10v42c0-4-4-6-10-6H26z' fill='%23fff'/%3E%3Cpath d='M74 24H44c-6 0-10 4-10 10v42c0-4 4-6 10-6h30z' fill='%23fde68a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5efe4,#17140f);
+--card:light-dark(#fffdf7,#231f18);--ink:light-dark(#241f17,#f4efe4);
+--mute:light-dark(#726a5c,#b6ad9c);--line:light-dark(#241f17,#f4efe4);
+--soft:light-dark(#ece2d0,#322c22);
+--a:#c2410c;--a2:#9a3412;--ok:#2f9e63;--ng:#d94a32}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;
+word-break:auto-phrase;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 15px 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.logo{font:400 clamp(18px,5vw,23px)/1.1 "Dela Gothic One",sans-serif;letter-spacing:.01em;margin:0;display:flex;align-items:center;gap:9px}
+.logo .bk{font-size:24px}
+.logo b{color:var(--a)}
+.top .right{display:flex;gap:8px;align-items:center}
+.back{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;padding:9px 13px;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:2px 2px 0 var(--line)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--line);padding:16px;margin-bottom:16px}
+.card h2{font:900 15px/1.3 "Zen Kaku Gothic New",sans-serif;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.muted{color:var(--mute)}
+.lede{font-size:13.5px;color:var(--mute);margin:0 0 14px}
+.hero{display:flex;gap:10px;align-items:stretch}
+.hero .stat{flex:1;background:var(--soft);border-radius:14px;padding:11px 6px;text-align:center}
+.hero .stat b{display:block;font:400 clamp(21px,6.5vw,28px)/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.hero .stat span{font-size:10.5px;color:var(--mute);font-weight:700}
+.rank{text-align:center;margin:14px 0 2px;font:900 15px/1.4 "Zen Kaku Gothic New",sans-serif}
+.rank em{font-style:normal;color:var(--a)}
+.xpbar{height:11px;border-radius:999px;background:var(--soft);overflow:hidden;border:2px solid var(--line);margin:9px 0 4px}
+.xpbar>div{height:100%;background:var(--a);width:0;transition:width .5s}
+.xpnote{text-align:center;font-size:11px;color:var(--mute);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;padding:9px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--line);display:flex;align-items:center;gap:5px;transition:.08s}
+.chip[aria-pressed="true"]{background:var(--a);color:#fff;border-color:var(--line)}
+.chip[aria-pressed="false"]{opacity:.62}
+.chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+.chiprow{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;gap:10px}
+.mini{border:none;background:none;color:var(--a);font:700 12.5px/1 "Zen Kaku Gothic New",sans-serif;cursor:pointer;text-decoration:underline;padding:4px}
+.btn{border:2.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:900 15px/1 "Zen Kaku Gothic New",sans-serif;padding:15px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.btn.main{background:var(--a);color:#fff;width:100%}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none;transform:none}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.screen{display:none}
+.screen.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.qtop .pill{background:var(--soft);border:2px solid var(--line);border-radius:999px;font:900 12px/1 "Zen Kaku Gothic New",sans-serif;padding:7px 11px;font-variant-numeric:tabular-nums}
+.qtop .streak{color:var(--a)}
+.prog{height:9px;border-radius:999px;background:var(--soft);overflow:hidden;border:2px solid var(--line);margin-bottom:14px}
+.prog>div{height:100%;background:var(--a);width:0;transition:width .35s}
+.qtag{display:inline-block;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);border:2px solid var(--a);border-radius:999px;font:900 11.5px/1 "Zen Kaku Gothic New",sans-serif;padding:6px 10px;margin-bottom:10px}
+.qtext{font:900 clamp(17px,4.8vw,20px)/1.5 "Zen Kaku Gothic New",sans-serif;margin:2px 0 4px}
+.qquote{background:var(--soft);border-left:5px solid var(--a);border-radius:0 12px 12px 0;padding:12px 14px;margin:10px 0 2px;font-weight:700;font-size:15px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;border:2.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 15px;font:700 14.5px/1.5 "Zen Kaku Gothic New",sans-serif;color:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:.08s;display:flex;gap:10px;align-items:flex-start}
+.opt .mk{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font:900 12px/1 "Zen Kaku Gothic New";background:var(--soft)}
+.opt:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--line)}
+.opt.ok .mk{background:#fff;color:var(--ok)}
+.opt.ng{background:var(--ng);color:#fff;border-color:var(--line)}
+.opt.ng .mk{background:#fff;color:var(--ng)}
+.opt.dim{opacity:.48}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;border:2.5px dashed var(--line);border-radius:16px;padding:14px;background:color-mix(in srgb,var(--a) 7%,transparent);display:none}
+.expl.on{display:block;animation:fade .2s}
+.expl .verdict{font:900 15px/1 "Zen Kaku Gothic New";margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.expl .verdict.y{color:var(--ok)}
+.expl .verdict.n{color:var(--ng)}
+.expl .bk{font:900 16px/1.4 "Zen Kaku Gothic New";margin:0 0 2px}
+.expl .au{font-size:12.5px;color:var(--mute);font-weight:700;margin-bottom:8px}
+.expl .au .cat{color:var(--a)}
+.expl .one{font-size:14px;line-height:1.6}
+.expl .kw{display:inline-block;margin-top:9px;background:var(--card);border:2px solid var(--line);border-radius:999px;font:900 11.5px/1 "Zen Kaku Gothic New";padding:6px 10px}
+.result-emoji{font-size:54px;text-align:center;line-height:1;margin:6px 0 4px}
+.result-score{text-align:center;font:400 clamp(30px,10vw,44px)/1 "Dela Gothic One",sans-serif;margin:4px 0}
+.result-score em{font-style:normal;color:var(--a)}
+.result-msg{text-align:center;font-weight:900;margin:8px 0 2px}
+.result-sub{text-align:center;font-size:13px;color:var(--mute);margin-bottom:6px}
+.review{margin-top:4px}
+.review .ri{border-top:1.5px solid var(--soft);padding:10px 0;font-size:13px;display:flex;gap:9px;align-items:flex-start}
+.review .ri .m{flex:0 0 auto}
+.review .ri b{font-weight:900}
+.footer-note{text-align:center;font-size:11px;color:var(--mute);margin-top:22px;line-height:1.7}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--a);color:#fff;font:900 13px/1.4 "Zen Kaku Gothic New";padding:11px 18px;border-radius:999px;border:2.5px solid var(--line);box-shadow:4px 4px 0 var(--line);opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo"><span class="bk">📚</span>名著クイズ<b>道場</b></h1>
+    <div class="right"><a class="back" href="/">← Hub</a></div>
+  </header>
+
+  <!-- ===== HOME ===== -->
+  <section id="home" class="screen on">
+    <div class="card">
+      <div class="rank" id="rankLine">📖 <em>読書見習い</em>・Lv.1</div>
+      <div class="xpbar"><div id="xpFill"></div></div>
+      <div class="xpnote" id="xpNote">次のレベルまで 120 XP</div>
+      <div class="hero" style="margin-top:14px">
+        <div class="stat"><b id="sAcc">0%</b><span>正答率</span></div>
+        <div class="stat"><b id="sBest">0</b><span>最高連続</span></div>
+        <div class="stat"><b id="sTotal">0</b><span>回答数</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📚 名著を4択で学ぶ</h2>
+      <p class="lede">ベストセラー・ビジネス書・古典的名著の「要点」を、4つの形式のクイズでサクッと身につけよう。著者・考え方・キーワード・ひとことの要約——どれも知っていれば一生モノの教養。<b id="bookCount">—</b>冊を収録、出題はエンドレス。</p>
+      <div class="chiprow">
+        <span class="muted" style="font-size:12.5px;font-weight:700">出題する分野</span>
+        <button class="mini" id="toggleAll" type="button">すべて選択</button>
+      </div>
+      <div class="chips" id="cats"></div>
+      <button class="btn main" id="startBtn" type="button" style="margin-top:16px">クイズを始める 🚀</button>
+    </div>
+
+    <div class="card">
+      <h2>🎯 出題のしくみ</h2>
+      <p class="muted" style="font-size:13px;margin:0">
+        1セット10問。正解で <b>+10XP</b>、連続正解でボーナスXP。選択肢は毎回シャッフルされるので、同じ本でも違う角度から何度でも学べます。解説には本のひとこと要約とキーワードが出るので、読んでいなくても要点がつかめます。
+      </p>
+      <p class="footer-note" style="margin-top:14px">記録はこの端末だけに保存されます（登録不要・無料）。<br>収録内容は名著の要点を学習用に要約したものです。</p>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" class="screen">
+    <div class="qtop">
+      <span class="pill" id="qCount">1 / 10</span>
+      <span class="pill streak" id="qStreak">🔥 0</span>
+      <span class="pill" id="qXp">0 XP</span>
+    </div>
+    <div class="prog"><div id="progFill"></div></div>
+    <div class="card">
+      <span class="qtag" id="qTag">著者当て</span>
+      <div class="qtext" id="qText"></div>
+      <div class="qquote" id="qQuote" hidden></div>
+      <div class="opts" id="opts"></div>
+      <div class="expl" id="expl">
+        <div class="verdict" id="verdict"></div>
+        <p class="bk" id="eBk"></p>
+        <p class="au" id="eAu"></p>
+        <p class="one" id="eOne"></p>
+        <span class="kw" id="eKw"></span>
+      </div>
+      <button class="btn main" id="nextBtn" type="button" style="margin-top:14px;display:none">次へ →</button>
+    </div>
+    <button class="btn full" id="quitBtn" type="button">やめてホームへ</button>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="result" class="screen">
+    <div class="card">
+      <div class="result-emoji" id="rEmoji">🎉</div>
+      <div class="result-score"><em id="rScore">0</em> / 10</div>
+      <p class="result-msg" id="rMsg"></p>
+      <p class="result-sub" id="rSub"></p>
+      <div class="row2" style="margin-top:12px">
+        <button class="btn main" id="againBtn" type="button">もう10問 →</button>
+        <button class="btn" id="homeBtn" type="button">ホーム</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📝 このセットの復習</h2>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 名著データ ============
+   t:書名  a:著者  c:分野  key:キーワード  idea:考え方(これで本を当てる)  one:ひとこと要約 */
+var CATS={
+  psych:{name:"心理・行動経済",emoji:"🧠"},
+  biz:{name:"経営・戦略",emoji:"📈"},
+  sci:{name:"科学・歴史",emoji:"🔬"},
+  phil:{name:"哲学・思想",emoji:"🏛️"},
+  self:{name:"自己啓発・習慣",emoji:"🌱"},
+  money:{name:"お金・投資",emoji:"💰"}
+};
+var BOOKS=[
+/* ---- 心理・行動経済 ---- */
+{t:"ファスト&スロー",a:"ダニエル・カーネマン",c:"psych",key:"システム1とシステム2",idea:"人の思考には直感的で速い『速い思考』と、論理的で遅い『遅い思考』の2つの系統がある",one:"直感（速い思考）は便利だが、しばしば人の判断を誤らせる。"},
+{t:"影響力の武器",a:"ロバート・B・チャルディーニ",c:"psych",key:"6つの影響力の原理",idea:"人が「つい応じてしまう」心理には、返報性・一貫性・社会的証明・好意・権威・希少性の6つの原理がある",one:"承諾を引き出す心理の仕組みを知れば、操作に流されずに済む。"},
+{t:"予想どおりに不合理",a:"ダン・アリエリー",c:"psych",key:"行動経済学",idea:"人間の不合理な行動には一定のパターンがあり、実は予測できる",one:"人は不合理に判断するが、その不合理さには法則性がある。"},
+{t:"マインドセット「やればできる!」の研究",a:"キャロル・S・ドゥエック",c:"psych",key:"しなやかマインドセット",idea:"能力は努力で伸ばせると信じる人ほど、挑戦を続けて成長する",one:"「才能は伸ばせる」と信じる姿勢そのものが成長を左右する。"},
+{t:"やり抜く力 GRIT",a:"アンジェラ・ダックワース",c:"psych",key:"グリット",idea:"成功を分けるのは才能よりも、情熱と粘り強さ（やり抜く力）である",one:"長期目標へのやり抜く力が、才能以上に成果を生む。"},
+{t:"フロー体験 喜びの現象学",a:"M・チクセントミハイ",c:"psych",key:"フロー",idea:"挑戦の難しさと自分の能力が釣り合うと、時間を忘れて没入する最適な状態が訪れる",one:"時を忘れる没入（フロー）こそ、人を深く満たす体験である。"},
+{t:"EQ こころの知能指数",a:"ダニエル・ゴールマン",c:"psych",key:"EQ（情動知能）",idea:"人生の成功は、IQよりも自分や他人の感情を扱う力に大きく左右される",one:"感情を理解し律する力が、知能指数以上に人生を左右する。"},
+{t:"夜と霧",a:"ヴィクトール・E・フランクル",c:"psych",key:"意味への意志",idea:"強制収容所という極限状況でも、人は生きる意味を見いだすことができる",one:"どんな過酷な状況でも、生きる意味は自分で選び取れる。"},
+{t:"スタンフォードの自分を変える教室",a:"ケリー・マクゴニガル",c:"psych",key:"意志力",idea:"意志力は筋肉のように鍛えられる一方、使えば消耗する有限の資源でもある",one:"意志力の仕組みを理解すれば、自制心は高められる。"},
+{t:"モチベーション3.0",a:"ダニエル・ピンク",c:"psych",key:"内発的動機づけ",idea:"人を本当に動かすのはアメとムチではなく、自律・熟達・目的の3つである",one:"やる気の源は報酬でなく、自律・熟達・目的にある。"},
+{t:"幸福優位7つの法則",a:"ショーン・エイカー",c:"psych",key:"幸福が先、成功が後",idea:"成功が人を幸福にするのではなく、幸福な状態こそが成功を引き寄せる",one:"幸福は成功のごほうびでなく、成功を生み出す前提条件。"},
+{t:"選択の科学",a:"シーナ・アイエンガー",c:"psych",key:"選択肢過多の問題",idea:"選択肢は多すぎると、かえって人を選べなくし、満足度も下げてしまう",one:"選択肢は多いほど良い、とは限らない。"},
+/* ---- 経営・戦略 ---- */
+{t:"ビジョナリー・カンパニー",a:"ジム・コリンズ",c:"biz",key:"時を告げるより時計をつくる",idea:"偉大な企業は、カリスマが答えを告げるのでなく、永続する仕組み（時計）をつくる",one:"カリスマ一代でなく、続く仕組みこそが偉大な企業を生む。"},
+{t:"ビジョナリー・カンパニー2 飛躍の法則",a:"ジム・コリンズ",c:"biz",key:"第5水準のリーダーシップ／誰をバスに乗せるか",idea:"偉大な飛躍は、謙虚で意志の強いリーダーが、まず「適切な人をバスに乗せる」ことから始まる",one:"何をやるかより先に「誰とやるか」を決めることが飛躍を生む。"},
+{t:"イノベーションのジレンマ",a:"クレイトン・M・クリステンセン",c:"biz",key:"破壊的イノベーション",idea:"優良企業は優良な経営をするがゆえに、安価で新しい破壊的技術に足をすくわれる",one:"優良企業ほど、顧客の声を聞きすぎて破壊的技術に敗れる。"},
+{t:"ジョブ理論",a:"クレイトン・M・クリステンセン",c:"biz",key:"顧客が片付けたい用事（ジョブ）",idea:"顧客は製品そのものでなく、ある「用事」を片付けるために商品を雇っている",one:"顧客がどんな「用事」を解決したいのかを問え。"},
+{t:"ゼロ・トゥ・ワン",a:"ピーター・ティール",c:"biz",key:"0から1を生む独占",idea:"価値は競争でなく、まだ誰もやっていない独自のもの（0→1）を創ることから生まれる",one:"模倣（1→n）でなく、垂直の創造（0→1）を目指せ。"},
+{t:"リーン・スタートアップ",a:"エリック・リース",c:"biz",key:"MVP・構築‑計測‑学習",idea:"最小限の製品で素早く世に出し、顧客の反応から学んで改善を高速で回す",one:"完璧を目指す前に、最小の製品で検証し学べ。"},
+{t:"ザ・ゴール",a:"エリヤフ・ゴールドラット",c:"biz",key:"制約理論（TOC）",idea:"工場やシステム全体の成果は、最も弱い工程＝ボトルネック（制約）によって決まる",one:"全体を速くする鍵は、一番の弱点（制約）を集中改善すること。"},
+{t:"ブルー・オーシャン戦略",a:"W・チャン・キム&レネ・モボルニュ",c:"biz",key:"競争のない未開拓市場",idea:"血みどろの競争（レッド・オーシャン）を避け、競争相手のいない新市場を創造する",one:"競争で勝つのでなく、競争そのものを無意味にする。"},
+{t:"競争の戦略",a:"マイケル・E・ポーター",c:"biz",key:"ファイブフォース分析",idea:"業界の収益性は、新規参入・代替品・買い手・売り手・競合の5つの力で決まる",one:"業界構造（5つの力）を読めば、とるべき戦略が見えてくる。"},
+{t:"マネジメント",a:"ピーター・F・ドラッカー",c:"biz",key:"顧客の創造",idea:"企業の目的は利益の最大化ではなく、「顧客を創造する」ことにある",one:"事業の目的は利益でなく、顧客を創り出すことにある。"},
+{t:"HARD THINGS",a:"ベン・ホロウィッツ",c:"biz",key:"答えのない困難",idea:"経営で本当に難しいのは、正解のない困難な局面をどう切り抜けるかである",one:"起業のいちばん難しい局面に、きれいな正解は存在しない。"},
+{t:"良い戦略、悪い戦略",a:"リチャード・P・ルメルト",c:"biz",key:"戦略のカーネル（核）",idea:"良い戦略は、診断・基本方針・一貫した行動という核を備えている",one:"目標やスローガンの羅列は戦略ではない。良い戦略には核がある。"},
+{t:"失敗の本質",a:"戸部良一ほか",c:"biz",key:"日本軍の組織的失敗",idea:"旧日本軍の敗因は、成功体験に縛られ環境変化に適応できない組織の構造にあった",one:"過去の成功に固執する組織は、変化の前に敗れる。"},
+{t:"ティール組織",a:"フレデリック・ラルー",c:"biz",key:"進化型（ティール）組織",idea:"上下の指示命令に頼らず、メンバーの自主経営で進化していく新しい組織のかたち",one:"命令でなく、自主経営で進化する組織がありうる。"},
+{t:"GIVE & TAKE",a:"アダム・グラント",c:"biz",key:"ギバー・テイカー・マッチャー",idea:"長期的に最も成功するのは、見返りを求めず惜しみなく与える「ギバー」である",one:"賢く与える人（ギバー）こそ、長い目で最も成功する。"},
+/* ---- 科学・歴史 ---- */
+{t:"サピエンス全史",a:"ユヴァル・ノア・ハラリ",c:"sci",key:"認知革命・虚構を信じる力",idea:"人類は神話・国家・貨幣などの「虚構」を共有する力で、大人数の協力を可能にした",one:"目に見えない虚構を信じ合う力が、人類を地球の支配者にした。"},
+{t:"利己的な遺伝子",a:"リチャード・ドーキンス",c:"sci",key:"遺伝子の視点／ミーム",idea:"生物は、自己を複製しようとする遺伝子にとっての「乗り物」として進化してきた",one:"進化は個体でなく、利己的な遺伝子の視点で理解できる。"},
+{t:"銃・病原菌・鉄",a:"ジャレド・ダイアモンド",c:"sci",key:"地理が決めた文明の格差",idea:"文明間の格差は人種の優劣でなく、地理や環境の違いから生まれた",one:"大陸ごとの格差を生んだのは人種でなく、地理と環境だった。"},
+{t:"種の起源",a:"チャールズ・ダーウィン",c:"sci",key:"自然選択",idea:"環境に適応したものが生き残り子孫を残すことで、生物は進化していく",one:"生き残るのは強い種でなく、変化に適応できた種である。"},
+{t:"ファクトフルネス",a:"ハンス・ロスリング",c:"sci",key:"10の思い込み",idea:"世界は思っているより良くなっており、人は10の本能によって事実を悪い方に誤認する",one:"ドラマチックな思い込みを抑え、データで世界を正しく見よ。"},
+{t:"沈黙の春",a:"レイチェル・カーソン",c:"sci",key:"農薬・環境汚染の告発",idea:"農薬など化学物質の乱用が、生態系を静かに破壊していく危険を警告した",one:"化学物質の乱用が、鳥も鳴かない「沈黙の春」を招く。"},
+{t:"ホーキング、宇宙を語る",a:"スティーヴン・ホーキング",c:"sci",key:"宇宙論・ビッグバンと時間",idea:"宇宙の始まりや時間の本質を、一般の人にもわかるよう数式なしで解き明かす",one:"宇宙の始まりと時間の謎を、数式なしで語る。"},
+{t:"統計でウソをつく法",a:"ダレル・ハフ",c:"sci",key:"統計のだましのテクニック",idea:"グラフの見せ方や平均の選び方しだいで、統計は簡単に人を誤解させられる",one:"数字は嘘をつかないが、数字を使う人は嘘をつける。"},
+{t:"繁栄",a:"マット・リドレー",c:"sci",key:"アイデアの交換と分業",idea:"人類の繁栄は、アイデアを交換し合い、分業を進めてきたことから生まれた",one:"アイデアが交わり続けるほど、人類は豊かになってきた。"},
+{t:"睡眠こそ最強の解決策である",a:"マシュー・ウォーカー",c:"sci",key:"睡眠の科学",idea:"睡眠不足は記憶・健康・寿命などあらゆる面に悪影響を及ぼす",one:"十分な睡眠こそ、最もコスパの良い健康法である。"},
+/* ---- 哲学・思想 ---- */
+{t:"自省録",a:"マルクス・アウレリウス",c:"phil",key:"ストア哲学・制御の二分法",idea:"自分で制御できることだけに力を注ぎ、できないことは静かに受け入れる",one:"コントロールできないことに動じない心を保て。"},
+{t:"ツァラトゥストラはこう語った",a:"フリードリヒ・ニーチェ",c:"phil",key:"超人・永劫回帰",idea:"「神は死んだ」。人は既存の価値を超え、自ら価値を創造する存在を目指すべきだ",one:"与えられた価値を超え、自ら価値を創る者であれ。"},
+{t:"ソクラテスの弁明",a:"プラトン",c:"phil",key:"無知の知",idea:"自分が何も知らないと自覚している者こそ、実は誰より賢い",one:"「知らないと知っている」ことが、知の出発点になる。"},
+{t:"方法序説",a:"ルネ・デカルト",c:"phil",key:"我思う、ゆえに我あり",idea:"すべてを疑っても、疑っている自分が存在することだけは疑えない",one:"疑いの果てに残る確かなもの、それが「考える私」。"},
+{t:"国富論",a:"アダム・スミス",c:"phil",key:"見えざる手",idea:"各人が自分の利益を追求すると、市場の働きで結果的に社会全体が豊かになる",one:"個人の利己心が「見えざる手」に導かれ、社会を富ませる。"},
+{t:"嫌われる勇気",a:"岸見一郎・古賀史健",c:"phil",key:"課題の分離（アドラー心理学）",idea:"他者の課題に踏み込まず、承認欲求から自由になることで人は変われる",one:"他人の評価を手放す「嫌われる勇気」が、自由をくれる。"},
+{t:"論語",a:"孔子",c:"phil",key:"仁・徳による生き方",idea:"思いやり（仁）と徳をもって人や社会に接することの大切さを説く",one:"学び続けることと思いやり（仁）が、よく生きる土台になる。"},
+{t:"君主論",a:"ニッコロ・マキャヴェリ",c:"phil",key:"現実主義の統治論",idea:"君主は愛されるより、むしろ恐れられる方が国を保ちやすい",one:"理想論でなく、冷徹な現実の力学で統治せよ。"},
+{t:"プロテスタンティズムの倫理と資本主義の精神",a:"マックス・ヴェーバー",c:"phil",key:"禁欲的な勤勉と資本主義",idea:"勤勉と節約を尊ぶ宗教倫理が、近代の資本主義の精神を生み育てた",one:"禁欲的な勤勉さが、近代資本主義の原動力になった。"},
+{t:"幸福論",a:"アラン",c:"phil",key:"上機嫌という技術",idea:"幸福は向こうから来るのを待つものでなく、意志と行動で自らつくるもの",one:"幸福は才能でなく、自ら機嫌よくあろうとする技術である。"},
+{t:"善の研究",a:"西田幾多郎",c:"phil",key:"純粋経験",idea:"主観と客観が分かれる前の、生のままの「純粋経験」こそが実在の根本である",one:"考える前の、ありのままの経験に実在の根がある。"},
+/* ---- 自己啓発・習慣 ---- */
+{t:"7つの習慣",a:"スティーブン・R・コヴィー",c:"self",key:"7つの習慣／主体性",idea:"主体性を持つ・終わりを思い描く・最優先事項を優先するなど、人格に根ざした習慣が成功を導く",one:"成功は小手先の技術でなく、人格に根ざした習慣から生まれる。"},
+{t:"人を動かす",a:"デール・カーネギー",c:"self",key:"人間関係の原則",idea:"人を動かす鍵は、批判せず、相手に重要感を持たせ、相手の立場で考えること",one:"人を動かすには、まず相手の重要感を満たすこと。"},
+{t:"道は開ける",a:"デール・カーネギー",c:"self",key:"悩みを克服する技術",idea:"悩みは「今日一日」の区切りで生き、最悪を受け入れてから改善することで軽くなる",one:"悩みは「今日一日」に区切るだけで、ずっと軽くなる。"},
+{t:"思考は現実化する",a:"ナポレオン・ヒル",c:"self",key:"明確な目標と燃える願望",idea:"燃えるような願望と明確な目標を持ち続ければ、やがて成功として実を結ぶ",one:"明確で強い願望こそが、思考を現実へと変えていく。"},
+{t:"アトミック・ハビッツ",a:"ジェームズ・クリアー",c:"self",key:"1%の改善・習慣の4つの法則",idea:"毎日1%の改善と、習慣を「はっきり・魅力的・簡単・満足」に設計することが人生を変える",one:"小さな習慣の積み重ねが、やがて大きな差を生む。"},
+{t:"習慣の力",a:"チャールズ・デュヒッグ",c:"self",key:"習慣のループ",idea:"習慣は「きっかけ→ルーチン→報酬」というループで成り立っている",one:"きっかけと報酬を知れば、習慣は書き換えられる。"},
+{t:"エッセンシャル思考",a:"グレッグ・マキューン",c:"self",key:"より少なく、しかしより良く",idea:"本質的な少数のことに集中し、それ以外を思い切って削ぎ落とす",one:"「より少なく、しかしより良く」が最大の成果を生む。"},
+{t:"原因と結果の法則",a:"ジェームズ・アレン",c:"self",key:"思いが現実をつくる",idea:"人は自分が心に描いた通りの人間になり、環境もまた思いの反映である",one:"心に抱く思いが、その人の人生そのものを形づくる。"},
+{t:"小さな習慣",a:"スティーヴン・ガイズ",c:"self",key:"ばかばかしいほど小さな目標",idea:"腕立て1回のような小さすぎる目標が、挫折しない習慣をつくる",one:"続ける秘訣は、ばかばかしいほど目標を小さくすること。"},
+{t:"生き方",a:"稲盛和夫",c:"self",key:"人生・仕事の方程式",idea:"人生の結果は「考え方×熱意×能力」で決まり、なかでも考え方の方向が最も重要",one:"人生は「考え方×熱意×能力」。考え方の向きが全てを決める。"},
+/* ---- お金・投資 ---- */
+{t:"金持ち父さん貧乏父さん",a:"ロバート・キヨサキ",c:"money",key:"資産と負債の違い",idea:"お金を生み出すものが資産、ポケットからお金を奪うものが負債。まず資産を買え",one:"お金のために働くのでなく、お金に働いてもらう。"},
+{t:"バビロンの大富豪",a:"ジョージ・S・クレイソン",c:"money",key:"収入の十分の一を貯める",idea:"稼いだお金の十分の一をまず自分のために取り分けることが、富の第一歩",one:"収入の一割を必ず自分のために貯めることが、富の黄金律。"},
+{t:"ウォール街のランダム・ウォーカー",a:"バートン・マルキール",c:"money",key:"インデックス投資",idea:"株価の動きは予測できないので、低コストのインデックス投資が最も賢明である",one:"株価は予測不能。市場全体に低コストで長期投資せよ。"},
+{t:"敗者のゲーム",a:"チャールズ・エリス",c:"money",key:"負けないことが勝ち",idea:"個人投資家は市場に勝とうとするほど、手数料とミスでかえって負ける",one:"投資で勝つ秘訣は、ミスを避けて市場平均に乗ること。"},
+{t:"サイコロジー・オブ・マネー",a:"モーガン・ハウセル",c:"money",key:"お金は心理の問題",idea:"資産形成の成否は頭の良さでなく、忍耐や行動という心理によって決まる",one:"お金の成否を決めるのは知能でなく、日々の振る舞い。"},
+{t:"となりの億万長者",a:"トマス・J・スタンリー",c:"money",key:"倹約して蓄える富裕層",idea:"本物の金持ちは派手な生活をせず、質素に倹約して地道に資産を築いている",one:"本物の富裕層は、見栄を張らず静かに蓄える。"}
+];
+
+/* ============ 状態・保存 ============ */
+var LS="meicho_v1";
+var st={xp:0,total:0,correct:0,best:0,cats:{}};
+try{var s=JSON.parse(localStorage.getItem(LS));if(s)st=Object.assign(st,s);}catch(e){}
+if(!st.cats||typeof st.cats!=="object")st.cats={};
+Object.keys(CATS).forEach(function(k){if(typeof st.cats[k]!=="boolean")st.cats[k]=true;});
+function save(){try{localStorage.setItem(LS,JSON.stringify(st));}catch(e){}}
+
+var RANKS=[
+ {lv:1,e:"📖",n:"読書見習い"},{lv:3,e:"🔖",n:"本の虫"},{lv:5,e:"📚",n:"読書家"},
+ {lv:8,e:"🦉",n:"博識家"},{lv:12,e:"🧠",n:"知の巨人"},{lv:18,e:"👑",n:"名著マスター"}
+];
+var XP_PER_LV=120;
+function levelOf(xp){return Math.floor(xp/XP_PER_LV)+1;}
+function rankOf(lv){var r=RANKS[0];for(var i=0;i<RANKS.length;i++){if(lv>=RANKS[i].lv)r=RANKS[i];}return r;}
+
+/* ============ DOM ============ */
+var $=function(id){return document.getElementById(id);};
+function show(id){["home","quiz","result"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on");},1600);}
+
+function renderHome(){
+  var lv=levelOf(st.xp),r=rankOf(lv);
+  $("rankLine").innerHTML=r.e+" <em>"+r.n+"</em>・Lv."+lv;
+  var into=st.xp%XP_PER_LV;
+  $("xpFill").style.width=(into/XP_PER_LV*100)+"%";
+  $("xpNote").textContent="次のレベルまで "+(XP_PER_LV-into)+" XP（累計 "+st.xp+" XP）";
+  $("sAcc").textContent=(st.total?Math.round(st.correct/st.total*100):0)+"%";
+  $("sBest").textContent=st.best;
+  $("sTotal").textContent=st.total;
+  $("bookCount").textContent=BOOKS.length;
+}
+
+/* カテゴリチップ */
+function renderCats(){
+  var box=$("cats");box.innerHTML="";
+  Object.keys(CATS).forEach(function(k){
+    var b=document.createElement("button");
+    b.type="button";b.className="chip";
+    b.setAttribute("aria-pressed",st.cats[k]?"true":"false");
+    b.innerHTML="<span>"+CATS[k].emoji+"</span>"+CATS[k].name;
+    b.onclick=function(){
+      var on=b.getAttribute("aria-pressed")==="true";
+      // 最後の1つは消させない
+      var cnt=Object.keys(st.cats).filter(function(x){return st.cats[x];}).length;
+      if(on&&cnt<=1){toast("最低1つは選んでね");return;}
+      st.cats[k]=!on;b.setAttribute("aria-pressed",st.cats[k]?"true":"false");save();
+    };
+    box.appendChild(b);
+  });
+}
+$("toggleAll").onclick=function(){
+  var allOn=Object.keys(st.cats).every(function(k){return st.cats[k];});
+  Object.keys(st.cats).forEach(function(k){st.cats[k]=!allOn;});
+  if(!allOn){/*turn all on*/}else{/*turn all off -> keep first on*/ var first=Object.keys(CATS)[0];st.cats[first]=true;}
+  save();renderCats();
+};
+
+/* ============ 出題生成 ============ */
+function activeBooks(){
+  var b=BOOKS.filter(function(x){return st.cats[x.c];});
+  return b.length?b:BOOKS.slice();
+}
+function sample(arr,n,notPred){
+  var pool=arr.filter(function(x){return !notPred||!notPred(x);});
+  var out=[],cp=pool.slice();
+  while(out.length<n&&cp.length){out.push(cp.splice(Math.floor(Math.random()*cp.length),1)[0]);}
+  return out;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function catLabel(c){return CATS[c]?CATS[c].emoji+" "+CATS[c].name:"";}
+
+var TYPES=["author","book","key","one"];
+var TYPE_TAG={author:"著者を当てる",book:"この考え方の名著は？",key:"キーワードの名著は？",one:"ひとことで言うと？"};
+
+function buildQuestion(lastBookTitle){
+  var books=activeBooks();
+  var book=sample(books,1,function(x){return books.length>1&&x.t===lastBookTitle;})[0];
+  var type=TYPES[Math.floor(Math.random()*TYPES.length)];
+  var all=BOOKS; // 誤答は全書から（分野優先）
+  var q={book:book,type:type};
+
+  if(type==="author"){
+    q.tag=TYPE_TAG.author;
+    q.text="『"+book.t+"』を書いたのは？";
+    q.quote=null;
+    var wrong=sample(all,3,function(x){return x.a===book.a;});
+    // 同分野優先に並べ替え
+    var same=wrong.filter(function(x){return x.c===book.c;});
+    var diff=wrong.filter(function(x){return x.c!==book.c;});
+    var cand=same.concat(diff).slice(0,3).map(function(x){return x.a;});
+    // 重複著者名を除去して補充
+    cand=uniqFill(cand,book.a,all.map(function(x){return x.a;}),3);
+    q.correct=book.a;
+    q.choices=shuffle([book.a].concat(cand));
+  }else if(type==="book"||type==="key"){
+    q.tag=type==="book"?TYPE_TAG.book:TYPE_TAG.key;
+    if(type==="book"){q.text="次の考え方で知られる名著は？";q.quote="「"+book.idea+"」";}
+    else{q.text="キーワード「"+book.key+"」で知られる名著は？";q.quote=null;}
+    var sameC=sample(all,3,function(x){return x.t===book.t||x.c!==book.c;});
+    var need=3-sameC.length;
+    var extra=need>0?sample(all,need,function(x){return x.t===book.t||x.c===book.c;}):[];
+    var titles=sameC.concat(extra).slice(0,3).map(function(x){return x.t;});
+    titles=uniqFill(titles,book.t,all.map(function(x){return x.t;}),3);
+    q.correct=book.t;
+    q.choices=shuffle([book.t].concat(titles));
+  }else{ // one
+    q.tag=TYPE_TAG.one;
+    q.text="『"+book.t+"』が伝えていることは？";
+    q.quote=null;
+    var w=sample(all,3,function(x){return x.one===book.one;});
+    var same=w.filter(function(x){return x.c===book.c;});
+    var diff=w.filter(function(x){return x.c!==book.c;});
+    var ones=same.concat(diff).slice(0,3).map(function(x){return x.one;});
+    ones=uniqFill(ones,book.one,all.map(function(x){return x.one;}),3);
+    q.correct=book.one;
+    q.choices=shuffle([book.one].concat(ones));
+  }
+  return q;
+}
+// 重複を除き、足りなければpoolから補充
+function uniqFill(list,answer,pool,n){
+  var seen={};seen[answer]=1;var out=[];
+  list.forEach(function(v){if(!seen[v]){seen[v]=1;out.push(v);}});
+  var cp=shuffle(pool.slice());
+  for(var i=0;i<cp.length&&out.length<n;i++){if(!seen[cp[i]]){seen[cp[i]]=1;out.push(cp[i]);}}
+  return out.slice(0,n);
+}
+
+/* ============ クイズ進行 ============ */
+var SET_LEN=10;
+var run=null;
+function startSet(){
+  run={i:0,score:0,streak:0,xpGain:0,log:[],last:null};
+  renderQ();show("quiz");
+}
+function renderQ(){
+  var q=buildQuestion(run.last);run.cur=q;run.last=q.book.t;
+  $("qCount").textContent=(run.i+1)+" / "+SET_LEN;
+  $("qStreak").textContent="🔥 "+run.streak;
+  $("qXp").textContent=run.xpGain+" XP";
+  $("progFill").style.width=(run.i/SET_LEN*100)+"%";
+  $("qTag").textContent=q.tag;
+  $("qText").textContent=q.text;
+  var qq=$("qQuote");
+  if(q.quote){qq.hidden=false;qq.textContent=q.quote;}else{qq.hidden=true;}
+  var box=$("opts");box.innerHTML="";
+  var marks=["A","B","C","D"];
+  q.choices.forEach(function(ch,idx){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";
+    b.innerHTML='<span class="mk">'+marks[idx]+'</span><span>'+esc(ch)+'</span>';
+    b.onclick=function(){answer(ch,b);};
+    box.appendChild(b);
+  });
+  $("expl").classList.remove("on");
+  $("nextBtn").style.display="none";
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function answer(choice,btn){
+  var q=run.cur;if(q.answered)return;q.answered=true;
+  var correct=choice===q.correct;
+  var opts=$("opts").querySelectorAll(".opt");
+  opts.forEach(function(o){
+    o.disabled=true;
+    var label=o.querySelector("span:last-child").textContent;
+    if(label===q.correct)o.classList.add("ok");
+    else if(o===btn)o.classList.add("ng");
+    else o.classList.add("dim");
+  });
+  // 記録・スコア
+  st.total++;
+  run.log.push({book:q.book,correct:correct});
+  if(correct){
+    run.score++;st.correct++;run.streak++;
+    if(run.streak>st.best)st.best=run.streak;
+    var bonus=run.streak>=2?Math.min((run.streak-1)*2,20):0;
+    var gain=10+bonus;run.xpGain+=gain;st.xp+=gain;
+    if(bonus)toast("正解！ 🔥"+run.streak+"連続 +"+gain+"XP");
+  }else{
+    run.streak=0;
+  }
+  save();
+  // 解説
+  var v=$("verdict");
+  v.className="verdict "+(correct?"y":"n");
+  v.textContent=correct?"✓ 正解！":"✗ 残念…";
+  $("eBk").textContent="📘 "+q.book.t;
+  $("eAu").innerHTML=esc(q.book.a)+" ／ <span class='cat'>"+catLabel(q.book.c)+"</span>";
+  $("eOne").textContent=q.book.one;
+  $("eKw").textContent="🔑 "+q.book.key;
+  $("expl").classList.add("on");
+  $("qXp").textContent=run.xpGain+" XP";
+  $("qStreak").textContent="🔥 "+run.streak;
+  $("nextBtn").style.display="block";
+  $("nextBtn").focus();
+}
+$("nextBtn").onclick=function(){
+  run.i++;
+  if(run.i>=SET_LEN){finishSet();}
+  else{renderQ();}
+};
+$("quitBtn").onclick=function(){renderHome();renderCats();show("home");};
+
+function finishSet(){
+  $("progFill").style.width="100%";
+  var sc=run.score;
+  $("rScore").textContent=sc;
+  var e,msg,sub;
+  if(sc===10){e="🏆";msg="全問正解！お見事！";}
+  else if(sc>=8){e="🎉";msg="すばらしい知識量！";}
+  else if(sc>=5){e="👍";msg="いい調子。半分以上！";}
+  else if(sc>=3){e="📖";msg="これから伸びる！";}
+  else{e="🌱";msg="知らない本に出会えた！";}
+  $("rEmoji").textContent=e;
+  $("rMsg").textContent=msg;
+  var lv=levelOf(st.xp);
+  $("rSub").textContent="+"+run.xpGain+" XP 獲得 ・ 現在 Lv."+lv+"（累計 "+st.xp+" XP）";
+  // 復習
+  var rv=$("review");rv.innerHTML="";
+  run.log.forEach(function(l){
+    var d=document.createElement("div");d.className="ri";
+    d.innerHTML='<span class="m">'+(l.correct?"✅":"❌")+'</span><span><b>'+esc(l.book.t)+'</b><br><span class="muted" style="font-size:12px">'+esc(l.book.a)+' ／ '+l.book.one+'</span></span>';
+    rv.appendChild(d);
+  });
+  renderHome();
+  show("result");
+}
+$("againBtn").onclick=startSet;
+$("homeBtn").onclick=function(){renderHome();renderCats();show("home");};
+$("startBtn").onclick=startSet;
+
+/* 初期化 */
+renderHome();renderCats();
+</script>
+</body>
+</html>
