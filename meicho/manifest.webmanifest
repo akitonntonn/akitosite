@@ -1,0 +1,17 @@
+{
+  "name": "名著クイズ道場",
+  "short_name": "名著クイズ",
+  "description": "心理・経営・科学・哲学など名著100冊の要点を4択クイズで学べる無料アプリ",
+  "id": "/meicho/",
+  "start_url": "/meicho/",
+  "scope": "/meicho/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5efe4",
+  "theme_color": "#c2410c",
+  "lang": "ja",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
