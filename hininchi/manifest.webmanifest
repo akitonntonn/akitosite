@@ -1,0 +1,17 @@
+{
+  "name": "10の力ジム",
+  "short_name": "10の力ジム",
+  "description": "非認知能力・メタ認知・クリティカルシンキング・運を引き寄せる考え方。成功につながる10の力を、間隔反復でゲーム感覚に鍛える無料トレーニング。",
+  "id": "/hininchi/",
+  "start_url": "/hininchi/",
+  "scope": "/hininchi/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17151f",
+  "theme_color": "#4c6ef5",
+  "lang": "ja",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
