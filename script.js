@@ -240,6 +240,7 @@ const createImages = [
 
 const workContainer = document.querySelector("#workContainer");
 const mobilePortfolioTabs = document.querySelector("#mobilePortfolioTabs");
+const mobileViewport = window.matchMedia("(max-width: 620px)");
 const createTrack = document.querySelector("#createTrack");
 const mediaLinksContainer = document.querySelector("#mediaLinks");
 const musicTracksContainer = document.querySelector("#musicTracks");
@@ -348,7 +349,7 @@ const renderMobilePortfolioTabs = () => {
           id="tab-${group.id}"
           aria-selected="${index === 0 ? "true" : "false"}"
           aria-controls="panel-${group.id}"
-          data-tab-target="${group.id}"
+          tabindex="${index === 0 ? 0 : -1}"
         >
           ${group.label}
         </button>
@@ -364,6 +365,7 @@ const renderMobilePortfolioTabs = () => {
           role="tabpanel"
           id="panel-${group.id}"
           aria-labelledby="tab-${group.id}"
+          tabindex="0"
           ${index === 0 ? "" : "hidden"}
         >
           <div class="mobile-tab-heading">
@@ -383,22 +385,68 @@ const renderMobilePortfolioTabs = () => {
     ${panels}
   `;
 
-  const tabButtons = Array.from(mobilePortfolioTabs.querySelectorAll("[data-tab-target]"));
+  const tabButtons = Array.from(mobilePortfolioTabs.querySelectorAll('[role="tab"]'));
   const tabPanels = Array.from(mobilePortfolioTabs.querySelectorAll(".mobile-tab-panel"));
 
-  tabButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const targetId = button.dataset.tabTarget;
-      tabButtons.forEach((tab) => {
-        const isActive = tab === button;
-        tab.classList.toggle("is-active", isActive);
-        tab.setAttribute("aria-selected", String(isActive));
-      });
-      tabPanels.forEach((panel) => {
-        panel.hidden = panel.id !== `panel-${targetId}`;
-      });
+  const selectTab = (button) => {
+    const panelId = button.getAttribute("aria-controls");
+    tabButtons.forEach((tab) => {
+      const isActive = tab === button;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+    });
+    tabPanels.forEach((panel) => {
+      panel.hidden = panel.id !== panelId;
+    });
+  };
+
+  const lastTab = tabButtons.length - 1;
+  tabButtons.forEach((button, index) => {
+    button.addEventListener("click", () => selectTab(button));
+    button.addEventListener("keydown", (event) => {
+      let nextIndex;
+      switch (event.key) {
+        case "ArrowLeft":
+          nextIndex = index === 0 ? lastTab : index - 1;
+          break;
+        case "ArrowRight":
+          nextIndex = index === lastTab ? 0 : index + 1;
+          break;
+        case "Home":
+          nextIndex = 0;
+          break;
+        case "End":
+          nextIndex = lastTab;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      const nextTab = tabButtons[nextIndex];
+      selectTab(nextTab);
+      nextTab.focus();
     });
   });
+
+  const musicTab = mobilePortfolioTabs.querySelector("#tab-music-projects");
+  const musicLink = document.querySelector('.site-nav a[href="#music"]');
+
+  musicLink?.addEventListener("click", (event) => {
+    if (!mobileViewport.matches || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    selectTab(musicTab);
+    musicTab.focus({ preventScroll: true });
+  });
+
+  const openLinkedMusic = () => {
+    const hash = window.location.hash;
+    if (!mobileViewport.matches || (hash !== "#music" && hash !== "#tab-music-projects")) return;
+    selectTab(musicTab);
+    if (hash === "#music") musicTab.scrollIntoView({ block: "start" });
+  };
+
+  window.addEventListener("hashchange", openLinkedMusic);
+  openLinkedMusic();
 };
 
 const renderCreateGallery = () => {
@@ -456,7 +504,7 @@ const hydrateSocialShortcuts = () => {
 };
 
 const syncMobileNavTargets = () => {
-  const isMobile = window.matchMedia("(max-width: 620px)").matches;
+  const isMobile = mobileViewport.matches;
   document.querySelectorAll("[data-mobile-target]").forEach((anchor) => {
     if (!anchor.dataset.defaultTarget) {
       anchor.dataset.defaultTarget = anchor.getAttribute("href");

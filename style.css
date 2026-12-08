@@ -1305,6 +1305,7 @@ address {
     display: grid;
     gap: 12px;
     margin-bottom: 20px;
+    scroll-margin-top: 65px;
   }
 
   .mobile-tab-list {
@@ -1328,12 +1329,18 @@ address {
     font-size: 0.6rem;
     font-weight: 900;
     line-height: 1.1;
+    scroll-margin-top: 65px;
     text-transform: uppercase;
   }
 
   .mobile-tab.is-active {
     background: var(--primary);
     box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .mobile-tab:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
   }
 
   .mobile-tab-panel {
@@ -1343,6 +1350,11 @@ address {
 
   .mobile-tab-panel[hidden] {
     display: none;
+  }
+
+  .mobile-tab-panel:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
   }
 
   .mobile-tab-heading {
