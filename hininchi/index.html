@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>7つの力ジム｜非認知能力をゲームで鍛える無料トレーニング</title>
-<meta name="description" content="自己認識・自制心・やり抜く力・レジリエンス・共感性・コミュ力・成長マインドの7つの非認知能力を、ミニゲームと日々のワークでゲーム感覚で鍛えるアプリ。XP・レベル・連続記録つき。登録不要・無料。">
-<meta property="og:title" content="7つの力ジム｜非認知能力をゲームで鍛える">
-<meta property="og:description" content="成功につながる7つの非認知能力を、ミニゲームと日々のワークでレベル上げ。ストループ・感情ログ・共感クイズなど。登録不要・無料。">
+<title>10の力ジム｜非認知能力・メタ認知・思考力をゲームで鍛える無料トレーニング</title>
+<meta name="description" content="自己認識・自制心・やり抜く力・レジリエンス・共感性・コミュ力・成長マインドに、メタ認知・クリティカルシンキング・運を引き寄せる考え方を加えた10の力を、ミニゲームと日々のワークでゲーム感覚で鍛えるアプリ。間隔反復・XP・レベル・連続記録つき。登録不要・無料。">
+<meta property="og:title" content="10の力ジム｜非認知能力・思考力をゲームで鍛える">
+<meta property="og:description" content="成功につながる10の力（非認知能力＋メタ認知・クリティカルシンキング・運を引き寄せる考え方）を、ミニゲームと日々のワークでレベル上げ。間隔反復で定着。登録不要・無料。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akitosite.com/hininchi/">
 <meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://akitosite.com/hininchi/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"7つの力ジム","url":"https://akitosite.com/hininchi/","description":"7つの非認知能力をゲーム感覚で鍛える無料トレーニングアプリ。","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"10の力ジム","url":"https://akitosite.com/hininchi/","description":"非認知能力にメタ認知・クリティカルシンキング・運を引き寄せる考え方を加えた10の力を、間隔反復でゲーム感覚に鍛える無料トレーニングアプリ。","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 <meta name="theme-color" content="#4c6ef5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234c6ef5'/%3E%3Cpath d='M50 16l29 17v34L50 84 21 67V33z' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,7 @@
 --a:#4c6ef5;--aD:#2f4fd0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;
+word-break:auto-phrase;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .wrap{max-width:540px;margin:0 auto;padding:18px 15px 56px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -144,7 +145,7 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
 <div class="wrap">
 
   <header class="top">
-    <h1 class="logo">7つの力<b>ジム</b></h1>
+    <h1 class="logo">10の力<b>ジム</b></h1>
     <div class="right">
       <button class="icon-btn" id="resetBtn" title="記録をリセット">リセット</button>
       <a class="back" href="/">← トップ</a>
@@ -160,7 +161,7 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
         <div class="stat"><b id="streakBest">0</b><span>最高連続</span></div>
       </div>
       <p class="rank">今の称号：<em id="rankName">かけだし</em></p>
-      <svg id="radar" viewBox="0 0 300 300" aria-label="7つの力のレーダーチャート"></svg>
+      <svg id="radar" viewBox="0 0 300 300" aria-label="10の力のレーダーチャート"></svg>
     </div>
 
     <div class="card quest" id="questCard"></div>
@@ -182,6 +183,9 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
   <section class="screen" id="screen-empathy"></section>
   <section class="screen" id="screen-comm"></section>
   <section class="screen" id="screen-growth"></section>
+  <section class="screen" id="screen-meta"></section>
+  <section class="screen" id="screen-crit"></section>
+  <section class="screen" id="screen-luck"></section>
   <section class="screen" id="screen-mix"></section>
 
 </div>
@@ -203,14 +207,17 @@ const ABIL=[
  {key:'empathy', emoji:'💗',name:'共感性',      color:'#e96aa0',desc:'相手の気持ちや立場を想像する力',      act:'きもちあてクイズ'},
  {key:'comm',    emoji:'💬',name:'コミュ力',    color:'#8b5cf6',desc:'考えを伝え、人と協力する力',          act:'アサーティブ・クイズ'},
  {key:'growth',  emoji:'🚀',name:'成長マインド',color:'#4c6ef5',desc:'学び続け「伸びる」と信じる力',        act:'マインドセット仕分け'},
+ {key:'meta',    emoji:'🔍',name:'メタ認知',    color:'#0ea5a4',desc:'自分の思考を一段上から見て立て直す力',act:'メタ認知クイズ'},
+ {key:'crit',    emoji:'🧩',name:'クリティカル思考',color:'#c2410c',desc:'情報を鵜呑みにせず筋道で見抜く力',  act:'論理・バイアス見抜き'},
+ {key:'luck',    emoji:'🍀',name:'運を引き寄せる力',color:'#15a34a',desc:'チャンスに気づき運を育てる考え方',  act:'幸運のマインドクイズ'},
 ];
 const M=Object.fromEntries(ABIL.map(a=>[a.key,a]));
 
 /* ---------- state ---------- */
 const KEY='hininchi_v1';
-const DEF={xp:{self:0,control:0,grit:0,resil:0,empathy:0,comm:0,growth:0},
+const DEF={xp:{self:0,control:0,grit:0,resil:0,empathy:0,comm:0,growth:0,meta:0,crit:0,luck:0},
  log:{},streak:{cur:0,best:0,last:''},
- emotion:[],good:[],learn:[],habit:{name:'',days:[],best:0},best:{stroop:0,mind:0},srs:{}};
+ emotion:[],good:[],learn:[],reflect:[],habit:{name:'',days:[],best:0},best:{stroop:0,mind:0},srs:{}};
 function deepFill(def,src){for(const k in src){if(src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k])&&def[k]&&typeof def[k]==='object')deepFill(def[k],src[k]);else def[k]=src[k];}return def;}
 let S;
 try{S=deepFill(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY))||{});}catch(e){S=structuredClone(DEF);}
@@ -288,13 +295,13 @@ function renderQuest(){
  const pending=ABIL.filter(a=>!done.includes(a.key));
  const card=$('#questCard');
  if(pending.length===0){
-  card.innerHTML=`<div class="q-row"><div class="q-emoji">🏅</div><div class="q-body"><b>今日のクエスト、全制覇！</b><span class="muted">7つすべてにタッチしました。連続${S.streak.cur}日目！</span></div></div>`;
+  card.innerHTML=`<div class="q-row"><div class="q-emoji">🏅</div><div class="q-body"><b>今日のクエスト、全制覇！</b><span class="muted">${ABIL.length}つすべてにタッチしました。連続${S.streak.cur}日目！</span></div></div>`;
   return;
  }
  const target=pending.map(a=>({a,lv:level(S.xp[a.key]).lv})).sort((x,y)=>x.lv-y.lv)[0].a;
  card.innerHTML=`<div class="q-row">
    <div class="q-emoji">${target.emoji}</div>
-   <div class="q-body"><b>今日のおすすめ：${target.name}</b><span class="muted">${target.act}（残り${pending.length}/7）</span></div>
+   <div class="q-body"><b>今日のおすすめ：${target.name}</b><span class="muted">${target.act}（残り${pending.length}/${ABIL.length}）</span></div>
    <button class="btn" style="--a:${target.color}" data-go="${target.key}">やる</button>
  </div>`;
  $('[data-go]',card).onclick=()=>openAbil(target.key);
@@ -316,19 +323,67 @@ function renderGrid(){
 function head(a,sub){return `<div class="sc-head"><button class="back" onclick="home()" style="padding:9px 12px">←</button><span class="emoji">${a.emoji}</span><div><h1>${a.name}</h1><div class="sub">${sub}</div></div></div>`;}
 function lvBarInner(key){const L=level(S.xp[key]);return `<span>Lv.${L.lv}</span><span class="fill"><div style="width:${Math.round(L.rem/L.need*100)}%"></div></span><span>${L.rem}/${L.need}XP</span>`;}
 function lvBar(key){return `<div class="prog-line" id="scLv">${lvBarInner(key)}</div>`;}
-function openAbil(key){({self:openSelf,control:openControl,grit:openGrit,resil:openResil,empathy:openEmpathy,comm:openComm,growth:openGrowth})[key]();}
+function openAbil(key){({self:openSelf,control:openControl,grit:openGrit,resil:openResil,empathy:openEmpathy,comm:openComm,growth:openGrowth,meta:openMeta,crit:openCrit,luck:openLuck})[key]();}
 function fmtDate(d){const[y,m,da]=d.split('-');return `${+m}/${+da}`;}
 const shuffle=arr=>arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 
-/* ========== 1. 自己認識 : きもちチェックイン ========== */
-const EMOS=['嬉しい','楽しい','落ち着き','誇らしい','感謝','わくわく','ほっと','不安','いらいら','悲しい','疲れた','さびしい','緊張','退屈','もやもや','くやしい'];
+/* ========== 1. 自己認識 : きもちチェックイン ＋ きょうの問い ========== */
+const EMOS=['嬉しい','楽しい','落ち着き','誇らしい','感謝','わくわく','ほっと','安心','満たされた','やる気','不安','いらいら','悲しい','疲れた','さびしい','緊張','退屈','もやもや','くやしい','罪悪感','あせり','圧倒され','むなしい'];
+/* 自己認識を深める「きょうの問い」ライブラリ（ランダム出題で毎回ちがう問いに） */
+const SELF_Q=[
+ {c:'感情',q:'いま心の中でいちばん大きい感情は？ それは体のどこで感じる？'},
+ {c:'感情',q:'最近、思ったより強く反応してしまった出来事は？ 何に触れた？'},
+ {c:'感情',q:'ざわっとした時、本当は何を守りたかった？'},
+ {c:'感情',q:'今日ホッとした瞬間と、ヒヤッとした瞬間は？'},
+ {c:'ふりかえり',q:'今日、思わず笑った・心が動いた瞬間は？'},
+ {c:'ふりかえり',q:'今日の自分を一言で表すと？ その理由は？'},
+ {c:'ふりかえり',q:'今日「やってよかった」と思える小さな選択は？'},
+ {c:'ふりかえり',q:'今日いちばんエネルギーを使ったことは？ 消耗？充実？'},
+ {c:'強み',q:'最近うまくいったこと。そこで活きた自分の強みは？'},
+ {c:'強み',q:'人からよく頼られる・ほめられることは？'},
+ {c:'強み',q:'時間を忘れて没頭できるのは、どんな時？'},
+ {c:'強み',q:'苦手だと思ってたのに、意外とできたことは？'},
+ {c:'価値観',q:'お金も時間も自由なら、まず何をする？'},
+ {c:'価値観',q:'どんな瞬間に「生きてる」と感じる？'},
+ {c:'価値観',q:'これだけは譲れない、と思うことは？ なぜ？'},
+ {c:'価値観',q:'尊敬する人の“どこ”に惹かれる？ それは自分の大切にしたい価値かも'},
+ {c:'クセ',q:'ついやってしまう考えグセ・行動グセは？'},
+ {c:'クセ',q:'どんな時につい先延ばしする？ その直前の気持ちは？'},
+ {c:'クセ',q:'イラッとしやすい状況に、パターンはある？'},
+ {c:'クセ',q:'自分を責めがちな場面は？ 親友にも同じ言葉をかける？'},
+ {c:'からだ',q:'いま体のどこに力が入ってる？（肩・あご・お腹…）ゆるめてみよう'},
+ {c:'からだ',q:'睡眠・食事・疲れ具合は、今の気分にどう出てる？'},
+ {c:'からだ',q:'今いちばん満たしたい欲求は？（休む・話す・動く・食べる…）'},
+ {c:'視点',q:'1年後の自分が、今日の自分に声をかけるなら？'},
+ {c:'視点',q:'今の悩みを“親友のこと”だと思って眺めると、どう見える？'},
+ {c:'視点',q:'10年後も覚えていそうな、今日の出来事は？'},
+ {c:'視点',q:'心の奥で「本当はこうしたい」と思っていることは？'},
+ {c:'視点',q:'足りないものより、“すでに持っているもの”を3つ挙げると？'},
+];
+const QTAG={'感情':'💗','ふりかえり':'📝','強み':'💪','価値観':'🧭','クセ':'🔁','からだ':'🫧','視点':'🔭'};
+let selfQ=-1;
+function pickSelfQ(){let n;do{n=Math.floor(Math.random()*SELF_Q.length);}while(SELF_Q.length>1&&n===selfQ);selfQ=n;}
 function openSelf(){
  const a=M.self;const el=$('#screen-self');let pick='';
- const recent=S.emotion.slice(-5).reverse();
- el.innerHTML=head(a,'今の気持ちに名前をつけると、感情に飲まれにくくなります')+
+ if(selfQ<0)pickSelfQ();
+ const Q=SELF_Q[selfQ];
+ const recent=S.emotion.slice(-4).reverse();
+ const rRef=(S.reflect||[]).slice(-4).reverse();
+ el.innerHTML=head(a,'感情に名前をつけ、問いで自分を掘ると、流されにくくなります')+
  lvBar('self')+
  `<div class="card" style="--a:${a.color}">
-   <h2>いま、どんな気持ち？</h2>
+   <h2>🪞 きょうの問い</h2>
+   <span class="t-tag" style="color:${a.color}">${QTAG[Q.c]||'🪞'} ${Q.c}</span>
+   <p style="font-weight:900;line-height:1.7;margin:2px 0 10px">${Q.q}</p>
+   <textarea id="refInp" rows="3" placeholder="思いついたことを、ひとことでも" maxlength="140"></textarea>
+   <div class="two" style="margin-top:12px">
+     <button class="btn" id="refRoll">↻ 別の問い</button>
+     <button class="btn main" id="refSave" style="width:auto">書けた（+15XP）</button>
+   </div>
+   ${rRef.length?`<div class="list" style="margin-top:12px">${rRef.map(r=>`<div class="it"><span class="dt">${fmtDate(r.d)}・${r.c||''}</span><div>${esc(r.q)}<br><b>${esc(r.a)}</b></div></div>`).join('')}</div>`:''}
+ </div>`+
+ `<div class="card" style="--a:${a.color}">
+   <h2>🌡️ いま、どんな気持ち？</h2>
    <div class="chips" id="emoChips">${EMOS.map(e=>`<button class="chip" data-e="${e}">${e}</button>`).join('')}</div>
    <label class="fl">強さ：<span id="intv">3</span> / 5</label>
    <input type="range" class="range" id="intensity" min="1" max="5" value="3">
@@ -341,6 +396,17 @@ function openSelf(){
    <div class="list" id="emoList">${recent.length?recent.map(r=>`<div class="it"><span class="dt">${fmtDate(r.d)}・強さ${r.i}</span><div>${r.e}${r.n?'｜'+esc(r.n):''}</div></div>`).join(''):'<p class="muted" style="margin:0">まだ記録がありません。今の気持ちをえらんでみましょう。</p>'}</div>
  </div>`;
  go('screen-self');
+ $('#refRoll').onclick=()=>{pickSelfQ();openSelf();};
+ $('#refSave').onclick=()=>{
+  const v=$('#refInp').value.trim();
+  if(!v){toast('ひとことでOK！');return;}
+  if(!S.reflect)S.reflect=[];
+  S.reflect.push({d:todayStr(),c:Q.c,q:Q.q,a:v});
+  if(S.reflect.length>200)S.reflect=S.reflect.slice(-200);
+  pickSelfQ();
+  award('self',15,'きょうの問い');
+  openSelf();
+ };
  const chips=$('#emoChips');
  $$('.chip',chips).forEach(c=>c.onclick=()=>{pick=c.dataset.e;$$('.chip',chips).forEach(x=>x.setAttribute('aria-pressed',x===c));$('#emoSave').disabled=false;});
  $('#intensity').oninput=e=>$('#intv').textContent=e.target.value;
@@ -440,6 +506,10 @@ const REFRAME=[
  {q:'仕事でミスして怒られた',o:['自分は無能だ、終わりだ','ミスなんて気にしない','ミスは事実。原因を直せば同じ失敗は減らせる'],b:2,w:'「人格」ではなく「行動」に注目すると立ち直りやすい。'},
  {q:'ダイエットが続かない。意志が弱い',o:['一生やせられない','明日から本気出す','完璧じゃなくていい。今日できた一歩に目を向けよう'],b:2,w:'オール・オア・ナッシングをやめると継続しやすい。'},
  {q:'友だちに既読スルーされた。嫌われたかも',o:['みんな自分を嫌っている','どうでもいい','忙しいだけかも。事実はまだ分からない'],b:2,w:'決めつけ（心の読みすぎ）に気づくのが大事。'},
+ {q:'一度の失注で「自分は営業に向いてない」',o:['向いてないから辞めるべき','たまたま運が悪かっただけ','1件の結果で全部を決めつけてるかも。他の案件はどうだった？'],b:2,w:'「過度の一般化」。一つの出来事を“いつも／全部”に広げる歪み。'},
+ {q:'上司が挨拶を返さなかった。嫌われたに違いない',o:['やっぱり嫌われてる、終わりだ','こっちも無視してやる','急いで気づかなかっただけかも。事実はまだ分からない'],b:2,w:'「結論の飛躍（心の読みすぎ）」。証拠なしに相手の心を決めつけない。'},
+ {q:'90点取れた。でも落とした10点ばかり気になる',o:['10点落とした自分はダメ','満点以外は無意味','できた90点にも目を向けよう。改善は1つずつでいい'],b:2,w:'「心のフィルター」。できた所を無視し、欠点だけ拡大していないか。'},
+ {q:'人前で少し噛んだ。みんなに変だと思われた',o:['もう人前で話せない','完璧に話せない自分は無能だ','噛んだのは事実。でも聴き手はそこまで覚えていないことが多い'],b:2,w:'「スポットライト効果」。自分の失敗は、他人が思うほど見られていない。'},
 ];
 function openResil(){
  const a=M.resil;const el=$('#screen-resil');const t=todayStr();
@@ -468,23 +538,31 @@ function openResil(){
 
 /* ========== 5. 共感性 : きもちあて ========== */
 const EMPATHY=[
- {s:'友だち「あんなにがんばったのにテスト落ちた…」',o:['それは勉強不足だったんじゃない？','次はこうしなよ、まず計画立てて…','それはくやしいよね。がんばってたの知ってるよ'],b:2},
- {s:'同僚「上司に怒られて、めっちゃ落ち込んでる」',o:['気にしすぎだよ、忘れな','こう言い返せばよかったのに','それはつらかったね。どんな感じだった？'],b:2},
- {s:'家族「もう仕事やめたいかも…」',o:['甘えじゃない？みんな我慢してる','転職サイト見た？すぐ動けば？','そう思うくらい限界なんだね。話きかせて'],b:2},
- {s:'後輩「失敗して、自信なくしました」',o:['そのくらいで落ち込まないで','次はこう、で、原因はたぶん…','自信なくすほどショックだったんだね'],b:2},
- {s:'友だち「推しが活動休止で、つらい」',o:['ただのアイドルでしょ','別の推し作れば？','大事な存在だもんね、つらいよね'],b:2},
- {s:'友だち「親とケンカして、家に帰りたくない」',o:['あなたが悪いんじゃないの？','とりあえず謝っときなよ','それは帰りづらいよね。何があったの？'],b:2},
+ {s:'友だち「あんなにがんばったのにテスト落ちた…」',o:['それは勉強不足だったんじゃない？','次はこうしなよ、まず計画立てて…','それはくやしいよね。がんばってたの知ってるよ'],b:2,e:'アドバイスの前に、まず努力と悔しさを認める。「わかってくれた」という感覚から共感は始まる。'},
+ {s:'同僚「上司に怒られて、落ち込んでる」',o:['気にしすぎだよ、忘れな','こう言い返せばよかったのに','つらかったね。どんなことで怒られたの？'],b:2,e:'感情を軽くあつかわず、状況を“聞く”姿勢が安心をつくる。'},
+ {s:'家族「もう仕事やめたいかも…」',o:['甘えじゃない？みんな我慢してる','転職サイト見た？すぐ動けば？','そう思うくらい、しんどいんだね。聞かせて'],b:2,e:'解決策より先に「その気持ちになるほど限界」という事実を受けとめる。'},
+ {s:'友だち「第一志望に受かった！」自分は落ちた直後',o:['いいね…（正直しんどい）','よかったね！どこが決め手だったと思う？','運がよかっただけでしょ'],b:1,e:'自分がつらくても相手の喜びに関心を向けられるのが成熟した共感（共感的な喜び）。'},
+ {s:'後輩「全然平気っす」と言うが、表情はかたい',o:['ならよかった、次いこう','無理してない？しんどかったら言ってね','平気ならいいけど、気合い足りないかもね'],b:1,e:'言葉より表情・声のトーンに本音が出る。否定の裏の気持ちにそっと触れる。'},
+ {s:'友だち「推しが活動休止で、つらい」',o:['ただのアイドルでしょ','別の推し作れば？','ずっと支えだったんだもんね。つらいよね'],b:2,e:'本人にとっての“意味の大きさ”を尊重する。価値観をジャッジしない。'},
+ {s:'同じグチを何度も言う友だち。正直つかれてきた',o:['それ、前も聞いたよ','結局どうしたいの？はっきりして','何度も思い出すくらい、ひっかかってるんだね'],b:2,e:'繰り返すのは未消化のサイン。責めずに「まだ心に残ってる」と受けとめる。'},
+ {s:'友だち「飼ってた猫が、昨日死んじゃった」',o:['また飼えばいいよ','長生きだったし幸せだったよ','そっか…ずっと一緒だったもんね。何も言えないけど、そばにいるよ'],b:2,e:'悲しみに「でも」で前向きをかぶせない。ただ居る・聞くことが支えになる。'},
+ {s:'友だち「親とケンカして、家に帰りたくない」',o:['あなたが悪いんじゃないの？','とりあえず謝っときなよ','それは帰りづらいよね。何があったの？'],b:2,e:'正しさのジャッジより、まず気持ちと状況に関心を向ける。'},
+ {s:'相手の考えに自分は反対。でも相手は本気で悩んでいる',o:['それは考えが甘いと思う','（同意できないので無反応）','賛成はできないけど、そう考える理由は分かりたい'],b:2,e:'共感＝同意ではない。意見が違っても「相手の見ている世界」は理解しようとできる。'},
 ];
 function openEmpathy(){openItemTrainer('empathy','相手の気持ちをくみ取る「声かけ」を、間隔をあけてくり返し定着');}
 
 /* ========== 6. コミュ力 : アサーティブ ========== */
 const COMM=[
- {s:'約束にいつも遅刻してくる友だち。どう伝える？',o:['いつも遅いよ！やる気あるの？','（何も言わず我慢する）','待つ時間が長いと少し困るな。次は時間通りだと助かる'],b:2},
- {s:'予定があるのに残業を頼まれた',o:['なんで自分ばっかり！','…はい、やります（無理して引き受け）','今日は予定があり難しいです。明日の午前なら対応できます'],b:2},
- {s:'貸したお金がなかなか返ってこない',o:['金にルーズだな、最低','（言えずにモヤモヤ）','この前の◯円、そろそろ返してもらえると助かるな'],b:2},
- {s:'飲みたくないのにお酒をすすめられる',o:['しつこい！ほっといて','嫌々だけど飲む','今日は飲まないって決めてるんだ。これで楽しむね'],b:2},
- {s:'会議で、自分とちがう意見が出た',o:['その案はダメ、ありえない','反対だけど黙っておく','なるほど。自分は別の視点で◯だと思う。比べてみない？'],b:2},
- {s:'頼みごとばかりしてくる相手',o:['いい加減、利用するなよ！','また引き受けてしまう','今は手一杯で、今回は難しいな。ごめんね'],b:2},
+ {s:'約束にいつも遅刻してくる友だち。どう伝える？',o:['いつも遅いよ！やる気あるの？','（何も言わず我慢する）','待つ時間が長いと少し困るな。次は時間通りだと助かる'],b:2,e:'「あなたはダメ」ではなく「私はこう困る＋こうしてほしい」と伝えるのがアサーティブ（Iメッセージ）。'},
+ {s:'予定があるのに残業を頼まれた',o:['なんで自分ばっかり！','…はい、やります（無理して引き受け）','今日は予定があり難しいです。明日の午前なら対応できます'],b:2,e:'断る＋代替案。NOと一緒に「できること」を示すと関係を保てる。'},
+ {s:'貸したお金がなかなか返ってこない',o:['金にルーズだな、最低','（言えずにモヤモヤ）','この前の◯円、そろそろ返してもらえると助かるな'],b:2,e:'事実を具体的・淡々と。感情的な非難にしないのがコツ。'},
+ {s:'自信作の企画を上司に「ありきたりだね」と言われた',o:['は？ちゃんと考えたんですけど','…すみません（黙って引き下がる）','どのあたりがありきたりに感じましたか？活かしたいので'],b:2,e:'防御でも服従でもなく、具体化を求めて前へ。批判を“情報”に変える。'},
+ {s:'親しい友だちに「お金貸して」と頼まれた。貸したくない',o:['友だちならふつう貸すでしょ…（しぶしぶ貸す）','無理。そういうの困るんだよね','ごめん、お金の貸し借りはしない主義なんだ。他に手伝えることある？'],b:2,e:'境界線はルールとして淡々と。関係は大切にしつつ、要求は断れる。'},
+ {s:'飲みたくないのにお酒をすすめられる',o:['しつこい！ほっといて','嫌々だけど飲む','今日は飲まないって決めてるんだ。ソフトドリンクで楽しむね'],b:2,e:'理由は短く＋代わりの選択。謝りすぎず、気まずくしない。'},
+ {s:'後輩の資料にミスが多い。どう伝える？',o:['ミス多すぎ。ちゃんと見直して','（自分で直して何も言わない）','ここ数字がズレてたよ。提出前に一緒にチェックリスト作らない？'],b:2,e:'人格でなく具体的な“行動”を、改善のしくみとセットで渡す。'},
+ {s:'会議で、自分とちがう意見が出た',o:['その案はダメ、ありえない','反対だけど黙っておく','なるほど。自分は別の視点で◯だと思う。並べて比べてみない？'],b:2,e:'相手の案を一度受けてから自分の案を“追加”する。勝ち負けにしない。'},
+ {s:'頼みごとばかりしてくる相手',o:['いい加減、利用するなよ！','また引き受けてしまう','今は手一杯で、今回は難しいな。ごめんね'],b:2,e:'「毎回」ではなく「今回は」で断ると、角を立てずに境界を引ける。'},
+ {s:'自分のミスで相手に迷惑をかけた',o:['でも、そっちも確認しなかったよね','本当にごめんなさい、私はダメな人間です','私の確認ミスでした、ごめん。◯で取り返す。再発防止に□する'],b:2,e:'言い訳も過剰な自己否定もせず「事実の謝罪＋リカバリー策」。これが信頼を回復する。'},
 ];
 function openComm(){openItemTrainer('comm','アサーティブな伝え方を、分散学習でくり返し定着');}
 
@@ -500,6 +578,12 @@ const MIND=[
  {t:'一度苦手だと感じたものは、ずっと苦手だ',g:false},
  {t:'やり方を変えれば、できるかもしれない',g:true},
  {t:'結果が出ないのは、頭が悪いからだ',g:false},
+ {t:'「まだできない」の“まだ”が、次への入口になる',g:true},
+ {t:'ほめられるなら、結果より“工夫や過程”のほうがうれしい',g:true},
+ {t:'手こずる課題ほど、脳は鍛えられている',g:true},
+ {t:'成功している人は、もともとの才能が違うだけだ',g:false},
+ {t:'ミスを隠すより、さらして直すほうが得だ',g:true},
+ {t:'「自分は文系（理系）だから」を、できない理由にする',g:false},
 ];
 function openGrowth(){
  const a=M.growth;const el=$('#screen-growth');const t=todayStr();
@@ -521,6 +605,46 @@ function openGrowth(){
  startTrainer(()=>poolOf('growth'),$('#mindBody'));
 }
 
+/* ========== 8. メタ認知 : 思考を一段上から見る ========== */
+const META=[
+ {s:'難しい課題。手が止まって30分、同じ所をぐるぐる…',ask:'メタ認知的に、まずどうする？',o:['とにかく気合いで考え続ける','一度手を止め「今どこで詰まってる？」と自分に問う','いったん全部あきらめる'],b:1,e:'メタ認知の核は「今の自分の思考を観察する」こと。詰まりの正体を特定すると打ち手が見える。'},
+ {s:'テスト勉強。「全部わかった気がする」',ask:'本当に身についてる？確かめるなら',o:['何も見ずに、自分の言葉で説明してみる','わかった気がするので次へ進む','もう一度ゆっくり読み直す'],b:0,e:'“わかったつもり”（流暢性の錯覚）を疑い、自己テストで確かめるのがメタ認知。'},
+ {s:'大事な判断を、今すぐ決めたい気分',ask:'決める前に？',o:['直感を信じて即決','「今あせってない？疲れてない？」と自分の状態を点検','気分が乗ってるうちに勢いで'],b:1,e:'感情は判断を曇らせる。自分のコンディションを一段上から点検してから決める。'},
+ {s:'自分の意見に自信満々。反対意見は見たくない',ask:'思考の質を上げるには？',o:['自信があるから押し通す','「自分が間違ってるとしたら？」と一度考える','反対する人を論破する'],b:1,e:'確証バイアス対策。あえて反証を探すのが、思考を鍛えるメタ認知習慣。'},
+ {s:'課題に取りかかる“前”',ask:'最初の一手は？',o:['すぐ手を動かす','「ゴールは？時間は？どこが山場?」と作戦を立てる','とりあえず簡単な所から'],b:1,e:'計画（プランニング）もメタ認知。先に見取り図を描くと迷子になりにくい。'},
+ {s:'勉強を1時間した“後”',ask:'学びを定着させるには？',o:['やった量に満足して終了','「何が身についた？次どこを強化?」と振り返る','疲れたので今日は終わり'],b:1,e:'振り返り（評価）で学びが根づき、次の計画の精度も上がる。'},
+ {s:'「自分はこの分野、得意」と思っている',ask:'注意すべきことは？',o:['得意だから深く確認しない','得意と感じる所ほど、思い込みがないか点検する','苦手な人に教える'],b:1,e:'能力が低いほど自己評価は甘くなりがち（ダニング＝クルーガー）。得意の自覚こそ検証する。'},
+ {s:'ミスをした。原因を考える',ask:'メタ認知的な振り返りは？',o:['自分はダメだと落ち込む','「知識不足？注意不足？手順の問題?」と種類を切り分ける','運が悪かったと流す'],b:1,e:'失敗を“感情”でなく“原因の分類”で見ると、次に打つ手が具体的になる。'},
+];
+function openMeta(){openItemTrainer('meta','自分の思考を一段上から観察して立て直す練習。間隔反復で定着');}
+
+/* ========== 9. クリティカルシンキング : 論理・バイアスを見抜く ========== */
+const CRIT=[
+ {s:'「成功者はみんな朝5時起き。だから早起きすれば成功する」',ask:'この主張の弱点は？',o:['反例もいるかも、くらい','早起きしない成功者や、早起きでも成功しない人を無視している','睡眠は人それぞれ、で終わり'],b:1,e:'生存者バイアス＋相関と因果の混同。“成功者だけ”を見て、失敗例を数えていない。'},
+ {s:'「この健康食品、飲んだ人の9割が実感!」',ask:'まず何を確かめる？',o:['9割ならすごい、買う','飲んでない人は何%実感した？（比較対象）を確認','口コミを全部読む'],b:1,e:'対照群のない数字は意味が薄い。「飲まなくても9割」かもしれない。'},
+ {s:'「有名な◯◯先生が言ってたから正しい」',ask:'クリティカルに見ると？',o:['専門家が言うなら正しい','誰が言ったかより、根拠とデータは何かを見る','有名じゃないなら怪しい'],b:1,e:'権威に訴える論法。肩書きではなく論拠の強さで判断する。'},
+ {s:'「ワクチン接種の後に体調を崩した。だからワクチンのせいだ」',ask:'どこに飛躍がある？',o:['“後に起きた”なら原因で確実','“後に起きた＝原因”とは限らない','体調不良は全部気のせい'],b:1,e:'前後即因果の誤り。偶然の時間的前後を、因果と決めつけている。'},
+ {s:'討論中、相手が「要するに君は全部規制したいんだろ」と返した',ask:'何が起きてる？',o:['その通り、言い負かされた','相手が極端に言い換えて攻撃している（わら人形論法）','議論だから仕方ない'],b:1,e:'ストローマン。相手の主張を歪めて叩く手口。元の主張に話を戻そう。'},
+ {s:'「アイスの売上が増えると水難事故も増える。アイスは危険だ」',ask:'正しい読み方は？',o:['アイスを規制すべき','“気温”という共通原因があるだけ（相関≠因果）','事故とアイスは無関係'],b:1,e:'第三の変数（交絡）。見かけの相関を、因果と誤解しない。'},
+ {s:'ある人「反対するなら代案を出せ。出せないなら黙れ」',ask:'この論法は？',o:['代案がなければ批判は無効','代案の有無と、指摘が正しいかは別問題','黙るしかない'],b:1,e:'論点のすり替え。問題点の指摘は、代案がなくても成立する。'},
+ {s:'ニュースの見出し「若者の◯◯離れが深刻」',ask:'鵜呑みにしないために？',o:['見出しを信じてシェア','元データ・調査方法・母数（何人中?）を確認','若者批判だから無視'],b:1,e:'一次情報に当たる習慣。見出しは煽りがち。数字の出どころを確かめる。'},
+ {s:'自分の説を補強する記事ばかり集めてしまう',ask:'どうする？',o:['正しい証拠が増えて安心','あえて反対の立場の“良い論”も読む','情報は多いほど正しい'],b:1,e:'確証バイアス。反証に触れてこそ、判断は頑健になる。'},
+];
+function openCrit(){openItemTrainer('crit','情報を鵜呑みにせず、論理の穴やバイアスを見抜く練習。間隔反復で定着');}
+
+/* ========== 10. 運を引き寄せる力 : 幸運のマインド（研究ベース） ========== */
+const LUCK=[
+ {s:'いつも同じ道・同じ店・同じ人。新しい出会いが少ない',ask:'運を育てるのは？',o:['効率的だしこのままでいい','たまに違う道・初めての場に行ってみる','運は生まれつきで変えられない'],b:1,e:'幸運な人は行動に“ゆらぎ”がある。いつもと違う選択が、チャンスとの遭遇率を上げる（R. ワイズマンの研究）。'},
+ {s:'気になる勉強会。でも「知り合いいないし…」',ask:'どうする？',o:['気まずいから行かない','ちょっと顔を出して、一人とだけ話してみる','誘われるまで待つ'],b:1,e:'弱いつながり（ゆるい人脈）から、思わぬ機会が来る。小さく“出る”のが運の種まき。'},
+ {s:'なんとなく「この話、うますぎる気がする」と胸がざわつく',ask:'その直感は？',o:['チャンスだ、すぐ飛びつく','違和感を無視しない。一度立ち止まって調べる','考えすぎ、気にしない'],b:1,e:'運の良い人は直感（経験の圧縮）に耳を傾ける。違和感はリスクを避けるセンサー。'},
+ {s:'大事な挑戦の前。心の中のつぶやきは？',ask:'運を増やすのは？',o:['どうせ自分はうまくいかない','うまくいくかも、と思って動いてみる','何も考えないようにする'],b:1,e:'良い結果を期待する人ほど粘り強く行動し、再挑戦する。期待が“試行回数”を増やす。'},
+ {s:'財布を落として大損。最悪な一日',ask:'運を好転させる受けとめ方は？',o:['自分は本当に運がない人間だ','痛いけど“これで済んだ”とも言える。対策を1つ決める','ずっと引きずって落ち込む'],b:1,e:'不運を「もっと悪くなり得た」と捉え直し、学びに変える人は、長期的に運を好転させる。'},
+ {s:'うまくいった。理由を考える',ask:'次につながるのは？',o:['全部、自分の実力だ','運やまわりの助けもあった。感謝して縁をつなぐ','ただの偶然、意味はない'],b:1,e:'幸運を認め感謝する人は、助けてくれた縁を手放さない。だから次の機会も巡ってくる。'},
+ {s:'人に親切にする機会。見返りはなさそう',ask:'運の土壌を耕すなら？',o:['損だからしない','できる範囲で、先に与えてみる','相手が先にしてくれたら'],b:1,e:'先に与える人の周りには、情報と縁が集まる（返報性・ギブの効果）。'},
+ {s:'「チャンスは準備した人に来る」と聞いた',ask:'いちばん近い考えは？',o:['運は準備とは無関係','日頃から少しずつ力と縁を蓄えておく','来てから準備すればいい'],b:1,e:'幸運は“準備 × 機会”。種をまき力を蓄えた人ほど、来た波に乗れる。'},
+];
+function openLuck(){openItemTrainer('luck','チャンスに気づき、運を育てる考え方を身につける練習。間隔反復で定着');}
+
 /* ================= 記憶の科学：間隔反復（ライトナー式）＋インターリービング =================
    反映した研究知見: 分散学習(spacing effect) / 間隔反復(spaced repetition) /
    テスト効果・検索練習(retrieval practice) / インターリービング(interleaving) /
@@ -529,10 +653,13 @@ let ITEMS=[],IDMAP={};
 function reg(ability,i,o){const id=ability+':'+i;const it=Object.assign({id,ability},o);ITEMS.push(it);IDMAP[id]=it;}
 function buildItems(){
  ITEMS=[];IDMAP={};
- EMPATHY.forEach((q,i)=>reg('empathy',i,{kind:'choice',prompt:q.s,ask:'いちばん寄りそえる返事は？',options:q.o,best:q.b,explain:ok=>ok?'相手の気持ちを否定せず、まず受けとめる言葉が共感。':'アドバイスや否定の前に、まず気持ちを受けとめてみよう。'}));
- COMM.forEach((q,i)=>reg('comm',i,{kind:'choice',prompt:q.s,ask:'いちばん健やかな伝え方は？',options:q.o,best:q.b,explain:ok=>ok?'相手を責めず、自分の気持ちと希望を正直に伝えるのがアサーティブ。':'攻撃＝相手を責める／受け身＝自分を押し殺す。その中間をねらおう。'}));
+ EMPATHY.forEach((q,i)=>reg('empathy',i,{kind:'choice',prompt:q.s,ask:'いちばん寄りそえる返事は？',options:q.o,best:q.b,explain:()=>q.e}));
+ COMM.forEach((q,i)=>reg('comm',i,{kind:'choice',prompt:q.s,ask:'いちばん健やかな伝え方は？',options:q.o,best:q.b,explain:()=>q.e}));
  REFRAME.forEach((q,i)=>reg('resil',i,{kind:'choice',prompt:`「${q.q}」`,ask:'…どう考え直すのが“しなやか”？',options:q.o,best:q.b,explain:()=>q.w}));
  MIND.forEach((q,i)=>reg('growth',i,{kind:'binary',prompt:`「${q.t}」`,growth:q.g}));
+ META.forEach((q,i)=>reg('meta',i,{kind:'choice',prompt:q.s,ask:q.ask,options:q.o,best:q.b,explain:()=>q.e}));
+ CRIT.forEach((q,i)=>reg('crit',i,{kind:'choice',prompt:q.s,ask:q.ask,options:q.o,best:q.b,explain:()=>q.e}));
+ LUCK.forEach((q,i)=>reg('luck',i,{kind:'choice',prompt:q.s,ask:q.ask,options:q.o,best:q.b,explain:()=>q.e}));
 }
 /* ライトナー：box 0(新規)→…→7。正解で昇格し復習間隔が延びる／不正解でbox1へ戻し近日中に再出題 */
 const SRS_IV=[0,1,2,4,9,19,40,90];   // box → 次の復習までの日数（拡張スケジュール）
