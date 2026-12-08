@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ぬけだせ！給料ぐらし｜資産と負債がわかるお金のゲーム</title>
+<meta name="claude:search" content="1ターン1ヶ月で、投資・ぜいたく・詐欺・人生イベントのカードを選びながら、不労所得が支出を上回る経済的自由をめざすお金のシミュレーションゲーム。損益計算書と貸借対照表、株・投資信託の売買、銀行借入がある。人生ゲームや投資ボードゲームに近い、金融リテラシーを学ぶ教育ゲーム。">
 <meta name="description" content="1ターン1ヶ月。投資・ぜいたくの誘惑・詐欺・人生イベントのカードを選びながら、不労所得が支出を上回る「経済的自由」をめざすお金のシミュレーションゲーム。損益計算書と貸借対照表が動いて、資産と負債の違い・キャッシュフロー・レバレッジ・複利が自然に身につく。登録不要・無料。">
 <meta property="og:title" content="ぬけだせ！給料ぐらし｜お金の自由をめざすゲーム">
 <meta property="og:description" content="不労所得が支出を上回ったらクリア。株・不動産・副業・借金・詐欺…選択ひとつで人生が変わる金融リテラシーゲーム。登録不要・無料。">
@@ -180,6 +181,7 @@ select{font:700 14px "Zen Kaku Gothic New";padding:8px 10px;border:2px solid var
     </div>
     <div class="card">
       <h2>👤 職業をえらんでスタート</h2>
+      <p class="muted" id="overwriteNote" style="font-size:12px;margin:-6px 0 10px" hidden>※ 新しく始めると、いまの続きのデータは上書きされます。</p>
       <div class="jobs" id="jobs"></div>
       <p class="note" id="bestNote"></p>
     </div>
@@ -812,15 +814,15 @@ function renderStart(){
     return `<button class="job" data-job="${j.id}"><span class="e">${j.e}</span><span><b>${j.name}</b><small>${j.desc}${best[j.id]?`<br>🏆 自己ベスト ${Math.floor(best[j.id]/12)}年${best[j.id]%12}ヶ月`:''}</small></span>
     <span class="nums">給料 ${yen(j.salary)}<br>支出 ${yen(exp)}<br>収支 <em>${yen(j.salary-exp,1)}</em></span></button>`}).join('');
   const sv=load();
-  if(sv&&!sv.over){$('#continueCard').hidden=false;const j=JOBS.find(x=>x.id===sv.job);$('#continueInfo').textContent=`${j.e} ${j.name}・${Math.floor(sv.ageM/12)}歳・${sv.month}ヶ月経過・現金 ${yen(sv.cash)}`}
-  else $('#continueCard').hidden=true;
+  if(sv&&!sv.over){$('#continueCard').hidden=false;$('#overwriteNote').hidden=false;const j=JOBS.find(x=>x.id===sv.job);$('#continueInfo').textContent=`${j.e} ${j.name}・${Math.floor(sv.ageM/12)}歳・${sv.month}ヶ月経過・現金 ${yen(sv.cash)}`}
+  else{$('#continueCard').hidden=true;$('#overwriteNote').hidden=true}
   $('#bestNote').textContent='職業によって給料も支出もちがいます。収支が少ない職業ほど難しい…とは限りません。';
 }
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-job]');if(!t)return;
-  if(t.dataset.job){if(load()&&!load().over&&!confirm('いまのゲームは消えます。新しく始めますか？'))return;newGame(t.dataset.job);show('game');render();return}
+  if(t.dataset.job){newGame(t.dataset.job);show('game');render();return}
   if(t.id==='continueBtn'){S=load();show('game');render();return}
   if(t.id==='againBtn'){localStorage.removeItem(KEY);S=null;renderStart();show('start');return}
   if(t.id==='quitBtn'){save();renderStart();show('start');return}
