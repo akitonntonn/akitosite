@@ -120,6 +120,17 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
 .q-stats span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--mute)}
 .q-stats b{color:var(--ink);font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}
 .endless-note{font-size:11.5px;color:var(--mute);text-align:center;margin:12px 0 0;line-height:1.5}
+.t-tag{display:inline-block;font-size:11px;font-weight:900;margin:0 0 7px}
+.srs-badge{display:inline-block;font-size:11.5px;font-weight:700;color:var(--mute);margin-top:2px}
+.meter{height:13px;border-radius:999px;background:var(--soft);overflow:hidden;border:2px solid var(--line);margin-top:11px}
+.meter>div{height:100%;background:var(--a);width:0;transition:width .5s}
+.sci-d{margin-top:13px}
+.sci-d summary{cursor:pointer;font-weight:900;font-size:13px;color:var(--a);list-style:none}
+.sci-d summary::after{content:" ＋";color:var(--mute)}
+.sci-d[open] summary::after{content:" －"}
+.sci-d ul{margin:9px 0 0;padding-left:1.1em;font-size:12.5px;line-height:1.75;color:var(--mute)}
+.sci-d li{margin-bottom:5px}
+.sci-d b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.28s;max-width:92vw;text-align:center;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .footer-links{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
@@ -154,6 +165,8 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
 
     <div class="card quest" id="questCard"></div>
 
+    <div class="card" id="reviewCard" style="--a:#4c6ef5"></div>
+
     <h2 style="font:900 15px/1.3 'Zen Kaku Gothic New';margin:0 0 10px 2px">鍛える力をえらぶ</h2>
     <div class="abil-grid" id="abilGrid"></div>
 
@@ -169,6 +182,7 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
   <section class="screen" id="screen-empathy"></section>
   <section class="screen" id="screen-comm"></section>
   <section class="screen" id="screen-growth"></section>
+  <section class="screen" id="screen-mix"></section>
 
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -196,7 +210,7 @@ const M=Object.fromEntries(ABIL.map(a=>[a.key,a]));
 const KEY='hininchi_v1';
 const DEF={xp:{self:0,control:0,grit:0,resil:0,empathy:0,comm:0,growth:0},
  log:{},streak:{cur:0,best:0,last:''},
- emotion:[],good:[],learn:[],habit:{name:'',days:[],best:0},best:{stroop:0,mind:0}};
+ emotion:[],good:[],learn:[],habit:{name:'',days:[],best:0},best:{stroop:0,mind:0},srs:{}};
 function deepFill(def,src){for(const k in src){if(src[k]&&typeof src[k]==='object'&&!Array.isArray(src[k])&&def[k]&&typeof def[k]==='object')deepFill(def[k],src[k]);else def[k]=src[k];}return def;}
 let S;
 try{S=deepFill(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY))||{});}catch(e){S=structuredClone(DEF);}
@@ -248,6 +262,7 @@ function renderHome(){
  $('#rankName').textContent=rankName(totalLevel());
  drawRadar();
  renderQuest();
+ renderReview();
  renderGrid();
 }
 function drawRadar(){
@@ -441,30 +456,14 @@ function openResil(){
    <button class="btn main" id="goodSave" style="margin-top:6px">記録する（+20XP）</button>`}
    <span class="pill">これまで${S.good.length}日</span>
  </div>`+
- `<div class="card" id="reframeCard"><h2>🔄 ネガポジ変換クイズ</h2><div id="reframeBody"></div></div>`;
+ `<div class="card" id="reframeCard" style="--a:${a.color}"><h2>🔄 ネガポジ変換（間隔反復）</h2><div id="reframeBody"></div><p class="endless-note">間隔反復で出題。やめたいときは上の ← でホームへ。</p></div>`;
  go('screen-resil');
  if(!goodToday)$('#goodSave').onclick=()=>{
   const items=[$('#g1').value,$('#g2').value,$('#g3').value].map(x=>x.trim()).filter(Boolean);
   if(!items.length){toast('ひとつでも書いてみよう');return;}
   S.good.push({d:t,items});award('resil',20,'3つの良いこと');openResil();
  };
- reframeQuiz();
-}
-function reframeQuiz(){
- const item=REFRAME[Math.floor(Math.random()*REFRAME.length)];
- const order=shuffle(item.o.map((t,i)=>({t,i})));
- const body=$('#reframeBody');
- body.innerHTML=`<p style="font-weight:900;margin:4px 0 12px">「${item.q}」<br><span class="muted" style="font-weight:700;font-size:13px">…どう考え直すのが“しなやか”？</span></p>
-  <div class="opts">${order.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>
-  <div class="feedback" id="rfFb"></div>`;
- $$('.opt',body).forEach(btn=>btn.onclick=()=>{
-  const chosen=+btn.dataset.i;
-  $$('.opt',body).forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(bi===item.b)b.classList.add('ok');else if(bi===chosen)b.classList.add('ng');else b.classList.add('dim');});
-  const fb=$('#rfFb');fb.classList.add('show');
-  const ok=chosen===item.b;
-  fb.innerHTML=`<b>${ok?'ナイス！':'おしい！'}</b> ${item.w}<div style="margin-top:10px"><button class="btn" onclick="reframeQuiz()">次の問題 ▶</button></div>`;
-  grantXP('resil',ok?12:5);
- });
+ startTrainer(()=>poolOf('resil'),$('#reframeBody'));
 }
 
 /* ========== 5. 共感性 : きもちあて ========== */
@@ -476,8 +475,7 @@ const EMPATHY=[
  {s:'友だち「推しが活動休止で、つらい」',o:['ただのアイドルでしょ','別の推し作れば？','大事な存在だもんね、つらいよね'],b:2},
  {s:'友だち「親とケンカして、家に帰りたくない」',o:['あなたが悪いんじゃないの？','とりあえず謝っときなよ','それは帰りづらいよね。何があったの？'],b:2},
 ];
-function openEmpathy(){quizScreen('empathy','相手の気持ちをくみ取る「声かけ」をえらぶ','いちばん寄りそえる返事は？',EMPATHY,
- (ok)=>ok?'相手の気持ちを否定せず、まず受けとめる言葉が共感。':'アドバイスや否定の前に、まず気持ちを受けとめてみよう。');}
+function openEmpathy(){openItemTrainer('empathy','相手の気持ちをくみ取る「声かけ」を、間隔をあけてくり返し定着');}
 
 /* ========== 6. コミュ力 : アサーティブ ========== */
 const COMM=[
@@ -488,38 +486,7 @@ const COMM=[
  {s:'会議で、自分とちがう意見が出た',o:['その案はダメ、ありえない','反対だけど黙っておく','なるほど。自分は別の視点で◯だと思う。比べてみない？'],b:2},
  {s:'頼みごとばかりしてくる相手',o:['いい加減、利用するなよ！','また引き受けてしまう','今は手一杯で、今回は難しいな。ごめんね'],b:2},
 ];
-function openComm(){quizScreen('comm','攻撃でも我慢でもない「アサーティブ」な伝え方をえらぶ','いちばん健やかな伝え方は？',COMM,
- (ok)=>ok?'相手を責めず、自分の気持ちと希望を正直に伝えるのがアサーティブ。':'攻撃＝相手を責める／受け身＝自分を押し殺す。その中間をねらおう。');}
-
-/* generic 1-best quiz (empathy / comm) */
-function quizScreen(key,sub,ask,DATA,explain){
- const a=M[key];const el=$('#screen-'+key);
- let deck=[],last=-1,done=0,correct=0,streak=0;
- el.innerHTML=head(a,sub)+lvBar(key)+`<div class="card" style="--a:${a.color}"><div id="qStats" class="q-stats"></div><div id="qBody"></div><p class="endless-note">エンドレスです。やめたいときは上の ← でホームへ。</p></div>`;
- go('screen-'+key);
- render();
- function pick(){if(!deck.length){deck=shuffle(DATA.map((d,i)=>i));if(deck[0]===last&&deck.length>1)deck.push(deck.shift());}last=deck.shift();return last;}
- function stats(){$('#qStats').innerHTML=`<span>解いた<b>${done}</b></span><span>正解<b>${correct}</b></span><span>連続<b>${streak}</b></span>`;}
- function render(){
-  const q=DATA[pick()];const order=shuffle(q.o.map((t,i)=>({t,i})));
-  stats();
-  $('#qBody').innerHTML=`<p style="font-weight:900;margin:2px 0 12px;line-height:1.6">${q.s}</p>
-   <p class="muted" style="font-size:13px;margin:0 0 10px">${ask}</p>
-   <div class="opts">${order.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>
-   <div class="feedback" id="qFb"></div>`;
-  $$('#qBody .opt').forEach(btn=>btn.onclick=()=>{
-   const chosen=+btn.dataset.i,ok=chosen===q.b;
-   $$('#qBody .opt').forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(bi===q.b)b.classList.add('ok');else if(bi===chosen)b.classList.add('ng');else b.classList.add('dim');});
-   done++;if(ok){correct++;streak++;}else streak=0;
-   const bonus=(ok&&streak>0&&streak%5===0)?10:0;
-   grantXP(key,(ok?6:2)+bonus);
-   stats();
-   const fb=$('#qFb');fb.classList.add('show');
-   fb.innerHTML=`<b>${ok?'ナイス！':'うーん…'}</b> ${explain(ok)}${bonus?`<br>🔥 <b>${streak}連続ボーナス</b> +${bonus}XP`:''}<div style="margin-top:10px"><button class="btn" id="qNext">次へ ▶</button></div>`;
-   $('#qNext').onclick=()=>render();
-  });
- }
-}
+function openComm(){openItemTrainer('comm','アサーティブな伝え方を、分散学習でくり返し定着');}
 
 /* ========== 7. 成長マインド : 仕分け + 今日の学び ========== */
 const MIND=[
@@ -540,7 +507,7 @@ function openGrowth(){
  const recent=S.learn.slice(-4).reverse();
  el.innerHTML=head(a,'「伸びる」と信じる見方を見分け、今日の学びを1つ残す')+
  lvBar('growth')+
- `<div class="card" style="--a:${a.color}"><h2>🚀 マインドセット仕分け</h2><div id="mindBody"></div><p class="endless-note">エンドレスです。やめたいときは上の ← でホームへ。</p></div>`+
+ `<div class="card" style="--a:${a.color}"><h2>🚀 マインドセット仕分け（間隔反復）</h2><div id="mindBody"></div><p class="endless-note">間隔反復で出題。やめたいときは上の ← でホームへ。</p></div>`+
  `<div class="card">
    <h2>💡 今日学んだこと（1つ）</h2>
    ${learnToday?`<p style="font-weight:900;margin:6px 0">今日はもう記録ずみ ✓</p>`:`
@@ -551,35 +518,124 @@ function openGrowth(){
  </div>`;
  go('screen-growth');
  if(!learnToday)$('#learnSave').onclick=()=>{const v=$('#learnInp').value.trim();if(!v){toast('ひとことでOK！');return;}S.learn.push({d:t,text:v});if(S.learn.length>200)S.learn=S.learn.slice(-200);award('growth',15,'今日の学び');openGrowth();};
- mindGame();
+ startTrainer(()=>poolOf('growth'),$('#mindBody'));
 }
-function mindGame(){
- let deck=[],last=-1,done=0,correct=0,streak=0;
- const body=$('#mindBody');
- render();
- function pick(){if(!deck.length){deck=shuffle(MIND.map((d,i)=>i));if(deck[0]===last&&deck.length>1)deck.push(deck.shift());}last=deck.shift();return last;}
- function render(){
-  const q=MIND[pick()];
-  body.innerHTML=`<div class="q-stats"><span>解いた<b>${done}</b></span><span>正解<b>${correct}</b></span><span>連続<b>${streak}</b></span></div>
-   <p style="font-weight:900;margin:2px 0 14px;line-height:1.6;min-height:3em">「${q.t}」</p>
-   <div class="two"><button class="btn" id="mG" style="--a:#2f9e74;background:var(--a);color:#fff">🌱 成長マインド</button><button class="btn" id="mF">🔒 固定マインド</button></div>
-   <div class="feedback" id="mFb"></div>`;
-  const answer=(chose)=>{
-   const ok=chose===q.g;done++;if(ok){correct++;streak++;}else streak=0;
-   $('#mG').disabled=$('#mF').disabled=true;
-   const bonus=(ok&&streak>0&&streak%5===0)?10:0;grantXP('growth',(ok?5:2)+bonus);
-   const fb=$('#mFb');fb.classList.add('show');
-   fb.innerHTML=`<b>${ok?'せいかい！':'ちがうよ'}</b> これは<b>${q.g?'成長':'固定'}マインド</b>の考え方。${q.g?'能力は努力で伸ばせる、という前提に立っています。':'能力は変わらない、という前提。ここに気づけたら半分クリア！'}${bonus?`<br>🔥 <b>${streak}連続ボーナス</b> +${bonus}XP`:''}<div style="margin-top:10px"><button class="btn" id="mNext">次へ ▶</button></div>`;
-   $('#mNext').onclick=()=>render();
-  };
-  $('#mG').onclick=()=>answer(true);$('#mF').onclick=()=>answer(false);
+
+/* ================= 記憶の科学：間隔反復（ライトナー式）＋インターリービング =================
+   反映した研究知見: 分散学習(spacing effect) / 間隔反復(spaced repetition) /
+   テスト効果・検索練習(retrieval practice) / インターリービング(interleaving) /
+   即時フィードバック / 望ましい困難(desirable difficulty) */
+let ITEMS=[],IDMAP={};
+function reg(ability,i,o){const id=ability+':'+i;const it=Object.assign({id,ability},o);ITEMS.push(it);IDMAP[id]=it;}
+function buildItems(){
+ ITEMS=[];IDMAP={};
+ EMPATHY.forEach((q,i)=>reg('empathy',i,{kind:'choice',prompt:q.s,ask:'いちばん寄りそえる返事は？',options:q.o,best:q.b,explain:ok=>ok?'相手の気持ちを否定せず、まず受けとめる言葉が共感。':'アドバイスや否定の前に、まず気持ちを受けとめてみよう。'}));
+ COMM.forEach((q,i)=>reg('comm',i,{kind:'choice',prompt:q.s,ask:'いちばん健やかな伝え方は？',options:q.o,best:q.b,explain:ok=>ok?'相手を責めず、自分の気持ちと希望を正直に伝えるのがアサーティブ。':'攻撃＝相手を責める／受け身＝自分を押し殺す。その中間をねらおう。'}));
+ REFRAME.forEach((q,i)=>reg('resil',i,{kind:'choice',prompt:`「${q.q}」`,ask:'…どう考え直すのが“しなやか”？',options:q.o,best:q.b,explain:()=>q.w}));
+ MIND.forEach((q,i)=>reg('growth',i,{kind:'binary',prompt:`「${q.t}」`,growth:q.g}));
+}
+/* ライトナー：box 0(新規)→…→7。正解で昇格し復習間隔が延びる／不正解でbox1へ戻し近日中に再出題 */
+const SRS_IV=[0,1,2,4,9,19,40,90];   // box → 次の復習までの日数（拡張スケジュール）
+const SRS_MASTER=5;                  // box5以上(≒3週間間隔)で「定着」とみなす
+function srsGet(id){return S.srs[id]||(S.srs[id]={box:0,due:todayStr(),seen:0,ok:0,ng:0,last:''});}
+function boxOf(id){return S.srs[id]?S.srs[id].box:0;}
+function srsDue(id){const r=S.srs[id];return !r||r.due<=todayStr();}
+function srsAnswer(id,correct){
+ const r=srsGet(id);r.seen++;r.last=todayStr();
+ if(correct){r.ok++;r.box=Math.min(SRS_IV.length-1,r.box+1);r.due=addDays(todayStr(),SRS_IV[r.box]);}
+ else{r.ng++;r.box=1;r.due=todayStr();}
+ save();
+}
+function srsPick(pool,lastId){
+ let cand=pool.filter(id=>id!==lastId);if(!cand.length)cand=pool.slice();
+ const due=cand.filter(srsDue);const tier=due.length?due:cand;   // 復習しどき優先、無ければ追加練習
+ const minBox=Math.min(...tier.map(boxOf));                       // 定着が浅いものを優先（望ましい困難）
+ return shuffle(tier.filter(id=>boxOf(id)===minBox))[0];          // 同条件はランダム
+}
+function poolOf(ability){return ITEMS.filter(x=>x.ability===ability).map(x=>x.id);}
+function dueCount(pool){return (pool||ITEMS.map(x=>x.id)).filter(srsDue).length;}
+function masteredCount(){return ITEMS.filter(x=>boxOf(x.id)>=SRS_MASTER).length;}
+function abilTag(it){const a=M[it.ability];return `<span class="t-tag" style="color:${a.color}">${a.emoji} ${a.name}</span>`;}
+function srsBadge(id){const r=S.srs[id];const iv=SRS_IV[r.box]||1;
+ if(r.box>=SRS_MASTER)return `🧠 定着ゾーン！ 次の復習は約${iv}日後`;
+ if(r.box>=2)return `🧠 定着度 ${r.box}/7 ・ 次の復習は約${iv}日後`;
+ if(r.box===1&&r.ok>0)return `🧠 覚えてきた！ 次の復習は約${iv}日後`;
+ return `🔁 まだ苦手かも。近いうちにまた出します`;
+}
+
+/* 共通トレーナー（empathy / comm / resil / growth / mix 共用） */
+function openItemTrainer(key,sub){
+ const a=M[key];const el=$('#screen-'+key);
+ el.innerHTML=head(a,sub)+lvBar(key)+`<div class="card" style="--a:${a.color}"><div id="qBody"></div><p class="endless-note">間隔反復で出題。やめたいときは上の ← でホームへ。</p></div>`;
+ go('screen-'+key);
+ startTrainer(()=>poolOf(key),$('#qBody'));
+}
+function startTrainer(poolFn,host){trainerStep({poolFn,host,lastId:'',done:0,correct:0,streak:0,mix:host.id==='mixBody'});}
+function trainerStep(st){
+ const host=st.host;
+ const id=srsPick(st.poolFn(),st.lastId);st.lastId=id;const it=IDMAP[id];
+ const stats=`<div class="q-stats"><span>解いた<b>${st.done}</b></span><span>正解<b>${st.correct}</b></span><span>連続<b>${st.streak}</b></span></div>`;
+ let q,wire;
+ if(it.kind==='choice'){
+  const order=shuffle(it.options.map((t,i)=>({t,i})));
+  q=`${st.mix?abilTag(it):''}<p style="font-weight:900;margin:2px 0 12px;line-height:1.6">${it.prompt}</p><p class="muted" style="font-size:13px;margin:0 0 10px">${it.ask}</p><div class="opts">${order.map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>`;
+  wire=()=>$$('.opt',host).forEach(btn=>btn.onclick=()=>{
+   const chosen=+btn.dataset.i,ok=chosen===it.best;
+   $$('.opt',host).forEach(b=>{b.disabled=true;const bi=+b.dataset.i;if(bi===it.best)b.classList.add('ok');else if(bi===chosen)b.classList.add('ng');else b.classList.add('dim');});
+   afterAnswer(st,it,ok,`<b>${ok?'ナイス！':'うーん…'}</b> ${it.explain(ok)}`);
+  });
+ }else{
+  q=`${st.mix?abilTag(it):''}<p style="font-weight:900;margin:2px 0 14px;line-height:1.6;min-height:2.6em">${it.prompt}</p><div class="two"><button class="btn" id="bG" style="--a:#2f9e74;background:var(--a);color:#fff">🌱 成長マインド</button><button class="btn" id="bF">🔒 固定マインド</button></div>`;
+  wire=()=>{const ans=c=>{const ok=c===it.growth;$('#bG',host).disabled=$('#bF',host).disabled=true;afterAnswer(st,it,ok,`<b>${ok?'せいかい！':'ちがうよ'}</b> これは<b>${it.growth?'成長':'固定'}マインド</b>の考え方。${it.growth?'能力は努力で伸ばせる、という前提です。':'能力は変わらない、という前提。気づけたら半分クリア！'}`);};$('#bG',host).onclick=()=>ans(true);$('#bF',host).onclick=()=>ans(false);};
  }
+ host.innerHTML=stats+q+`<div class="feedback" id="tFb"></div>`;
+ wire();
+}
+function afterAnswer(st,it,ok,explainHtml){
+ st.done++;if(ok){st.correct++;st.streak++;}else st.streak=0;
+ srsAnswer(it.id,ok);
+ const bonus=(ok&&st.streak>0&&st.streak%5===0)?10:0;
+ grantXP(it.ability,(ok?6:2)+bonus);
+ const fb=$('#tFb',st.host);fb.classList.add('show');
+ fb.innerHTML=`${explainHtml}${bonus?`<br>🔥 <b>${st.streak}連続ボーナス</b> +${bonus}XP`:''}<br><span class="srs-badge">${srsBadge(it.id)}</span><div style="margin-top:10px"><button class="btn" id="tNext">次へ ▶</button></div>`;
+ $('#tNext',st.host).onclick=()=>trainerStep(st);
+}
+
+/* ミックス特訓：全能力の復習を混ぜて出題（インターリービング） */
+function openMix(){
+ const el=$('#screen-mix');
+ el.innerHTML=`<div class="sc-head"><button class="back" onclick="home()" style="padding:9px 12px">←</button><span class="emoji">🧠</span><div><h1>ミックス特訓</h1><div class="sub">いろんな力を混ぜて出題（インターリービング）。分散学習で定着</div></div></div>
+  <div class="card" style="--a:#4c6ef5"><div id="mixBody"></div><p class="endless-note">全能力の復習を混ぜて出題。やめたいときは上の ← でホームへ。</p></div>`;
+ go('screen-mix');
+ startTrainer(()=>ITEMS.map(x=>x.id),$('#mixBody'));
+}
+
+/* ホーム：今日の復習・定着メーター・記憶の科学 */
+function renderReview(){
+ const total=ITEMS.length,due=dueCount(),mastered=masteredCount(),pct=total?Math.round(mastered/total*100):0;
+ const c=$('#reviewCard');
+ c.innerHTML=`<h2>🧠 きょうの復習（ミックス）</h2>
+  <p class="muted" style="margin:0 0 10px;font-size:13px">${due>0?`復習しどきが <b style="color:var(--a)">${due}問</b>。いろんな力を混ぜて解くほど、記憶に残ります。`:'今日の復習ノルマは達成！ 新しい問題での特訓もできます。'}</p>
+  <button class="btn main" id="mixGo">${due>0?'復習をはじめる':'ミックス特訓をする'}（おまかせ）</button>
+  <div class="meter"><div style="width:${pct}%"></div></div>
+  <p class="muted" style="font-size:12px;margin:6px 0 0">定着（長期記憶入り）：${mastered}/${total}問・${pct}%</p>
+  <details class="sci-d"><summary>なぜ続けると身につくの？（記憶の科学）</summary>
+   <ul>
+    <li><b>分散学習</b>：一気に詰め込まず間隔をあけて復習。正解するほど次回が先に延びます。</li>
+    <li><b>間隔反復</b>：間違えた問題は近日中に、できた問題はだんだん先に再出題。</li>
+    <li><b>テスト効果</b>：読むより「思い出す」ほうが残る。毎回クイズ形式で出します。</li>
+    <li><b>インターリービング</b>：違う種類を混ぜて解くと、応用の利く記憶に（ミックス特訓）。</li>
+    <li><b>即時フィードバック＆望ましい困難</b>：少し難しい→すぐ答え合わせ、が最も伸びます。</li>
+   </ul>
+  </details>`;
+ $('#mixGo',c).onclick=openMix;
 }
 
 /* ---------- reset ---------- */
 $('#resetBtn').onclick=()=>{if(confirm('すべての記録（レベル・連続日数・ログ）を消しますか？この操作は取り消せません。')){localStorage.removeItem(KEY);S=structuredClone(DEF);home();toast('記録をリセットしました');}};
 
 /* ---------- boot ---------- */
+buildItems();
 renderHome();
 </script>
 </body>
