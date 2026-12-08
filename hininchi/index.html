@@ -585,23 +585,54 @@ const MIND=[
  {t:'ミスを隠すより、さらして直すほうが得だ',g:true},
  {t:'「自分は文系（理系）だから」を、できない理由にする',g:false},
 ];
+/* 言い換え道場：固定マインドのひとりごと → 成長マインドに変換（スキルとして身につける） */
+const GROWREFRAME=[
+ {q:'自分には才能がないから、どうせ無理',o:['才能がすべて。あきらめよう','他人と比べても仕方ない','まだ やり方と練習量が足りないだけかも。試せる一手は？'],b:2,w:'才能は固定ではなく、努力と戦略で伸ばせる——が成長マインドの前提。'},
+ {q:'失敗した。もう自分には向いてない',o:['向いてないから撤退','運が悪かっただけ','この失敗から次に活かせる点は？と“データ”として見る'],b:2,w:'失敗は「能力の証明」ではなく「学びの材料」。'},
+ {q:'あの人はすごい。それに比べて自分はダメだ',o:['比べて落ち込む','自分には関係ない話','あの人の“やり方”から盗めるものは？とヒントにする'],b:2,w:'他人の成功を脅威でなく手本に変えると、妬みが学びに変わる。'},
+ {q:'難しすぎて、もう無理',o:['無理なものは無理','簡単なことだけやる','難しい＝脳が成長してるサイン。小さく分解して一歩ずつ'],b:2,w:'困難は“伸びている証拠”。大きな壁は小さく割る。'},
+ {q:'がんばっても結果が出ない。努力はムダだ',o:['努力は意味がなかった','才能の問題だ、仕方ない','やり方を変える合図かも。何を変えてみる？'],b:2,w:'努力の“量”だけでなく“方向（戦略）”を見直すのも成長マインド。'},
+ {q:'ダメ出しされて、へこむ',o:['否定された、もう無理','言い返してやる','改善のヒントをもらえた、と受け取る'],b:2,w:'批判を人格攻撃でなく、改善情報として切り分ける。'},
+ {q:'周りはできてるのに、自分だけできてない',o:['自分は劣っている','できてるフリでごまかす','スタート地点もペースも人それぞれ。自分の前回比で見る'],b:2,w:'比較の軸を「他人」から「過去の自分」に移すと、伸びに気づける。'},
+ {q:'一度やってダメだった。向いてないんだ',o:['一度ダメなら才能なし','もうやらない','1回目は誰でも下手。“まだ”練習が足りないだけ'],b:2,w:'「できない」に“まだ(yet)”を足すだけで、思考が未来に開く。'},
+];
+/* 成長メモ：きょうの問い（成長マインドを日々きたえる書く習慣） */
+const GROWTH_Q=[
+ 'いま「できない」と感じることに、“まだ” をつけて言い換えると？',
+ '最近、前よりできるようになったことは？ 何を続けた成果？',
+ '今日の失敗・うまくいかなかったことから、学べる1つは？',
+ 'うまくいかない時、次に試せる“別のやり方”を1つあげると？',
+ '「才能がない」と思ったこと。努力や工夫で変えられる部分はどこ？',
+ '最近もらった耳の痛い指摘。そこに潜む“伸びしろ”は？',
+ '今日がんばった“工夫・プロセス”を、結果ぬきでほめるなら？',
+ '憧れの人も最初は初心者だった。自分は今、成長のどの“途中”にいる？',
+ '「どうせ無理」が浮かんだ場面。事実と思い込みを分けると？',
+ '少し背伸びして挑戦したいこと。その最初の小さな一歩は？',
+];
+let growthQ=-1;
+function pickGrowthQ(){let n;do{n=Math.floor(Math.random()*GROWTH_Q.length);}while(GROWTH_Q.length>1&&n===growthQ);growthQ=n;}
 function openGrowth(){
  const a=M.growth;const el=$('#screen-growth');const t=todayStr();
- const learnToday=S.learn.some(l=>l.d===t);
+ if(growthQ<0)pickGrowthQ();
+ const GQ=GROWTH_Q[growthQ];
  const recent=S.learn.slice(-4).reverse();
- el.innerHTML=head(a,'「伸びる」と信じる見方を見分け、今日の学びを1つ残す')+
+ el.innerHTML=head(a,'見分ける→言い換える→書く。3ステップで「伸びる」考え方を身につける')+
  lvBar('growth')+
- `<div class="card" style="--a:${a.color}"><h2>🚀 マインドセット仕分け（間隔反復）</h2><div id="mindBody"></div><p class="endless-note">間隔反復で出題。やめたいときは上の ← でホームへ。</p></div>`+
- `<div class="card">
-   <h2>💡 今日学んだこと（1つ）</h2>
-   ${learnToday?`<p style="font-weight:900;margin:6px 0">今日はもう記録ずみ ✓</p>`:`
-   <input type="text" id="learnInp" placeholder="例：◯◯のやり方が少し分かった" maxlength="60">
-   <button class="btn main" id="learnSave" style="margin-top:12px">記録する（+15XP）</button>`}
-   <div class="list" id="learnList" style="margin-top:12px">${recent.length?recent.map(l=>`<div class="it"><span class="dt">${fmtDate(l.d)}</span><div>${esc(l.text)}</div></div>`).join(''):''}</div>
+ `<div class="card" style="--a:${a.color}"><h2>🚀 マインドセット道場（仕分け＋言い換え）</h2><div id="mindBody"></div><p class="endless-note">固定マインドを見分け、成長マインドへ言い換える練習。間隔反復で出題。やめるときは上の ← で。</p></div>`+
+ `<div class="card" style="--a:${a.color}">
+   <h2>🌱 成長メモ（きょうの問い）</h2>
+   <p style="font-weight:900;line-height:1.7;margin:2px 0 10px">${GQ}</p>
+   <textarea id="learnInp" rows="3" placeholder="ひとことでOK。書くほど“伸びる考え方”が定着します" maxlength="140"></textarea>
+   <div class="two" style="margin-top:12px">
+     <button class="btn" id="growRoll">↻ 別の問い</button>
+     <button class="btn main" id="learnSave" style="width:auto">書けた（+15XP）</button>
+   </div>
+   ${recent.length?`<div class="list" style="margin-top:12px">${recent.map(l=>`<div class="it"><span class="dt">${fmtDate(l.d)}</span><div>${l.q?esc(l.q)+'<br>':''}<b>${esc(l.text)}</b></div></div>`).join('')}</div>`:''}
    <span class="pill">これまで${S.learn.length}件</span>
  </div>`;
  go('screen-growth');
- if(!learnToday)$('#learnSave').onclick=()=>{const v=$('#learnInp').value.trim();if(!v){toast('ひとことでOK！');return;}S.learn.push({d:t,text:v});if(S.learn.length>200)S.learn=S.learn.slice(-200);award('growth',15,'今日の学び');openGrowth();};
+ $('#growRoll').onclick=()=>{pickGrowthQ();openGrowth();};
+ $('#learnSave').onclick=()=>{const v=$('#learnInp').value.trim();if(!v){toast('ひとことでOK！');return;}S.learn.push({d:t,q:GQ,text:v});if(S.learn.length>200)S.learn=S.learn.slice(-200);pickGrowthQ();award('growth',15,'成長メモ');openGrowth();};
  startTrainer(()=>poolOf('growth'),$('#mindBody'));
 }
 
@@ -657,6 +688,7 @@ function buildItems(){
  COMM.forEach((q,i)=>reg('comm',i,{kind:'choice',prompt:q.s,ask:'いちばん健やかな伝え方は？',options:q.o,best:q.b,explain:()=>q.e}));
  REFRAME.forEach((q,i)=>reg('resil',i,{kind:'choice',prompt:`「${q.q}」`,ask:'…どう考え直すのが“しなやか”？',options:q.o,best:q.b,explain:()=>q.w}));
  MIND.forEach((q,i)=>reg('growth',i,{kind:'binary',prompt:`「${q.t}」`,growth:q.g}));
+ GROWREFRAME.forEach((q,i)=>reg('growth','r'+i,{kind:'choice',prompt:`心の声：「${q.q}」`,ask:'成長マインドに言い換えると？',options:q.o,best:q.b,explain:()=>q.w}));
  META.forEach((q,i)=>reg('meta',i,{kind:'choice',prompt:q.s,ask:q.ask,options:q.o,best:q.b,explain:()=>q.e}));
  CRIT.forEach((q,i)=>reg('crit',i,{kind:'choice',prompt:q.s,ask:q.ask,options:q.o,best:q.b,explain:()=>q.e}));
  LUCK.forEach((q,i)=>reg('luck',i,{kind:'choice',prompt:q.s,ask:q.ask,options:q.o,best:q.b,explain:()=>q.e}));
