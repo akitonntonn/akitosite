@@ -130,33 +130,38 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   <!-- ===== HOME ===== -->
   <section id="home" class="screen on">
     <div class="card">
-      <div class="rank" id="rankLine">📖 <em>読書見習い</em>・Lv.1</div>
-      <div class="xpbar"><div id="xpFill"></div></div>
-      <div class="xpnote" id="xpNote">次のレベルまで 120 XP</div>
+      <div class="rank" id="rankLine">📖 <em>入門</em></div>
+      <div class="xpbar"><div id="mastFill"></div></div>
+      <div class="xpnote" id="mastNote">0 / 100 冊を習得</div>
       <div class="hero" style="margin-top:14px">
-        <div class="stat"><b id="sAcc">0%</b><span>正答率</span></div>
-        <div class="stat"><b id="sBest">0</b><span>最高連続</span></div>
-        <div class="stat"><b id="sTotal">0</b><span>回答数</span></div>
+        <div class="stat"><b id="sDue">0</b><span>きょうの復習</span></div>
+        <div class="stat"><b id="sLearn">0</b><span>学習中</span></div>
+        <div class="stat"><b id="sStreak">0</b><span>連続日数</span></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>📚 名著を4択で学ぶ</h2>
-      <p class="lede">ベストセラー・ビジネス書・古典的名著の「要点」を、4つの形式のクイズでサクッと身につけよう。著者・考え方・キーワード・ひとことの要約——どれも知っていれば一生モノの教養。<b id="bookCount">—</b>冊を収録、出題はエンドレス。</p>
+      <h2>📚 名著の“中身”を身につける</h2>
+      <p class="lede"><b id="bookCount">—</b>冊の名著の<b>考え方・要点</b>を、思い出す練習（クイズ）でインストール。正解した名著は間隔をあけて自動で再出題され、忘れる前に復習する「分散学習」で、読まなくても中身が定着します。</p>
       <div class="chiprow">
-        <span class="muted" style="font-size:12.5px;font-weight:700">出題する分野</span>
+        <span class="muted" style="font-size:12.5px;font-weight:700">学習する分野</span>
         <button class="mini" id="toggleAll" type="button">すべて選択</button>
       </div>
       <div class="chips" id="cats"></div>
-      <button class="btn main" id="startBtn" type="button" style="margin-top:16px">クイズを始める 🚀</button>
+      <button class="btn main" id="startBtn" type="button" style="margin-top:16px">学習をはじめる 🚀</button>
+      <p id="startInfo" class="muted" style="font-size:12px;font-weight:700;text-align:center;margin:10px 0 0"></p>
     </div>
 
     <div class="card">
-      <h2>🎯 出題のしくみ</h2>
-      <p class="muted" style="font-size:13px;margin:0">
-        1セット10問。正解で <b>+10XP</b>、連続正解でボーナスXP。選択肢は毎回シャッフルされるので、同じ本でも違う角度から何度でも学べます。解説には本のひとこと要約とキーワードが出るので、読んでいなくても要点がつかめます。
-      </p>
-      <p class="footer-note" style="margin-top:14px">記録はこの端末だけに保存されます（登録不要・無料）。<br>収録内容は名著の要点を学習用に要約したものです。</p>
+      <h2>🧠 科学的に“覚える”しくみ</h2>
+      <ul style="margin:0;padding-left:1.1em;font-size:13px;line-height:1.75">
+        <li><b>想起練習（テスト効果）</b>：読むより「思い出す」ほうが記憶に残る。毎問、まず答えを思い出してから選びます。</li>
+        <li><b>分散学習（間隔反復）</b>：正解した名著は1→3→7→16→35日…と間隔を広げて再出題。忘れかけた頃に復習します。</li>
+        <li><b>インターリービング</b>：分野を混ぜて出題し、区別して覚える力を鍛えます。</li>
+        <li><b>精緻化フィードバック</b>：答え合わせで要点とキーワードを示し、意味で結びつけます。</li>
+      </ul>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">間違えた名著は、その場で少し間をあけてもう一度出題します（再学習）。</p>
+      <p class="footer-note" style="margin-top:12px">学習の進みはこの端末だけに保存されます（登録不要・無料）。収録内容は名著の要点を学習用に要約したものです。</p>
     </div>
   </section>
 
@@ -169,9 +174,10 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
     </div>
     <div class="prog"><div id="progFill"></div></div>
     <div class="card">
-      <span class="qtag" id="qTag">著者当て</span>
+      <span class="qtag" id="qTag">この本の要点は？</span>
       <div class="qtext" id="qText"></div>
       <div class="qquote" id="qQuote" hidden></div>
+      <p id="rHint" style="font-size:12px;color:var(--mute);font-weight:700;margin:12px 0 0">👉 まず自分の答えを思い出してから選ぼう</p>
       <div class="opts" id="opts"></div>
       <div class="expl" id="expl">
         <div class="verdict" id="verdict"></div>
@@ -189,16 +195,16 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   <section id="result" class="screen">
     <div class="card">
       <div class="result-emoji" id="rEmoji">🎉</div>
-      <div class="result-score"><em id="rScore">0</em> / 10</div>
+      <div class="result-score"><em id="rScore">0</em> / <em id="rTotal">0</em></div>
       <p class="result-msg" id="rMsg"></p>
       <p class="result-sub" id="rSub"></p>
       <div class="row2" style="margin-top:12px">
-        <button class="btn main" id="againBtn" type="button">もう10問 →</button>
+        <button class="btn main" id="againBtn" type="button">つづける →</button>
         <button class="btn" id="homeBtn" type="button">ホーム</button>
       </div>
     </div>
     <div class="card">
-      <h2>📝 このセットの復習</h2>
+      <h2>📝 この回で学んだ名著</h2>
       <div class="review" id="review"></div>
     </div>
   </section>
@@ -334,36 +340,75 @@ var BOOKS=[
 ];
 
 /* ============ 状態・保存 ============ */
-var LS="meicho_v1";
-var st={xp:0,total:0,correct:0,best:0,cats:{}};
+var LS="meicho_v2";
+var DAY=86400000, MASTER_BOX=5, MAX_BOX=6;
+var BOX_DAYS=[0,1,3,7,16,35,75]; // box0..6: 正解後に次の復習までの日数
+var st={xp:0,total:0,correct:0,best:0,cats:{},cards:{},dayStreak:0,lastDay:null};
 try{var s=JSON.parse(localStorage.getItem(LS));if(s)st=Object.assign(st,s);}catch(e){}
+if(!st.cards||typeof st.cards!=="object"){
+  try{var old=JSON.parse(localStorage.getItem("meicho_v1"));if(old){st.xp=old.xp||0;st.total=old.total||0;st.correct=old.correct||0;st.best=old.best||0;}}catch(e){}
+  st.cards={};
+}
 if(!st.cats||typeof st.cats!=="object")st.cats={};
 Object.keys(CATS).forEach(function(k){if(typeof st.cats[k]!=="boolean")st.cats[k]=true;});
+if(typeof st.dayStreak!=="number")st.dayStreak=0;
 function save(){try{localStorage.setItem(LS,JSON.stringify(st));}catch(e){}}
 
-var RANKS=[
- {lv:1,e:"📖",n:"読書見習い"},{lv:3,e:"🔖",n:"本の虫"},{lv:5,e:"📚",n:"読書家"},
- {lv:8,e:"🦉",n:"博識家"},{lv:12,e:"🧠",n:"知の巨人"},{lv:18,e:"👑",n:"名著マスター"}
-];
-var XP_PER_LV=120;
-function levelOf(xp){return Math.floor(xp/XP_PER_LV)+1;}
-function rankOf(lv){var r=RANKS[0];for(var i=0;i<RANKS.length;i++){if(lv>=RANKS[i].lv)r=RANKS[i];}return r;}
-
-/* ============ DOM ============ */
+/* ---- ユーティリティ ---- */
 var $=function(id){return document.getElementById(id);};
 function show(id){["home","quiz","result"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on");},1600);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function catLabel(c){return CATS[c]?CATS[c].emoji+" "+CATS[c].name:"";}
+function dayKey(ts){var d=new Date(ts==null?Date.now():ts);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+
+/* ---- SRS（間隔反復・Leitner） ---- */
+function touchDay(){
+  var today=dayKey();
+  if(st.lastDay===today)return;
+  st.dayStreak=(st.lastDay===dayKey(Date.now()-DAY))?(st.dayStreak+1):1;
+  st.lastDay=today;save();
+}
+function schedule(i,ok){
+  var now=Date.now();var c=st.cards[i]||{b:-1,d:0,s:0,c:0};
+  c.s++;if(ok)c.c++;
+  if(c.b<0)c.b=0;
+  if(ok)c.b=Math.min(c.b+1,MAX_BOX);else c.b=Math.max(c.b-1,0);
+  c.d=now+BOX_DAYS[c.b]*DAY;
+  st.cards[i]=c;
+}
+
+/* ---- ランク（習得数ベース） ---- */
+var RANKS=[
+ {m:0,e:"📖",n:"入門"},{m:10,e:"🔖",n:"学習中"},{m:25,e:"📚",n:"読書家"},
+ {m:50,e:"🦉",n:"博識家"},{m:80,e:"🧠",n:"知の巨人"},{m:100,e:"👑",n:"名著マスター"}
+];
+function rankOf(m){var r=RANKS[0];for(var i=0;i<RANKS.length;i++){if(m>=RANKS[i].m)r=RANKS[i];}return r;}
+
+/* ---- 集計 ---- */
+function counts(onlySel){
+  var now=Date.now(),due=0,learn=0,mast=0,fresh=0;
+  for(var i=0;i<BOOKS.length;i++){
+    if(onlySel&&!st.cats[BOOKS[i].c])continue;
+    var c=st.cards[i];
+    if(!c){fresh++;}
+    else{if(c.b>=MASTER_BOX)mast++;else learn++;if(c.d<=now)due++;}
+  }
+  return {due:due,learn:learn,mast:mast,fresh:fresh};
+}
 
 function renderHome(){
-  var lv=levelOf(st.xp),r=rankOf(lv);
-  $("rankLine").innerHTML=r.e+" <em>"+r.n+"</em>・Lv."+lv;
-  var into=st.xp%XP_PER_LV;
-  $("xpFill").style.width=(into/XP_PER_LV*100)+"%";
-  $("xpNote").textContent="次のレベルまで "+(XP_PER_LV-into)+" XP（累計 "+st.xp+" XP）";
-  $("sAcc").textContent=(st.total?Math.round(st.correct/st.total*100):0)+"%";
-  $("sBest").textContent=st.best;
-  $("sTotal").textContent=st.total;
+  var all=counts(false),r=rankOf(all.mast);
+  $("rankLine").innerHTML=r.e+" <em>"+r.n+"</em>";
+  $("mastFill").style.width=(all.mast/BOOKS.length*100)+"%";
+  $("mastNote").textContent=all.mast+" / "+BOOKS.length+" 冊を習得（累計 "+st.total+"問・正答率 "+(st.total?Math.round(st.correct/st.total*100):0)+"%）";
+  $("sDue").textContent=all.due;
+  $("sLearn").textContent=all.learn;
+  $("sStreak").textContent=st.dayStreak;
   $("bookCount").textContent=BOOKS.length;
+  var sel=counts(true);
+  $("startInfo").textContent="きょうの復習 "+sel.due+" 枚＋はじめての名著 "+sel.fresh+" 冊から出題";
 }
 
 /* カテゴリチップ */
@@ -376,10 +421,9 @@ function renderCats(){
     b.innerHTML="<span>"+CATS[k].emoji+"</span>"+CATS[k].name;
     b.onclick=function(){
       var on=b.getAttribute("aria-pressed")==="true";
-      // 最後の1つは消させない
       var cnt=Object.keys(st.cats).filter(function(x){return st.cats[x];}).length;
       if(on&&cnt<=1){toast("最低1つは選んでね");return;}
-      st.cats[k]=!on;b.setAttribute("aria-pressed",st.cats[k]?"true":"false");save();
+      st.cats[k]=!on;b.setAttribute("aria-pressed",st.cats[k]?"true":"false");save();renderHome();
     };
     box.appendChild(b);
   });
@@ -387,183 +431,140 @@ function renderCats(){
 $("toggleAll").onclick=function(){
   var allOn=Object.keys(st.cats).every(function(k){return st.cats[k];});
   Object.keys(st.cats).forEach(function(k){st.cats[k]=!allOn;});
-  if(!allOn){/*turn all on*/}else{/*turn all off -> keep first on*/ var first=Object.keys(CATS)[0];st.cats[first]=true;}
-  save();renderCats();
+  if(allOn){var first=Object.keys(CATS)[0];st.cats[first]=true;}
+  save();renderCats();renderHome();
 };
 
-/* ============ 出題生成 ============ */
-function activeBooks(){
-  var b=BOOKS.filter(function(x){return st.cats[x.c];});
-  return b.length?b:BOOKS.slice();
-}
-function sample(arr,n,notPred){
-  var pool=arr.filter(function(x){return !notPred||!notPred(x);});
-  var out=[],cp=pool.slice();
-  while(out.length<n&&cp.length){out.push(cp.splice(Math.floor(Math.random()*cp.length),1)[0]);}
+/* ---- セッション構築（分散＋新規＋インターリーブ） ---- */
+var CAP=14, NEW_MAX=8;
+function selIdx(){var a=[];for(var i=0;i<BOOKS.length;i++)if(st.cats[BOOKS[i].c])a.push(i);if(!a.length)for(var j=0;j<BOOKS.length;j++)a.push(j);return a;}
+function interleave(ids){
+  var buckets={};ids.forEach(function(i){var c=BOOKS[i].c;(buckets[c]=buckets[c]||[]).push(i);});
+  var keys=Object.keys(buckets);keys.forEach(function(k){shuffle(buckets[k]);});
+  var out=[];
+  while(out.length<ids.length){shuffle(keys);for(var k=0;k<keys.length;k++){var b=buckets[keys[k]];if(b.length)out.push(b.shift());}}
   return out;
 }
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function catLabel(c){return CATS[c]?CATS[c].emoji+" "+CATS[c].name:"";}
+function buildQueue(){
+  var now=Date.now(),ids=selIdx(),due=[],fresh=[],future=[];
+  ids.forEach(function(i){var c=st.cards[i];if(!c)fresh.push(i);else if(c.d<=now)due.push(i);else future.push([i,c.d]);});
+  shuffle(due);shuffle(fresh);
+  var q=due.slice(0,CAP);
+  var room=CAP-q.length;
+  if(room>0)q=q.concat(fresh.slice(0,Math.min(room,NEW_MAX)));
+  if(q.length<CAP){future.sort(function(a,b){return a[1]-b[1];});for(var k=0;k<future.length&&q.length<CAP;k++)q.push(future[k][0]);}
+  if(!q.length)q=shuffle(ids.slice()).slice(0,CAP);
+  return interleave(q);
+}
 
-var TYPES=["author","book","key","one"];
-var TYPE_TAG={author:"著者を当てる",book:"この考え方の名著は？",key:"キーワードの名著は？",one:"ひとことで言うと？"};
-
-function buildQuestion(lastBookTitle){
-  var books=activeBooks();
-  var book=sample(books,1,function(x){return books.length>1&&x.t===lastBookTitle;})[0];
-  var type=TYPES[Math.floor(Math.random()*TYPES.length)];
-  var all=BOOKS; // 誤答は全書から（分野優先）
-  var q={book:book,type:type};
-
-  if(type==="author"){
-    q.tag=TYPE_TAG.author;
-    q.text="『"+book.t+"』を書いたのは？";
-    q.quote=null;
-    var wrong=sample(all,3,function(x){return x.a===book.a;});
-    // 同分野優先に並べ替え
-    var same=wrong.filter(function(x){return x.c===book.c;});
-    var diff=wrong.filter(function(x){return x.c!==book.c;});
-    var cand=same.concat(diff).slice(0,3).map(function(x){return x.a;});
-    // 重複著者名を除去して補充
-    cand=uniqFill(cand,book.a,all.map(function(x){return x.a;}),3);
-    q.correct=book.a;
-    q.choices=shuffle([book.a].concat(cand));
-  }else if(type==="book"||type==="key"){
-    q.tag=type==="book"?TYPE_TAG.book:TYPE_TAG.key;
-    if(type==="book"){q.text="次の考え方で知られる名著は？";q.quote="「"+book.idea+"」";}
-    else{q.text="キーワード「"+book.key+"」で知られる名著は？";q.quote=null;}
-    var sameC=sample(all,3,function(x){return x.t===book.t||x.c!==book.c;});
-    var need=3-sameC.length;
-    var extra=need>0?sample(all,need,function(x){return x.t===book.t||x.c===book.c;}):[];
-    var titles=sameC.concat(extra).slice(0,3).map(function(x){return x.t;});
-    titles=uniqFill(titles,book.t,all.map(function(x){return x.t;}),3);
-    q.correct=book.t;
-    q.choices=shuffle([book.t].concat(titles));
-  }else{ // one
-    q.tag=TYPE_TAG.one;
-    q.text="『"+book.t+"』が伝えていることは？";
-    q.quote=null;
-    var w=sample(all,3,function(x){return x.one===book.one;});
-    var same=w.filter(function(x){return x.c===book.c;});
-    var diff=w.filter(function(x){return x.c!==book.c;});
-    var ones=same.concat(diff).slice(0,3).map(function(x){return x.one;});
-    ones=uniqFill(ones,book.one,all.map(function(x){return x.one;}),3);
-    q.correct=book.one;
-    q.choices=shuffle([book.one].concat(ones));
+/* ---- 出題生成（内容3タイプ・想起練習） ---- */
+function sample(arr,n,notPred){var pool=arr.filter(function(x){return !notPred||!notPred(x);});var out=[],cp=pool.slice();while(out.length<n&&cp.length){out.push(cp.splice(Math.floor(Math.random()*cp.length),1)[0]);}return out;}
+function uniqFill(list,answer,pool,n){var seen={};seen[answer]=1;var out=[];list.forEach(function(v){if(!seen[v]){seen[v]=1;out.push(v);}});var cp=shuffle(pool.slice());for(var i=0;i<cp.length&&out.length<n;i++){if(!seen[cp[i]]){seen[cp[i]]=1;out.push(cp[i]);}}return out.slice(0,n);}
+var QTYPES=["concept","meaning","point"];
+var QTAG={concept:"この考え方の名前は？",meaning:"この言葉の意味は？",point:"この本の要点は？"};
+function distract(book,field,n){
+  var cand=sample(BOOKS,n,function(x){return x[field]===book[field]||x.c!==book.c;}).map(function(x){return x[field];});
+  return uniqFill(cand,book[field],BOOKS.map(function(x){return x[field];}),n);
+}
+function buildQ(i){
+  var book=BOOKS[i];
+  var type=QTYPES[Math.floor(Math.random()*QTYPES.length)];
+  var q={idx:i,book:book,type:type,tag:QTAG[type],quote:null};
+  if(type==="concept"){
+    q.text="次の考え方を何と呼ぶ？";q.quote="「"+book.idea+"」";
+    q.correct=book.key;q.choices=shuffle([book.key].concat(distract(book,"key",3)));
+  }else if(type==="meaning"){
+    q.text="キーワード「"+book.key+"」とは、どういう考え方？";
+    q.correct=book.idea;q.choices=shuffle([book.idea].concat(distract(book,"idea",3)));
+  }else{
+    q.text="『"+book.t+"』が伝える要点は？";
+    q.correct=book.one;q.choices=shuffle([book.one].concat(distract(book,"one",3)));
   }
   return q;
 }
-// 重複を除き、足りなければpoolから補充
-function uniqFill(list,answer,pool,n){
-  var seen={};seen[answer]=1;var out=[];
-  list.forEach(function(v){if(!seen[v]){seen[v]=1;out.push(v);}});
-  var cp=shuffle(pool.slice());
-  for(var i=0;i<cp.length&&out.length<n;i++){if(!seen[cp[i]]){seen[cp[i]]=1;out.push(cp[i]);}}
-  return out.slice(0,n);
-}
 
-/* ============ クイズ進行 ============ */
-var SET_LEN=10;
+/* ---- 進行 ---- */
 var run=null;
-function startSet(){
-  run={i:0,score:0,streak:0,xpGain:0,log:[],last:null};
+function startSession(){
+  touchDay();
+  run={queue:buildQueue(),i:0,correct:0,answered:0,streak:0,log:[],requeued:{}};
+  if(!run.queue.length){toast("分野を1つ以上選んでね");return;}
   renderQ();show("quiz");
 }
 function renderQ(){
-  var q=buildQuestion(run.last);run.cur=q;run.last=q.book.t;
-  $("qCount").textContent=(run.i+1)+" / "+SET_LEN;
+  if(run.i>=run.queue.length){finishSession();return;}
+  var q=buildQ(run.queue[run.i]);run.cur=q;
+  $("qCount").textContent=(run.i+1)+" / "+run.queue.length;
   $("qStreak").textContent="🔥 "+run.streak;
-  $("qXp").textContent=run.xpGain+" XP";
-  $("progFill").style.width=(run.i/SET_LEN*100)+"%";
+  $("qXp").textContent=run.correct+"問正解";
+  $("progFill").style.width=(run.i/run.queue.length*100)+"%";
   $("qTag").textContent=q.tag;
   $("qText").textContent=q.text;
-  var qq=$("qQuote");
-  if(q.quote){qq.hidden=false;qq.textContent=q.quote;}else{qq.hidden=true;}
-  var box=$("opts");box.innerHTML="";
-  var marks=["A","B","C","D"];
-  q.choices.forEach(function(ch,idx){
-    var b=document.createElement("button");
-    b.type="button";b.className="opt";
-    b.innerHTML='<span class="mk">'+marks[idx]+'</span><span>'+esc(ch)+'</span>';
-    b.onclick=function(){answer(ch,b);};
-    box.appendChild(b);
-  });
-  $("expl").classList.remove("on");
-  $("nextBtn").style.display="none";
+  var qq=$("qQuote");if(q.quote){qq.hidden=false;qq.textContent=q.quote;}else{qq.hidden=true;}
+  var hint=$("rHint");if(hint)hint.style.display="block";
+  var box=$("opts");box.innerHTML="";var marks=["A","B","C","D"];
+  q.choices.forEach(function(ch,idx){var b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML='<span class="mk">'+marks[idx]+'</span><span>'+esc(ch)+'</span>';b.onclick=function(){answer(ch,b);};box.appendChild(b);});
+  $("expl").classList.remove("on");$("nextBtn").style.display="none";
 }
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function answer(choice,btn){
   var q=run.cur;if(q.answered)return;q.answered=true;
-  var correct=choice===q.correct;
-  var opts=$("opts").querySelectorAll(".opt");
-  opts.forEach(function(o){
-    o.disabled=true;
-    var label=o.querySelector("span:last-child").textContent;
-    if(label===q.correct)o.classList.add("ok");
-    else if(o===btn)o.classList.add("ng");
-    else o.classList.add("dim");
-  });
-  // 記録・スコア
-  st.total++;
-  run.log.push({book:q.book,correct:correct});
-  if(correct){
-    run.score++;st.correct++;run.streak++;
-    if(run.streak>st.best)st.best=run.streak;
-    var bonus=run.streak>=2?Math.min((run.streak-1)*2,20):0;
-    var gain=10+bonus;run.xpGain+=gain;st.xp+=gain;
-    if(bonus)toast("正解！ 🔥"+run.streak+"連続 +"+gain+"XP");
+  var ok=choice===q.correct;
+  $("opts").querySelectorAll(".opt").forEach(function(o){o.disabled=true;var label=o.querySelector("span:last-child").textContent;if(label===q.correct)o.classList.add("ok");else if(o===btn)o.classList.add("ng");else o.classList.add("dim");});
+  var hint=$("rHint");if(hint)hint.style.display="none";
+  schedule(q.idx,ok);
+  st.total++;run.answered++;
+  run.log.push({book:q.book,ok:ok});
+  if(ok){
+    run.correct++;st.correct++;run.streak++;if(run.streak>st.best)st.best=run.streak;
+    var bonus=run.streak>=2?Math.min((run.streak-1)*2,20):0;st.xp+=10+bonus;
+    if(run.streak>=3)toast("🔥 "+run.streak+"連続正解！");
   }else{
     run.streak=0;
+    var rc=run.requeued[q.idx]||0;
+    if(rc<2){run.requeued[q.idx]=rc+1;var pos=Math.min(run.i+4,run.queue.length);run.queue.splice(pos,0,q.idx);}
   }
   save();
-  // 解説
-  var v=$("verdict");
-  v.className="verdict "+(correct?"y":"n");
-  v.textContent=correct?"✓ 正解！":"✗ 残念…";
+  var v=$("verdict");v.className="verdict "+(ok?"y":"n");v.textContent=ok?"✓ 正解！覚えた！":"✗ おしい！ここで覚えよう";
   $("eBk").textContent="📘 "+q.book.t;
   $("eAu").innerHTML=esc(q.book.a)+" ／ <span class='cat'>"+catLabel(q.book.c)+"</span>";
   $("eOne").textContent=q.book.one;
   $("eKw").textContent="🔑 "+q.book.key;
   $("expl").classList.add("on");
-  $("qXp").textContent=run.xpGain+" XP";
   $("qStreak").textContent="🔥 "+run.streak;
-  $("nextBtn").style.display="block";
-  $("nextBtn").focus();
+  $("qXp").textContent=run.correct+"問正解";
+  $("nextBtn").style.display="block";$("nextBtn").focus();
 }
-$("nextBtn").onclick=function(){
-  run.i++;
-  if(run.i>=SET_LEN){finishSet();}
-  else{renderQ();}
-};
+$("nextBtn").onclick=function(){run.i++;if(run.i>=run.queue.length)finishSession();else renderQ();};
 $("quitBtn").onclick=function(){renderHome();renderCats();show("home");};
 
-function finishSet(){
-  $("progFill").style.width="100%";
-  var sc=run.score;
-  $("rScore").textContent=sc;
-  var e,msg,sub;
-  if(sc===10){e="🏆";msg="全問正解！お見事！";}
-  else if(sc>=8){e="🎉";msg="すばらしい知識量！";}
-  else if(sc>=5){e="👍";msg="いい調子。半分以上！";}
-  else if(sc>=3){e="📖";msg="これから伸びる！";}
-  else{e="🌱";msg="知らない本に出会えた！";}
-  $("rEmoji").textContent=e;
-  $("rMsg").textContent=msg;
-  var lv=levelOf(st.xp);
-  $("rSub").textContent="+"+run.xpGain+" XP 獲得 ・ 現在 Lv."+lv+"（累計 "+st.xp+" XP）";
-  // 復習
-  var rv=$("review");rv.innerHTML="";
-  run.log.forEach(function(l){
-    var d=document.createElement("div");d.className="ri";
-    d.innerHTML='<span class="m">'+(l.correct?"✅":"❌")+'</span><span><b>'+esc(l.book.t)+'</b><br><span class="muted" style="font-size:12px">'+esc(l.book.a)+' ／ '+l.book.one+'</span></span>';
-    rv.appendChild(d);
-  });
-  renderHome();
-  show("result");
+function nextDueText(){
+  var now=Date.now(),soon=null;
+  for(var i=0;i<BOOKS.length;i++){var c=st.cards[i];if(c&&c.b<MASTER_BOX){if(soon===null||c.d<soon)soon=c.d;}}
+  if(soon===null)return "いまは全部が復習待ちではありません";
+  if(soon-now<=0)return "復習できる名著があります";
+  return "次の復習まで約"+Math.ceil((soon-now)/DAY)+"日";
 }
-$("againBtn").onclick=startSet;
+function finishSession(){
+  $("progFill").style.width="100%";
+  var acc=run.answered?Math.round(run.correct/run.answered*100):0;
+  $("rScore").textContent=run.correct;$("rTotal").textContent=run.answered;
+  var e,msg;
+  if(acc>=90){e="🏆";msg="完璧に近い！よく思い出せた！";}
+  else if(acc>=70){e="🎉";msg="いい定着ぐあい！";}
+  else if(acc>=50){e="👍";msg="半分以上。復習が効いてくる！";}
+  else{e="🌱";msg="間違えた分も、ここで記憶に残った！";}
+  $("rEmoji").textContent=e;$("rMsg").textContent=msg;
+  var c=counts(false);
+  $("rSub").textContent="習得 "+c.mast+"/"+BOOKS.length+"冊 ・ 連続"+st.dayStreak+"日 ・ "+nextDueText();
+  var rv=$("review");rv.innerHTML="";
+  var byBook={},order=[];
+  run.log.forEach(function(l){var t=l.book.t;if(order.indexOf(t)<0){order.push(t);byBook[t]={book:l.book,ok:l.ok};}else if(l.ok){byBook[t].ok=true;}});
+  order.forEach(function(t){var it=byBook[t];var d=document.createElement("div");d.className="ri";d.innerHTML='<span class="m">'+(it.ok?"✅":"🔁")+'</span><span><b>'+esc(it.book.t)+'</b><br><span class="muted" style="font-size:12px">🔑 '+esc(it.book.key)+' … '+esc(it.book.one)+'</span></span>';rv.appendChild(d);});
+  renderHome();show("result");
+}
+$("againBtn").onclick=startSession;
 $("homeBtn").onclick=function(){renderHome();renderCats();show("home");};
-$("startBtn").onclick=startSet;
+$("startBtn").onclick=startSession;
 
 /* 初期化 */
 renderHome();renderCats();
