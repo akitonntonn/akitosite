@@ -1,0 +1,23 @@
+name: Site checks
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'kpop-comeback/data.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 scripts/site-seo.py --check
+      - run: node --test scripts/drink-cost.test.mjs

@@ -180,6 +180,10 @@ button:focus-visible {
     linear-gradient(90deg, rgba(7, 7, 7, 0.88), rgba(7, 7, 7, 0.34) 58%, rgba(7, 7, 7, 0.9)),
     linear-gradient(0deg, #070707 2%, transparent 58%),
     url("assets/hero-bar-ai.png") center / cover;
+  background-image:
+    linear-gradient(90deg, rgba(7, 7, 7, 0.88), rgba(7, 7, 7, 0.34) 58%, rgba(7, 7, 7, 0.9)),
+    linear-gradient(0deg, #070707 2%, transparent 58%),
+    image-set(url("assets/hero-bar-ai.webp") type("image/webp"), url("assets/hero-bar-ai.png") type("image/png"));
   filter: saturate(1.05) contrast(1.05);
 }
 
@@ -1565,4 +1569,15 @@ address {
 /* AKT Web（ホームページ制作）のカードはLINEではなくサイトへのリンク */
 .support-card.web-card::after {
   content: "WEB";
+}
+
+.service-directory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px var(--section-x);
+}
+
+.service-directory .button {
+  min-height: 44px;
 }

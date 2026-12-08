@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ドリンク原価計算機｜1杯の原価・原価率・売価を比較｜AKITO SAKAI</title>
+  <meta name="description" content="ボトルの仕入れ価格、内容量、1杯の使用量からドリンク原価を計算。ロスや副材料を含め、2案の原価率と目標売価を比較できる無料ツール。">
+  <link rel="canonical" href="https://akitosite.com/tools/drink-cost/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://akitosite.com/tools/drink-cost/">
+  <meta property="og:title" content="ドリンク原価計算機">
+  <meta property="og:description" content="1杯の原価と原価率を計算。仕入れ価格や注ぐ量を変えて2案を比較できます。">
+  <meta property="og:image" content="https://akitosite.com/tools/drink-cost/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ドリンク原価計算機。1杯の原価・原価率・売価を比較">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="calculator.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"ドリンク原価計算機","url":"https://akitosite.com/tools/drink-cost/","operatingSystem":"Web","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"ドリンク原価計算機","item":"https://akitosite.com/tools/drink-cost/"}]}
+    ]
+  }
+  </script>
+  <script type="module" src="calculator.mjs"></script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス">
+      <a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/diagnosis/">診断</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">ドリンク原価計算機</span></nav>
+    <h1>ドリンク原価計算機</h1>
+    <p class="lead">ボトルから1杯の原価を計算し、仕入れ価格や注ぐ量を変えた場合を比較できます。</p>
+    <noscript><p>計算を使うにはJavaScriptを有効にしてください。計算式と例は下に掲載しています。</p></noscript>
+    <form id="calculator" hidden autocomplete="off">
+      <div id="scenarios" class="scenarios"></div>
+      <template id="scenario">
+        <fieldset class="panel">
+          <legend></legend>
+          <div class="fields">
+            <label>仕入れ価格（円）<input type="number" name="price" min="1" max="10000000" step="1" inputmode="numeric" required></label>
+            <label>ボトル容量（mL）<input type="number" name="volume" min="1" max="1000000" step="1" inputmode="numeric" required></label>
+            <label>1杯の使用量（mL）<input type="number" name="pour" min="0.1" max="1000000" step="0.1" inputmode="decimal" required></label>
+            <label>ロス率（%）<input type="number" name="loss" min="0" max="99" step="0.1" inputmode="decimal" required></label>
+            <label>副材料の1杯分（円）<input type="number" name="extra" min="0" max="1000000" step="0.01" inputmode="decimal" required></label>
+            <label>現在の売価（円）<input type="number" name="sale" min="1" max="10000000" step="1" inputmode="numeric" required></label>
+            <label>目標原価率（%）<input type="number" name="target" min="0.1" max="100" step="0.1" inputmode="decimal" required></label>
+          </div>
+        </fieldset>
+      </template>
+      <p class="actions"><button id="compare" class="action secondary" type="button" aria-expanded="false">比較する条件を追加</button>
+        <button class="action" type="submit">原価を計算する</button></p>
+      <p id="validation" role="alert"></p>
+      <section class="group panel" id="results" aria-labelledby="results-title" tabindex="-1" hidden>
+        <h2 id="results-title">計算結果</h2>
+        <div id="result-values"></div>
+      </section>
+    </form>
+    <section class="group">
+      <h2>使い方と計算例</h2>
+      <ol>
+        <li>仕入れ価格と容量、レシピどおりの1杯の使用量を入れます。</li>
+        <li>こぼれや廃棄があればロス率、炭酸やシロップなどは1杯分の副材料費に入れます。</li>
+        <li>売価と目標原価率を入れて計算します。仕入れ候補を比べるときは比較条件を追加します。</li>
+      </ol>
+      <p>1杯の原価は、仕入れ価格 ÷ ロスを引いた容量 × 1杯の使用量 ＋ 副材料費です。たとえば2,400円の700mLボトルを30mL使い、副材料費30円、ロスなしなら、1杯の原価は約133円です。売価800円では原価率は約16.6%です。</p>
+      <p>目標売価は1杯の原価を目標原価率で割り、1円単位で切り上げた金額です。仕入れと売価の税込・税抜の基準をそろえてください。人件費、家賃などは含みません。入力値は計算時にブラウザ内で処理されます。</p>
+    </section>
+    <section class="group">
+      <h2>このツールを共有</h2>
+      <p><a href="https://x.com/intent/tweet?text=%E3%83%89%E3%83%AA%E3%83%B3%E3%82%AF%E5%8E%9F%E4%BE%A1%E8%A8%88%E7%AE%97%E6%A9%9F&amp;url=https%3A%2F%2Fakitosite.com%2Ftools%2Fdrink-cost%2F" data-share="x">Xで共有する</a></p>
+    </section>
+  </main>
+  <footer class="site-end"><a href="/tools/">便利ツール一覧</a><a href="/#bar">大阪・心斎橋のbar &amp; ~and~</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>

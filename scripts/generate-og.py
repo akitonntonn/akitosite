@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Render 1200 × 630 OGP images. Requires Pillow and a font with Japanese glyphs."""
+
+import argparse
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = {
+    "games": ("無料パーティーゲーム", "会話・サイコロ・カードで遊ぶ"),
+    "tools": ("便利ツール・学習アプリ", "勉強、暮らし、飲食店の仕事に"),
+    "diagnosis": ("無料の診断・相性テスト", "NBA・K-POP・二人の相性"),
+    "tools/drink-cost": ("ドリンク原価計算機", "1杯の原価・原価率・売価を比較"),
+}
+
+
+def generate(destination, title, subtitle, font):
+    image = Image.new("RGB", (1200, 630), "#101014")
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((55, 55, 1145, 575), 30, fill="#fbfbf9")
+    draw.rounded_rectangle((101, 101, 166, 166), 12, fill="#fdc800")
+    ink = "#18243a"
+    draw.text((134, 136), "AS", fill=ink, font=ImageFont.truetype(font, 26), anchor="mm")
+    draw.text((185, 135), "AKITO SAKAI", fill=ink, font=ImageFont.truetype(font, 27), anchor="lm")
+    title_font = ImageFont.truetype(font, 76)
+    while draw.textlength(title, font=title_font) > 980:
+        title_font = ImageFont.truetype(font, title_font.size - 2)
+    draw.text((101, 290), title, fill=ink, font=title_font, anchor="lm")
+    draw.text((104, 398), subtitle, fill=ink, font=ImageFont.truetype(font, 39), anchor="lm")
+    draw.rectangle((103, 473, 247, 484), fill="#fdc800")
+    image.save(destination, optimize=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--font", required=True)
+    args = parser.parse_args()
+    for route, (title, subtitle) in PAGES.items():
+        generate(ROOT / route / "og.png", title, subtitle, args.font)

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AKITO SAKAI | Creative Hub</title>
+    <title>AKITO SAKAI公式サイト｜無料ゲーム・Webツール・制作実績</title>
     <meta
       name="description"
-      content="AKITO SAKAIの作品をまとめたポートフォリオ兼メディアハブ。飲みゲーム、音楽、AI動画、画像生成、Bar体験を紹介しています。"
+      content="AKITO SAKAIの公式サイト。スマホで遊べる無料ゲームや診断、勉強・暮らしに役立つWebツール、音楽、AI作品と大阪・心斎橋のbar &amp; ~and~を紹介します。"
     />
     <meta property="og:title" content="AKITO SAKAI | Creative Hub" />
     <meta
@@ -28,7 +28,17 @@
       rel="stylesheet"
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=20261130-1" />
+    <link rel="preload" as="image" href="assets/hero-bar-ai.webp" type="image/webp" fetchpriority="high" />
+    <link rel="stylesheet" href="style.css?v=20261208-1" />
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@graph":[
+        {"@type":"Person","@id":"https://akitosite.com/#akito-sakai","name":"AKITO SAKAI","url":"https://akitosite.com/","sameAs":["https://www.instagram.com/smnakito/","https://music.apple.com/jp/artist/akito-sakai/1809053486"]},
+        {"@type":"WebSite","@id":"https://akitosite.com/#website","name":"AKITO SAKAI","url":"https://akitosite.com/","inLanguage":"ja","publisher":{"@id":"https://akitosite.com/#akito-sakai"}}
+      ]
+    }
+    </script>
   <meta name="google-adsense-account" content="ca-pub-7692472736078099">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
 </head>
@@ -80,6 +90,12 @@
           </div>
         </div>
       </section>
+
+      <nav class="service-directory" aria-label="Webサービス">
+        <a class="button button-primary" href="/games/">無料ゲーム</a>
+        <a class="button" href="/tools/">便利ツール</a>
+        <a class="button" href="/diagnosis/">診断・相性テスト</a>
+      </nav>
 
       <section id="create" class="section create-section">
         <div class="section-heading">
@@ -229,10 +245,10 @@
             </div>
             <div class="bar-photos" aria-label="bar &の内装写真">
               <figure>
-                <img src="assets/bar/interior-lounge.jpeg" alt="bar & ~and~のソファ席とダーツがある内装" loading="eager" />
+                <img src="assets/bar/interior-lounge.jpeg" alt="bar & ~and~のソファ席とダーツがある内装" loading="lazy" decoding="async" />
               </figure>
               <figure>
-                <img src="assets/bar/interior-counter.jpeg" alt="bar & ~and~のカウンターと青い照明の内装" loading="eager" />
+                <img src="assets/bar/interior-counter.jpeg" alt="bar & ~and~のカウンターと青い照明の内装" loading="lazy" decoding="async" />
               </figure>
             </div>
           </div>
@@ -269,8 +285,8 @@
           <h2>Talk, book, collaborate.</h2>
           <p>制作の相談、コラボ、来店連絡はSNSまたは公式LINEから。</p>
           <div class="contact-actions">
-            <a class="button button-primary" href="#" data-social-link="Instagram">Instagram DM</a>
-            <a class="button" href="#" data-social-link="bar & Official LINE">公式LINE</a>
+            <a class="button button-primary" href="https://www.instagram.com/smnakito/" data-social-link="Instagram">Instagram DM</a>
+            <a class="button" href="https://lin.ee/vfnVSVE" data-social-link="bar &amp; Official LINE">公式LINE</a>
           </div>
         </div>
       </section>
