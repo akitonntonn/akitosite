@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ぬけだせ！給料ぐらし｜資産と負債がわかるお金のゲーム</title>
+<meta name="claude:search" content="1ターン1ヶ月で、投資・ぜいたく・詐欺・人生イベントのカードを選びながら、不労所得が支出を上回る経済的自由をめざすお金のシミュレーションゲーム。損益計算書と貸借対照表、株・投資信託の売買、銀行借入がある。人生ゲームや投資ボードゲームに近い、金融リテラシーを学ぶ教育ゲーム。">
+<meta name="description" content="1ターン1ヶ月。投資・ぜいたくの誘惑・詐欺・人生イベントのカードを選びながら、不労所得が支出を上回る「経済的自由」をめざすお金のシミュレーションゲーム。損益計算書と貸借対照表が動いて、資産と負債の違い・キャッシュフロー・レバレッジ・複利が自然に身につく。登録不要・無料。">
+<meta property="og:title" content="ぬけだせ！給料ぐらし｜お金の自由をめざすゲーム">
+<meta property="og:description" content="不労所得が支出を上回ったらクリア。株・不動産・副業・借金・詐欺…選択ひとつで人生が変わる金融リテラシーゲーム。登録不要・無料。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akitosite.com/money-game/">
+<meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://akitosite.com/money-game/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"ぬけだせ！給料ぐらし","url":"https://akitosite.com/money-game/","description":"不労所得が支出を上回る経済的自由をめざす、金融リテラシーを学べるお金のシミュレーションゲーム。","genre":["Simulation","Educational"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<meta name="theme-color" content="#12b886">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312b886'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='900'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2ea,#141a17);--card:light-dark(#fffdf8,#1e2622);--ink:light-dark(#1d2420,#eef3ef);
+--mute:light-dark(#62706a,#a9b8b0);--line:light-dark(#1d2420,#eef3ef);--soft:light-dark(#e1e8dd,#2b3530);
+--a:#12b886;--aD:#0c8f68;--plus:light-dark(#0c8f68,#3ddc97);--minus:light-dark(#d9480f,#ff8a5b);--warn:#f59f00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 15px 56px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.logo{font:400 clamp(15px,4.4vw,22px)/1.1 "Dela Gothic One",sans-serif;letter-spacing:.02em;margin:0;white-space:nowrap}
+.logo b{color:var(--a)}
+.top .right{display:flex;gap:8px;align-items:center}
+.icon-btn,.back{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;padding:9px 13px;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:2px 2px 0 var(--line)}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--line);padding:16px;margin-bottom:16px}
+.card h2{font:900 16px/1.3 "Zen Kaku Gothic New",sans-serif;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.muted{color:var(--mute)}
+.screen{display:none}
+.screen.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.btn{border:2.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:900 15px/1 "Zen Kaku Gothic New",sans-serif;padding:14px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.btn.main{background:var(--a);color:#fff;width:100%}
+.btn.full{width:100%}
+.btn.sm{padding:9px 12px;font-size:13px;box-shadow:2px 2px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none;transform:none}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.hero-title{font:400 clamp(30px,9vw,44px)/1.15 "Dela Gothic One",sans-serif;margin:4px 0 8px;letter-spacing:.01em}
+.hero-title b{color:var(--a)}
+.lead{font-size:14.5px;margin:0 0 6px}
+.rules{display:grid;gap:9px;margin:12px 0 4px}
+.rules div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;background:var(--soft);border-radius:14px;padding:10px 12px}
+.rules div span{font-size:22px;line-height:1.1}
+.jobs{display:grid;gap:10px}
+.job{display:flex;gap:12px;align-items:center;text-align:left;border:2.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;color:inherit;font:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:.08s}
+.job:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.job .e{font-size:30px}
+.job b{display:block;font-weight:900}
+.job small{display:block;color:var(--mute);font-size:12px;line-height:1.45}
+.job .nums{margin-left:auto;text-align:right;font-size:11.5px;color:var(--mute);font-weight:700;white-space:nowrap}
+.job .nums em{font-style:normal;color:var(--plus);font-weight:900}
+/* status */
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.status .when{font:900 14px/1.3 "Zen Kaku Gothic New";}
+.status .when small{display:block;color:var(--mute);font-weight:700;font-size:11.5px}
+.status .cash{text-align:right}
+.status .cash b{display:block;font:400 clamp(22px,7vw,28px)/1 "Dela Gothic One";font-variant-numeric:tabular-nums}
+.status .cash small{color:var(--mute);font-size:11px;font-weight:700}
+.free-label{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:var(--mute);margin-top:4px}
+.meter{height:18px;border-radius:999px;background:var(--soft);overflow:hidden;border:2.5px solid var(--line);margin:6px 0 4px;position:relative}
+.meter>div{height:100%;background:linear-gradient(90deg,var(--a),#94d82d);width:0;transition:width .6s}
+.flows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.flows div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center}
+.flows b{display:block;font:400 15px/1.15 "Dela Gothic One";font-variant-numeric:tabular-nums}
+.flows span{font-size:10.5px;color:var(--mute);font-weight:700}
+.plus{color:var(--plus)}.minus{color:var(--minus)}
+/* event card */
+.ev{border-width:3px;position:relative;overflow:hidden}
+.ev .kind{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:var(--k,#555);border:2px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.ev .head{display:flex;gap:12px;align-items:center}
+.ev .head .e{font-size:42px;line-height:1}
+.ev h3{font:400 clamp(18px,5.2vw,21px)/1.3 "Dela Gothic One",sans-serif;margin:0}
+.ev p{margin:10px 0 0;font-size:14px}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.terms div{background:var(--soft);border-radius:10px;padding:7px 10px;font-size:11.5px;color:var(--mute);font-weight:700}
+.terms b{display:block;color:var(--ink);font:400 15px/1.2 "Dela Gothic One";font-variant-numeric:tabular-nums}
+.warnbox{margin-top:12px;border:2px dashed var(--warn);border-radius:12px;padding:9px 12px;font-size:13px;background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.goodbox{margin-top:12px;border:2px dashed var(--a);border-radius:12px;padding:9px 12px;font-size:13px;background:color-mix(in srgb,var(--a) 12%,transparent)}
+.choices{display:grid;gap:9px;margin-top:14px}
+.choice{text-align:left;border:2.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font:900 14.5px/1.4 "Zen Kaku Gothic New",sans-serif;color:inherit;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:.08s}
+.choice small{display:block;font-weight:700;color:var(--mute);font-size:12px;margin-top:2px}
+.choice.pri{background:var(--a);color:#fff}
+.choice.pri small{color:#eafff6}
+.choice:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.choice:disabled{opacity:.4;cursor:default;box-shadow:none;transform:none}
+.choice.right{background:#2f9e74;color:#fff}
+.choice.wrong{background:#e2553b;color:#fff}
+.result{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;animation:fade .2s}
+.result .r{font-weight:900}
+.lesson{margin-top:10px;font-size:13px;line-height:1.65;border-left:4px solid var(--a);padding:2px 0 2px 10px}
+.lesson b{color:var(--aD)}
+@media (prefers-color-scheme:dark){.lesson b{color:var(--a)}}
+.next{margin-top:14px}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 2px;font:900 12.5px/1 "Zen Kaku Gothic New";cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+table.fs{width:100%;border-collapse:collapse;font-size:13px}
+table.fs th{text-align:left;font-size:11.5px;color:var(--mute);padding:10px 0 4px;border-bottom:2px solid var(--line)}
+table.fs td{padding:5px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 25%,transparent)}
+table.fs td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+table.fs tr.tot td{font-weight:900;border-bottom:none;padding-top:7px}
+.tagpill{display:inline-block;font-size:10px;font-weight:900;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:1px}
+.tagpill.as{background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--plus)}
+.tagpill.li{background:color-mix(in srgb,var(--minus) 20%,transparent);color:var(--minus)}
+.tk{border:2px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.tk .row1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tk .row1 b{font-weight:900}
+.tk .px{font:400 16px "Dela Gothic One";font-variant-numeric:tabular-nums}
+.tk .d{font-size:11.5px;color:var(--mute);margin:2px 0 6px;line-height:1.45}
+.tk .hold{font-size:12px;font-weight:700;margin-bottom:8px}
+.tk .btns{display:flex;gap:6px;flex-wrap:wrap}
+.spark{display:block;width:100%;height:30px;margin:2px 0 6px}
+select{font:700 14px "Zen Kaku Gothic New";padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.li-row{display:flex;justify-content:space-between;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:9px}
+.li-row small{display:block;color:var(--mute);font-size:11.5px;font-weight:700}
+.li-row .btns{display:flex;flex-direction:column;gap:5px}
+.log{display:grid;gap:6px;max-height:340px;overflow:auto;font-size:12.5px}
+.log div{background:var(--soft);border-radius:10px;padding:6px 10px}
+.log div i{font-style:normal;color:var(--mute);font-weight:700;margin-right:6px}
+#nwChart{display:block;width:100%;height:120px;margin:6px 0 10px}
+.iqline{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+.iqline b{font:400 18px "Dela Gothic One";color:var(--a)}
+.end-big{text-align:center;padding:6px 0 2px}
+.end-big .e{font-size:64px;line-height:1.1}
+.end-big h2{justify-content:center;font:400 clamp(24px,7vw,32px)/1.2 "Dela Gothic One",sans-serif;margin:6px 0 4px}
+.end-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.end-stats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}
+.end-stats b{display:block;font:400 19px/1.2 "Dela Gothic One";font-variant-numeric:tabular-nums}
+.end-stats span{font-size:11px;color:var(--mute);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:.28s;max-width:92vw;text-align:center;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0;line-height:1.6}
+.footer-links{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+.footer-links a{color:var(--mute)}
+.gloss{font-size:13px;line-height:1.7}
+.gloss dt{font-weight:900;margin-top:8px}
+.gloss dd{margin:0;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="logo">ぬけだせ！<b>給料ぐらし</b></p>
+    <div class="right">
+      <button class="icon-btn" id="quitBtn" hidden>やめる</button>
+      <a class="back" href="/">← トップ</a>
+    </div>
+  </header>
+
+  <!-- ========== START ========== -->
+  <section class="screen on" id="sc-start">
+    <div class="card">
+      <h1 class="hero-title">お金に<b>働いてもらう</b><br>人生ゲーム</h1>
+      <p class="lead">給料だけでやりくりする毎日から、<b>不労所得が支出を上回る「経済的自由」</b>をめざそう。1ターン＝1ヶ月、毎月1枚カードが来ます。</p>
+      <div class="rules">
+        <div><span>🪙</span><p style="margin:0"><b>資産</b>＝持っているだけで毎月お金を運んでくるもの（家賃収入・配当・ビジネス）</p></div>
+        <div><span>🕳️</span><p style="margin:0"><b>負債</b>＝持っているだけで毎月お金が出ていくもの（ローン・リボ・維持費）</p></div>
+        <div><span>🏁</span><p style="margin:0"><b>クリア条件</b>：毎月の不労所得 ≧ 毎月の支出。65歳までに達成できるか？</p></div>
+        <div><span>🧠</span><p style="margin:0"><b>マネー知識</b>を上げると、詐欺や罠の案件を見抜けるようになる</p></div>
+      </div>
+    </div>
+    <div class="card" id="continueCard" hidden>
+      <h2>▶ 続きから</h2>
+      <p class="muted" id="continueInfo" style="margin:0 0 12px;font-size:13px"></p>
+      <button class="btn main" id="continueBtn">続きをプレイ</button>
+    </div>
+    <div class="card">
+      <h2>👤 職業をえらんでスタート</h2>
+      <p class="muted" id="overwriteNote" style="font-size:12px;margin:-6px 0 10px" hidden>※ 新しく始めると、いまの続きのデータは上書きされます。</p>
+      <div class="jobs" id="jobs"></div>
+      <p class="note" id="bestNote"></p>
+    </div>
+    <div class="card">
+      <h2>📖 お金のことば</h2>
+      <dl class="gloss">
+        <dt>キャッシュフロー（CF）</dt><dd>毎月の「入ってくるお金 − 出ていくお金」。プラスなら資産が増えていく。</dd>
+        <dt>利回り（ROI）</dt><dd>自分が出したお金に対して、1年で何％戻ってくるか。年間CF ÷ 自己資金。</dd>
+        <dt>レバレッジ</dt><dd>借りたお金で投資して、小さな自己資金で大きな資産を動かすこと。成功も失敗も大きくなる。</dd>
+        <dt>複利</dt><dd>増えたお金がまた増える仕組み。72 ÷ 年利 ≒ お金が2倍になる年数（72の法則）。</dd>
+      </dl>
+    </div>
+    <p class="note">※ このゲームの金額・会社名・案件はすべて架空です。実際の投資判断の助言ではありません。記録はこの端末のブラウザにだけ保存されます。</p>
+    <p class="footer-links"><a href="/">AKITO SAKAI トップへ</a> ・ <a href="/privacy/">プライバシーポリシー</a></p>
+  </section>
+
+  <!-- ========== GAME ========== -->
+  <section class="screen" id="sc-game">
+    <div class="card">
+      <div class="status">
+        <div class="when" id="when"></div>
+        <div class="cash"><small>手元の現金</small><b id="cash"></b></div>
+      </div>
+      <div class="free-label"><span>自由度（不労所得 ÷ 支出）</span><span id="freePct"></span></div>
+      <div class="meter"><div id="freeBar"></div></div>
+      <div class="flows">
+        <div><b id="fIncome"></b><span>月の収入</span></div>
+        <div><b id="fExp"></b><span>月の支出</span></div>
+        <div><b id="fCF"></b><span>毎月の収支</span></div>
+      </div>
+    </div>
+
+    <div class="card ev" id="evCard"></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="fs" aria-selected="true">財務諸表</button>
+      <button class="tab" role="tab" data-t="mk" aria-selected="false">株・投信</button>
+      <button class="tab" role="tab" data-t="bk" aria-selected="false">銀行</button>
+      <button class="tab" role="tab" data-t="lg" aria-selected="false">記録</button>
+    </div>
+    <div class="card pane on" id="p-fs"></div>
+    <div class="card pane" id="p-mk"></div>
+    <div class="card pane" id="p-bk"></div>
+    <div class="card pane" id="p-lg"></div>
+  </section>
+
+  <!-- ========== END ========== -->
+  <section class="screen" id="sc-end">
+    <div class="card" id="endCard"></div>
+    <p class="footer-links"><a href="/">AKITO SAKAI トップへ</a></p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const KEY='moneygame:v1', BEST='moneygame:best';
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function yen(n,sign){
+  const neg=n<0; n=Math.abs(Math.round(n));
+  let s;
+  if(n>=1e8) s=(n/1e8).toFixed(2).replace(/\.?0+$/,'')+'億円';
+  else if(n>=1e4) s=(n/1e4).toFixed(n>=1e6?0:1).replace(/\.0$/,'')+'万円';
+  else s=n.toLocaleString()+'円';
+  return (neg?'−':(sign&&n>0?'+':''))+s;
+}
+const pct=x=>(x*100).toFixed(1).replace(/\.0$/,'')+'%';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- data ---------- */
+const JOBS=[
+ {id:'cafe',name:'カフェ店員',e:'☕',salary:200000,rent:48000,living:68000,cash:150000,desc:'給料は少なめ。でも支出も小さい。',liab:[]},
+ {id:'office',name:'会社員（営業）',e:'💼',salary:300000,rent:75000,living:72000,cash:300000,desc:'いちばん標準的なスタート。',liab:[
+   {name:'奨学金',balance:2400000,rate:.005,payment:14000},{name:'リボ払い',balance:300000,rate:.15,payment:9000}]},
+ {id:'nurse',name:'看護師',e:'🩺',salary:340000,rent:68000,living:85000,cash:500000,desc:'安定収入。車ローンあり。',liab:[
+   {name:'奨学金',balance:2000000,rate:.005,payment:13000},{name:'車ローン',balance:1500000,rate:.03,payment:30000}],car:true},
+ {id:'eng',name:'ITエンジニア',e:'💻',salary:480000,rent:120000,living:115000,cash:800000,desc:'高めの給料。そのぶん暮らしも派手め。',liab:[
+   {name:'車ローン',balance:3000000,rate:.03,payment:52000},{name:'リボ払い',balance:500000,rate:.15,payment:15000}],car:true},
+ {id:'doc',name:'勤務医',e:'🥼',salary:950000,rent:260000,living:260000,cash:1000000,desc:'高収入＝お金持ち…とは限らない？',liab:[
+   {name:'奨学金',balance:8000000,rate:.005,payment:60000},{name:'車ローン',balance:6000000,rate:.03,payment:105000},{name:'リボ払い',balance:800000,rate:.15,payment:24000}],car:true},
+];
+const TK={
+ MRT:{name:'ミライテック',e:'🚀',p0:1200,vol:.11,drift:.006,yld:0,unit:100,desc:'AI関連の成長株。値動きが激しい。配当なし。'},
+ NPF:{name:'ニッポン食品',e:'🍙',p0:2500,vol:.035,drift:.002,yld:.0033,unit:100,desc:'安定した高配当株。配当 年約4%。'},
+ IDX:{name:'全世界インデックス',e:'🌍',p0:10000,vol:.042,drift:.0065,yld:0,unit:10,desc:'世界中の株にまとめて分散。長期で右肩上がり傾向。配当なし（自動で再投資）。'},
+ REIT:{name:'オフィスREIT',e:'🏢',p0:100000,vol:.05,drift:.001,yld:.004,unit:1,desc:'少額で不動産に投資できる。分配金 年約4.8%。'},
+};
+const QUIZ=[
+ {q:'このゲームで「資産」と呼ぶのはどれ？',a:['毎月お金を運んでくるもの','値段が高いもの','自分が住んでいる家'],c:0,x:'値段ではなく「お金の流れの向き」で考えます。自宅はローンや固定資産税でお金が出ていくので、キャッシュフローの面では負債に近い存在です。'},
+ {q:'年利6%で運用すると、お金が2倍になるのはおよそ何年後？',a:['約6年','約12年','約30年'],c:1,x:'<b>72の法則</b>：72 ÷ 6 = 12年。複利は時間を味方にするほど大きくなります。'},
+ {q:'年利15%のリボ払いで残高30万円。月々の利息はおよそ？',a:['約375円','約3,750円','約37,500円'],c:1,x:'30万 × 15% ÷ 12 ≒ 3,750円。月5,000円返しても元本は1,250円しか減りません。<b>リボは最優先で完済</b>が鉄則。'},
+ {q:'自己資金100万円で、年間キャッシュフロー12万円の物件。利回り（ROI）は？',a:['1.2%','12%','120%'],c:1,x:'12万 ÷ 100万 = 12%。銀行預金と比べてどうか？いつも利回りで比べるクセをつけよう。'},
+ {q:'分散投資のいちばんのメリットは？',a:['必ず儲かる','1社の失敗の影響が小さくなる','手数料がゼロになる'],c:1,x:'卵をひとつのカゴに盛らない。インデックス投資は、1本で何千社にも分散できます。'},
+ {q:'株価が30%暴落。長期投資家がやりがちな「いちばんの失敗」は？',a:['怖くなって全部売る','そのまま持ち続ける','少しずつ買い増す'],c:0,x:'暴落で売ると損が確定します。歴史的には市場は回復してきました。<b>暴落は長期投資家のバーゲンセール</b>とも言われます。'},
+ {q:'「元本保証・毎月5%配当」の投資話。どう判断する？',a:['チャンスなので急いで申し込む','まず詐欺を疑う','友だちにも紹介する'],c:1,x:'<b>高利回り＋元本保証</b>はまず成立しません。そう言われたら詐欺のサインです。'},
+ {q:'給料が上がるたびに生活費も同じだけ増えてしまう現象は？',a:['ライフスタイル・インフレ','ドルコスト平均法','複利効果'],c:0,x:'収入が増えても支出が同じだけ増えると、いつまでも自由になれません。<b>昇給分は投資へ</b>。'},
+ {q:'「先に自分に支払う」とは？',a:['給料日にまず貯蓄・投資の分を取り分ける','欲しいものを先に買う','税金を先に払う'],c:0,x:'余ったら貯金、ではなく先に取り分ける。仕組み化（自動積立）すれば意志の力はいりません。'},
+ {q:'生活防衛資金（緊急用の現金）の目安は？',a:['生活費の1週間分','生活費の3〜6ヶ月分','年収の5年分'],c:1,x:'失業や病気のときに投資を売らずにすむクッション。これがないと、暴落時に売るハメになります。'},
+ {q:'お金を借りて投資する「レバレッジ」の特徴は？',a:['利益だけが大きくなる','利益も損失も大きくなる','リスクがなくなる'],c:1,x:'レバレッジは諸刃の剣。毎月のキャッシュフローがプラスかどうかを必ず確認しよう。'},
+ {q:'物価が年2%上がり続けると、タンス預金100万円の価値は？',a:['変わらない','じわじわ減っていく','増えていく'],c:1,x:'インフレは「見えない税金」。現金だけで持ち続けるのもリスクのひとつです。'},
+ {q:'NISAの大きなメリットは？',a:['元本が保証される','運用で出た利益に税金がかからない','必ず値上がりする銘柄が買える'],c:1,x:'通常は利益に約20%の税金がかかりますが、NISA口座なら非課税。損失が出ないわけではありません。'},
+ {q:'手取り30万円、支出25万円の人。支出を5万円減らすのと、収入を5万円増やすの、自由に近づくのは？',a:['収入アップ','支出カット','どちらも同じ'],c:1,x:'支出を減らすと「毎月の余剰が増える」＋「自由に必要な不労所得のゴールも下がる」のダブル効果。'},
+];
+
+/* ---------- state ---------- */
+let S=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+let uid=1;
+function newGame(jobId){
+  const j=JOBS.find(x=>x.id===jobId);
+  S={job:j.id,month:0,ageM:25*12,cash:j.cash,salary:j.salary,tax:Math.round(j.salary*.2),rent:j.rent,living:j.living,kids:0,car:!!j.car,
+     liab:j.liab.map(l=>({...l,id:uid++})),assets:[],stocks:{},prices:{},hist:{},iq:0,unemp:0,tsumi:0,
+     nw:[],log:[],card:null,seen:{},quizDone:[],over:null,uid:100,totalDiv:0};
+  for(const k in TK){S.prices[k]=TK[k].p0;S.hist[k]=[TK[k].p0];S.stocks[k]=0}
+  S.yNPF=TK.NPF.yld;
+  addLog(`${j.e} ${j.name}として25歳からスタート！`);
+  S.nw.push(netWorth());
+  S.card=drawCard();
+  save();
+}
+const nid=()=>(S.uid=(S.uid||100)+1);
+function addLog(t){S.log.unshift({m:S.month,t});S.log=S.log.slice(0,80)}
+const age=()=>Math.floor(S.ageM/12);
+
+/* ---------- money math ---------- */
+function expenseLines(){
+  const L=[['税金・社会保険',S.unemp>0?Math.round(S.tax*.6):S.tax],['家賃',S.rent],['生活費',S.living]];
+  if(S.kids) L.push([`子育て費（${S.kids}人）`,S.kids*35000]);
+  for(const l of S.liab) L.push([l.name+'の返済',l.payment]);
+  return L;
+}
+const totalExp=()=>expenseLines().reduce((a,b)=>a+b[1],0);
+function divIncome(){let d=0;for(const k in TK){const y=k==='NPF'?S.yNPF:TK[k].yld;d+=S.stocks[k]*S.prices[k]*y}return Math.round(d)}
+function passiveLines(){
+  const L=[];
+  for(const a of S.assets) L.push([a.name,a.cf,a.cat]);
+  const d=divIncome(); if(d) L.push(['配当・分配金',d,'div']);
+  return L;
+}
+const passive=(noScam)=>passiveLines().filter(x=>!(noScam&&x[2]==='scam')).reduce((a,b)=>a+b[1],0);
+const salaryNow=()=>S.unemp>0?0:S.salary;
+const totalIncome=()=>salaryNow()+passive();
+const monthlyCF=()=>totalIncome()-totalExp();
+function stockValue(){let v=0;for(const k in TK)v+=S.stocks[k]*S.prices[k];return v}
+function netWorth(){
+  let v=S.cash+stockValue();
+  for(const a of S.assets) v+=(a.value||0)-(a.loan||0);
+  for(const l of S.liab) v-=l.balance;
+  return Math.round(v);
+}
+function bankLoan(){return S.liab.find(l=>l.name==='銀行ローン')}
+const bankLimit=()=>S.unemp>0?0:S.salary*10;
+const bankRoom=()=>Math.max(0,bankLimit()-(bankLoan()?.balance||0));
+function borrow(amt,why){
+  amt=Math.ceil(amt/100000)*100000;
+  let b=bankLoan();
+  if(!b){b={id:nid(),name:'銀行ローン',balance:0,rate:.12,payment:0};S.liab.push(b)}
+  b.balance+=amt;b.payment=Math.round(b.balance*.03);
+  S.cash+=amt;
+  addLog(`🏦 銀行から${yen(amt)}借りた${why?'（'+why+'）':''}`);
+  return amt;
+}
+function addRevo(price,name){
+  let r=S.liab.find(l=>l.name==='リボ払い');
+  if(!r){r={id:nid(),name:'リボ払い',balance:0,rate:.15,payment:0};S.liab.push(r)}
+  r.balance+=price;r.payment=Math.max(r.payment,0)+Math.max(5000,Math.round(price*.03));
+  addLog(`💳 ${name}をリボ払いで購入（${yen(price)}）`);
+}
+
+/* ---------- month advance ---------- */
+function advance(){
+  if(S.over) return;
+  S.month++;S.ageM++;
+  const inc=totalIncome(), exp=totalExp(), cf=inc-exp;
+  S.cash+=cf;
+  if(S.unemp>0){S.unemp--; if(S.unemp===0) addLog('💼 再就職できた！給料が戻った');}
+  // liabilities amortize
+  for(const l of [...S.liab]){
+    const intr=l.balance*l.rate/12;
+    l.balance=Math.max(0,l.balance-(l.payment-intr));
+    if(l.name==='銀行ローン') l.payment=Math.round(l.balance*.03);
+    if(l.balance<=1000){S.liab=S.liab.filter(x=>x!==l);addLog(`🎉 ${l.name}を完済！毎月${yen(l.payment)}の支出が消えた`)}
+  }
+  // property loans amortize
+  for(const a of S.assets){ if(a.loan>0){a.loan=Math.max(0,a.loan-a.loan*0.003-1000)} }
+  // scams
+  for(const a of [...S.assets]){
+    if(a.cat==='scam'){a.left--; if(a.left<=0){S.assets=S.assets.filter(x=>x!==a);addLog(`🚨 「${a.name}」と連絡がつかない…投資した${yen(a.value)}は戻ってこなかった`);S._scamHit=a}}
+  }
+  // prices
+  for(const k in TK){
+    const t=TK[k];let p=S.prices[k]*Math.exp(t.drift-t.vol*t.vol/2+t.vol*gauss());
+    p=Math.max(t.p0*.15,p);S.prices[k]=Math.round(p*100)/100;
+    S.hist[k].push(S.prices[k]);if(S.hist[k].length>36)S.hist[k].shift();
+  }
+  S.totalDiv+=divIncome();
+  // tsumitate
+  if(S.tsumi>0){
+    if(S.cash>=S.tsumi){const q=S.tsumi/S.prices.IDX;S.stocks.IDX+=q;S.cash-=S.tsumi}
+    else addLog('⚠ 現金不足で今月の積立はお休み');
+  }
+  // cash shortfall
+  if(S.cash<0){borrow(-S.cash,'現金がマイナスになったため');}
+  S.nw.push(netWorth());
+  // checks
+  const pas=passive(true);
+  if(pas>=totalExp() && pas>0){ endGame('win');return; }
+  const b=bankLoan();
+  if(b && b.balance>Math.max(S.salary,200000)*14 && monthlyCF()<0){ endGame('bankrupt');return; }
+  if(S.ageM>=65*12){ endGame('retire');return; }
+  if(S.month%12===0) addLog(`🎂 ${age()}歳になった。純資産 ${yen(netWorth())}`);
+  S.card=drawCard();
+  save();
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- card generation ---------- */
+function weighted(list){const tot=list.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot;for(const [v,w] of list){if((r-=w)<0)return v}return list[0][0]}
+function drawCard(){
+  if(S._scamHit){const a=S._scamHit;S._scamHit=null;return {k:'news',sub:'scamhit',name:a.name,amt:a.value}}
+  const owned=S.assets.filter(a=>a.cat==='re'||a.cat==='biz');
+  const kind=weighted([
+    ['small',26],['big',S.month>3?11:3],['trap',5],['scam',S.month>2?4:0],['doodad',19],['life',12],['learn',6],
+    ['news',8],['offer',owned.length?9:0],['quiz',10]]);
+  switch(kind){
+    case 'small':return genDeal(false);
+    case 'big':return genDeal(true);
+    case 'trap':return trapCard();
+    case 'scam':return {k:'scam',name:pick(['月利5%保証「ゴールデン配当ファンド」','元本保証の海外FX自動売買','未公開株「必ず上場します」']),rate:.05};
+    case 'doodad':return genDoodad();
+    case 'life':return genLife();
+    case 'learn':return genLearn();
+    case 'news':return genNews();
+    case 'offer':{const a=pick(owned);const m=a.cat==='re'?(.85+Math.random()*.75):(.7+Math.random()*.7);return {k:'offer',aid:a.id,price:Math.round(a.value*m/10000)*10000,snap:{name:a.name,value:a.value,down:a.down,loan:a.loan||0,cf:a.cf}}}
+    case 'quiz':{let pool=QUIZ.map((q,i)=>i).filter(i=>!S.quizDone.includes(i));if(!pool.length){S.quizDone=[];pool=QUIZ.map((q,i)=>i)}return {k:'quiz',qi:pick(pool)}}
+  }
+}
+function genDeal(big){
+  const small=[
+    ()=>{const p=rnd(30,55)*1e5;return {cat:'re',name:'地方都市の中古ワンルーム',e:'🏠',price:p,down:Math.round(p*.1),cf:rnd(3,10)*1000,desc:'駅から徒歩10分。入居者付きで売りに出ている。'}},
+    ()=>{const p=rnd(18,40)*1e5;return {cat:'re',name:'築40年の空き家（戸建て）',e:'🏡',price:p,down:Math.round(p*.2),cf:rnd(5,14)*1000,desc:'古いけれど、リフォームすれば貸せそう。'}},
+    ()=>{const p=rnd(15,30)*1e5;return {cat:'re',name:'月極駐車場（5台分）',e:'🅿️',price:p,down:Math.round(p*.3),cf:rnd(6,14)*1000,desc:'手間がかからない土地活用。'}},
+    ()=>{const p=rnd(4,8)*1e5;return {cat:'biz',name:'自動販売機オーナー',e:'🥤',price:p,down:p,cf:rnd(4,10)*1000,desc:'設置場所つきで売りに出ている。補充は業者まかせ。'}},
+    ()=>{const p=rnd(3,10)*1e4;return {cat:'side',name:'副業：ブログ・動画チャンネル',e:'🎬',price:p,down:p,cf:null,desc:'機材と勉強代だけで始められる。当たれば大きいが、伸びるかは運と努力しだい。'}},
+  ];
+  const bigs=[
+    ()=>{const p=rnd(30,60)*1e6;return {cat:'re',name:'一棟アパート（8室）',e:'🏢',price:p,down:Math.round(p*.15),cf:rnd(6,16)*10000,desc:'満室稼働中。銀行が融資に前向き。'}},
+    ()=>{const p=rnd(8,15)*1e6;return {cat:'biz',name:'コインランドリー',e:'🧺',price:p,down:Math.round(p*.25),cf:rnd(3,7)*10000,desc:'住宅街の居抜き物件。無人で運営できる。'}},
+    ()=>{const p=rnd(5,15)*1e6;return {cat:'biz',name:'後継者のいない町工場を引き継ぐ',e:'🏭',price:p,down:Math.round(p*.3),cf:rnd(5,15)*10000,desc:'取引先は安定。社長は引退したがっている。'}},
+    ()=>{const p=rnd(12,25)*1e6;return {cat:'re',name:'郊外の店舗付き住宅',e:'🏪',price:p,down:Math.round(p*.15),cf:rnd(3,8)*10000,desc:'1階はパン屋さん、2階は住居として賃貸中。'}},
+  ];
+  const d=(big?pick(bigs):pick(small))();
+  return {k:'deal',big,...d,loan:d.price-d.down};
+}
+function trapCard(){
+  if(Math.random()<.6){const p=rnd(25,32)*1e6;return {k:'deal',cat:'trap',trap:true,name:'都心の新築ワンルーム「節税になります」',e:'🏙️',price:p,down:100000,loan:p-100000,cf:-rnd(8,16)*1000,desc:'営業マン「頭金10万円でOK！家賃でローンが払えて、税金も安くなります！」'}}
+  const p=rnd(8,14)*1e5;return {k:'deal',cat:'trap',trap:true,name:'フランチャイズ加盟「誰でも月50万」',e:'📈',price:p,down:p,cf:-rnd(10,30)*1000,desc:'説明会で聞いた成功談はすごかった…。ロイヤリティは売上の15%。'};
+}
+function genDoodad(){
+  const opt=[
+    {name:'最新スマホに機種変更',e:'📱',price:180000,loanable:true},
+    {name:'ブランドの腕時計',e:'⌚',price:400000,loanable:true},
+    {name:'友だちと海外旅行',e:'✈️',price:300000,loanable:true},
+    {name:'大画面テレビとゲーム機',e:'🎮',price:220000,loanable:true},
+    {name:'新しい服をまとめ買い',e:'🛍️',price:80000,loanable:true},
+    {name:'いい部屋に引っ越す',e:'🛋️',rentUp:rnd(3,7)*10000,desc:'広くて駅近。家賃は上がるけど、気分も上がる…？'},
+    {name:'毎晩のフードデリバリー習慣',e:'🛵',livingUp:25000},
+    {name:'サブスクを5つ追加',e:'📺',livingUp:8000},
+    ...(!S.car?[{name:'新車を買う',e:'🚗',price:3200000,car:true}]:[{name:'車を高級車に買い替え',e:'🏎️',price:5500000,car:true}]),
+  ];
+  const forced=[
+    {name:'友人の結婚式のご祝儀',e:'💐',price:30000,forced:true},
+    {name:'スマホの画面が割れた',e:'💥',price:28000,forced:true},
+    {name:'歯の治療',e:'🦷',price:45000,forced:true},
+    {name:'冷蔵庫が壊れた',e:'🧊',price:90000,forced:true},
+    ...(S.car?[{name:'車検の時期がきた',e:'🔧',price:120000,forced:true}]:[]),
+  ];
+  return {k:'doodad',...(Math.random()<.68?pick(opt):pick(forced))};
+}
+function genLife(){
+  const L=[['raise',5],['bonus',5],['jobhop',3],['sick',3],['layoff',S.unemp?0:2],['baby',(S.kids<3&&age()<44)?3:0],['gift',1]];
+  return {k:'life',sub:weighted(L)};
+}
+function genLearn(){
+  return {k:'learn',...pick([
+    {name:'お金の本を1冊読む',e:'📚',cost:1700,iq:1},
+    {name:'簿記3級の勉強をする',e:'🧾',cost:6000,iq:1},
+    {name:'週末の投資セミナー（良心的な内容）',e:'🎓',cost:30000,iq:2},
+    {name:'「億り人になれる」高額オンラインサロン',e:'💎',cost:480000,iq:0,trap:true},
+  ])};
+}
+function genNews(){
+  return {k:'news',sub:weighted([['crash',2],['boom',3],['tech',2],['techbust',2],['divup',2],['recover',2]])};
+}
+
+/* ---------- card rendering ---------- */
+const KIND={deal:['投資のチャンス','#12b886'],trap:['投資のチャンス？','#12b886'],scam:['もうけ話','#7048e8'],doodad:['お金がでていく','#e8590c'],
+ life:['人生イベント','#1c7ed6'],learn:['学びのチャンス','#ae3ec9'],news:['マーケットニュース','#495057'],offer:['売却オファー','#f08c00'],quiz:['マネークイズ','#0ca678']};
+function evHTML(kind,e,title,body){
+  const [label,col]=KIND[kind];
+  return `<span class="kind" style="--k:${col}">${label}</span><div class="head"><div class="e">${e}</div><h3>${esc(title)}</h3></div>${body||''}`;
+}
+function choiceBtn(id,label,sub,cls,dis){return `<button class="choice ${cls||''}" data-c="${id}" ${dis?'disabled':''}>${label}${sub?`<small>${sub}</small>`:''}</button>`}
+
+function renderCard(){
+  const c=S.card, el=$('#evCard');
+  if(!c){el.innerHTML='';return}
+  let h='';
+  const done=!!c.done;
+  if(c.k==='deal'){
+    const roi=c.down>0?c.cf!=null?(c.cf*12/c.down):null:null;
+    const kind=c.trap?'trap':'deal';
+    let body=`<p>${esc(c.desc)}</p><div class="terms">
+      <div>価格<b>${yen(c.price)}</b></div><div>自己資金（頭金）<b>${yen(c.down)}</b></div>
+      <div>借入（ローン）<b>${c.loan?yen(c.loan):'なし'}</b></div>
+      <div>毎月のCF（返済後）<b class="${c.cf==null?'':c.cf>=0?'plus':'minus'}">${c.cf==null?'？？？':yen(c.cf,1)}</b></div>
+      <div style="grid-column:1/-1">利回り（年間CF ÷ 自己資金）<b class="${roi==null?'':roi>=0?'plus':'minus'}">${roi==null?'やってみないとわからない':pct(roi)}</b></div></div>`;
+    if(c.trap && S.iq>=2) body+=`<div class="warnbox">🧠 <b>知識が警告している：</b>毎月のCFがマイナス＝持っているだけでお金が出ていく「負債」です。${c.down<=100000?'「頭金が少なくていい」は、借金が大きいということ。':''}</div>`;
+    else if(!c.trap && S.iq>=5 && roi!=null) body+=`<div class="${roi>=.15?'goodbox':'warnbox'}">🧠 <b>知識の判定：</b>${roi>=.3?'かなりの好条件！':roi>=.15?'悪くない案件。':'利回りが低め。焦らなくてOK。'}</div>`;
+    const need=c.down, short=Math.max(0,need-S.cash);
+    h=evHTML(kind,c.e,c.name,body);
+    if(!done){
+      h+=`<div class="choices">`+
+        choiceBtn('buy','買う',`現金 ${yen(need)} を支払う`,'pri',S.cash<need)+
+        (short>0?(c.big?choiceBtn('buyloan','銀行で借りて買う','大型案件の頭金は自己資金が必要（銀行がNG）','',true):choiceBtn('buyloan','銀行で借りて買う',bankRoom()>=short?`足りない ${yen(Math.ceil(short/1e5)*1e5)} を借入（年12%・毎月3%返済）`:`借入枠が足りない（あと ${yen(bankRoom())} まで）`,'',bankRoom()<short)):'')+
+        choiceBtn('pass','見送る','')+`</div>`;
+    }
+  }
+  else if(c.k==='scam'){
+    let body=`<p>知り合いに誘われた。「毎月${pct(c.rate)}の配当、しかも元本保証。今だけ特別に入れてあげる」</p>`;
+    if(S.iq>=3) body+=`<div class="warnbox">🧠 <b>知識が警告している：</b>「高利回り」と「元本保証」が同時に出てきたら詐欺を疑うサイン。年60%を保証できる投資は存在しません。</div>`;
+    h=evHTML('scam','🤑',c.name,body);
+    if(!done) h+=`<div class="choices">`+choiceBtn('s50','50万円 投資する',`毎月 +${yen(500000*c.rate)} の配当…？`,'',S.cash<500000)+choiceBtn('s100','100万円 投資する',`毎月 +${yen(1000000*c.rate)} の配当…？`,'',S.cash<1000000)+choiceBtn('pass','断る','','pri')+`</div>`;
+  }
+  else if(c.k==='doodad'){
+    let body='';
+    if(c.forced) body=`<p>さけられない出費。<b>${yen(c.price)}</b> を支払います。</p>`;
+    else if(c.rentUp) body=`<p>${esc(c.desc)}</p><div class="terms"><div>家賃が<b class="minus">毎月 +${yen(c.rentUp)}</b></div><div>1年で<b class="minus">${yen(c.rentUp*12)}</b></div></div>`;
+    else if(c.livingUp) body=`<p>一度はじめると、なかなかやめられない…。</p><div class="terms"><div>生活費が<b class="minus">毎月 +${yen(c.livingUp)}</b></div><div>10年で<b class="minus">${yen(c.livingUp*120)}</b></div></div>`;
+    else if(c.car) body=`<p>かっこいい…！ でも維持費（保険・駐車場・ガソリン）で毎月お金が出ていきます。</p><div class="terms"><div>価格<b>${yen(c.price)}</b></div><div>維持費<b class="minus">毎月 +${yen(18000)}</b></div><div style="grid-column:1/-1">車ローンなら<b class="minus">毎月 ${yen(Math.round(c.price/60*1.06))} × 5年</b></div></div>`;
+    else body=`<p>欲しい…！ どうする？</p><div class="terms"><div>価格<b>${yen(c.price)}</b></div><div>リボ払いなら<b class="minus">毎月 ${yen(Math.max(5000,Math.round(c.price*.03)))}〜（年15%）</b></div></div>`;
+    h=evHTML('doodad',c.e,c.name,body);
+    if(!done){
+      h+=`<div class="choices">`;
+      if(c.forced) h+=choiceBtn('pay','支払う',S.cash<c.price?'現金が足りない分は銀行から借ります':'','pri');
+      else if(c.rentUp||c.livingUp) h+=choiceBtn('yes','そうする','毎月の支出が増える')+choiceBtn('no','やめておく','今の暮らしで十分','pri');
+      else if(c.car) h+=choiceBtn('cash','現金で買う','',''+'',S.cash<c.price)+choiceBtn('loan','車ローンで買う','毎月の返済が増える')+choiceBtn('no','がまんする','','pri');
+      else h+=choiceBtn('cash','現金で買う','',''+'',S.cash<c.price)+choiceBtn('revo','リボ払いで買う','今は払わなくていい…けど')+choiceBtn('no','がまんする','','pri');
+      h+=`</div>`;
+    }
+  }
+  else if(c.k==='life'){
+    const m={
+      raise:['📈','昇給した！',`給料が5%アップ。月給 ${yen(S.salary)} → ${yen(Math.round(S.salary*1.05/1000)*1000)}`],
+      bonus:['💰','ボーナスが出た！',`臨時収入 ${yen(c.amt||(c.amt=Math.round(S.salary*rnd(8,15)/10/10000)*10000))}。どう使う？`],
+      jobhop:['🚪','転職のスカウトが来た',`給料は15%アップ。ただし入社まで1ヶ月、給料がない期間がある。`],
+      sick:['🤒','体調をくずして入院',`医療費と休業で ${yen(150000)} の出費。`],
+      layoff:['📉','会社の業績悪化でリストラ…',`次の仕事が見つかるまで3ヶ月、給料が入らない。`],
+      baby:['👶','子どもが生まれた！',`おめでとう！ 子育て費として毎月の支出が ${yen(35000)} 増えます。`],
+      gift:['🎁','祖父母から生前贈与',`${yen(500000)} を受け取った。`],
+    }[c.sub];
+    h=evHTML('life',m[0],m[1],`<p>${m[2]}</p>`);
+    if(!done){
+      h+=`<div class="choices">`;
+      if(c.sub==='bonus') h+=choiceBtn('spend','ぱーっと使う','旅行と買い物で全部使う')+choiceBtn('invest','全額インデックスに投資','全世界インデックスを買う','pri')+choiceBtn('keep','現金で置いておく','いざという時のために');
+      else if(c.sub==='jobhop') h+=choiceBtn('go','転職する','','pri')+choiceBtn('stay','今の会社に残る','');
+      else h+=choiceBtn('ok','OK','','pri');
+      h+=`</div>`;
+    }
+  }
+  else if(c.k==='learn'){
+    let body=`<p>費用 <b>${yen(c.cost)}</b>。${c.trap?'「月100万稼ぐ秘密のノウハウを教えます」と熱く語っている。':'マネー知識が上がりそうだ。'}</p>`;
+    if(c.trap && S.iq>=4) body+=`<div class="warnbox">🧠 <b>知識が警告している：</b>本や良心的なセミナーで学べる内容を、高額で売る商法かも。「あなただけ」「今だけ」は要注意。</div>`;
+    h=evHTML('learn',c.e,c.name,body);
+    if(!done) h+=`<div class="choices">`+choiceBtn('study','学ぶ','',c.trap?'':'pri',S.cash<c.cost)+choiceBtn('no','今回はやめておく','',c.trap?'pri':'')+`</div>`;
+  }
+  else if(c.k==='news'){
+    const m={
+      crash:['📉','世界同時株安！','不安が広がり、株・投信・REITがそろって大きく値下がり。'],
+      boom:['🚀','景気回復で株価上昇','好調な企業決算が相次ぎ、市場全体が上がった。'],
+      tech:['🤖','ミライテックが大型契約を発表','成長期待でミライテックの株価が急騰！'],
+      techbust:['💥','ミライテック、決算でつまずく','予想を下回る業績で株価が急落。'],
+      divup:['🍙','ニッポン食品が増配を発表','配当が増え、株価もじわり上昇。'],
+      recover:['🌤️','相場がじわじわ回復','落ちこんでいた市場に買いが戻ってきた。'],
+      scamhit:['🚨',`「${c.name}」が消えた`,`運営者と連絡がつかなくなり、投資した ${yen(c.amt||0)} は戻ってこなかった。`],
+    }[c.sub];
+    h=evHTML('news',m[0],m[1],`<p>${m[2]}</p>`);
+    if(!done) h+=`<div class="choices">`+choiceBtn('ok','ニュースを確認','株・投信タブで値動きを見てみよう','pri')+`</div>`;
+  }
+  else if(c.k==='offer'){
+    const live=S.assets.find(x=>x.id===c.aid);
+    if(!live&&!done){S.card={k:'quiz',qi:0};return renderCard()}
+    const a=done?c.snap:live;
+    const net=c.price-(a.loan||0), gain=net-a.down;
+    h=evHTML('offer','🤝',`「${a.name}」を買いたい人が現れた`,
+      `<p>買い手の提示額は <b>${yen(c.price)}</b>（買ったときは ${yen(a.value)}）。</p><div class="terms">
+      <div>ローン残高を返して手元に<b>${yen(net)}</b></div><div>最初に出した自己資金<b>${yen(a.down)}</b></div>
+      <div>売却益<b class="${gain>=0?'plus':'minus'}">${yen(gain,1)}</b></div><div>失う毎月のCF<b class="minus">${yen(-a.cf)}</b></div></div>`);
+    if(!done) h+=`<div class="choices">`+choiceBtn('sell','売る','現金が増えるが、毎月の収入は減る')+choiceBtn('keep','売らない','持ち続けてCFを受け取る')+`</div>`;
+  }
+  else if(c.k==='quiz'){
+    const q=QUIZ[c.qi];
+    h=evHTML('quiz','❓',q.q,'');
+    h+=`<div class="choices">`+q.a.map((a,i)=>{
+      let cls='';if(done){cls=i===q.c?'right':(i===c.ans?'wrong':'')}
+      return choiceBtn('q'+i,esc(a),'',cls,done)}).join('')+`</div>`;
+  }
+  if(done){
+    h+=`<div class="result"><div class="r">${c.res||''}</div>${c.lesson?`<div class="lesson">💡 ${c.lesson}</div>`:''}</div>`;
+    h+=`<div class="next"><button class="btn main" id="nextBtn">次の月へ ▶ <span style="font-size:12px;opacity:.85">（収支 ${yen(monthlyCF(),1)}）</span></button></div>`;
+  }
+  el.innerHTML=h;
+}
+
+/* ---------- card resolution ---------- */
+function resolve(id){
+  const c=S.card; if(!c||c.done) return;
+  let res='',lesson='';
+  if(c.k==='deal'){
+    if(id==='pass'){res='見送った。';lesson=c.trap?'<b>正解かも。</b>毎月のCFがマイナスの物件は、持つほどお金が出ていく負債です。「節税」「頭金ゼロ」の言葉より、毎月のお金の流れを見よう。':'チャンスは何度でも来る。<b>利回り</b>と<b>毎月のCF</b>で冷静に比べよう。';}
+    else{
+      if(id==='buyloan'){if(c.big||bankRoom()<c.down-S.cash)return;borrow(c.down-S.cash,c.name+'の頭金')}
+      S.cash-=c.down;
+      if(c.cat==='side'){
+        const r=Math.random();let cf=0;
+        if(r<.55){res=`😢 半年がんばったけど、ほとんど伸びなかった…（${yen(c.price)}は勉強代）`;lesson='副業・起業は当たり外れが大きい。でも<b>小さく試せば失敗しても致命傷にならない</b>。これが大事。';}
+        else{cf=r<.9?rnd(5,15)*1000:rnd(30,60)*1000;
+          S.assets.push({id:nid(),cat:'biz',name:'ブログ・動画チャンネル',value:c.price,down:c.price,loan:0,cf});
+          res=`🎉 ${r<.9?'少しずつファンが増えた！':'バズった！大当たり！'} 毎月 ${yen(cf,1)} の収入に。`;
+          lesson='一度作った仕組みが寝ている間もお金を生む。<b>自分の時間を切り売りしない収入</b>こそ資産です。';}
+        addLog(`🎬 副業を開始（${cf?yen(cf,1)+'/月':'失敗'}）`);
+      }else{
+        S.assets.push({id:nid(),cat:c.cat==='trap'?'re':c.cat,name:c.name.replace(/「.*」/,''),value:c.price,down:c.down,loan:c.loan,cf:c.cf});
+        addLog(`${c.e} ${c.name}を購入（CF ${yen(c.cf,1)}/月）`);
+        if(c.trap){res=`購入した。…毎月 ${yen(c.cf)} ずつお金が出ていく。`;lesson='これは<b>負債</b>でした。「家賃でローンが払える」は満室・高家賃が続く前提。毎月のCFがマイナスなら、持つほど貧しくなります。';}
+        else{res=`購入！ 毎月 ${yen(c.cf,1)} が自動で入ってくるようになった。`;
+          lesson=c.loan>0?`自己資金 ${yen(c.down)} で ${yen(c.price)} の資産を手に入れた。これが<b>レバレッジ</b>。CFがプラスなら、借金の返済は入居者やお客さんが払ってくれる。`:'お金がお金を運んでくる「資産」を手に入れた。<b>資産の買い増し</b>が自由への近道。';}
+      }
+    }
+  }
+  else if(c.k==='scam'){
+    if(id==='pass'){res='断った。';lesson='<b>ナイス判断。</b>高利回り＋元本保証の話は、ほぼ確実に詐欺。最初の数ヶ月だけ配当が払われ、信用させてから消えるのが典型パターンです。';}
+    else{const amt=id==='s50'?500000:1000000;S.cash-=amt;
+      S.assets.push({id:nid(),cat:'scam',name:c.name,value:amt,down:amt,loan:0,cf:Math.round(amt*c.rate),left:rnd(2,4)});
+      addLog(`🤑 ${c.name}に${yen(amt)}投資`);
+      res=`${yen(amt)}を投資した。毎月 ${yen(amt*c.rate,1)} の配当が入る…はず。`;lesson='本当に続くかどうか、しばらく様子を見てみよう…。（ヒント：お金の知識を上げると見抜けるようになる）';}
+  }
+  else if(c.k==='doodad'){
+    if(id==='no'){res='がまんした。';lesson='欲しいものを買うのは悪くない。でも<b>先に資産を買い、資産が生んだお金でぜいたく品を買う</b>と、お金を減らさずに楽しめます。';}
+    else if(id==='pay'){S.cash-=c.price;if(S.cash<0)borrow(-S.cash,c.name);res=`${yen(c.price)}を支払った。`;lesson=S.cash<100000?'急な出費はかならず来る。<b>生活費の3〜6ヶ月分の現金</b>があると、借金せずに乗りきれます。':'急な出費にも現金で対応できた。<b>生活防衛資金</b>のおかげ。';addLog(`${c.e} ${c.name}（−${yen(c.price)}）`)}
+    else if(id==='yes'){if(c.rentUp){S.rent+=c.rentUp;res=`家賃が毎月 ${yen(c.rentUp)} 増えた。`}else{S.living+=c.livingUp;res=`生活費が毎月 ${yen(c.livingUp)} 増えた。`}
+      lesson='毎月の固定費アップは、一度きりの買い物よりずっと重い。<b>自由に必要な不労所得のゴールも同じだけ上がります</b>。';addLog(`${c.e} ${c.name}（支出 +${yen(c.rentUp||c.livingUp)}/月）`)}
+    else if(id==='cash'){S.cash-=c.price;if(c.car){S.car=true;S.living+=18000}res=`現金で購入した（−${yen(c.price)}）。`;lesson=c.car?'車は持っているだけで維持費がかかる。便利さとのバランスを考えよう。':'現金で買ったので借金はゼロ。でもその現金は、資産を買う「タネ銭」にもなれました。';addLog(`${c.e} ${c.name}を現金で購入`)}
+    else if(id==='revo'){addRevo(c.price,c.name);res='リボ払いで購入。今月の負担は小さいけど…';lesson='リボ払いは年15%前後。月々の返済の多くが利息に消え、なかなか元本が減りません。<b>持っているとお金が出ていく＝負債</b>の代表例。';}
+    else if(id==='loan'){const pay=Math.round(c.price/60*1.06);S.liab.push({id:nid(),name:'車ローン',balance:c.price,rate:.03,payment:pay});S.car=true;S.living+=18000;res=`車ローンで購入。毎月 ${yen(pay)} の返済が始まった。`;lesson='ローン返済＋維持費で毎月の支出が一気に増えた。車は乗った瞬間から値下がりする「負債」です。';addLog(`${c.e} ${c.name}をローンで購入`)}
+  }
+  else if(c.k==='life'){
+    switch(c.sub){
+      case 'raise':S.salary=Math.round(S.salary*1.05/1000)*1000;S.tax=Math.round(S.salary*.2);res='昇給！';lesson='昇給分で生活レベルを上げず、<b>そのまま投資に回す</b>と自由が一気に近づきます。';addLog('📈 昇給');break;
+      case 'bonus':
+        if(id==='spend'){res='楽しかった！ でも何も残らなかった。';lesson='たまのごほうびはOK。でも臨時収入は<b>資産を買うチャンス</b>でもあります。'}
+        else if(id==='invest'){S.stocks.IDX+=c.amt/S.prices.IDX;res=`${yen(c.amt)}分の全世界インデックスを買った。`;lesson='臨時収入を資産に変えた。<b>複利</b>で育てれば、将来もっと大きなお金になります。'}
+        else{S.cash+=c.amt;res=`現金が ${yen(c.amt)} 増えた。`;lesson='手元の現金は安心感と、いい案件が来たときの<b>タネ銭</b>になります。'}
+        addLog(`💰 ボーナス ${yen(c.amt)}（${id==='spend'?'使った':id==='invest'?'投資':'貯金'}）`);break;
+      case 'jobhop':if(id==='go'){S.salary=Math.round(S.salary*1.15/1000)*1000;S.tax=Math.round(S.salary*.2);S.unemp=Math.max(S.unemp,1);res='転職した！来月の給料はゼロだが、その後は15%アップ。';lesson='収入を上げる努力も大切。ただ<b>給料は自分が働かないと止まる収入</b>。働かなくても入る収入も育てよう。';addLog('🚪 転職（給料 +15%）')}else{res='今の会社に残った。';lesson='安定も大事な選択。どちらを選んでも、<b>支出をコントロールできれば</b>お金は残ります。'}break;
+      case 'sick':S.cash-=150000;if(S.cash<0)borrow(-S.cash,'医療費');res='治療費を払った（−15万円）。';lesson='健康は最大の資産。そして<b>急な出費に備える現金</b>は、投資の前に用意しておきたい。';addLog('🤒 入院（−15万円）');break;
+      case 'layoff':S.unemp=3;res='3ヶ月間、給料が止まる…。';lesson='給料だけに頼る怖さ。<b>不労所得</b>があれば、仕事を失ってもすぐに困らない。住民税などは収入がなくても請求が来ます。';addLog('📉 リストラ（3ヶ月 無収入）');break;
+      case 'baby':S.kids++;res='家族が増えた！支出が毎月3.5万円増えます。';lesson='人生の大きなイベントは支出も変える。<b>家族が増えるほど、自分が働かなくても入る収入</b>が心強い。';addLog('👶 子どもが誕生');break;
+      case 'gift':S.cash+=500000;res='50万円を受け取った。';lesson='まとまったお金を「消費」に使うか「資産」に変えるかで、10年後が変わります。';addLog('🎁 贈与 +50万円');break;
+    }
+  }
+  else if(c.k==='learn'){
+    if(id==='no'){res='やめておいた。';lesson=c.trap?'<b>ナイス判断。</b>高額な情報商材やサロンは、内容が本1冊ぶん…ということも。':'学びはいちばん利回りのいい投資とも言われます。次は挑戦してみよう。'}
+    else{S.cash-=c.cost;S.iq+=c.iq;
+      if(c.trap){res=`${yen(c.cost)}支払った。…中身は本に書いてあることばかりだった。`;lesson='「誰でも簡単に稼げる」と言われたら注意。<b>本当に稼げる方法なら、高く売る必要はありません</b>。';addLog(`💎 高額サロンに入会（−${yen(c.cost)}）`)}
+      else{res=`マネー知識が ${c.iq} 上がった！（現在 ${S.iq}）`;lesson=S.iq>=5?'知識5以上：投資案件の良し悪しが判定できるようになった。':S.iq>=3?'知識3以上：詐欺のもうけ話を見抜けるようになった。':'知識2以上で「罠の物件」、3以上で詐欺、5以上で案件の良し悪しが見えるようになります。';addLog(`${c.e} ${c.name}（知識 +${c.iq}）`)}}
+  }
+  else if(c.k==='news'){
+    const mul=(ks,a,b)=>{for(const k of ks){S.prices[k]=Math.round(S.prices[k]*(a+Math.random()*(b-a))*100)/100;S.hist[k][S.hist[k].length-1]=S.prices[k]}};
+    switch(c.sub){
+      case 'crash':mul(['MRT','NPF','IDX','REIT'],.62,.75);res='株価が大きく下がった。';lesson='暴落で売ると損が確定。<b>長期投資家にとってはバーゲンセール</b>とも。生活防衛資金があれば、慌てて売らずにすみます。';addLog('📉 世界同時株安');break;
+      case 'boom':mul(['MRT','NPF','IDX','REIT'],1.08,1.18);res='市場全体が上がった。';lesson='上がっているときほど浮かれず、<b>持ち続ける・積み立て続ける</b>のが長期投資のコツ。';addLog('🚀 株価上昇');break;
+      case 'tech':mul(['MRT'],1.4,1.8);res='ミライテックが急騰！';lesson='個別株は大きく上がることも下がることも。<b>1社に集中するほど値動きは激しく</b>なります。';addLog('🤖 ミライテック急騰');break;
+      case 'techbust':mul(['MRT'],.5,.7);res='ミライテックが急落…';lesson='成長株は期待で上がり、失望で下がる。<b>分散</b>していれば1社の失敗は致命傷になりません。';addLog('💥 ミライテック急落');break;
+      case 'divup':S.yNPF+=.0004;mul(['NPF'],1.03,1.08);res='ニッポン食品の配当が増えた！';lesson='連続増配する企業の株は、持っているだけで<b>受け取るお金が年々増えていく</b>資産になります。';addLog('🍙 ニッポン食品が増配');break;
+      case 'recover':mul(['MRT','NPF','IDX','REIT'],1.1,1.25);res='市場が回復してきた。';lesson='下がったあとに回復する——歴史は何度もくり返してきました。<b>時間を味方に</b>。';addLog('🌤️ 相場回復');break;
+      case 'scamhit':res='お金は戻ってこなかった…。';lesson='<b>高利回り＋元本保証は詐欺のサイン</b>。最初だけ配当を払って信用させるのが典型的な手口です。マネー知識3以上で見抜けるようになります。';break;
+    }
+  }
+  else if(c.k==='offer'){
+    const a=S.assets.find(x=>x.id===c.aid);
+    if(id==='sell'&&a){const net=c.price-(a.loan||0);S.cash+=net;S.assets=S.assets.filter(x=>x!==a);res=`売却して ${yen(net)} を手にした。`;lesson=net>a.down?'安く買って高く売る<b>キャピタルゲイン</b>。手にした現金で、もっとCFのいい資産に乗り換えるのも手です。':'売却で現金化した。毎月のCFは減ったので、次の資産探しをしよう。';addLog(`🤝 ${a.name}を${yen(c.price)}で売却（手取り ${yen(net)}）`)}
+    else{res='売らずに持ち続けることにした。';lesson='毎月のお金（<b>インカムゲイン</b>）を取るか、まとまったお金（<b>キャピタルゲイン</b>）を取るか。どちらも正解になりうる。'}
+  }
+  else if(c.k==='quiz'){
+    const q=QUIZ[c.qi];const ans=+id.slice(1);c.ans=ans;S.quizDone.push(c.qi);
+    if(ans===q.c){S.iq++;res=`⭕ 正解！ マネー知識 +1（現在 ${S.iq}）`}else res=`❌ ざんねん。正解は「${esc(q.a[q.c])}」`;
+    lesson=q.x;
+  }
+  c.done=true;c.res=res;c.lesson=lesson;
+  save();render();
+}
+
+/* ---------- side panels ---------- */
+function renderStatus(){
+  $('#when').innerHTML=`${age()}歳 ${S.ageM%12+1}ヶ月目<small>${JOBS.find(j=>j.id===S.job).e} ${JOBS.find(j=>j.id===S.job).name}・${S.month}ヶ月経過${S.unemp?'・<span class="minus">求職中</span>':''}</small>`;
+  $('#cash').textContent=yen(S.cash);
+  const exp=totalExp(), pas=passive(true), inc=totalIncome(), cf=inc-exp;
+  const r=exp>0?Math.max(0,pas)/exp:0;
+  $('#freePct').textContent=pct(Math.min(r,9.99));
+  $('#freeBar').style.width=Math.min(100,r*100)+'%';
+  $('#fIncome').textContent=yen(inc);
+  $('#fExp').textContent=yen(exp);
+  const f=$('#fCF');f.textContent=yen(cf,1);f.className=cf>=0?'plus':'minus';
+}
+function renderFS(){
+  const exp=expenseLines(), pl=passiveLines();
+  let h=`<h2>📊 損益計算書（毎月）</h2><table class="fs"><tr><th>収入</th><th></th></tr>
+  <tr><td>給料${S.unemp?'（求職中）':''}</td><td class="n">${yen(salaryNow())}</td></tr>`;
+  for(const [n,v,cat] of pl) h+=`<tr><td>${esc(n)}<span class="tagpill as">${cat==='scam'?'？':'不労所得'}</span></td><td class="n ${v<0?'minus':''}">${yen(v,1)}</td></tr>`;
+  h+=`<tr class="tot"><td>収入 合計</td><td class="n">${yen(totalIncome())}</td></tr><tr><th>支出</th><th></th></tr>`;
+  for(const [n,v] of exp) h+=`<tr><td>${esc(n)}</td><td class="n">${yen(v)}</td></tr>`;
+  h+=`<tr class="tot"><td>支出 合計</td><td class="n">${yen(totalExp())}</td></tr>
+  <tr class="tot"><td>毎月のキャッシュフロー</td><td class="n ${monthlyCF()>=0?'plus':'minus'}">${yen(monthlyCF(),1)}</td></tr></table>`;
+  h+=`<h2 style="margin-top:20px">⚖️ 貸借対照表（いま）</h2><table class="fs"><tr><th>資産</th><th></th></tr><tr><td>現金</td><td class="n">${yen(S.cash)}</td></tr>`;
+  for(const k in TK) if(S.stocks[k]>0) h+=`<tr><td>${TK[k].e} ${TK[k].name}</td><td class="n">${yen(S.stocks[k]*S.prices[k])}</td></tr>`;
+  for(const a of S.assets) h+=`<tr><td>${esc(a.name)}${a.cf<0?'<span class="tagpill li">CFマイナス</span>':''}</td><td class="n">${yen(a.value)}</td></tr>`;
+  h+=`<tr><th>負債</th><th></th></tr>`;
+  let any=false;
+  for(const a of S.assets) if(a.loan>0){any=true;h+=`<tr><td>${esc(a.name)}のローン</td><td class="n">${yen(a.loan)}</td></tr>`}
+  for(const l of S.liab){any=true;h+=`<tr><td>${esc(l.name)}</td><td class="n">${yen(l.balance)}</td></tr>`}
+  if(!any) h+=`<tr><td class="muted">なし 🎉</td><td></td></tr>`;
+  const nw=netWorth();
+  h+=`<tr class="tot"><td>純資産（資産 − 負債）</td><td class="n ${nw>=0?'plus':'minus'}">${yen(nw)}</td></tr></table>
+  <p class="note">不動産・ビジネスの「毎月のCF」はローン返済や経費を引いたあとの金額です。<br>自由度＝不労所得 ${yen(passive(true))} ÷ 支出 ${yen(totalExp())}</p>`;
+  $('#p-fs').innerHTML=h;
+}
+function spark(arr){
+  if(arr.length<2) return '';
+  const mn=Math.min(...arr),mx=Math.max(...arr),w=300,h=30;
+  const pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-2-(mx===mn?.5:(v-mn)/(mx-mn))*(h-4)).toFixed(1)}`).join(' ');
+  const up=arr[arr.length-1]>=arr[0];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?'var(--plus)':'var(--minus)'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderMK(){
+  let h=`<h2>📈 株・投資信託</h2><p class="muted" style="font-size:12.5px;margin:-6px 0 12px">いつでも売買できます（手数料なし）。値段は毎月変わります。</p>`;
+  for(const k in TK){
+    const t=TK[k],p=S.prices[k],hs=S.hist[k],prev=hs.length>1?hs[hs.length-2]:p,ch=(p-prev)/prev;
+    const q=S.stocks[k],uc=t.unit*p, y=k==='NPF'?S.yNPF:t.yld;
+    h+=`<div class="tk"><div class="row1"><b>${t.e} ${t.name}</b><span class="px">${yen(p)}<small class="${ch>=0?'plus':'minus'}" style="font:700 11px 'Zen Kaku Gothic New';margin-left:4px">${ch>=0?'▲':'▼'}${pct(Math.abs(ch))}</small></span></div>
+    <div class="d">${t.desc}${y?`（今の利回り 年${pct(y*12)}）`:''}</div>${spark(hs)}
+    <div class="hold">保有：${k==='IDX'?q.toFixed(2)+'口':q.toLocaleString()+(k==='REIT'?'口':'株')}${q>0?` ＝ ${yen(q*p)}${y?`（毎月 ${yen(q*p*y)}）`:''}`:''}</div>
+    <div class="btns"><button class="btn sm" data-buy="${k}" ${S.cash<uc?'disabled':''}>買う ${t.unit}${k==='MRT'||k==='NPF'?'株':'口'}（${yen(uc)}）</button>
+    <button class="btn sm" data-sell="${k}" ${q<=0?'disabled':''}>売る ${t.unit}${k==='MRT'||k==='NPF'?'株':'口'}</button>
+    <button class="btn sm" data-sellall="${k}" ${q<=0?'disabled':''}>全部売る</button></div></div>`;
+  }
+  h+=`<div class="tk"><b>🔁 毎月の自動積立（全世界インデックス）</b><div class="d">給料日に自動で買い付け。「先に自分に支払う」を仕組みにしよう。</div>
+  <select id="tsumiSel">${[0,10000,30000,50000,100000,200000].map(v=>`<option value="${v}" ${S.tsumi===v?'selected':''}>${v?'毎月 '+yen(v):'積立しない'}</option>`).join('')}</select></div>`;
+  $('#p-mk').innerHTML=h;
+}
+function renderBK(){
+  const b=bankLoan();
+  let h=`<h2>🏦 銀行</h2><p class="muted" style="font-size:12.5px;margin:-6px 0 12px">銀行ローンは年12%、毎月 残高の3%を返済。借りて資産を買えば、返済を資産のCFでまかなえることも。</p>
+  <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+  <button class="btn sm" data-borrow="100000" ${bankRoom()<100000?'disabled':''}>10万円借りる</button><button class="btn sm" data-borrow="1000000" ${bankRoom()<1000000?'disabled':''}>100万円借りる</button></div>
+  <p class="muted" style="font-size:12px;margin:-8px 0 14px">借入枠：月給の10倍まで（あと ${yen(bankRoom())}）${S.unemp?'・求職中は借りられません':''}</p>
+  <h2>🧾 借金の一覧と返済</h2>`;
+  if(!S.liab.length) h+=`<p class="muted">借金はありません 🎉</p>`;
+  for(const l of S.liab){
+    const can=S.cash>=l.balance;
+    h+=`<div class="li-row"><div><b>${esc(l.name)}</b><small>残高 ${yen(l.balance)}・年${pct(l.rate)}・毎月 ${yen(l.payment)}</small>
+      <small>月の利息 約${yen(l.balance*l.rate/12)}${l.balance*l.rate/12>l.payment*.4?' <span class="minus">← 返済の多くが利息に</span>':''}</small></div>
+      <div class="btns"><button class="btn sm" data-payoff="${l.id}" ${can?'':'disabled'}>完済する</button>${l.name==='銀行ローン'?`<button class="btn sm" data-pay10="${l.id}" ${S.cash>=100000&&l.balance>=100000?'':'disabled'}>10万返す</button>`:''}</div></div>`;
+  }
+  h+=`<p class="note">💡 完済すると、その返済額がまるごと毎月の支出から消えます。金利の高いもの（リボ・銀行ローン）から返すのが基本。</p>`;
+  $('#p-bk').innerHTML=h;
+}
+function renderLG(){
+  const nw=S.nw.slice(-120);
+  let chart='';
+  if(nw.length>1){
+    const mn=Math.min(0,...nw),mx=Math.max(1,...nw),W=320,H=120;
+    const y=v=>H-6-(v-mn)/(mx-mn)*(H-12);
+    const pts=nw.map((v,i)=>`${(i/(nw.length-1)*W).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    chart=`<svg id="nwChart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="純資産の推移"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--a)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  const rank=S.iq>=8?'マネーマスター':S.iq>=5?'目利き投資家':S.iq>=3?'見抜ける人':S.iq>=1?'勉強中':'お金の初心者';
+  $('#p-lg').innerHTML=`<h2>📒 記録</h2><div class="iqline"><span>🧠 マネー知識（${rank}）</span><b>${S.iq}</b></div>
+  <div style="font-size:12px;font-weight:900;color:var(--mute)">純資産の推移（直近${nw.length}ヶ月）　いま ${yen(netWorth())}</div>${chart}
+  <div class="log">${S.log.map(l=>`<div><i>${l.m}ヶ月目</i>${esc(l.t)}</div>`).join('')}</div>`;
+}
+function render(){
+  if(!S) return;
+  renderStatus();renderCard();renderFS();renderMK();renderBK();renderLG();
+}
+
+/* ---------- end ---------- */
+function endGame(type){
+  S.over=type;save();
+  const exp=totalExp(),pas=passive(true),nw=netWorth(),job=JOBS.find(j=>j.id===S.job);
+  let e,t,msg;
+  if(type==='win'){e='🕊️';t='経済的自由、達成！';msg=`不労所得が支出を上回りました。もう、給料のために働かなくても暮らしていけます。`;
+    const best=JSON.parse(localStorage.getItem(BEST)||'{}');const prev=best[S.job];
+    if(!prev||S.month<prev){best[S.job]=S.month;localStorage.setItem(BEST,JSON.stringify(best));msg+=`<br><b>🏆 ${job.name}の自己ベスト更新！</b>`}}
+  else if(type==='retire'){e='👴';t='65歳、定年をむかえた';msg=`自由度は ${pct(exp?Math.max(0,pas)/exp:0)}。${pas/exp>=.5?'あと少しだった！':'給料に頼る人生から抜け出すには、もっと早く資産を買い始める必要があったかも。'}`}
+  else{e='💸';t='借金が返せなくなった…';msg='銀行ローンがふくらみ、毎月の収支もマイナスに。高金利の借金と、CFがマイナスの「負債」に気をつけよう。'}
+  const yrs=Math.floor(S.month/12),mo=S.month%12;
+  const share=type==='win'?`「ぬけだせ！給料ぐらし」${job.name}スタートで、${age()}歳（${yrs}年${mo}ヶ月）で経済的自由を達成！不労所得 ${yen(pas)}/月 🕊️`:`「ぬけだせ！給料ぐらし」${job.name}で挑戦。結果：${t}（純資産 ${yen(nw)}）`;
+  $('#endCard').innerHTML=`<div class="end-big"><div class="e">${e}</div><h2>${t}</h2><p style="font-size:14px;margin:0">${msg}</p></div>
+  <div class="end-stats"><div><b>${age()}歳</b><span>${yrs}年${mo}ヶ月プレイ</span></div><div><b>${yen(nw)}</b><span>純資産</span></div>
+  <div><b class="plus">${yen(pas)}</b><span>毎月の不労所得</span></div><div><b>${yen(exp)}</b><span>毎月の支出</span></div>
+  <div><b>${S.assets.filter(a=>a.cat!=='scam').length}件</b><span>持っている資産</span></div><div><b>${S.iq}</b><span>マネー知識</span></div></div>
+  <div class="choices"><a class="btn main" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(share)}&url=${encodeURIComponent('https://akitosite.com/money-game/')}">𝕏 で結果をシェア</a>
+  <button class="btn full" id="againBtn">もう一度あそぶ</button></div>
+  <p class="note">💡 ふりかえり：自由に近づく方法は3つ。①支出（とくに毎月の固定費）を減らす ②資産を買って不労所得を増やす ③負債（高金利の借金・CFマイナスの物件）を持たない。</p>`;
+  show('end');
+}
+
+/* ---------- screens ---------- */
+function show(n){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id==='sc-'+n);$('#quitBtn').hidden=n!=='game';window.scrollTo(0,0)}
+function renderStart(){
+  const best=JSON.parse(localStorage.getItem(BEST)||'{}');
+  $('#jobs').innerHTML=JOBS.map(j=>{const exp=Math.round(j.salary*.2)+j.rent+j.living+j.liab.reduce((a,l)=>a+l.payment,0);
+    return `<button class="job" data-job="${j.id}"><span class="e">${j.e}</span><span><b>${j.name}</b><small>${j.desc}${best[j.id]?`<br>🏆 自己ベスト ${Math.floor(best[j.id]/12)}年${best[j.id]%12}ヶ月`:''}</small></span>
+    <span class="nums">給料 ${yen(j.salary)}<br>支出 ${yen(exp)}<br>収支 <em>${yen(j.salary-exp,1)}</em></span></button>`}).join('');
+  const sv=load();
+  if(sv&&!sv.over){$('#continueCard').hidden=false;$('#overwriteNote').hidden=false;const j=JOBS.find(x=>x.id===sv.job);$('#continueInfo').textContent=`${j.e} ${j.name}・${Math.floor(sv.ageM/12)}歳・${sv.month}ヶ月経過・現金 ${yen(sv.cash)}`}
+  else{$('#continueCard').hidden=true;$('#overwriteNote').hidden=true}
+  $('#bestNote').textContent='職業によって給料も支出もちがいます。収支が少ない職業ほど難しい…とは限りません。';
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-job]');if(!t)return;
+  if(t.dataset.job){newGame(t.dataset.job);show('game');render();return}
+  if(t.id==='continueBtn'){S=load();show('game');render();return}
+  if(t.id==='againBtn'){localStorage.removeItem(KEY);S=null;renderStart();show('start');return}
+  if(t.id==='quitBtn'){save();renderStart();show('start');return}
+  if(!S||S.over)return;
+  if(t.id==='nextBtn'){advance();return}
+  if(t.dataset.c){resolve(t.dataset.c);return}
+  if(t.classList.contains('tab')){for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',b===t);for(const p of document.querySelectorAll('.pane'))p.classList.toggle('on',p.id==='p-'+t.dataset.t);return}
+  const k=t.dataset.buy||t.dataset.sell||t.dataset.sellall;
+  if(k){const u=TK[k].unit,p=S.prices[k];
+    if(t.dataset.buy){if(S.cash<u*p)return;S.stocks[k]+=u;S.cash-=u*p;addLog(`🛒 ${TK[k].name}を${u}${k==='IDX'||k==='REIT'?'口':'株'}購入（${yen(u*p)}）`)}
+    else{const q=t.dataset.sellall?S.stocks[k]:Math.min(u,S.stocks[k]);S.stocks[k]-=q;if(S.stocks[k]<1e-6)S.stocks[k]=0;S.cash+=q*p;addLog(`💴 ${TK[k].name}を売却（${yen(q*p)}）`)}
+    save();render();return}
+  if(t.dataset.borrow){if(bankRoom()<+t.dataset.borrow)return;borrow(+t.dataset.borrow);save();render();toast('借りたお金にも毎月の返済が発生します');return}
+  if(t.dataset.payoff){const l=S.liab.find(x=>x.id==+t.dataset.payoff);if(l&&S.cash>=l.balance){S.cash-=l.balance;S.liab=S.liab.filter(x=>x!==l);addLog(`🎉 ${l.name}を一括完済（毎月 −${yen(l.payment)}）`);toast(`${l.name}を完済！毎月の支出が ${yen(l.payment)} 減った`);save();render()}return}
+  if(t.dataset.pay10){const l=S.liab.find(x=>x.id==+t.dataset.pay10);if(l&&S.cash>=100000){S.cash-=100000;l.balance-=100000;l.payment=Math.round(l.balance*.03);if(l.balance<=1000)S.liab=S.liab.filter(x=>x!==l);addLog('🏦 銀行ローンを10万円返済');save();render()}return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='tsumiSel'&&S){S.tsumi=+e.target.value;save();toast(S.tsumi?`毎月 ${yen(S.tsumi)} を自動で積み立てます`:'積立をやめました')}});
+
+renderStart();
+})();
+</script>
+</body>
+</html>

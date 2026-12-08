@@ -114,6 +114,14 @@ const workCategories = [
         external: false,
       },
       {
+        title: "ぬけだせ！給料ぐらし",
+        description: "1ターン1ヶ月。投資・ぜいたくの誘惑・詐欺・人生イベントのカードを選びながら、不労所得が支出を上回る「経済的自由」をめざすお金のゲーム。損益計算書と貸借対照表が動いて、資産と負債の違いやレバレッジ・複利が身につく。",
+        tag: "Web / Tools",
+        url: "/money-game/",
+        buttonText: "あそぶ",
+        external: false,
+      },
+      {
         title: "bar & card collection",
         description: "bar &の世界観をカードコレクションとして楽しめるWebコンテンツ。",
         tag: "Web / Tools",
