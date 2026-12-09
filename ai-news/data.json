@@ -1,9 +1,175 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-09T08:12:32.535Z",
   "aiSummarized": false,
   "model": null,
   "digest": "",
-  "sources": ["ITmedia AI＋", "Google ニュース"],
-  "count": 0,
-  "items": []
+  "sources": [
+    "ITmedia AI＋",
+    "Google ニュース"
+  ],
+  "count": 18,
+  "items": [
+    {
+      "title": "Google 画像生成AIの新モデル発表",
+      "summary": "Google 画像生成AIの新モデル発表 Yahoo!ニュース",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "Yahoo!ニュース",
+      "date": "2026-12-09",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBpZTZJWDM3c0hVczRSeGsxRGhuUlpwd0xzVnVreW5jdXhDZGM3LXFIQ3RDRHJHeld2S19ybkhkX2NCUWlqcHptVGd6OWMyRHp0?oc=5"
+    },
+    {
+      "title": "「.NET Framework」に“緊急”の脆弱性、Windowsの更新を　OpenAIのAIで発見、対策にもAI活用",
+      "summary": "",
+      "category": "活用・ツール",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003868/"
+    },
+    {
+      "title": "Google、画像生成AI「Nano Banana 3」発表　無料ユーザーも利用可能",
+      "summary": "Googleは、画像生成・編集AIモデルの最新版「Nano Banana 3」を発表し、GeminiアプリやGoogle検索などでグローバル提供を開始した。画像内の要素を個別に編集できるほか、レイヤー分割や透過背景の生成にも対応。Geminiアプリでは無料プランを含む18歳以上の全ユーザーが利用できる。",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003851/"
+    },
+    {
+      "title": "すぐに使える「生成AI社内規定」ひな型を無料公開　AIエージェントを管理できるExcel台帳も",
+      "summary": "Uravationが、生成AIの社内利用ルールを整備するための資料を無料公開した。規定テンプレートや利用申請書に加えて、AIエージェントの接続状況を管理する台帳などを収録する。その内容とは。",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news031.html"
+    },
+    {
+      "title": "Google「Nano Banana 3」公開、レイヤー分解や透過背景も可能に　プロのニーズに対応",
+      "summary": "一枚の画像を、背景やオブジェクト、テキストのレイヤーに分解してそれぞれを編集したり、背景を透過した画像を作ったり、SVGで出力できるようになり、プロクリエイター向けツールとしての訴求を強めている。",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/09/2000003861/"
+    },
+    {
+      "title": "ITエンジニア雇用、2031年に最大76%減の試算　鍵は「AIのコードレビュー能力」　655社を米ハーバード大が分析",
+      "summary": "米ハーバード大学に所属する研究者らが発表した論文「Artificial Intelligence in the Firm: Bottlenecks in Software Production」は、生成AIの導入がソフトウェア開発の生産性や最終成果物、雇用に与える影響を検証した研究報告だ。",
+      "category": "研究・技術",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003718/"
+    },
+    {
+      "title": "企業「もっとAI使え」→2倍使っても成果は1割増にとどまる　トークン消費量と生産性の関係、ITエンジニア404人を分析",
+      "summary": "米カーネギーメロン大学やJetBrains、米カリフォルニア大学アーバイン校に所属する研究者らが発表した論文「The AI Era’s Lines of Code? A Case Study on What an Engineer’s Token Spend Measures」は、AIコーディングエージェントにおけるエ",
+      "category": "研究・技術",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003820/"
+    },
+    {
+      "title": "Claude、過去の天文画像から新たな準惑星候補を発見 たった5時間弱で",
+      "summary": "Claude、過去の天文画像から新たな準惑星候補を発見 たった5時間弱で Yahoo!ニュース",
+      "category": "その他",
+      "importance": 2,
+      "source": "Yahoo!ニュース",
+      "date": "2026-12-09",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80RmEwUVdhcXpuX0RBUHhYbFM1bEllNm16N3hNVXFnS2xKRW12Y0lLNlNmWFRGNGw5R0tJa09tNlNwVDlveHVqUEZUbnExMjlhYTBaUVdUN0JiMXYzYXRkZWdVVDZHLWJiaVNVRkJvcE8xbEVNZUtESmZneUtmZmc?oc=5"
+    },
+    {
+      "title": "アンソロピック、「Claude」で暗号を破る新規・改良手法の開発禁止",
+      "summary": "アンソロピック、「Claude」で暗号を破る新規・改良手法の開発禁止 あたらしい経済",
+      "category": "その他",
+      "importance": 2,
+      "source": "あたらしい経済",
+      "date": "2026-12-09",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9BVVJOYjFJQTY2YkZBR2p4YkVBR0VWVHhYd0M0VG0tTXBlZGxZVkxwRnRicmItSnIyc3dvVVBjS0c2b2xHWGRMVDhZX0FBZUE?oc=5"
+    },
+    {
+      "title": "Gemini Notebookに「マンガ作成機能」　絵柄の指定可能、生成後の修正も　Nano Banana 3活用",
+      "summary": "米Googleは、AIツール「Gemini Notebook」にマンガを作成する機能を追加したと発表した。",
+      "category": "活用・ツール",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/09/2000003859/"
+    },
+    {
+      "title": "“ChatGPT専用メアド”取得可能に　「dots」が送受信を代理　有料ユーザー向け",
+      "summary": "米OpenAIは、ChatGPTで使える常時稼働型エージェント「dots」専用のメールアドレスが取得できるようになったと発表した。",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-09",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/09/2000003857/"
+    },
+    {
+      "title": "生成AIの変革を、社会全体で前に進める",
+      "summary": "生成AIの変革を、社会全体で前に進める Nomura Research Institute (NRI)",
+      "category": "その他",
+      "importance": 2,
+      "source": "Nomura Research Institute (NRI)",
+      "date": "2026-12-09",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE12WVNVUmVUWUFHUDIydDYyYjNkRllSb2tKNlF6MXdSSjJ2X1dfTjFqVDNlN2MwUXlWd0QweTlZaXhzb2xNdDJmMzY3SXB5bVk2RWZOekd3MGM1dktvOW53RlVrMHJJNl9KX3kzSmFjbw?oc=5"
+    },
+    {
+      "title": "Googleの画像生成AI「Nano Banana 3」、業務用Workspaceにも展開 レイヤー編集に対応",
+      "summary": "Googleの画像生成AI「Nano Banana 3」、業務用Workspaceにも展開 レイヤー編集に対応 BOXIL（ボクシル）",
+      "category": "その他",
+      "importance": 2,
+      "source": "BOXIL（ボクシル）",
+      "date": "2026-12-09",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9kZ2JacTRQY2hHcnZ2TDItVlBiR3U5QXpnZ1lOTnBZakd0TGo2QXFDeHZVVlBHQzlQaXh5MHNpMGxuUQ?oc=5"
+    },
+    {
+      "title": "Anthropic、Claudeを使った「暗号解読手法の開発」を禁止",
+      "summary": "Anthropic、Claudeを使った「暗号解読手法の開発」を禁止 CNET Japan",
+      "category": "その他",
+      "importance": 2,
+      "source": "CNET Japan",
+      "date": "2026-12-09",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1DZGtRbGtFQ1FWMFZUYzdsN3VyRVhJeUZPQUFLMGs5a3dGU2xuZ29JREhUVkV4ZTVWNDZLZUZmWHRZOU12ZC1tNG1uWVM5WS1UZ3c?oc=5"
+    },
+    {
+      "title": "ドライブスルー注文の8割以上を“人の介入なし”で処理――飲食チェーンの「AI活用事例32選」",
+      "summary": "くるみバディは、飲食チェーンのAI活用事例32選を無料公開した。国内外32社の事例を収録した全42ページのPDFファイルと、自社の試行計画を作成できるExcelテンプレートを提供する。その内容を整理する。",
+      "category": "活用・ツール",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-08",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news037.html"
+    },
+    {
+      "title": "NEC、自社モデルのウェイト公開は「計画ない」――「完全に安全」なAIで目指す価値",
+      "summary": "NECは、自社開発のAIモデル「cotomi」のウェイトを公開する計画は現状ないと明らかにした。CAIOの山田昭雄氏は、cotomiを同社が「完全に安全」だと確信できるAIと位置付け、透明性や継続性といった価値を説明した。",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-08",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/09/2000003847/"
+    },
+    {
+      "title": "Anthropic、「Claude」での暗号解読を禁止",
+      "summary": "Anthropicは、AIアシスタント「Claude」の利用規約を改定し、広く使われている暗号を破る手法の開発や、安全性の前提となる数学的問題の解決にClaudeを使うことを禁止した。併せて「Opus 5.5」などでの保護措置も拡大し、「Cyber Verification Program」参加者を含む全顧客に適用する",
+      "category": "規制・社会",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-08",
+      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003849/"
+    },
+    {
+      "title": "「Gemini Notebook」でマンガを作成、最新画像モデル「Nano Banana 3」を活用",
+      "summary": "「Gemini Notebook」でマンガを作成、最新画像モデル「Nano Banana 3」を活用 窓の杜",
+      "category": "活用・ツール",
+      "importance": 2,
+      "source": "窓の杜",
+      "date": "2026-12-08",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ZMGtFTlE0YUpKaDFyRzJobDluQmdORjBnbWt5dWZnSXFfcXVKa3Q3M1lkcHppLThuNTBpNldxTlBFY1k1UktiNEh3a3djS0JWMXlDXy1SbHlBQVlJVFdxS2pBVDRjbGpy?oc=5"
+    }
+  ]
 }
