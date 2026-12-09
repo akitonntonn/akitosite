@@ -151,12 +151,17 @@ export function parseFeed(xml, feed) {
       if (cut > 10 && title.slice(cut + 3).trim() === source) title = title.slice(0, cut).trim();
     }
 
+    // Google ニュースの description は「見出し＋媒体名」や関連記事リストで、要約として使えない。
+    // 他フィードでも、説明文が見出しの焼き直しなら捨てる（カードには見出しだけを出す）。
+    let snippet = feed.isGoogle ? "" : desc.slice(0, 400);
+    if (snippet && norm(snippet).startsWith(norm(title).slice(0, 24))) snippet = "";
+
     if (!title || !link) continue;
     out.push({
       title,
       url: link,
       source,
-      snippet: desc.slice(0, 400),
+      snippet,
       date: d && !isNaN(d) ? d : null,
     });
   }
@@ -322,7 +327,17 @@ function fallback(cands) {
     date: c.date ? c.date.toISOString().slice(0, 10) : null,
     url: c.url,
   }));
-  return { digest: "", items };
+
+  // AI要約が使えないときでも空にならないよう、機械的な「今日のまとめ」を作る
+  const counts = {};
+  items.forEach((it) => { counts[it.category] = (counts[it.category] || 0) + 1; });
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c]) => `「${c}」`);
+  const digest = items.length
+    ? `本日は生成AI・人工知能に関するニュースを${items.length}件集めました。${
+        top.length ? top.join("・") + "の話題が中心です。" : ""
+      }気になる見出しを選んで、元記事で詳細をご確認ください。`
+    : "";
+  return { digest, items };
 }
 
 /* ------------------------------- 実行 ------------------------------- */
