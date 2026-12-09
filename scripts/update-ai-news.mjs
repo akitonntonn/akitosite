@@ -331,7 +331,11 @@ function fallback(cands) {
   // AI要約が使えないときでも空にならないよう、機械的な「今日のまとめ」を作る
   const counts = {};
   items.forEach((it) => { counts[it.category] = (counts[it.category] || 0) + 1; });
-  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([c]) => `「${c}」`);
+  const top = Object.entries(counts)
+    .filter(([c]) => c !== "その他") // 受け皿カテゴリは中心話題として出さない
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([c]) => `「${c}」`);
   const digest = items.length
     ? `本日は生成AI・人工知能に関するニュースを${items.length}件集めました。${
         top.length ? top.join("・") + "の話題が中心です。" : ""
