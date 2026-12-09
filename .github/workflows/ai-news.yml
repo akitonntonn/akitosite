@@ -1,0 +1,43 @@
+# AIニュースまとめのデータを毎日自動で収集・要約する
+name: ai-news data
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 毎日 朝7:00（日本時間）
+  workflow_dispatch: {}     # Actionsタブから手動実行もできる
+  push:
+    paths:                  # スクリプト/ワークフローを更新したら一度だけ流して初期データを作る
+      - scripts/update-ai-news.mjs
+      - .github/workflows/ai-news.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-news-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect & summarize AI news
+        # ANTHROPIC_API_KEY が未設定でも動く（その場合は見出しのみの簡易版）。
+        # 要約を有効にするには、リポジトリの Settings > Secrets に ANTHROPIC_API_KEY を登録する。
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_NEWS_MODEL: ${{ vars.AI_NEWS_MODEL }}
+        run: node scripts/update-ai-news.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- ai-news/data.json; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898332+github-actions[bot]@users.noreply.github.com"
+          git add ai-news/data.json
+          git commit -m "AIニュースまとめのデータを自動更新"
+          git pull --rebase -q && git push

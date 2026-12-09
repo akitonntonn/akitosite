@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIニュースまとめ｜毎日自動で収集・要約【無料】</title>
+<meta name="description" content="生成AI・人工知能の最新ニュースを毎日自動で収集し、AIが日本語で短く要約。今日の要点・ジャンル別の一覧で、AIの動きを数分でキャッチアップできます。無料。">
+<meta property="og:title" content="AIニュースまとめ｜毎日自動で収集・要約">
+<meta property="og:description" content="生成AIの最新ニュースを毎日自動で集めて、AIが要約。今日の要点をまとめて読めます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akitosite.com/ai-news/">
+<meta property="og:image" content="https://akitosite.com/ai-news/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://akitosite.com/ai-news/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AIニュースまとめ","url":"https://akitosite.com/ai-news/","description":"生成AI・人工知能の最新ニュースを毎日自動で収集し、AIが日本語で要約するニュースまとめ。","applicationCategory":"NewsApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"image":"https://akitosite.com/ai-news/og.png"}</script>
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='84' height='84' rx='18' fill='%230b0d12'/%3E%3Cpath d='M50 24l5.5 14.5L70 44l-14.5 5.5L50 64l-5.5-14.5L30 44l14.5-5.5z' fill='%235b8cff'/%3E%3Ccircle cx='72' cy='28' r='5' fill='%2338e0c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* VOICE: AIに関心のある人に、落ち着いて要点だけ伝える
+   IDEA: 夜のターミナル × スター（きらめき）。情報が静かに流れてくる掲示板
+   PICTURE: 自作SVGのきらめきアイコンのみ。写真・ロゴ・記事サムネイルは使わない
+   COLOUR and TYPE: 深い紺の夜空＋電子的な青(#5b8cff)とミント(#38e0c8) / Space Grotesk + Noto Sans JP
+   LAYOUT: 1カラム・スマホ優先。ヘッダー → 今日のまとめ → 絞り込み → ニュース一覧 */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#eef1f8,#0b0d12);
+  --bg2:light-dark(#e2e7f3,#121622);
+  --card:light-dark(#ffffff,#161b28);
+  --card2:light-dark(#f4f6fc,#1d2434);
+  --ink:light-dark(#101420,#e9edf6);
+  --mute:light-dark(#5a657c,#9aa6bf);
+  --line:light-dark(#d6dcec,#2a3344);
+  --acc:light-dark(#2f5fe0,#6b97ff);
+  --acc2:light-dark(#0f9e8c,#3ce0c8);
+  --accSoft:light-dark(#e7edff,#1a2340);
+  --shadow:light-dark(0 10px 30px rgba(28,44,92,.10),0 10px 30px rgba(0,0,0,.45));
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background-image:radial-gradient(1200px 600px at 80% -10%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),radial-gradient(900px 500px at -10% 0%,color-mix(in srgb,var(--acc2) 12%,transparent),transparent 55%);
+  background-attachment:fixed;
+}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 56px}
+a{color:inherit}
+h1,h2,.disp{font-family:"Space Grotesk","Noto Sans JP",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+.top-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--mute);text-decoration:none;margin-bottom:14px}
+.top-link:hover{color:var(--acc)}
+
+/* ヘッダー */
+.hero{display:flex;gap:16px;align-items:flex-start}
+.hero .spark{flex:none;width:58px;height:58px}
+.eyebrow{font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+h1{font-size:clamp(28px,7vw,40px);font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:14.5px;margin:10px 0 0}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc2) 25%,transparent)}
+.pill.live .dot{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* カード共通 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+
+/* 今日のまとめ */
+.digest{margin-top:22px;padding:18px 18px 20px;position:relative;overflow:hidden}
+.digest::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--acc),var(--acc2))}
+.digest h2{font-size:17px;display:flex;align-items:center;gap:8px}
+.digest h2 .k{font:600 11px/1 "Space Grotesk";letter-spacing:.1em;color:var(--acc2)}
+.digest p{margin:10px 0 0;font-size:15px;line-height:1.85}
+
+/* 絞り込み */
+.controls{margin-top:24px}
+.search{width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif}
+.search::placeholder{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{appearance:none;cursor:pointer;min-height:38px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 13px "Noto Sans JP",sans-serif;display:inline-flex;align-items:center;gap:6px}
+.chip .n{font-size:11px;color:var(--mute);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] .n{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.chip:focus-visible,.search:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* 一覧 */
+.count{margin:20px 2px 10px;font-size:12.5px;color:var(--mute)}
+.list{display:grid;gap:12px}
+.art{display:block;padding:16px 17px;text-decoration:none;position:relative;transition:transform .12s ease,border-color .12s ease}
+.art:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.art .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px}
+.tag{font:700 11.5px/1 "Noto Sans JP",sans-serif;padding:4px 10px;border-radius:7px;background:var(--accSoft);color:var(--acc);white-space:nowrap}
+.src{font-size:12px;color:var(--mute);font-weight:700}
+.src::before{content:"·";margin-right:8px;color:var(--line)}
+.date{font-size:12px;color:var(--mute);margin-left:auto}
+.art h3{font:700 16.5px/1.5 "Noto Sans JP",sans-serif;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.art .sum{margin:8px 0 0;font-size:14px;line-height:1.75;color:var(--mute);overflow-wrap:anywhere}
+.art .go{margin-top:11px;font:700 12.5px "Space Grotesk","Noto Sans JP";color:var(--acc);display:inline-flex;align-items:center;gap:5px}
+.art.hot{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.art.hot .meta::after{content:"注目";order:3;font:800 10.5px/1 "Noto Sans JP";color:#fff;background:linear-gradient(90deg,var(--acc),var(--acc2));padding:4px 8px;border-radius:999px;letter-spacing:.04em}
+
+/* カテゴリ別の色 */
+.tag[data-c="新モデル・製品"]{background:light-dark(#e7edff,#1a2340);color:light-dark(#2f5fe0,#8fb0ff)}
+.tag[data-c="研究・技術"]{background:light-dark(#e3f6f1,#10302b);color:light-dark(#0f9e8c,#4fe3cc)}
+.tag[data-c="ビジネス・投資"]{background:light-dark(#fff0e2,#33230f);color:light-dark(#c2690a,#ffb867)}
+.tag[data-c="規制・社会"]{background:light-dark(#fde8ee,#331622);color:light-dark(#c62a5d,#ff87ac)}
+.tag[data-c="活用・ツール"]{background:light-dark(#ede6ff,#241a3a);color:light-dark(#6b3fd4,#b79bff)}
+.tag[data-c="その他"]{background:var(--card2);color:var(--mute)}
+
+/* 状態表示 */
+.state{margin-top:22px;padding:30px 20px;text-align:center;color:var(--mute)}
+.state .spark{width:48px;height:48px;margin:0 auto 12px;display:block;opacity:.8}
+.state b{color:var(--ink);font-size:16px;display:block;margin-bottom:6px}
+.hide{display:none!important}
+
+/* フッター */
+.foot{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.85}
+.foot h3{font:700 14px "Noto Sans JP";color:var(--ink);margin:0 0 6px}
+.foot .how{display:grid;gap:4px;margin:0 0 18px;padding:0;list-style:none}
+.foot .how li{padding-left:22px;position:relative}
+.foot .how li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--acc2)}
+.foot .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.foot a{color:var(--acc);text-decoration:none;font-weight:700}
+.note{font-size:12px;color:var(--mute);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
+@media(max-width:440px){
+  .wrap{padding:16px 13px 48px}
+  .hero .spark{width:46px;height:46px}
+  .date{margin-left:0;width:100%}
+  .art .meta .date::before{content:none}
+}
+</style>
+<meta name="google-adsense-account" content="ca-pub-7692472736078099">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<a class="top-link" href="/">← AKITO SAKAI | Creative Hub</a>
+
+<header class="hero">
+  <svg class="spark" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b97ff"/><stop offset="1" stop-color="#3ce0c8"/></linearGradient></defs>
+    <path d="M32 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="url(#g)"/>
+    <circle cx="50" cy="14" r="4.5" fill="#3ce0c8"/>
+    <circle cx="13" cy="46" r="3" fill="#6b97ff"/>
+  </svg>
+  <div>
+    <p class="eyebrow">AI News Digest</p>
+    <h1>AIニュースまとめ</h1>
+    <p class="lead">生成AI・人工知能の最新ニュースを<b>毎日自動で収集</b>し、AIが日本語で短く要約します。今日の要点を数分でキャッチアップ。</p>
+    <div class="status">
+      <span class="pill live" id="livePill"><span class="dot"></span><span id="updLabel">読み込み中…</span></span>
+      <span id="srcLabel"></span>
+    </div>
+  </div>
+</header>
+
+<section class="card digest hide" id="digestBox" aria-label="今日のまとめ">
+  <h2><span class="k">TODAY</span> 今日のまとめ</h2>
+  <p id="digestText"></p>
+</section>
+
+<section class="controls" aria-label="絞り込み">
+  <input class="search" id="q" type="search" placeholder="キーワードで絞り込み（例：OpenAI、規制、画像生成）" autocomplete="off" aria-label="キーワードで絞り込み">
+  <div class="chips" id="chips" role="group" aria-label="ジャンルで絞り込み"></div>
+</section>
+
+<p class="count" id="count" aria-live="polite"></p>
+<div class="list" id="list"></div>
+
+<div class="state card" id="emptyState">
+  <svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8l5.5 15 15 5.5-15 5.5L32 54l-5.5-15-15-5.5 15-5.5z" fill="#6b97ff" opacity=".45"/></svg>
+  <b id="emptyTitle">まだニュースがありません</b>
+  <span id="emptyMsg">最新のAIニュースを収集中です。毎日自動で更新されるので、少し時間をおいてまたのぞいてみてください。</span>
+</div>
+
+<footer class="foot">
+  <h3>このページについて</h3>
+  <ul class="how">
+    <li>毎日、複数のニュースソースから生成AI・人工知能の話題を自動で集めています。</li>
+    <li>集めた記事をAI（Claude）が読み、重要なものを選んで日本語で要約・ジャンル分けします。</li>
+    <li>見出しとまとめだけで全体像をつかみ、気になる記事は「元記事を読む」から確認できます。</li>
+  </ul>
+  <div class="note" id="aiNote">要約はAIによる自動生成です。正確性を保証するものではないため、重要な内容は必ず元記事でご確認ください。出典・リンクは各記事に記載しています。</div>
+  <div class="links">
+    <a href="/tools/">他の便利ツール</a>
+    <a href="/">トップへ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+  </div>
+</footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const listEl = $("#list"), countEl = $("#count"), chipsEl = $("#chips"),
+      emptyEl = $("#emptyState"), qEl = $("#q");
+let ALL = [], active = "すべて", query = "";
+
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (m) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+function relDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso + "T00:00:00+09:00");
+  if (isNaN(d)) return "";
+  const today = new Date();
+  const days = Math.round((new Date(today.toISOString().slice(0,10)+"T00:00:00+09:00") - d) / 864e5);
+  if (days <= 0) return "今日";
+  if (days === 1) return "昨日";
+  if (days < 7) return days + "日前";
+  return iso.replace(/-/g, ".");
+}
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const items = ALL.filter((it) => {
+    if (active !== "すべて" && it.category !== active) return false;
+    if (q) {
+      const hay = (it.title + " " + it.summary + " " + it.source + " " + it.category).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  countEl.textContent = ALL.length ? `${items.length}件を表示中` : "";
+  if (ALL.length === 0) {
+    emptyEl.classList.remove("hide");
+  } else if (items.length === 0) {
+    emptyEl.classList.remove("hide");
+    $("#emptyTitle").textContent = "条件に合うニュースがありません";
+    $("#emptyMsg").textContent = "キーワードやジャンルを変えてみてください。";
+  } else {
+    emptyEl.classList.add("hide");
+  }
+
+  listEl.innerHTML = items.map((it) => {
+    const hot = Number(it.importance) >= 3 ? " hot" : "";
+    const date = relDate(it.date);
+    return `<a class="art card${hot}" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="meta">
+        <span class="tag" data-c="${esc(it.category)}">${esc(it.category)}</span>
+        <span class="src">${esc(it.source)}</span>
+        ${date ? `<span class="date">${esc(date)}</span>` : ""}
+      </div>
+      <h3>${esc(it.title)}</h3>
+      ${it.summary ? `<p class="sum">${esc(it.summary)}</p>` : ""}
+      <span class="go">元記事を読む →</span>
+    </a>`;
+  }).join("");
+}
+
+function buildChips() {
+  const counts = {};
+  ALL.forEach((it) => { counts[it.category] = (counts[it.category] || 0) + 1; });
+  const order = ["新モデル・製品","研究・技術","ビジネス・投資","規制・社会","活用・ツール","その他"];
+  const cats = ["すべて", ...order.filter((c) => counts[c])];
+  chipsEl.innerHTML = cats.map((c) => {
+    const n = c === "すべて" ? ALL.length : counts[c];
+    return `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === active}">${esc(c)}<span class="n">${n}</span></button>`;
+  }).join("");
+}
+
+chipsEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  active = b.dataset.cat;
+  chipsEl.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+qEl.addEventListener("input", () => { query = qEl.value; render(); });
+
+function fmtUpdated(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  return new Intl.DateTimeFormat("ja-JP", {
+    month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tokyo",
+  }).format(d);
+}
+
+async function load() {
+  try {
+    const res = await fetch("data.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    ALL = Array.isArray(data.items) ? data.items : [];
+
+    if (data.updatedAt) {
+      $("#updLabel").textContent = fmtUpdated(data.updatedAt) + " 更新";
+    } else {
+      $("#updLabel").textContent = "まもなく更新されます";
+      $("#livePill").classList.remove("live");
+    }
+    if (Array.isArray(data.sources) && data.sources.length) {
+      $("#srcLabel").textContent = "出典: " + data.sources.join(" / ");
+    }
+    if (data.aiSummarized === false && ALL.length) {
+      $("#aiNote").textContent = "現在はAIによる要約の準備中のため、各ソースの見出しをそのまま表示しています。設定完了後は自動で日本語要約に切り替わります。重要な内容は元記事でご確認ください。";
+    }
+    if (data.digest) {
+      $("#digestText").textContent = data.digest;
+      $("#digestBox").classList.remove("hide");
+    }
+
+    buildChips();
+    render();
+  } catch (e) {
+    $("#updLabel").textContent = "読み込みに失敗しました";
+    $("#livePill").classList.remove("live");
+    emptyEl.classList.remove("hide");
+    $("#emptyTitle").textContent = "読み込みに失敗しました";
+    $("#emptyMsg").textContent = "通信環境を確認して、ページを再読み込みしてください。";
+  }
+}
+load();
+</script>
+</body>
+</html>
