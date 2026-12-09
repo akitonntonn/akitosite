@@ -36,7 +36,6 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.9;letter-spacing:.02em;
   -webkit-font-smoothing:antialiased;
   padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .wrap{max-width:1200px;margin:0 auto}
 h1,h2,h3{font-weight:700;line-height:1.4;text-wrap:balance;margin:0;letter-spacing:.02em}
 p{margin:0}
@@ -71,7 +70,6 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 .btn.primary{background:var(--inverse-bg);color:var(--inverse-ink);border-color:var(--inverse-bg)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
-.btn:disabled{opacity:.5;cursor:wait}
 .hero-points{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;font-size:.86rem;color:var(--muted)}
 .hero-points b{color:var(--ink);font-family:var(--f-display);font-size:1.15rem;margin-right:4px}
 
@@ -174,6 +172,9 @@ details p{padding-bottom:26px;color:var(--muted);font-size:.92rem;max-width:42em
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
 .contact > *{min-width:0}
 form{background:var(--surface);border-radius:var(--radius);padding:36px 32px;display:grid;gap:20px}
+#form[hidden]{display:none}
+.contact-email{margin-top:12px;display:grid;gap:8px;justify-items:start}
+.contact-email .email-address{overflow-wrap:anywhere}
 .field{display:grid;gap:8px}
 .field label{font-weight:700;font-size:.88rem}
 .field input,.field select,.field textarea{font:inherit;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
@@ -181,7 +182,6 @@ form{background:var(--surface);border-radius:var(--radius);padding:36px 32px;dis
 .field textarea{min-height:130px;resize:vertical}
 .req{font-size:.68rem;color:var(--accent);margin-left:8px;font-weight:700}
 .form-msg{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:.9rem}
-.tel{font-family:var(--f-display);font-weight:700;font-size:1.8rem;letter-spacing:-.01em;user-select:all}
 footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:900px){
@@ -286,7 +286,7 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
         <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
         <h3>専任担当のサポート</h3>
         <p>ホームページのことなら何でもご相談ください。平日10時〜18時、原則1営業日以内にお返事します。</p>
-        <span class="tag">メール・LINE・電話</span>
+        <span class="tag">メール・LINE</span>
       </div>
     </div>
   </section>
@@ -454,18 +454,22 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
         <p class="eyebrow">Contact</p>
         <h2>まずは無料でご相談ください</h2>
         <p>「どのプランが合うかわからない」という段階でも大丈夫です。今のホームページのURLや、参考にしたいサイトがあればお知らせください。</p>
-        <p style="margin-top:12px;color:var(--ink)">お電話でのご相談<br><span class="tel">03-0000-0000</span><br><small style="color:var(--muted)">平日 10:00〜18:00</small></p>
+        <div class="contact-email" id="contact-email">
+          <a class="btn primary" href="mailto:matudairakinomasa@gmail.com">メールで相談する</a>
+          <p class="email-address">matudairakinomasa@gmail.com</p>
+          <noscript><p>メールアドレスが表示されない場合は、matudairakinomasa［アット］gmail.com の［アット］を @ に置き換えてください。</p></noscript>
+        </div>
       </div>
-      <form id="form" novalidate>
+      <form id="form" action="mailto:matudairakinomasa@gmail.com" method="post" aria-describedby="form-help" hidden>
+        <p id="form-help">入力した内容をメールの下書きに入れます。メールアプリで確認して送信してください。</p>
         <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" required autocomplete="name"></div>
         <div class="field"><label for="f-company">会社名・屋号</label><input id="f-company" autocomplete="organization"></div>
-        <div class="field"><label for="f-email">メールアドレス<span class="req">必須</span></label><input id="f-email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-email">返信先メールアドレス（送信元と異なる場合）</label><input id="f-email" type="email" autocomplete="email"></div>
         <div class="field"><label for="f-plan">気になるプラン</label>
           <select id="f-plan"><option>まだ決めていない</option><option>ライト</option><option>スタンダード</option><option>プレミアム</option></select></div>
         <div class="field"><label for="f-msg">ご相談内容</label><textarea id="f-msg" placeholder="例）来年3月に美容室を開業予定です。予約ボタンのあるサイトを作りたいです。"></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="f-website">ウェブサイト（入力しないでください）</label><input id="f-website" tabindex="-1" autocomplete="off"></div>
         <p class="form-msg" id="form-msg" role="status" hidden></p>
-        <button class="btn primary" type="submit" style="justify-content:center">相談内容を送る</button>
+        <button class="btn primary" type="submit">メールの下書きを開く</button>
       </form>
     </div>
   </section>
@@ -503,26 +507,32 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
 
   document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("f-plan").value=a.dataset.plan;}));
 
-  const form=document.getElementById("form"), msg=document.getElementById("form-msg"), btn=form.querySelector("button[type=submit]");
-  const show=t=>{msg.textContent=t;msg.hidden=false;};
-  form.addEventListener("submit",async e=>{
+  const form=document.getElementById("form"), msg=document.getElementById("form-msg");
+  const value=id=>document.getElementById(id).value.trim();
+  form.addEventListener("submit",e=>{
     e.preventDefault();
-    const name=document.getElementById("f-name"), mail=document.getElementById("f-email");
-    if(!name.value.trim()){show("お名前を入力してください。");name.focus();return;}
-    if(!mail.value||!mail.checkValidity()){show("メールアドレスを「name@example.com」の形式で入力してください。");mail.focus();return;}
-    btn.disabled=true; show("送信しています…");
-    try{
-      const res=await fetch("/api/inquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        name:name.value,company:document.getElementById("f-company").value,email:mail.value,
-        plan:document.getElementById("f-plan").value,message:document.getElementById("f-msg").value,
-        website:document.getElementById("f-website").value})});
-      const data=await res.json().catch(()=>({}));
-      if(!res.ok) throw new Error(data.error||"送信できませんでした。");
-      form.reset(); show("お問い合わせを受け付けました。1営業日以内にメールでご連絡します。");
-    }catch(err){
-      show(err.message+" 時間をおいて再度お試しいただくか、お電話でご連絡ください。");
-    }finally{btn.disabled=false;}
+    const name=value("f-name");
+    if(!name){
+      msg.textContent="お名前を入力してください。";
+      msg.hidden=false;
+      document.getElementById("f-name").focus();
+      return;
+    }
+    const body=[
+      `お名前：${name}`,
+      `会社名・屋号：${value("f-company")}`,
+      `返信先メールアドレス：${value("f-email")}`,
+      `気になるプラン：${value("f-plan")}`,
+      "",
+      "ご相談内容",
+      value("f-msg"),
+    ].join("\n").replace(/\r?\n/g,"\r\n");
+    const subject=encodeURIComponent("AKT Web｜ホームページ制作のご相談");
+    msg.textContent="メールアプリで内容を確認して送信してください。アプリが開かない場合は、表示の宛先へ直接お送りください。";
+    msg.hidden=false;
+    location.href=`${form.getAttribute("action")}?subject=${subject}&body=${encodeURIComponent(body)}`;
   });
+  form.hidden=false;
 })();
 </script>
 
