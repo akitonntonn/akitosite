@@ -32,10 +32,22 @@
         record("game_open_click", { game_id: link.dataset.gameId, entry_point: gameEntry });
       });
     }
-    document.querySelector("[data-game-guide]")?.addEventListener("click", () => {
-      record("game_guide_click", { entry_point: gameEntry });
-    });
+    for (const link of document.querySelectorAll("[data-game-guide]")) {
+      link.addEventListener("click", () => {
+        const guideId = link.dataset.gameGuide;
+        const parameters = { entry_point: gameEntry };
+        if (guideId) parameters.guide_id = guideId;
+        record("game_guide_click", parameters);
+      });
+    }
   }
+
+  document.getElementById("game-plan")?.addEventListener("game-plan-generated", event => {
+    const { group, minutes } = event.detail || {};
+    if (["two", "three_to_four"].includes(group) && [5, 10, 20].includes(minutes)) {
+      record("game_plan_generate", { participant_group: group, duration_minutes: minutes });
+    }
+  });
 
   document.getElementById("inquiry-email-link")?.addEventListener("click", () => {
     record("inquiry_intent", { contact_method: "email_link" });
@@ -66,4 +78,22 @@
       record("share_click", { service_id: "conversation_topics", method: link.dataset.topicShare });
     });
   }
+
+  document.getElementById("split-bill")?.addEventListener("split-bill-calculated", event => {
+    if (["equal", "drinks_separate"].includes(event.detail)) {
+      record("service_use", { service_id: "split_bill", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-bill-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "split_bill", method: link.dataset.billShare });
+    });
+  }
+
+  document.getElementById("chinchiro-role-check")?.addEventListener("chinchiro-role-checked", () => {
+    record("service_use", { service_id: "chinchiro_role_check" });
+  });
+  document.querySelector("[data-chinchiro-share]")?.addEventListener("click", () => {
+    record("share_click", { service_id: "chinchiro_role_check", method: "x" });
+  });
 })();

@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <script defer src="/assets/business-analytics.js?v=20261210-2" data-ga4-id="G-58GQMQPTTL" data-game-entry="one_phone_guide"></script>
+  <script defer src="/assets/business-analytics.js?v=20261210-4" data-ga4-id="G-58GQMQPTTL" data-game-entry="one_phone_guide"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>スマホ1台で遊べるパーティーゲーム3選｜2〜4人・道具なし</title>
-  <meta name="description" content="2〜4人でスマホ1台を回して遊ぶ無料ゲーム。古今東西ルーレット、High &amp; Low、サイコロの2〜12の始め方と、ノンアルコールで遊ぶ進め方を紹介します。">
+  <meta name="description" content="2〜4人でスマホ1台を回して遊ぶ無料ゲーム。古今東西ルーレット、High &amp; Low、サイコロの2〜12の始め方と、5分・10分・20分で遊べる進行プランを紹介します。">
   <link rel="canonical" href="https://akitosite.com/media/party-games-one-phone/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
@@ -20,6 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./plan.css">
+  <script type="module" src="./planner.mjs"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -49,6 +51,37 @@
           <li><a href="#dice"><strong>2〜12</strong><span>2〜4人の遊び方／サイコロとカード</span></a></li>
         </ul>
       </nav>
+
+      <section class="group" aria-labelledby="game-plan-title">
+        <h2 id="game-plan-title">人数と時間で進行を決める</h2>
+        <p>2〜4人で集まったら、空き時間に合わせて遊ぶ順番を選べます。お題は誰でもパスでき、飲む指示は拍手や交代に置き換えられます。</p>
+        <div class="panel game-plan">
+          <form id="game-plan" class="game-plan-form" hidden>
+            <label for="plan-players">人数
+              <select id="plan-players" name="players">
+                <option value="two">2人</option>
+                <option value="three_to_four">3〜4人</option>
+              </select>
+            </label>
+            <label for="plan-minutes">空き時間
+              <select id="plan-minutes" name="minutes">
+                <option value="5">5分</option>
+                <option value="10">10分</option>
+                <option value="20">20分</option>
+              </select>
+            </label>
+            <button class="action" type="submit">進行プランを表示</button>
+          </form>
+          <section aria-labelledby="plan-result-title">
+            <h3 id="plan-result-title"><span id="plan-status" role="status">2人で5分の進行例</span></h3>
+            <ol id="plan-steps" class="game-plan-steps">
+              <li><p><strong>0〜1分</strong> 順番を決める</p><p>先に遊ぶ人を決め、パスしたらそのまま交代します。</p></li>
+              <li><p><strong>1〜4分</strong> High &amp; Lowで遊ぶ</p><p>通常モードで2人を選び、画面の順番にカードを予想します。</p><a href="#high-low">High &amp; Lowの始め方</a></li>
+              <li><p><strong>4〜5分</strong> 最後の予想で終了</p><p>次に交代するところで締めます。迷ったら時間を優先します。</p></li>
+            </ol>
+          </section>
+        </div>
+      </section>
 
       <section class="group" aria-labelledby="high-low">
         <h2 id="high-low">1. High &amp; Low｜2人で交代しながらカードを予想</h2>

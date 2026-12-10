@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>割り勘計算機｜端数ぴったり・ドリンク代別・無料</title>
+  <meta name="description" content="会計の合計と人数から、1円単位でぴったり割り勘。ドリンク代だけ一部の人で分けることもでき、集金の内訳をコピーできます。無料・登録不要。">
+  <link rel="canonical" href="https://akitosite.com/tools/split-bill/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/split-bill/">
+  <meta property="og:title" content="割り勘計算機｜AKITO SAKAI">
+  <meta property="og:description" content="1円単位で会計にぴったり。ドリンク代だけ別に分けて、集金の内訳をコピー。">
+  <meta property="og:image" content="https://akitosite.com/tools/split-bill/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="割り勘計算機。1円単位でぴったり・ドリンク代別。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./bill.css">
+  <script defer src="/assets/business-analytics.js?v=20261211-split" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="module" src="./calculator.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"割り勘計算機","url":"https://akitosite.com/tools/split-bill/","operatingSystem":"Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"割り勘計算機","item":"https://akitosite.com/tools/split-bill/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">割り勘計算機</span></nav>
+    <h1>割り勘計算機</h1>
+    <p class="lead">会計と人数を入れると、合計がぴったり合う1人ずつの負担額が分かります。ドリンク代だけ別に分けて、集金の内訳をLINEなどに貼れます。</p>
+
+    <form id="split-bill" class="panel" hidden>
+      <div class="bill-fields">
+        <div>
+          <label for="bill-total">会計の合計（円）</label>
+          <input id="bill-total" type="number" inputmode="numeric" min="1" step="1" placeholder="10000" required>
+        </div>
+        <div>
+          <label for="bill-people">参加人数（人）</label>
+          <input id="bill-people" type="number" inputmode="numeric" min="2" step="1" placeholder="3" required>
+        </div>
+      </div>
+      <label class="bill-option"><input id="bill-separate" type="checkbox" aria-controls="bill-drink-fields"> ドリンク代だけ別に分ける</label>
+      <fieldset id="bill-drink-fields" class="bill-drink-fields" hidden disabled>
+        <legend>別に分けるドリンク代</legend>
+        <div>
+          <label for="bill-drinks">合計のうちドリンク代（円）</label>
+          <input id="bill-drinks" type="number" inputmode="numeric" min="1" step="1" aria-describedby="bill-hint" required>
+        </div>
+        <div>
+          <label for="bill-drink-people">ドリンク代を負担する人数（人）</label>
+          <input id="bill-drink-people" type="number" inputmode="numeric" min="1" step="1" aria-describedby="bill-hint" required>
+        </div>
+        <p class="bill-hint" id="bill-hint">ドリンク代は会計の合計に含まれる金額を入力します。残りは参加者全員で分けます。</p>
+      </fieldset>
+      <div class="bill-actions"><button class="action" type="submit">割り勘を計算</button></div>
+      <p id="bill-announcement" class="bill-status" role="status" aria-atomic="true"></p>
+      <section id="bill-result" aria-labelledby="bill-result-title" hidden>
+        <h2 id="bill-result-title">支払いの内訳</h2>
+        <ul id="bill-amounts"></ul>
+        <p id="bill-result-total"></p>
+        <button class="action" id="bill-copy" type="button" data-bill-share="copy">集金の内訳をコピー</button>
+        <p id="bill-copy-status" role="status" aria-atomic="true"></p>
+        <div id="bill-copy-fallback" hidden>
+          <label for="bill-copy-text">コピーする内訳</label>
+          <textarea id="bill-copy-text" rows="5" readonly></textarea>
+        </div>
+      </section>
+    </form>
+    <noscript><p>計算するにはJavaScriptを有効にしてください。下の計算例はそのまま読めます。</p></noscript>
+    <a class="bill-page-share" href="https://x.com/intent/tweet?url=https%3A%2F%2Fakitosite.com%2Ftools%2Fsplit-bill%2F" data-bill-share="x">このツールをXで共有</a>
+
+    <section class="group" aria-labelledby="bill-how">
+      <h2 id="bill-how">使い方と計算例</h2>
+      <ol>
+        <li>税やサービス料が入った、レシートの最終金額と参加人数を入れます。幹事も人数に含めます。</li>
+        <li>ドリンクを一部の人で負担する場合は、会計に含まれるドリンク代と、その負担人数を追加します。全員で負担する場合は均等割りを使います。</li>
+        <li>金額別に何人が支払うかを確認し、1円多く払う人はその場で決めます。「集金の内訳をコピー」から連絡用の文章をコピーできます。</li>
+      </ol>
+      <p><strong>10,000円を3人で均等割り</strong>なら、3,333円が2人と3,334円が1人で合計10,000円です。</p>
+      <p><strong>12,005円を5人で割り、そのうち3,002円のドリンク代を3人で負担</strong>するなら、共通分のみの2人は各1,800円。ドリンク代も負担する3人は2,801円が1人、2,802円が2人で、合計12,005円です。</p>
+      <p>1件の会計を日本円で分けるツールです。共通分とドリンク代を1円単位で配分し、同じ負担区分の差は最大1円になります。ドリンク代の対象と端数の負担は参加者で確認してください。</p>
+      <p>入力した金額と人数はブラウザ内で計算し、保存や送信はしません。Xのリンクで共有するのはツールのURLです。</p>
+    </section>
+
+    <section class="group" aria-labelledby="bill-related">
+      <h2 id="bill-related">集まりで使えるツール</h2>
+      <ul class="cards">
+        <li><a href="/tools/conversation-topics/"><strong>会話ネタジェネレーター</strong><span>初対面や友達との話を、お題から始める。</span></a></li>
+        <li><a href="/media/party-games-one-phone/"><strong>スマホ1台で遊べるゲーム3選</strong><span>ゲームの選び方と、始めるときの手順。</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-end"><a href="/">トップページ</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>

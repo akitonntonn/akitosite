@@ -13,7 +13,14 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://akitosite.com"
 TOP_LEVEL_PAGES = ("/about/", "/games/", "/tools/", "/diagnosis/", "/business/")
-FEATURED_PAGES = (*TOP_LEVEL_PAGES, "/tools/drink-cost/", "/tools/conversation-topics/", "/media/party-games-one-phone/")
+FEATURED_PAGES = (
+    *TOP_LEVEL_PAGES,
+    "/tools/drink-cost/",
+    "/tools/conversation-topics/",
+    "/tools/split-bill/",
+    "/media/party-games-one-phone/",
+    "/media/chinchiro-rules/",
+)
 
 
 class Page(HTMLParser):
