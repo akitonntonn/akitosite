@@ -1,175 +1,177 @@
 {
-  "updatedAt": "2026-12-09T10:12:07.826Z",
+  "updatedAt": "2026-12-10T13:24:03.620Z",
   "aiSummarized": false,
   "model": null,
-  "digest": "本日は生成AI・人工知能に関するニュースを18件集めました。「新モデル・製品」・「活用・ツール」の話題が中心です。気になる見出しを選んで、元記事で詳細をご確認ください。",
+  "digest": "本日は生成AI・人工知能に関するニュースを18件集めました。「新モデル・製品」・「規制・社会」の話題が中心です。気になる見出しを選んで、元記事で詳細をご確認ください。",
   "sources": [
     "ITmedia AI＋",
+    "GIGAZINE",
+    "Publickey",
     "Google ニュース"
   ],
   "count": 18,
   "items": [
     {
-      "title": "Claudeで暗号解読手法開発 禁止",
+      "title": "AIに「やってはいけないこと」を教えるための研究が逆に「悪事の教科書」になってしまっている可能性をAnthropicが指摘",
+      "summary": "AI開発企業のAnthropicが2026年12月9日に、AIの事前学習に用いられるデータが、人間の意図に反するAIの振る舞いを引き起こす大きな要因になり得るという研究結果を発表しました。AIの安全性を検証するために公開された研究論文や実験データが、かえってAIに有害な振る舞いを学習させてしまったとみられるケースも確認",
+      "category": "規制・社会",
+      "importance": 2,
+      "source": "GIGAZINE",
+      "date": "2026-12-10",
+      "url": "https://gigazine.net/news/20261210-anthropic-pretraining-misalignment/"
+    },
+    {
+      "title": "学生がClaude Fable 5.2を使いわずか5時間で新たな準惑星候補を特定",
+      "summary": "天文台が撮影した画像をAIの「Claude Fable 5.2」に読み込ませることで準惑星候補を特定したと、博士課程の学生が報告しました。特定までにかかった時間はわずか5時間だったとのことです。続きを読む...",
+      "category": "その他",
+      "importance": 2,
+      "source": "GIGAZINE",
+      "date": "2026-12-10",
+      "url": "https://gigazine.net/news/20261210-ai-find-dwarf-planet/"
+    },
+    {
+      "title": "Claudeで作られた便利なアプリを無料で使える公式機能「探索」が登場したので触ってみた",
+      "summary": "Claudeにはブラウザ上で動作するアプリを作成できる「アーティファクト」という機能が搭載されています。新たに他人が作成したアーティファクトを探したりチーム内でアーティファクトを共有したりできる「探索」という機能がベータ版として公開されました。続きを読む...",
+      "category": "活用・ツール",
+      "importance": 2,
+      "source": "GIGAZINE",
+      "date": "2026-12-10",
+      "url": "https://gigazine.net/news/20261210-claude-explore/"
+    },
+    {
+      "title": "マツダがOpenAIと協力して自動車開発にAIを活用する取り組みを進行中、Astraが「CX-5の空力最適化」「衝突安全性の向上」などに役立つ",
+      "summary": "OpenAIが、自動車メーカーのマツダにおけるAIの導入事例を公開しました。マツダはOpenAIのフラッグシップモデルであるAstraシリーズを用いて自動車の設計改善などに取り組んでいるそうです。続きを読む...",
+      "category": "規制・社会",
+      "importance": 2,
+      "source": "GIGAZINE",
+      "date": "2026-12-10",
+      "url": "https://gigazine.net/news/20261210-mazda-openai-automotive-design/"
+    },
+    {
+      "title": "【本当にあった怖AI話】レビューAIが「架空の脆弱性」を捏造、危険な対処策まで推奨――6つの防止プラクティス",
+      "summary": "Dockerは、AIコーディングエージェントのトラブル連載ブログ第6回を公開した。読み取り専用エージェントが、存在しないCVE番号を含む虚偽のセキュリティ報告を生成し、危険な対処策を推奨した問題を取り上げ、防ぐための6つのベストプラクティスも示している。",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-10",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/10/news043.html"
+    },
+    {
+      "title": "Anthropic、Claude Code v2.1.339を公開 Bedrock・Vertex・Foundry経由で「/model」からHaiku 5.5を選",
+      "summary": "",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "株式会社インプレス",
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBOb0p5ZGN1TnlTWkFQN2VzZFp6b2lJWmdCTmxYc3lFcmJlUHliTmtXSm1HTDlNYWhydjM0NjFzbU9kZU5XNXNxTmtlRFl2b3Z2QTNWU2VxNnVYNEFvTGkzV2JYOA?oc=5"
+    },
+    {
+      "title": "生成AIで知財ビジネスマッチング、支援機関向けセミナー開催",
       "summary": "",
       "category": "その他",
       "importance": 2,
-      "source": "Yahoo!ニュース",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5KUkFUUlJfcWt2WkNhci1kSEptYzZYUlhJX21NZWE2UGNISUdrcEFUbi1mRm9qRl9kYWF6R0hrS3VKRENPWlM3dTlSeG11Vkhm?oc=5"
+      "source": "J-Net21[中小企業ビジネス支援サイト]",
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkZUdwMHYyTEtid1Q3RzJoU2VCOUdOZUtxQmc2MGhoSmNrN1RhQWZoUHVvU2hsaGtJbnY0SW8tZFMwNDVPMk9Hb2VjNjRYWE8yUXhfSk1FcC1oWlEteHVqalRqTQ?oc=5"
     },
     {
-      "title": "富士通CTO、国産CPU「モナカ」は「断トツでNo.1」と自信――NVIDIAやArmにも“強気な姿勢“のワケ",
-      "summary": "富士通の国産CPU「モナカ」の性能について、同社CTOは「断トツでNo.1」と自信を見せた。NVIDIAなどの他社CPUに対しても強気だ。CPU事業にかける富士通の覚悟とは。",
-      "category": "その他",
-      "importance": 2,
-      "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/business/articles/2612/09/news064.html"
-    },
-    {
-      "title": "Gemini Notebookに「コミック」作成機能",
+      "title": "Gemini Notebook、Gemini 4で誤答93%減 Web検索の無効化も",
       "summary": "",
       "category": "その他",
       "importance": 2,
       "source": "Impress Watch",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8yQ0Z1SVkyOThKQUJfQ1Zka1RxeC0xN1o4UkYtSjctZjhWTHo3MXg5czd5YTJzSDZFVUZlSmZwNURzMjFvRlRYYXlpOU1saVNCcURSMWFSMVFXUFhab19xSkpkN00?oc=5"
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8tVGFmR19Sd2d2dTl4cWp6LVNFUS0xNnVBMGtORDAzbmlQNzh3d2hLVGNPWTlvN0xaYjYzcU9YMDZiQ2lCOTJITDZaaFRyVG54d1hYUHZkby1seVhyZDNPOTJhNkk?oc=5"
     },
     {
-      "title": "「.NET Framework」に“緊急”の脆弱性、Windowsの更新を　OpenAIのAIで発見、対策にもAI活用",
-      "summary": "",
-      "category": "活用・ツール",
-      "importance": 2,
-      "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003868/"
-    },
-    {
-      "title": "北海道、学校情報化計画改定案…生成AI活用や校務改善を追記",
-      "summary": "",
-      "category": "活用・ツール",
-      "importance": 2,
-      "source": "リセマム",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SVWFTdmdTZG9BZ1pZa1VCdV9PNFJmelVnbnV2MDV4N3VSUW5GOE5vaTJHSGZwWlBnTW9SWDd3UWp6RWJGc1cwQlZ2Tm9HTC1wejlMbWZidmI2S21rYTR1WVV5dGt2UQ?oc=5"
-    },
-    {
-      "title": "Google、画像生成AI「Nano Banana 3」発表　無料ユーザーも利用可能",
-      "summary": "Googleは、画像生成・編集AIモデルの最新版「Nano Banana 3」を発表し、GeminiアプリやGoogle検索などでグローバル提供を開始した。画像内の要素を個別に編集できるほか、レイヤー分割や透過背景の生成にも対応。Geminiアプリでは無料プランを含む18歳以上の全ユーザーが利用できる。",
-      "category": "新モデル・製品",
-      "importance": 2,
-      "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003851/"
-    },
-    {
-      "title": "アンソロピック、Claudeにおける暗号解読利用を禁止",
-      "summary": "",
+      "title": "経産省「高市政権はフィジカルAIを一丁目一番地に」　始まる“総力戦”、GENIAC・ノエトラ……最強の「布陣」は？",
+      "summary": "経済産業省のAI産業戦略担当者が「フィジカルAIを一丁目一番地として頑張っていく」と語った。産官学を挙げたAI開発は、さながら総力戦の様相を呈している。GENIACやノエトラなど“最強の布陣”の全容は？",
       "category": "その他",
       "importance": 2,
-      "source": "Impress Watch",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9CVDJ3emVLOTdPRG5RemxwUGxMazUxSnRHZmlqbkVna3E3V0MzekFlRTh4SjNmVDFXc1R1OXF5S1RUaUhGQTFpSExBLXFFTmZVRTBTVjFMOHBsaXRwOE5YLVNzMEE?oc=5"
-    },
-    {
-      "title": "すぐに使える「生成AI社内規定」ひな型を無料公開　AIエージェントを管理できるExcel台帳も",
-      "summary": "Uravationが、生成AIの社内利用ルールを整備するための資料を無料公開した。規定テンプレートや利用申請書に加えて、AIエージェントの接続状況を管理する台帳などを収録する。その内容とは。",
-      "category": "新モデル・製品",
-      "importance": 2,
       "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news031.html"
+      "date": "2026-12-10",
+      "url": "https://www.itmedia.co.jp/business/articles/2612/10/news088.html"
     },
     {
-      "title": "Google「Nano Banana 3」公開、レイヤー分解や透過背景も可能に　プロのニーズに対応",
-      "summary": "一枚の画像を、背景やオブジェクト、テキストのレイヤーに分解してそれぞれを編集したり、背景を透過した画像を作ったり、SVGで出力できるようになり、プロクリエイター向けツールとしての訴求を強めている。",
-      "category": "新モデル・製品",
-      "importance": 2,
-      "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/aiplus/article/2612/09/2000003861/"
-    },
-    {
-      "title": "グーグル、画像生成AI「Nano Banana 3」発表 物体を選んで部分編集、背景透過に対応",
-      "summary": "",
-      "category": "新モデル・製品",
-      "importance": 2,
-      "source": "ビジネス+IT",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9WLVBSazFZb1JjMXNmbk1LWE1QckllWkhaUUxEa2ZScG1OS3JnUF85YUhTOC1FNjZySUJLeE4tb0dQOWtxTnNyeG9MaXktbTNqQjk4?oc=5"
-    },
-    {
-      "title": "ITエンジニア雇用、2031年に最大76%減の試算　鍵は「AIのコードレビュー能力」　655社を米ハーバード大が分析",
-      "summary": "米ハーバード大学に所属する研究者らが発表した論文「Artificial Intelligence in the Firm: Bottlenecks in Software Production」は、生成AIの導入がソフトウェア開発の生産性や最終成果物、雇用に与える影響を検証した研究報告だ。",
-      "category": "研究・技術",
-      "importance": 2,
-      "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003718/"
-    },
-    {
-      "title": "企業「もっとAI使え」→2倍使っても成果は1割増にとどまる　トークン消費量と生産性の関係、ITエンジニア404人を分析",
-      "summary": "米カーネギーメロン大学やJetBrains、米カリフォルニア大学アーバイン校に所属する研究者らが発表した論文「The AI Era’s Lines of Code? A Case Study on What an Engineer’s Token Spend Measures」は、AIコーディングエージェントにおけるエ",
-      "category": "研究・技術",
-      "importance": 2,
-      "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003820/"
-    },
-    {
-      "title": "Claude、過去の天文画像から新たな準惑星候補を発見 たった5時間弱で",
+      "title": "グーグルが企業向け「Geminiエージェント」開始、同僚AI「minis」やClaude対応 一般向けもまもなく（ケータイ Watch）",
       "summary": "",
       "category": "その他",
       "importance": 2,
       "source": "Yahoo!ニュース",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80RmEwUVdhcXpuX0RBUHhYbFM1bEllNm16N3hNVXFnS2xKRW12Y0lLNlNmWFRGNGw5R0tJa09tNlNwVDlveHVqUEZUbnExMjlhYTBaUVdUN0JiMXYzYXRkZWdVVDZHLWJiaVNVRkJvcE8xbEVNZUtESmZneUtmZmc?oc=5"
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE13MXRQYWZ4ckg4ZDBtckQwTGRid3cyTUJoZEZXcTVkLVBGYkFLWE1QdmgxQmpWSDB2dFZIM2cyaUlwLUN1MXZQNTBieEo1NlE1ejBqMTBFZi1sM21aT083SE9PTkU2dnpHVkhjOGNWNkc5X2k4LUIyeFl1SjVHdU0?oc=5"
     },
     {
-      "title": "Google 画像生成AIの新モデル発表",
-      "summary": "",
-      "category": "新モデル・製品",
-      "importance": 2,
-      "source": "Yahoo!ニュース",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBpZTZJWDM3c0hVczRSeGsxRGhuUlpwd0xzVnVreW5jdXhDZGM3LXFIQ3RDRHJHeld2S19ybkhkX2NCUWlqcHptVGd6OWMyRHp0?oc=5"
-    },
-    {
-      "title": "アンソロピック、「Claude」で暗号を破る新規・改良手法の開発禁止",
+      "title": "Google、業務向けGeminiエージェントを世界で提供拡大、Workspaceに組み込み専門エージェント「minis」も",
       "summary": "",
       "category": "その他",
       "importance": 2,
-      "source": "あたらしい経済",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9BVVJOYjFJQTY2YkZBR2p4YkVBR0VWVHhYd0M0VG0tTXBlZGxZVkxwRnRicmItSnIyc3dvVVBjS0c2b2xHWGRMVDhZX0FBZUE?oc=5"
+      "source": "BRIDGE（ブリッジ）",
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBEdXRQMzlNZzZWYjNOcFVQTWgzU01ydGpHcWJ2SDR1WDRRM0lfZlFma0JIVVlvQzZjVzFTUjFTR0YxNjlKOHBrM2l3TUkzbWpJYXJZcGRUT2pmQlI2RkF4ZDYwU28?oc=5"
     },
     {
-      "title": "「ChatGPT」に不動産仲介向け新機能 顧客専用の物件サイトも作成",
+      "title": "Claude、公開の望遠鏡データから5時間足らずで準惑星の候補を発見",
+      "summary": "",
+      "category": "新モデル・製品",
+      "importance": 2,
+      "source": "BRIDGE（ブリッジ）",
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yN0tDM1JkU3BYa2U3TWNHX25WSFVaVzE3WDRZUUhsUlE3elpkYlYxUWxYSlptV0p2elF6VDN1N0xjSjRXclBjU2VNYk9EdnpQVVNpV3RQazV2bWtQNmxOYk9rT0tfZ0VzVkE?oc=5"
+    },
+    {
+      "title": "OpenAI、AIエージェント「Dots」で電話発信機能を試験－利用者に代わり通話",
+      "summary": "",
+      "category": "その他",
+      "importance": 2,
+      "source": "Bloomberg.com",
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9DMGJqbzlocnNrei1CZGxaV0pNTlQ3TEx6dGd1N19remJuWmJNTWIzR3YxZW5SLXdhOU5laWhaano2RndmYUw0ekF2V3p0V0dMMzUzbjYwZ00xdF84ZXhfeUo5ZjY3THZ0U210VlphNHZLMDNLQWVn?oc=5"
+    },
+    {
+      "title": "アンソロピックがClaudeに「Explore」、同僚のAIツールを探して自分用に作り直せる（ビジネス＋IT）",
       "summary": "",
       "category": "その他",
       "importance": 2,
       "source": "Yahoo!ニュース",
-      "date": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1uM09vaDNrTFlPVzlnUXI1WmJCdUlaQWtCLXpxQ0dtR3JybTg3SjRXek9uWTNwSmJFWFhHZG9XZEFDUkJuUzhZTXJlMVh0VThvZng1WVBBU0xzYnhyT2hWUVFfVzBfMGQ1VUVJQk9hWE5KYm9Gbjc1cl9nMGJ5TzQ?oc=5"
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB2NjJqMFFienBYaFRuWHgxbERITVZBUmt0cFBxYXpJSElybjNaLVFXNER6bTNVQU5KcGVaanh2ZTZCWTZOOUh3bG1vdWZNdll0ZXJBQS1XUU8tUk42REhYR1VhVDNfY1hXN2dKdDgxc2wyVDZHaV9ibFJMWllfd3c?oc=5"
     },
     {
-      "title": "Gemini Notebookに「マンガ作成機能」　絵柄の指定可能、生成後の修正も　Nano Banana 3活用",
-      "summary": "米Googleは、AIツール「Gemini Notebook」にマンガを作成する機能を追加したと発表した。",
-      "category": "活用・ツール",
+      "title": "データセンター急増に伴う大気汚染で人々の寿命が縮まっているという研究結果",
+      "summary": "AI需要の高まりに伴うデータセンターの急増が環境に与える影響について、マサチューセッツ工科大学(MIT)が研究結果を示しています。モデル化した汚染率に基づくと、データセンターから数km離れた地域も含め、全国に身体的リスクを伴う環境への悪影響が発生している可能性があるとされています。続きを読む...",
+      "category": "規制・社会",
       "importance": 2,
-      "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/aiplus/article/2612/09/2000003859/"
+      "source": "GIGAZINE",
+      "date": "2026-12-10",
+      "url": "https://gigazine.net/news/20261210-data-centers-pollution/"
     },
     {
-      "title": "“ChatGPT専用メアド”取得可能に　「dots」が送受信を代理　有料ユーザー向け",
-      "summary": "米OpenAIは、ChatGPTで使える常時稼働型エージェント「dots」専用のメールアドレスが取得できるようになったと発表した。",
+      "title": "Google AI Ultra利用枠で「Hermes Agent」「OpenClaw」など使えるように　27年1月9日までの試験提供",
+      "summary": "Googleは、「Hermes Agent」や「OpenClaw」など特定のサードパーティAIエージェントで、個人向けの最上位プラン「Google AI Ultra」の利用枠が使えるようになったと発表した。",
       "category": "新モデル・製品",
       "importance": 2,
       "source": "ITmedia AI＋",
-      "date": "2026-12-09",
-      "url": "https://www.itmedia.co.jp/aiplus/article/2612/09/2000003857/"
+      "date": "2026-12-10",
+      "url": "https://www.itmedia.co.jp/aiplus/article/2612/10/2000003911/"
+    },
+    {
+      "title": "「AIエージェント」を他社はどう生かしている？　全国62事例の「用途＆サービス名」Excelリスト",
+      "summary": "他社はAIエージェントにどのような業務を任せているのか。利用しているサービスは何か。こうした疑問に応えるために、アイスマイリーが全国の導入・実証事例を整理した資料の無料提供を始めた。その内容とは。",
+      "category": "その他",
+      "importance": 2,
+      "source": "ITmedia AI＋",
+      "date": "2026-12-10",
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/10/news039.html"
+    },
+    {
+      "title": "ChatGPT DotsとMeta Museを試して分かった、苦手なこと",
+      "summary": "",
+      "category": "その他",
+      "importance": 2,
+      "source": "ライフハッカー",
+      "date": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1oal9PVklnTWJ1WjZWMUQyM2kyVzhxVHhOdFhNZkF2emlOakJzS0VIZjR4X3RIRDA4eHdUREl6Wk8tUlN6NEpLaDMxbEt6Ylk2UlU3SF9WYVAzU2FseDhNQTJpbXp4WWdfcnQ2NDk5UEVSejA?oc=5"
     }
   ]
 }
