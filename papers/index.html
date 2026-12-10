@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>しおりの論文ナビ｜最新の研究論文をキャラクターがやさしく解説【毎日更新】</title>
+<meta name="description" content="arXivに投稿された最新の論文を、案内役のしおりちゃんが会話形式でやさしく解説。AI・宇宙・脳科学などの新着研究を毎日自動で集めて、むずかしい言葉をかみくだいて紹介します。">
+<meta property="og:title" content="しおりの論文ナビ｜最新論文をやさしく解説">
+<meta property="og:description" content="AI・宇宙・脳科学などの新着論文を、しおりちゃんが会話形式でかみくだいて紹介。毎日自動更新。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akitosite.com/papers/">
+<meta property="og:image" content="https://akitosite.com/papers/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://akitosite.com/papers/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "しおりの論文ナビ", "url": "https://akitosite.com/papers/", "description": "arXivの最新論文をキャラクターが会話形式でやさしく解説する、毎日更新の論文紹介サイト。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.com/papers/og.png"}</script>
+<meta name="theme-color" content="#2a2540">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='10' width='72' height='82' rx='8' fill='%23fffaf0' stroke='%232a2540' stroke-width='6'/%3E%3Cpath d='M56 10v40l10-8 10 8V10z' fill='%23ff6f61' stroke='%232a2540' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* VOICE: 案内役「しおり」が友達に話すような、やさしいタメ口
+   IDEA: 図書館の机 × ノベルゲームの会話ウィンドウ
+   PICTURE: 自作SVGのオリジナルキャラクター（既存作品のキャラクターは使わない）。論文の図や画像は転載しない
+   COLOUR and TYPE: 紙のクリーム、インクの紺、しおりの赤 / Dela Gothic One + Zen Maru Gothic
+   LAYOUT: 1カラム、スマホ優先。しおりの挨拶 → 分野の絞り込み → 論文カード → 会話ウィンドウ（下からせり上がる） */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe1,#1a1729);--card:light-dark(#fffdf7,#252038);--ink:light-dark(#2a2540,#f3eee2);--mute:light-dark(#6b6480,#b9b2c9);
+--line:light-dark(#2a2540,#efe8da);--red:#ff6f61;--redD:light-dark(#d9443a,#ff8f84);--teal:light-dark(#178f86,#5fd3c7);--hl:light-dark(#fff1a8,#4a4218)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:100% 30px}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 140px}
+h1,h2,.disp{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,7.6vw,42px)}
+h2{font-size:clamp(20px,5vw,25px)}
+a{color:inherit}
+p{margin:.4em 0}
+.top-link{display:inline-block;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none;margin-bottom:8px}
+.mute{color:var(--mute);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- キャラクター ---- */
+.chr{width:100%;height:auto;overflow:visible}
+.chr .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:100px 230px}
+@keyframes bob{50%{transform:translateY(3px)}}
+.chr .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.chr [class*="only-"]{display:none}
+.chr[data-face="normal"] .only-normal,.chr[data-face="happy"] .only-happy,.chr[data-face="surprised"] .only-surprised,.chr[data-face="think"] .only-think{display:inline}
+.chr .m-talk{display:none;transform-box:fill-box;transform-origin:center}
+.chr.talking .m-talk{display:inline;animation:talk .22s ease-in-out infinite alternate}
+.chr.talking .mouth{display:none}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.chr .tassel{transform-origin:150px 62px;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(6deg)}}
+
+/* ---- ヒーロー ---- */
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px;align-items:end;margin-top:6px}
+.hero .chr{width:150px}
+.bubble{position:relative;background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:5px 5px 0 var(--line);font-weight:700;margin-bottom:56px}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:22px;border:12px solid transparent;border-right-color:var(--line);border-left:0}
+.bubble::after{content:"";position:absolute;left:-9px;bottom:24px;border:10px solid transparent;border-right-color:var(--card);border-left:0}
+.name{display:inline-block;font:400 13px "Dela Gothic One",sans-serif;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:0 10px;margin-bottom:4px}
+.lead{margin-top:14px}
+.note{font-size:13px;color:var(--mute);border-left:4px solid var(--red);padding:4px 10px;margin:12px 0 0}
+
+/* ---- 絞り込み・カード ---- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.chip{appearance:none;font:700 14px "Zen Maru Gothic",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:16px;padding:0;margin:0;list-style:none}
+.paper{background:var(--card);border:2.5px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:5px 5px 0 var(--line);position:relative}
+.paper::after{content:"";position:absolute;top:-3px;right:22px;width:18px;height:34px;background:var(--red);border:2px solid var(--line);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute);padding-right:30px}
+.tag{font-weight:900;color:var(--teal);border:1.5px solid currentColor;border-radius:6px;padding:0 6px}
+.tag.classic{color:var(--redD)}
+.paper h3{font:900 19px/1.45 "Zen Maru Gothic",sans-serif;margin:8px 0 2px}
+.paper .en{font-size:13px;color:var(--mute);line-height:1.5;margin:0 0 8px}
+.one{background:linear-gradient(transparent 60%,var(--hl) 60%);font-weight:700;display:inline}
+.diff{font-size:13px;color:var(--mute);margin-top:6px}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:999px;border:2.5px solid var(--line);background:var(--red);color:#fff;font:900 16px "Zen Maru Gothic",sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--line);text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.sub{background:var(--card);color:var(--ink)}
+.btn.sm{min-height:38px;padding:4px 14px;font-size:14px;box-shadow:2px 2px 0 var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+
+/* ---- 会話ウィンドウ ---- */
+.stage{position:fixed;inset:auto 0 0 0;z-index:20;transform:translateY(130%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.1),visibility 0s .35s;pointer-events:none}
+.stage.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1.1);pointer-events:auto}
+.shade{position:fixed;inset:0;background:rgba(20,16,35,.45);opacity:0;transition:opacity .3s;pointer-events:none;z-index:19}
+.shade.open{opacity:1;pointer-events:auto}
+.stage-in{max-width:760px;margin:0 auto;position:relative;padding:0 12px 12px}
+.stage .chr{position:absolute;left:4px;bottom:calc(100% - 30px);width:min(190px,42vw);pointer-events:none}
+.win{background:var(--card);border:3px solid var(--line);border-radius:20px 20px 16px 16px;box-shadow:0 -4px 0 var(--line),6px 6px 0 var(--line);padding:16px 18px 12px;position:relative;max-height:62vh;overflow:auto;overscroll-behavior:contain}
+.win-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.win-title{font-size:13px;color:var(--mute);font-weight:700;line-height:1.5;margin-left:min(160px,36vw);min-height:34px}
+.x{appearance:none;flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:900 18px sans-serif;cursor:pointer}
+.say{font-size:clamp(17px,4.6vw,20px);font-weight:700;min-height:5.4em;margin:10px 0 4px;cursor:pointer;line-height:1.75}
+.say .caret{display:inline-block;width:.5em;color:var(--red);animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line)}
+.dots i.on{background:var(--red)}
+.after{display:none;border-top:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);margin-top:12px;padding-top:10px}
+.after.show{display:block}
+.after ol{margin:6px 0;padding-left:1.4em}
+.after li{margin:2px 0;font-weight:700}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;font-weight:700;color:var(--mute)}
+.abs{font-size:13px;line-height:1.6;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.chr *,.stage{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="top-link" href="/tools/">← 便利ツール・学習アプリ</a>
+  <header>
+    <h1>しおりの論文ナビ</h1>
+    <div class="hero">
+      <svg id="heroChr" class="chr" data-face="happy" viewBox="0 0 200 240" aria-hidden="true"></svg>
+      <div class="bubble"><span class="name">しおり</span><p id="greet">やっほー！わたしは<b>しおり</b>。世界中の新しい論文を、わかりやすく話すね！</p></div>
+    </div>
+    <p class="lead">世界中の研究者が論文を公開している<a href="https://arxiv.org/" rel="noopener" target="_blank">arXiv（アーカイブ）</a>から、AI・宇宙・脳科学などの<strong>新着論文を毎日あつめて</strong>、案内役のしおりちゃんが会話形式でかみくだいて紹介します。</p>
+    <p class="note">解説はAIが論文の要旨（あらまし）をもとに作っています。まちがいがある場合もあるので、大事なことは必ず原文で確かめてください。</p>
+  </header>
+
+  <main>
+    <div class="chips" id="chips" role="group" aria-label="分野で絞り込み"></div>
+    <ul class="list" id="list"><li class="empty">論文を読み込み中…</li></ul>
+    <p class="mute" id="updated" style="margin-top:18px"></p>
+  </main>
+</div>
+
+<div class="shade" id="shade"></div>
+<section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-hidden="true">
+  <div class="stage-in">
+    <svg id="stageChr" class="chr" data-face="normal" viewBox="0 0 200 240" aria-hidden="true"></svg>
+    <div class="win">
+      <div class="win-head">
+        <p class="win-title" id="winTitle"></p>
+        <button class="x" id="close" aria-label="閉じる">×</button>
+      </div>
+      <p class="say" id="say" aria-hidden="true"></p>
+      <p class="sr" id="sayLive" aria-live="polite"></p>
+      <div class="ctrl">
+        <div class="dots" id="dots"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn sm sub" id="prev">もどる</button>
+          <button class="btn sm" id="next">つぎへ ▶</button>
+        </div>
+      </div>
+      <div class="after" id="after">
+        <p class="disp" style="font-size:17px">ここがポイント！</p>
+        <ol id="points"></ol>
+        <div class="row">
+          <a class="btn sm sub" id="orig" href="#" target="_blank" rel="noopener">原文を見る（arXiv）</a>
+          <button class="btn sm sub" id="share">Xでシェア</button>
+          <button class="btn sm sub" id="again">もう一回聞く</button>
+        </div>
+        <details id="absBox"><summary>英語の要旨を見る</summary><p class="abs" id="abs" lang="en"></p></details>
+        <p class="mute" id="authors" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<template id="chrArt"><svg xmlns="http://www.w3.org/2000/svg">
+  <g class="bob">
+    <!-- うしろ髪 -->
+    <path d="M44 100c-6 50 4 96 22 118h68c18-22 28-68 22-118-8-44-36-64-56-64s-48 20-56 64z" fill="#2f3a6b"/>
+    <!-- 体（ブレザー＋リボン） -->
+    <path d="M40 240c2-34 24-52 60-52s58 18 60 52z" fill="#3d4f8f" stroke="#2a2540" stroke-width="3"/>
+    <path d="M84 190l16 22 16-22" fill="#fffaf0" stroke="#2a2540" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 206l-12 8 4 10 8-10 8 10 4-10z" fill="#ff6f61" stroke="#2a2540" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- 首 -->
+    <path d="M88 168h24v24c-8 5-16 5-24 0z" fill="#f6d2bd"/>
+    <!-- 顔 -->
+    <ellipse cx="100" cy="112" rx="50" ry="56" fill="#ffe6d4" stroke="#2a2540" stroke-width="3"/>
+    <!-- ほっぺ -->
+    <ellipse cx="68" cy="134" rx="9" ry="5" fill="#ff9c9c" opacity=".55"/>
+    <ellipse cx="132" cy="134" rx="9" ry="5" fill="#ff9c9c" opacity=".55"/>
+    <!-- 目 -->
+    <g class="only-normal only-think">
+      <g class="eyes">
+        <ellipse cx="80" cy="118" rx="8.5" ry="12" fill="#2a2540"/><ellipse cx="120" cy="118" rx="8.5" ry="12" fill="#2a2540"/>
+        <ellipse cx="80" cy="121" rx="6" ry="8" fill="#2bb3a3"/><ellipse cx="120" cy="121" rx="6" ry="8" fill="#2bb3a3"/>
+        <circle cx="83" cy="113" r="3.2" fill="#fff"/><circle cx="123" cy="113" r="3.2" fill="#fff"/>
+        <circle cx="77" cy="124" r="1.5" fill="#fff"/><circle cx="117" cy="124" r="1.5" fill="#fff"/>
+      </g>
+    </g>
+    <g class="only-surprised">
+      <g class="eyes">
+        <circle cx="80" cy="117" r="11" fill="#fff" stroke="#2a2540" stroke-width="3"/><circle cx="120" cy="117" r="11" fill="#fff" stroke="#2a2540" stroke-width="3"/>
+        <circle cx="80" cy="118" r="5" fill="#2a2540"/><circle cx="120" cy="118" r="5" fill="#2a2540"/>
+      </g>
+    </g>
+    <g class="only-happy" fill="none" stroke="#2a2540" stroke-width="4" stroke-linecap="round">
+      <path d="M71 121q9-12 18 0"/><path d="M111 121q9-12 18 0"/>
+    </g>
+    <!-- まゆ -->
+    <g fill="none" stroke="#2a2540" stroke-width="3" stroke-linecap="round">
+      <g class="only-normal only-happy"><path d="M71 99q9-5 17-1"/><path d="M112 98q8-4 17 1"/></g>
+      <g class="only-surprised"><path d="M70 94q10-7 18-3"/><path d="M112 91q8-4 18 3"/></g>
+      <g class="only-think"><path d="M71 101q9-2 17-6"/><path d="M112 98q8 1 17 4"/></g>
+    </g>
+    <!-- 口 -->
+    <g class="mouth">
+      <path class="only-normal" d="M93 146q7 6 14 0" fill="none" stroke="#2a2540" stroke-width="3" stroke-linecap="round"/>
+      <path class="only-happy" d="M90 143q10 14 20 0z" fill="#c9455d" stroke="#2a2540" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse class="only-surprised" cx="100" cy="148" rx="5" ry="6.5" fill="#c9455d" stroke="#2a2540" stroke-width="2.5"/>
+      <path class="only-think" d="M93 148q4-3 7 0t7 0" fill="none" stroke="#2a2540" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <ellipse class="m-talk" cx="100" cy="147" rx="7" ry="6" fill="#c9455d" stroke="#2a2540" stroke-width="2.5"/>
+    <!-- 前髪 -->
+    <path d="M48 112c-2-40 22-66 52-66s54 26 52 66c-6-10-12-22-14-34-6 12-18 20-30 22 4-6 6-12 6-18-10 12-26 20-44 22 6-6 9-12 10-18-12 10-22 18-32 26z" fill="#3a4680" stroke="#2a2540" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70 66q16-10 34-8" fill="none" stroke="#6f86d6" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <!-- サイドの髪 -->
+    <path d="M50 108c-4 30-2 54 6 70 4-20 6-44 2-66z" fill="#3a4680" stroke="#2a2540" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M150 108c4 30 2 54-6 70-4-20-6-44-2-66z" fill="#3a4680" stroke="#2a2540" stroke-width="3" stroke-linejoin="round"/>
+    <!-- しおり型の髪飾り（トレードマーク） -->
+    <g class="tassel">
+      <path d="M150 62l4 46-9-8-9 6 0-44z" fill="#ff6f61" stroke="#2a2540" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="150" cy="60" r="6" fill="#ffd45c" stroke="#2a2540" stroke-width="2.5"/>
+    </g>
+    <!-- 考え中マーク -->
+    <g class="only-think" fill="#2bb3a3" stroke="#2a2540" stroke-width="2"><circle cx="168" cy="40" r="5"/><circle cx="180" cy="24" r="7"/></g>
+    <g class="only-surprised" stroke="#ff6f61" stroke-width="4" stroke-linecap="round"><path d="M166 50l10-10"/><path d="M170 62l14-2"/><path d="M158 42l2-14"/></g>
+  </g>
+</svg></template>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const art = $("#chrArt").content.firstElementChild.innerHTML;
+  $("#heroChr").innerHTML = art; $("#stageChr").innerHTML = art;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const GREETS = [
+    ["やっほー！わたしは<b>しおり</b>。世界中の新しい論文を、わかりやすく話すね！", "happy"],
+    ["論文ってむずかしそう？だいじょうぶ、わたしが<b>かみくだいて</b>話すよ。", "normal"],
+    ["気になるカードの「しおりに聞く」を押してみて！", "happy"],
+    ["今日はどんな発見があったんだろう…わくわく！", "surprised"],
+  ];
+  let gi = 0;
+  const hero = $("#heroChr");
+  function greet() {
+    const [t, f] = GREETS[gi++ % GREETS.length];
+    $("#greet").innerHTML = t; hero.dataset.face = f;
+  }
+  hero.style.cursor = "pointer"; hero.addEventListener("click", greet);
+  setInterval(greet, 7000);
+
+  const DIFF = ["", "★☆☆ やさしめ", "★★☆ ふつう", "★★★ むずかしめ"];
+  let items = [], filter = "すべて";
+
+  fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    items = d.items || [];
+    if (d.updated) $("#updated").textContent = "最終更新：" + new Date(d.updated).toLocaleString("ja-JP", { dateStyle: "long", timeStyle: "short" });
+    renderChips(); render();
+    const id = new URLSearchParams(location.search).get("p");
+    const hit = id && items.find(x => x.id === id);
+    if (hit) open(hit);
+  }).catch(() => { $("#list").innerHTML = '<li class="empty">読み込みに失敗しちゃった…時間をおいてもう一度開いてね。</li>'; });
+
+  function renderChips() {
+    const fields = ["すべて", ...new Set(items.map(x => x.field))];
+    const box = $("#chips"); box.innerHTML = "";
+    for (const f of fields) {
+      const b = document.createElement("button");
+      b.className = "chip"; b.textContent = f; b.setAttribute("aria-pressed", f === filter);
+      b.onclick = () => { filter = f; renderChips(); render(); };
+      box.append(b);
+    }
+  }
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function render() {
+    const list = $("#list"); list.innerHTML = "";
+    const shown = items.filter(x => filter === "すべて" || x.field === filter);
+    if (!shown.length) { list.append(el("li", "empty", "まだ論文がないみたい。")); return; }
+    for (const p of shown) {
+      const li = el("li", "paper");
+      const meta = el("div", "meta");
+      meta.append(el("span", "tag" + (p.classic ? " classic" : ""), p.field), el("span", "", p.classic ? `${p.published.slice(0, 4)}年の名作論文` : `公開 ${p.published}`));
+      li.append(meta);
+      li.append(el("h3", "", p.title_ja || p.title));
+      if (p.title_ja) { const en = el("p", "en", p.title); en.lang = "en"; li.append(en); }
+      if (p.oneliner) li.append(el("p", "one", p.oneliner));
+      if (p.difficulty) li.append(el("p", "diff", "むずかしさ " + DIFF[p.difficulty]));
+      const row = el("div", "row");
+      const b = el("button", "btn sm", p.dialogue?.length ? "しおりに聞く 💬" : "要旨を見る");
+      b.onclick = () => open(p);
+      row.append(b);
+      li.append(row);
+      list.append(li);
+    }
+  }
+
+  // ---- 会話ウィンドウ ----
+  const stage = $("#stage"), shade = $("#shade"), chr = $("#stageChr"), say = $("#say");
+  let cur = null, lines = [], idx = 0, timer = null, typing = false, lastFocus = null;
+
+  function open(p) {
+    cur = p; lastFocus = document.activeElement;
+    lines = p.dialogue?.length ? p.dialogue : [
+      { face: "think", text: "この論文はまだ解説を準備中なんだ…ごめんね！" },
+      { face: "normal", text: "かわりに英語の要旨と原文へのリンクを置いておくね。" },
+    ];
+    $("#winTitle").textContent = p.title_ja || p.title;
+    $("#points").innerHTML = "";
+    for (const t of p.points || []) $("#points").append(el("li", "", t));
+    $("#points").previousElementSibling.style.display = p.points?.length ? "" : "none";
+    $("#orig").href = p.url;
+    $("#abs").textContent = p.abstract || "";
+    $("#absBox").style.display = p.abstract ? "" : "none";
+    $("#authors").textContent = "著者：" + (p.authors || []).join(", ") + (p.more_authors ? ` ほか${p.more_authors}名` : "");
+    const dots = $("#dots"); dots.innerHTML = ""; lines.forEach(() => dots.append(el("i")));
+    stage.classList.add("open"); shade.classList.add("open"); stage.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    history.replaceState(null, "", "?p=" + encodeURIComponent(p.id));
+    show(0);
+    $("#next").focus();
+  }
+  function close() {
+    stop(); stage.classList.remove("open"); shade.classList.remove("open"); stage.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = ""; history.replaceState(null, "", location.pathname);
+    lastFocus?.focus?.();
+  }
+  function stop() { clearInterval(timer); typing = false; chr.classList.remove("talking"); }
+  function show(i) {
+    stop(); idx = i;
+    const { face, text } = lines[i];
+    chr.dataset.face = face || "normal";
+    $("#sayLive").textContent = text;
+    [...$("#dots").children].forEach((d, k) => d.classList.toggle("on", k <= i));
+    $("#prev").disabled = i === 0;
+    const last = i === lines.length - 1;
+    $("#next").textContent = last ? "おわり ✓" : "つぎへ ▶";
+    $("#after").classList.toggle("show", last && !typing);
+    if (reduce) { say.textContent = text; $("#after").classList.toggle("show", last); return; }
+    let n = 0; typing = true; chr.classList.add("talking"); say.textContent = "";
+    $("#after").classList.remove("show");
+    timer = setInterval(() => {
+      n++; say.textContent = text.slice(0, n);
+      if (n >= text.length) finish();
+    }, 38);
+  }
+  function finish() {
+    stop(); say.textContent = lines[idx].text;
+    const caret = el("span", "caret", idx < lines.length - 1 ? "▼" : ""); say.append(caret);
+    if (idx === lines.length - 1) $("#after").classList.add("show");
+  }
+  function next() {
+    if (typing) return finish();
+    if (idx < lines.length - 1) show(idx + 1);
+    else $("#after").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }
+  say.onclick = next; $("#next").onclick = next;
+  $("#prev").onclick = () => idx > 0 && show(idx - 1);
+  $("#again").onclick = () => show(0);
+  $("#close").onclick = close; shade.onclick = close;
+  $("#share").onclick = () => {
+    const url = location.origin + location.pathname + "?p=" + encodeURIComponent(cur.id);
+    const text = `「${cur.title_ja || cur.title}」をしおりちゃんに解説してもらった📚 ${cur.oneliner || ""}`;
+    open2(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`);
+  };
+  function open2(u) { window.open(u, "_blank", "noopener"); }
+  document.addEventListener("keydown", e => {
+    if (!stage.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") next();
+    else if (e.key === "ArrowLeft" && idx > 0) show(idx - 1);
+    else if (e.key === "Tab") { // フォーカスをウィンドウ内にとどめる
+      const f = [...stage.querySelectorAll("button:not([disabled]),a[href],summary")].filter(x => x.offsetParent);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

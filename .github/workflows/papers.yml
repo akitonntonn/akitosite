@@ -1,0 +1,44 @@
+# しおりの論文ナビ：arXivの新着論文を集めて解説を作り、毎日自動更新する
+# 解説づくりには Claude API を使う。リポジトリの Settings → Secrets and variables → Actions に
+# ANTHROPIC_API_KEY を登録してね（未登録でも要旨だけは更新される）
+name: papers data
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 毎日 朝7:30（日本時間）
+  workflow_dispatch: {}
+  push:
+    paths:
+      - scripts/papers/**
+      - .github/workflows/papers.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: papers-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: scripts/papers
+      - run: node update-papers.mjs
+        working-directory: scripts/papers
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- papers/; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898332+github-actions[bot]@users.noreply.github.com"
+          git add papers/data.json
+          git commit -m "論文ナビのデータを自動更新"
+          git pull --rebase -q && git push

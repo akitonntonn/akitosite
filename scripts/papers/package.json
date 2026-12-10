@@ -1,0 +1,9 @@
+{
+  "name": "akitosite-papers-updater",
+  "private": true,
+  "type": "module",
+  "description": "papers/ の論文データを毎日更新するスクリプト（GitHub Actions用）",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

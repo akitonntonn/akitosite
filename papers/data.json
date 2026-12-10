@@ -1,0 +1,212 @@
+{
+ "updated": "2026-12-10T12:00:00.000Z",
+ "items": [
+  {
+   "id": "1706.03762",
+   "classic": true,
+   "field": "名作",
+   "published": "2017-06-12",
+   "title": "Attention Is All You Need",
+   "authors": [
+    "Ashish Vaswani",
+    "Noam Shazeer",
+    "Niki Parmar",
+    "Jakob Uszkoreit",
+    "Llion Jones",
+    "Aidan N. Gomez"
+   ],
+   "more_authors": 2,
+   "title_ja": "必要なのは「注意」だけ",
+   "oneliner": "今のチャットAIの土台「Transformer」を作った論文",
+   "dialogue": [
+    {
+     "face": "happy",
+     "text": "最初は超・有名な論文から！今のチャットAIのご先祖さまだよ。"
+    },
+    {
+     "face": "think",
+     "text": "それまでの翻訳AIは、文を前から1語ずつ順番に読んでたの。長い文だと遅いし、最初の方を忘れがちだったんだ。"
+    },
+    {
+     "face": "normal",
+     "text": "そこで「注意（アテンション）」っていう仕組みだけで作ったのがTransformer。"
+    },
+    {
+     "face": "normal",
+     "text": "文の中の全部の単語が「この言葉は、あの言葉と関係が深い」って一気に見比べるイメージだよ。"
+    },
+    {
+     "face": "surprised",
+     "text": "順番待ちがないから並列で計算できて、学習が速くなった！英独・英仏翻訳でも当時の最高成績を出したんだ。"
+    },
+    {
+     "face": "happy",
+     "text": "実はGPTの「T」は、このTransformerのTなんだよ。タイトルもかっこいいよね！"
+    }
+   ],
+   "points": [
+    "単語どうしの関係を一度に見比べる",
+    "順番に読まないので計算が速い",
+    "今の大規模言語モデルの土台に"
+   ],
+   "difficulty": 2,
+   "url": "https://arxiv.org/abs/1706.03762",
+   "abstract": "",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "1512.03385",
+   "classic": true,
+   "field": "名作",
+   "published": "2015-12-10",
+   "title": "Deep Residual Learning for Image Recognition",
+   "authors": [
+    "Kaiming He",
+    "Xiangyu Zhang",
+    "Shaoqing Ren",
+    "Jian Sun"
+   ],
+   "more_authors": 0,
+   "title_ja": "画像認識のための深い残差学習",
+   "oneliner": "「近道」をつけて、AIを100層以上に深くできた",
+   "dialogue": [
+    {
+     "face": "normal",
+     "text": "画像を見分けるAIは、層（そう）を重ねるほど賢くなる…はずだったの。"
+    },
+    {
+     "face": "think",
+     "text": "でも深くしすぎると、逆に成績が下がっちゃう謎の現象があったんだ。"
+    },
+    {
+     "face": "happy",
+     "text": "そこでこの論文は、層をとばす「近道（ショートカット）」をつけたよ。"
+    },
+    {
+     "face": "normal",
+     "text": "各層は「全部を作り直す」んじゃなくて「入力にちょっと足す差分」だけを覚えればいい。これが“残差”学習。"
+    },
+    {
+     "face": "surprised",
+     "text": "152層もの深いネットで学習できて、2015年の画像認識コンテストで優勝！"
+    },
+    {
+     "face": "happy",
+     "text": "この「近道」のアイデアは、今のいろんなAIの中にも入ってるんだよ。"
+    }
+   ],
+   "points": [
+    "深すぎると成績が落ちる問題に挑戦",
+    "層をとばす近道で差分だけ学ぶ",
+    "152層で画像認識コンテスト優勝"
+   ],
+   "difficulty": 2,
+   "url": "https://arxiv.org/abs/1512.03385",
+   "abstract": "",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "2006.11239",
+   "classic": true,
+   "field": "名作",
+   "published": "2020-06-19",
+   "title": "Denoising Diffusion Probabilistic Models",
+   "authors": [
+    "Jonathan Ho",
+    "Ajay Jain",
+    "Pieter Abbeel"
+   ],
+   "more_authors": 0,
+   "title_ja": "ノイズを取りのぞく拡散確率モデル",
+   "oneliner": "砂あらしから絵を取り出す、画像生成AIの基本",
+   "dialogue": [
+    {
+     "face": "surprised",
+     "text": "絵をかくAIってどうやって絵を作ってるか知ってる？そのカギになった論文だよ！"
+    },
+    {
+     "face": "normal",
+     "text": "まず、きれいな画像に少しずつノイズ（砂あらし）を足して、最後は真っ白なザラザラにしちゃう。"
+    },
+    {
+     "face": "think",
+     "text": "AIはその逆、「ザラザラから少しだけノイズを取る」練習をひたすらするの。"
+    },
+    {
+     "face": "happy",
+     "text": "それを何百回もくり返すと、ただのノイズから新しい画像がうかび上がってくるんだ！"
+    },
+    {
+     "face": "normal",
+     "text": "この論文では、それまでの方法に負けないくらい高品質な画像が作れることを示したよ。"
+    },
+    {
+     "face": "happy",
+     "text": "消しゴムで少しずつ彫刻するみたいで、ちょっとロマンチックだよね。"
+    }
+   ],
+   "points": [
+    "画像にノイズを足していく過程を考える",
+    "その逆＝ノイズ除去をAIが学ぶ",
+    "くり返すとノイズから画像が生まれる"
+   ],
+   "difficulty": 3,
+   "url": "https://arxiv.org/abs/2006.11239",
+   "abstract": "",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "2005.14165",
+   "classic": true,
+   "field": "名作",
+   "published": "2020-05-28",
+   "title": "Language Models are Few-Shot Learners",
+   "authors": [
+    "Tom B. Brown",
+    "Benjamin Mann",
+    "Nick Ryder",
+    "Melanie Subbiah",
+    "Jared Kaplan",
+    "Prafulla Dhariwal"
+   ],
+   "more_authors": 25,
+   "title_ja": "言語モデルは少しの例で学べる",
+   "oneliner": "巨大なGPT-3は、例を数個見せるだけで新しい課題をこなせた",
+   "dialogue": [
+    {
+     "face": "normal",
+     "text": "GPT-3を発表した論文だよ。パラメータ（調整つまみ）がなんと1750億個！"
+    },
+    {
+     "face": "think",
+     "text": "それまでは、翻訳なら翻訳用、Q&AならQ&A用に、たくさんのデータで追加の訓練が必要だったの。"
+    },
+    {
+     "face": "surprised",
+     "text": "でもGPT-3は、質問文の中に例を2〜3個見せるだけで、新しい課題にそこそこ答えられた！"
+    },
+    {
+     "face": "normal",
+     "text": "これを「フューショット（少数例）学習」っていうよ。モデルを大きくするほど上手になったんだって。"
+    },
+    {
+     "face": "think",
+     "text": "ただし苦手な課題もあるし、ニュース記事を人が見分けにくいほど書けちゃう、という注意点も論文で話してるよ。"
+    },
+    {
+     "face": "happy",
+     "text": "「AIに例を見せてお願いする」使い方は、ここから広まったんだね。"
+    }
+   ],
+   "points": [
+    "1750億パラメータの巨大モデル",
+    "例を数個見せるだけで課題をこなす",
+    "大きいほど上手、でも限界と注意点も"
+   ],
+   "difficulty": 2,
+   "url": "https://arxiv.org/abs/2005.14165",
+   "abstract": "",
+   "added": "2026-12-10"
+  }
+ ]
+}
