@@ -12,7 +12,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://akitosite.com"
-HUBS = ("/games/", "/tools/", "/diagnosis/", "/tools/drink-cost/")
+DIRECTORIES = ("/games/", "/tools/", "/diagnosis/", "/business/")
+HUBS = (*DIRECTORIES, "/tools/drink-cost/")
 
 
 class Page(HTMLParser):
@@ -93,8 +94,8 @@ def build(routes):
             if target.netloc == "akitosite.com" and not local_file(target.path).is_file():
                 raise ValueError(f"リンク先が存在しません: {route} → {href}")
 
-    if not set(HUBS[:3]).issubset(pages["/"].hrefs):
-        raise ValueError("トップのHTMLにゲーム・ツール・診断へのリンクが必要です。")
+    if not set(DIRECTORIES).issubset(pages["/"].hrefs):
+        raise ValueError("トップのHTMLに各サービス一覧へのリンクが必要です。")
     not_found = Page(ROOT / "404.html")
     if "noindex" not in not_found.meta.get("robots", "") or not_found.h1 != 1 or "/" not in not_found.hrefs:
         raise ValueError("404ページのH1、noindex、トップへの導線を確認してください。")
