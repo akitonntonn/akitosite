@@ -25,8 +25,14 @@ const DEFAULT_MODEL = "claude-sonnet-5-5";
 const MODEL = process.env.AI_NEWS_MODEL || DEFAULT_MODEL;
 
 const RECENT_DAYS = 7; // 直近7日の記事だけを対象にする
-const MAX_CANDIDATES = 45; // AIに渡す候補の上限
+const MAX_CANDIDATES = 50; // AIに渡す候補の上限
 const MAX_ITEMS = 18; // 最終的に載せる記事数の上限
+const MAX_PER_SOURCE = 5; // 1つの媒体から採る最大件数（特定媒体への偏りを防ぐ）
+
+// AI関連かどうかの判定（AI専門でない媒体の記事を絞り込むのに使う）
+const AI_RE =
+  /(生成AI|人工知能|機械学習|深層学習|ディープラーニング|大規模言語|言語モデル|画像生成|動画生成|ChatGPT|OpenAI|Anthropic|Claude|Gemini|Copilot|Llama|Mistral|LLM|AIエージェント|プロンプト|(^|[^A-Za-z])AI([^A-Za-z]|$))/i;
+const isAiRelated = (t) => AI_RE.test(String(t || ""));
 
 // ジャンルの決まった集合（フロントの絞り込みと合わせる）
 const CATEGORIES = [
@@ -42,10 +48,12 @@ const CATEGORIES = [
 const GOOGLE_QUERY =
   "生成AI OR 人工知能 OR ChatGPT OR OpenAI OR Anthropic OR Claude OR Gemini OR LLM when:7d";
 const FEEDS = [
-  {
-    name: "ITmedia AI＋",
-    url: "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
-  },
+  // AI専門フィード（そのまま使う）
+  { name: "ITmedia AI＋", url: "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml" },
+  // 一般テックだがAI記事が多い媒体（AI関連だけに絞る）
+  { name: "GIGAZINE", url: "https://gigazine.net/news/rss_2.0/", aiOnly: true },
+  { name: "Publickey", url: "https://www.publickey1.jp/atom.xml", aiOnly: true },
+  // Googleニュース：多くの媒体を横断して集める（見出し中心）
   {
     name: "Google ニュース",
     url: `https://news.google.com/rss/search?q=${encodeURIComponent(
@@ -54,6 +62,16 @@ const FEEDS = [
     isGoogle: true,
   },
 ];
+
+// 媒体名を「系列」に正規化して、同じ系列への偏りを1媒体として数える
+function sourceFamily(name) {
+  const s = String(name || "").toLowerCase();
+  if (/itmedia|＠it|@it|atmarkit|アットマーク/.test(s)) return "ITmedia";
+  if (/impress|watch/.test(s)) return "Impress";
+  if (/nikkei|日経/.test(s)) return "日経";
+  if (/yahoo/.test(s)) return "Yahoo";
+  return String(name || "").trim();
+}
 
 /* ------------------------- 小さなユーティリティ ------------------------- */
 
@@ -128,17 +146,44 @@ async function fetchText(url, tries = 3) {
 
 /* ------------------------------- 収集 ------------------------------- */
 
+// Atom の <link href="..."/>（rel="alternate" か rel無しを優先、self/edit は避ける）
+function atomLink(block) {
+  const links = [...block.matchAll(/<link\b([^>]*)\/?>/gi)].map((m) => m[1]);
+  const pick = (test) =>
+    links.find((a) => test(a) && /href\s*=/.test(a));
+  const chosen =
+    pick((a) => /rel\s*=\s*["']?alternate/i.test(a)) ||
+    pick((a) => !/rel\s*=/.test(a)) ||
+    pick((a) => !/rel\s*=\s*["']?(self|edit|replies)/i.test(a));
+  const m = chosen && chosen.match(/href\s*=\s*["']([^"']+)["']/i);
+  return m ? m[1].trim() : "";
+}
+
 export function parseFeed(xml, feed) {
-  const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
+  // RSS 2.0 / RSS 1.0(RDF) の <item>、Atom の <entry> の両方に対応
+  const blocks = xml.match(/<(item|entry)\b[\s\S]*?<\/(item|entry)>/gi) || [];
   const out = [];
   for (const block of blocks) {
+    const isAtom = /^<entry\b/i.test(block);
     let title = tagText(block, "title");
-    const link = (tagText(block, "link") || "").trim();
+
+    // リンク: Atom は <link href>、RSS は <link>テキスト
+    let link = isAtom ? atomLink(block) : (tagText(block, "link") || "").trim();
+    if (!link) link = atomLink(block) || (tagText(block, "link") || "").trim();
+
     const desc = stripHtml(
-      tagText(block, "description") || tagText(block, "content:encoded") || ""
+      tagText(block, "description") ||
+        tagText(block, "content:encoded") ||
+        tagText(block, "summary") ||
+        tagText(block, "content") ||
+        ""
     );
     const dateStr =
-      tagText(block, "pubDate") || tagText(block, "dc:date") || tagText(block, "date");
+      tagText(block, "pubDate") ||
+      tagText(block, "dc:date") ||
+      tagText(block, "published") ||
+      tagText(block, "updated") ||
+      tagText(block, "date");
     const d = dateStr ? new Date(dateStr) : null;
 
     // 媒体名: Google は <source>、他はフィード名
@@ -151,12 +196,16 @@ export function parseFeed(xml, feed) {
       if (cut > 10 && title.slice(cut + 3).trim() === source) title = title.slice(0, cut).trim();
     }
 
+    if (!title || !link) continue;
+
+    // AI専門でない媒体は、AI関連の記事だけを残す
+    if (feed.aiOnly && !isAiRelated(title + " " + desc)) continue;
+
     // Google ニュースの description は「見出し＋媒体名」や関連記事リストで、要約として使えない。
     // 他フィードでも、説明文が見出しの焼き直しなら捨てる（カードには見出しだけを出す）。
     let snippet = feed.isGoogle ? "" : desc.slice(0, 400);
     if (snippet && norm(snippet).startsWith(norm(title).slice(0, 24))) snippet = "";
 
-    if (!title || !link) continue;
     out.push({
       title,
       url: link,
@@ -198,7 +247,19 @@ async function collect() {
 
   // 新しい順。日付不明は後ろ
   uniq.sort((a, b) => (b.date ? +b.date : 0) - (a.date ? +a.date : 0));
-  return uniq.slice(0, MAX_CANDIDATES);
+
+  // 1つの媒体系列（ITmedia等）に偏らないよう、系列ごとの件数に上限を設ける
+  const perSource = {};
+  const balanced = [];
+  for (const x of uniq) {
+    const fam = sourceFamily(x.source);
+    perSource[fam] = (perSource[fam] || 0) + 1;
+    if (perSource[fam] > MAX_PER_SOURCE) continue;
+    balanced.push(x);
+  }
+  const srcCount = Object.keys(perSource).length;
+  console.log(`candidates after balancing: ${balanced.length} from ${srcCount} sources`);
+  return balanced.slice(0, MAX_CANDIDATES);
 }
 
 /* ------------------------------- 要約（AI） ------------------------------- */
@@ -232,8 +293,8 @@ function buildPrompt(cands) {
 ${list}
 
 【あなたの仕事】
-1. 明らかにAIと関係が薄い記事、宣伝色が強すぎる記事、ほぼ同じ内容の重複記事は除外する。
-2. 重要・話題性の高い順に最大${MAX_ITEMS}件を選ぶ。
+1. 明らかにAIと関係が薄い記事、宣伝色が強すぎる記事、ほぼ同じ内容の重複記事は除外する（同じ話題が複数あれば1件にまとめる）。
+2. 重要・話題性の高い順に最大${MAX_ITEMS}件を選ぶ。特定の媒体や話題に偏らないよう、できるだけ幅広い出来事を取り上げる。
 3. 各記事について、日本語で分かりやすい要約を書く。
    - title: 元の見出しを、誇張をやめ簡潔に整えた日本語の見出し（30文字程度まで）。
    - summary: その記事のポイントを1〜2文で（句点込み100文字程度まで）。事実のみ。推測や誇張はしない。
@@ -414,4 +475,4 @@ if (isDirectRun) {
   });
 }
 
-export { collect, summarize, fallback, heuristicCategory, stripHtml, decodeEntities };
+export { collect, summarize, fallback, heuristicCategory, stripHtml, decodeEntities, sourceFamily, isAiRelated };
