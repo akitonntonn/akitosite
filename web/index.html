@@ -455,7 +455,7 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
         <h2>まずは無料でご相談ください</h2>
         <p>「どのプランが合うかわからない」という段階でも大丈夫です。今のホームページのURLや、参考にしたいサイトがあればお知らせください。</p>
         <div class="contact-email" id="contact-email">
-          <a class="btn primary" href="mailto:matudairakinomasa@gmail.com">メールで相談する</a>
+          <a class="btn primary" id="inquiry-email-link" href="mailto:matudairakinomasa@gmail.com">メールで相談する</a>
           <p class="email-address">matudairakinomasa@gmail.com</p>
           <noscript><p>メールアドレスが表示されない場合は、matudairakinomasa［アット］gmail.com の［アット］を @ に置き換えてください。</p></noscript>
         </div>
@@ -528,13 +528,16 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
       value("f-msg"),
     ].join("\n").replace(/\r?\n/g,"\r\n");
     const subject=encodeURIComponent("AKT Web｜ホームページ制作のご相談");
+    const draftUrl=`${form.getAttribute("action")}?subject=${subject}&body=${encodeURIComponent(body)}`;
     msg.textContent="メールアプリで内容を確認して送信してください。アプリが開かない場合は、表示の宛先へ直接お送りください。";
     msg.hidden=false;
-    location.href=`${form.getAttribute("action")}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    form.dispatchEvent(new Event("inquiry-draft-open"));
+    location.href=draftUrl;
   });
   form.hidden=false;
 })();
 </script>
+<script defer src="/assets/business-analytics.js"></script>
 
 </body>
 </html>
