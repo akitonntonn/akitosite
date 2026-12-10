@@ -54,4 +54,16 @@
       record("share_click", { service_id: "drink_cost", method: "x", content_type: "tool", item_id: "drink_cost" });
     });
   }
+
+  document.getElementById("conversation-tool")?.addEventListener("conversation-topic-drawn", event => {
+    if (["first_meeting", "friends", "gathering"].includes(event.detail)) {
+      record("service_use", { service_id: "conversation_topics", mode: event.detail });
+    }
+  });
+
+  for (const link of document.querySelectorAll("[data-topic-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "conversation_topics", method: link.dataset.topicShare });
+    });
+  }
 })();

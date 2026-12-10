@@ -1,0 +1,35 @@
+#conversation-tool { max-width: 42rem; }
+#conversation-tool label { display: block; font-weight: 700; }
+#topic-scene, #topic-share-text {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  border: 1px solid #667083;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  color-scheme: light;
+}
+#topic-help { margin: 8px 0; }
+#conversation-topic {
+  display: grid;
+  align-items: center;
+  min-height: 116px;
+  margin: 14px 0;
+  padding: 16px;
+  border-left: 4px solid var(--accent);
+  background: white;
+  font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.topic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic-copy { background: white; }
+.topic-copy:disabled { opacity: .55; cursor: default; }
+#topic-copy-status { margin: 0; }
+#topic-copy-status:not(:empty) { margin-top: 10px; }
+#topic-copy-fallback { margin-top: 8px; }
+.topic-page-share a { display: inline-flex; align-items: center; min-height: 44px; }

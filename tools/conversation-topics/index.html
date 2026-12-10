@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会話ネタジェネレーター｜初対面・友達・集まりの雑談お題</title>
+  <meta name="description" content="会話に困ったときの無料お題メーカー。初対面、友達、集まりから場面を選ぶと、答えやすい雑談のお題がランダムで出ます。質問をコピーして共有できます。">
+  <link rel="canonical" href="https://akitosite.com/tools/conversation-topics/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/conversation-topics/">
+  <meta property="og:title" content="会話ネタジェネレーター｜AKITO SAKAI">
+  <meta property="og:description" content="初対面・友達・集まりに。話しやすい雑談のお題を1つずつ引ける無料ツール。">
+  <meta property="og:image" content="https://akitosite.com/tools/conversation-topics/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="会話ネタジェネレーター。初対面・友達・集まりの雑談お題。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="topics.css">
+  <script defer src="/assets/business-analytics.js?v=20261210-topics" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="module" src="generator.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"会話ネタジェネレーター","url":"https://akitosite.com/tools/conversation-topics/","operatingSystem":"Web","applicationCategory":"EntertainmentApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"会話ネタジェネレーター","item":"https://akitosite.com/tools/conversation-topics/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">会話ネタジェネレーター</span></nav>
+    <h1>会話ネタジェネレーター</h1>
+    <p class="lead">初対面の席や友達との待ち時間に。場面を選ぶと、すぐ口に出せる会話のお題が出ます。</p>
+
+    <form id="conversation-tool" class="panel" aria-describedby="topic-help" hidden>
+      <label for="topic-scene">どんな場面ですか？</label>
+      <select id="topic-scene">
+        <option value="first_meeting">初対面</option>
+        <option value="friends">友達との雑談</option>
+        <option value="gathering">みんなで集まったとき</option>
+      </select>
+      <p id="topic-help">答えにくい質問は「次のお題」で飛ばせます。</p>
+      <p id="conversation-topic" role="status" aria-atomic="true">「お題を出す」で会話を始めましょう。</p>
+      <div class="topic-actions">
+        <button class="action" id="draw-topic" type="submit">お題を出す</button>
+        <button class="action topic-copy" id="copy-topic" type="button" data-topic-share="copy" disabled>お題をコピー</button>
+      </div>
+      <p id="topic-copy-status" role="status" aria-atomic="true"></p>
+      <div id="topic-copy-fallback" hidden>
+        <label for="topic-share-text">コピーする内容</label>
+        <textarea id="topic-share-text" rows="3" readonly></textarea>
+      </div>
+    </form>
+    <noscript><p>下の「お題の例」から、そのまま選んで使えます。ランダム表示はJavaScriptを有効にしてください。</p></noscript>
+    <p class="topic-page-share"><a href="https://x.com/intent/tweet?url=https%3A%2F%2Fakitosite.com%2Ftools%2Fconversation-topics%2F" data-topic-share="x">このツールをXで共有</a></p>
+
+    <section class="group" aria-labelledby="how-title">
+      <h2 id="how-title">使い方</h2>
+      <ol>
+        <li>相手との関係や集まりの雰囲気に合わせて場面を選びます。</li>
+        <li>「お題を出す」を押し、誰かが最初に短く答えます。続けたい人は「どんなところが好き？」など、答えに合わせて一問だけ聞きます。</li>
+        <li>答えづらいときは理由を聞かず「次のお題」へ。離れた相手にはコピーした質問をチャットで送れます。</li>
+      </ol>
+      <p>お題は場面ごとに12問、計36問です。同じ場面では一巡するまで被りません。名前や回答の入力欄はありません。</p>
+    </section>
+
+    <section class="group" aria-labelledby="example-title">
+      <h2 id="example-title">お題の例</h2>
+      <ul>
+        <li>初対面「よく通る道で、つい目に留まるものはありますか？」</li>
+        <li>友達「次に一緒に集まるなら、いつもと何を変えてみたい？」</li>
+        <li>集まり「この席で架空の店を開くなら、看板には何と書く？」</li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="related-title">
+      <h2 id="related-title">一緒に遊べるもの</h2>
+      <ul class="cards">
+        <li><a href="/media/party-games-one-phone/"><strong>スマホ1台で遊べるゲーム3選</strong><span>人数に合わせて、会話・カード・サイコロのゲームを選べます。</span></a></li>
+        <li><a href="/games/"><strong>無料ゲーム一覧</strong><span>古今東西やHigh &amp; Lowなど、集まりで遊べるゲームを探す。</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-end"><a href="/">トップページ</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>
