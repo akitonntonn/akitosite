@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://akitosite.com"
 DIRECTORIES = ("/games/", "/tools/", "/diagnosis/", "/business/")
-HUBS = (*DIRECTORIES, "/tools/drink-cost/")
+FEATURED_PAGES = (*DIRECTORIES, "/tools/drink-cost/", "/media/party-games-one-phone/")
 
 
 class Page(HTMLParser):
@@ -80,7 +80,7 @@ def build(routes):
         if lastmod:
             ET.SubElement(entry, "lastmod").text = date.fromisoformat(lastmod).isoformat()
 
-    for route in HUBS:
+    for route in FEATURED_PAGES:
         page = pages[route]
         if page.h1 != 1 or page.meta.get("og:url") != ORIGIN + route:
             raise ValueError(f"H1またはOGPのURLを確認: {route}")

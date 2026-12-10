@@ -1,5 +1,5 @@
 (() => {
-  const measurementId = document.currentScript?.dataset.ga4Id;
+  const { ga4Id: measurementId, gameEntry } = document.currentScript?.dataset || {};
   if (!measurementId || window.location.hostname !== "akitosite.com") return;
 
   window.dataLayer = window.dataLayer || [];
@@ -26,6 +26,17 @@
     });
   }
 
+  if (gameEntry) {
+    for (const link of document.querySelectorAll("[data-game-id]")) {
+      link.addEventListener("click", () => {
+        record("game_open_click", { game_id: link.dataset.gameId, entry_point: gameEntry });
+      });
+    }
+    document.querySelector("[data-game-guide]")?.addEventListener("click", () => {
+      record("game_guide_click", { entry_point: gameEntry });
+    });
+  }
+
   document.getElementById("inquiry-email-link")?.addEventListener("click", () => {
     record("inquiry_intent", { contact_method: "email_link" });
   });
@@ -33,4 +44,14 @@
   document.getElementById("form")?.addEventListener("inquiry-draft-open", () => {
     record("inquiry_intent", { contact_method: "email_draft" });
   });
+
+  const calculator = document.getElementById("calculator");
+  if (calculator) {
+    calculator.addEventListener("drink-cost-calculated", event => {
+      record("service_use", { service_id: "drink_cost", mode: event.detail === "compare" ? "compare" : "single" });
+    });
+    document.querySelector('[data-share="x"]')?.addEventListener("click", () => {
+      record("share_click", { service_id: "drink_cost", method: "x", content_type: "tool", item_id: "drink_cost" });
+    });
+  }
 })();

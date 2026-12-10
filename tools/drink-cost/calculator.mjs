@@ -23,12 +23,6 @@ function addScenario(label, values) {
   return fieldset;
 }
 
-function record(event, detail = {}) {
-  if (typeof window.gtag === "function") {
-    window.gtag("event", event, { service_id: "drink_cost", ...detail });
-  }
-}
-
 function render(label, rows) {
   const section = document.createElement("section");
   const heading = document.createElement("h3");
@@ -95,9 +89,5 @@ form.addEventListener("submit", event => {
   }
   results.hidden = false;
   results.focus();
-  record("service_use", { mode: second ? "compare" : "single" });
-});
-
-document.querySelector('[data-share="x"]').addEventListener("click", () => {
-  record("share_click", { method: "x", content_type: "tool", item_id: "drink_cost" });
+  form.dispatchEvent(new CustomEvent("drink-cost-calculated", { detail: second ? "compare" : "single" }));
 });

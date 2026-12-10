@@ -69,6 +69,7 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
 .lead { font-size: 1.075rem; color: var(--muted); max-width: 44em; }
 .group { margin-top: 32px; }
 .group h2 { margin-bottom: 12px; }
+.guide-article { max-width: 52rem; }
 
 .cards {
   margin: 0;
