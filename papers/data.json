@@ -1,6 +1,97 @@
 {
- "updated": "2026-12-10T12:00:00.000Z",
+ "updated": "2026-12-10T21:38:20.738Z",
  "items": [
+  {
+   "id": "2612.15491",
+   "title": "Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers",
+   "authors": [
+    "Yunjae Won",
+    "Hyeonbin Hwang",
+    "Minjoon Seo",
+    "Seong Joon Oh"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "AI",
+   "abstract": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propose to contrast a strong teacher with a negatively steered version of itself, using a natural-language description encouraging undesirable behaviors. This removes the need for task-specific RL training while providing a simple and interpretable way to control contrastive rewards. On mathematical reasoning tasks, we show that steering the negative teacher toward incorrect or non-rigorous reasoning substantially improves the reward's training effectiveness, whereas positive steering using privileged information or behavioral descriptions yields only marginal gains. We analyze this asymmetry through the Steering-Success Rate, defined as the probability that a completion from the steered policy is preferred over (for positive steering) or dispreferred to (for negative steering) one from the base policy. We theoretically show that this quantity is related to the converged student's win rate over its KL-regularized reference policy under certain conditions. Through ablations, we show that training performance follows the trend of the Steering-Success Rate of its corresponding contrastive reward. In particular, negative steering consistently achieves higher success rates than positive steering, and improving its reliability further enhances the reward's training effectiveness. Together, our results establish natural-language steering as a simple and intuitive approach to contrastive distillation, while highlighting Steering-Success Rate as a useful criterion for designing effective contrastive rewards.",
+   "url": "https://arxiv.org/abs/2612.15491",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "2612.15433",
+   "title": "Can Language Models Learn from Failures Alone at Test Time?",
+   "authors": [
+    "Songtao Wang",
+    "Quang Hieu Pham",
+    "Xi Ye"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "ことば×AI",
+   "abstract": "Test-time training (TTT), where language models (LMs) undergo parameter updates during inference, has emerged as a promising approach for adapting LMs to individual problems. Prior work on problem-specific TTT often operates in hill-climbing settings, where candidate solutions can be evaluated with a fine-grained scalar reward. This paper asks: how far can test-time training go when learning only from failures, without such fine-grained feedback? We adapt a range of existing optimization methods to this regime and propose Controlled Redistribution (CoRed), which treats failure-only TTT as controlled reshaping of the model's token-level predictive distribution. Across countdown games, math, and code tasks, CoRed improves both solvability and sample efficiency. On challenging math problems, CoRed enables Qwen3-4B-Instruct to solve more than as many problems as the frozen base model within 4,096 attempts, while substantially reducing the number of attempts required to reach the first correct solution on problems that the base model can eventually solve within 4,096 attempts. Our results demonstrate that substantial test-time adaptation is possible even when learning from failures alone.",
+   "url": "https://arxiv.org/abs/2612.15433",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "2612.15490",
+   "title": "StreamJIT: Duplex inference for Timely Proactive Video Interaction",
+   "authors": [
+    "Xuyi Yang",
+    "Xiaohan Wang",
+    "Wenhao Zhang",
+    "Chenlong Wang",
+    "Ziyu Xu",
+    "Hohin Kwan"
+   ],
+   "more_authors": 3,
+   "published": "2026-12-09",
+   "field": "画像×AI",
+   "abstract": "Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-in-Time), which decouples answer preparation from notification delivery to enable low-latency responses and accurate proactive notifications. Its duplex architecture advances perception and candidate answer generation in parallel on shared visual features, moving part of answer computation before triggering while maintaining continuous observation. A temporal notification module learns when to deliver these candidates through request-level sequence supervision, treating valid notification times for each event as alternatives while jointly constraining event coverage, response timing, and notification counts. We further introduce JIT-Respond and request fulfillment rate (RFR) to evaluate complete request fulfillment across single-occurrence, recurring-event, and no-event monitoring scenarios. On JIT-Respond, StreamJIT achieves an RFR of 38.96%, compared with 15.58% for its Qwen3-VL-4B-Instruct backbone baseline. This work highlights the effectiveness of duplex architecture for streaming video models, paving the way for future bounded-memory streaming systems.",
+   "url": "https://arxiv.org/abs/2612.15490",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "2612.15481",
+   "title": "An Excess of Gaia Giant Planets in Systems of Small Inner Planets",
+   "authors": [
+    "Caleb Lammers",
+    "Juan I. Espinoza-Retamal",
+    "Joshua N. Winn"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "宇宙・惑星",
+   "abstract": "Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates around $2.4$% of the TESS targets and $0.9$% of the control stars, with masses mainly between $1$ and $15 M_\\mathrm{J}$ and orbital separations between $1$ and $4$ AU. The results imply an enhancement in the occurrence of outer giants around stars with small inner planets, $P(\\mathrm{OG} | \\mathrm{ISP})/P(\\mathrm{OG}) = 2.7^{+1.4}_{-1.0}$, with a $98$% probability that the enhancement factor exceeds unity. There is evidence for even larger enhancements among metal-rich stars ([Fe/H] $\\gtrsim 0$), stars hosting sub-Neptunes instead of super-Earths, and for more massive outer giants ($\\gtrsim 5 M_\\mathrm{J}$). Our results provide independent support for the positive association inferred from Doppler surveys, and pose a challenge for models in which giant-planet formation generally inhibits the assembly of small inner planets.",
+   "url": "https://arxiv.org/abs/2612.15481",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "2612.15354",
+   "title": "Reliability and stability of EEG features commonly used to predict neurodevelopmental outcomes",
+   "authors": [
+    "Roman Kessler",
+    "Michael A Skeide"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "脳科学",
+   "abstract": "Features obtained from electroencephalography (EEG) need to be reliable within participants and to discriminate between participants to qualify as clinically relevant predictors of neurodevelopmental outcomes. Little is currently known about how reliability differs between commonly used experimental paradigms, such as visual evoked potentials, auditory oddball tasks, or face perception tasks. Moreover, it is unknown whether amplitude-related features obtained from classical event-related potentials (ERPs) are outperformed in terms of reliability by features derived from resting-state recordings, including power spectra, microstate analyses, or canonical time-series characteristics (catch22). To close these research gaps, we analyzed EEG data sets of over one thousand participants from the Healthy Brain and Child Development (HBCD) cohort, with a focus on the first year of life. Specifically, we scrutinized split-half reliability, long-term stability, and discriminability of the different electrophysiological markers. Our results suggest that simple power-spectral features derived from a resting-state experiment outperformed classical ERPs and microstate features in terms of reliability, long-term stability, and discriminability, followed by catch22-derived features. However, long-term stability was low across features, indicating that stable electrophysiological traits have not yet formed in early life or are not identifiable in such short experimental sessions. Lastly, features closely related to data quality were among the most reliable features. Our work advocates for a reliability-based feature selection approach, offering a decision framework for selecting EEG measures to predict later typical and clinical outcomes.",
+   "url": "https://arxiv.org/abs/2612.15354",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "2612.15328",
+   "title": "AI as an epistemic enhancer and its role in scientific understanding",
+   "authors": [
+    "Iulia Georgescu"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "社会と物理",
+   "abstract": "This short essay overviews the history of using AI in physical sciences pre-deep learning and compares AI tools to other epistemic enhancers. It then discusses the difference between scientific discovery and understanding and the participation of human scientists.",
+   "url": "https://arxiv.org/abs/2612.15328",
+   "added": "2026-12-10"
+  },
   {
    "id": "1706.03762",
    "classic": true,
