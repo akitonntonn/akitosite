@@ -71,6 +71,20 @@ h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
 .group h2 { margin-bottom: 12px; }
 .guide-article { max-width: 52rem; }
 
+.profile-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(20px, 5vw, 48px);
+  align-items: center;
+}
+.profile-name { margin: 0 0 4px; color: var(--accent); font-weight: 700; }
+.profile-photo { margin: 0; }
+.profile-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.profile-photo figcaption { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+@media (max-width: 640px) {
+  .profile-intro { grid-template-columns: minmax(0, 1fr); }
+}
+
 .cards {
   margin: 0;
   padding: 0;

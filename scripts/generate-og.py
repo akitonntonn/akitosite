@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = {
+    "about": ("AKITO SAKAI", "酒井明人｜公式プロフィール"),
     "games": ("無料パーティーゲーム", "会話・サイコロ・カードで遊ぶ"),
     "media/party-games-one-phone": ("スマホ1台で遊べるゲーム3選", "2〜4人・道具なしのパーティーゲーム"),
     "tools": ("便利ツール・学習アプリ", "勉強、暮らし、飲食店の仕事に"),
