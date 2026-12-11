@@ -161,4 +161,23 @@
       record("share_click", { service_id: "commute_cost", method: link.dataset.cmShare });
     });
   }
+  const calculators = [
+    { id: "screen-time-app", service: "screen-time", share: "st", modes: ["standard"] },
+    { id: "cook-app", service: "cook-vs-out", share: "cv", modes: ["hourly", "monthly"] },
+    { id: "freelance-app", service: "freelance-rate", share: "fr", modes: ["standard"] },
+  ];
+  for (const { id, service, share, modes } of calculators) {
+    const serviceId = service.replaceAll("-", "_");
+    const calculator = document.getElementById(id);
+    calculator?.addEventListener(`${service}-calculated`, event => {
+      if (modes.includes(event.detail)) {
+        record("service_use", { service_id: serviceId, mode: event.detail });
+      }
+    });
+    for (const link of calculator?.querySelectorAll(`[data-${share}-share]`) ?? []) {
+      link.addEventListener("click", () => {
+        record("share_click", { service_id: serviceId, method: link.getAttribute(`data-${share}-share`) });
+      });
+    }
+  }
 })();
