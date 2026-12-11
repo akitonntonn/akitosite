@@ -1,6 +1,121 @@
 {
- "updated": "2026-12-11T02:18:49.433Z",
+ "updated": "2026-12-11T08:39:48.385Z",
  "items": [
+  {
+   "id": "2612.17289",
+   "title": "In Silico Analysis of Visual Property Representations Across Cortical Regions and Representational Metrics",
+   "authors": [
+    "Navve Wasserman",
+    "Colin Conwell"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Visual neuroscience often faces a tradeoff between experimental control and stimulus richness: tightly controlled studies typically probe a small number of properties, whereas natural-image datasets provide scale and realism, but contain many entangled sources of variation. We introduce an in silico framework that combines generative image editing with image-to-fMRI models to study controlled variation in naturalistic face images. We vary one facial property at a time within matched image sets and repeat the same edits across diverse identities. The predicted responses show broad but heterogeneous property representation across visual cortical regions. We assess the consistency of these patterns across three image-to-fMRI models and nine participants from two fMRI datasets. We further compare five complementary analysis families (response sensitivity, cross-identity representational geometry, coding-direction consistency, linear decoding, and property-wise encoding) and find that they agree only partially. Together, the framework enables controlled comparisons across diverse, naturalistic images and visual cortical regions, and the results suggest that conclusions about what is \"represented\" depend on the question we ask and the metric we use to answer it.",
+   "url": "https://arxiv.org/abs/2612.17289",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.17160",
+   "title": "An amodal code for occluded objects emerges in primate visual cortex",
+   "authors": [
+    "Wenxuan Guo",
+    "Matthew Ainsworth",
+    "Tim C. Kietzmann",
+    "Marieke Mur",
+    "Heiko H. Schütt",
+    "Fan L. Cheng"
+   ],
+   "more_authors": 4,
+   "published": "2026-12-10",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Objects in natural scenes are often partially occluded by other objects, yet primates recognize them readily and perceive them as complete. How the neural population codes for occluded objects evolve across processing stages and over time remains unclear. Here we recorded neural populations in macaque V4 and two posterior inferotemporal populations (TEO1 and TEO2) while monkeys viewed pairs of objects with one partially occluding the other. Front-object decoding was more accurate and generally more temporally stable than back-object decoding. Moreover, back objects were decoded less accurately than their visible fragment controls (occluder cut out). Nevertheless, back-object representations became increasingly amodal: V4 and TEO1 primarily encoded the back object's visible part, whereas TEO2 encoded the back object in an occlusion stimulus more similarly to the same isolated object presented without occlusion. In TEO2, this amodal code coexisted with information about the visible fragments rather than replacing it. Encoding models favored a compositional code in which object identity and front-back position jointly specified neural population patterns, and position (front versus back) determined their temporal profiles. Among the recurrent neural networks tested, those with lateral recurrence best captured the representational dynamics across V4 and TEO. Through successive transformations and recurrent computation, the ventral visual pathway comes to represent which objects are present, their depth order, and which parts are visible.",
+   "url": "https://arxiv.org/abs/2612.17160",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.16931",
+   "title": "Training Mask Design Influences Generalization More Than Training Accuracy in Neuron Segmentation",
+   "authors": [
+    "Gerard Villarroya-Piqué",
+    "Víctor M. González",
+    "Esther Serrano-Pertierra",
+    "Antonello Novelli",
+    "M. Teresa Fernández-Sánchez",
+    "Angel Rio-Alvarez"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Expert annotations are commonly treated as the optimal ground truth for training deep learning (DL) models. How they influence model robustness and cross-domain generalization is not well understood. In this work, we investigate how the geometric characteristics of segmentation labels affect the ability of DL models to generalize. Several YOLOv11-based instance segmentation models were trained and evaluated under progressively more challenging conditions, including cross-validation on differently annotated datasets, time-lapse microscopy images, and synthetic neuron-like images. Results show that models trained on algorithmically-generated labels achieve superior cross-domain robustness across all evaluation conditions, including validation across different neuronal cultures, time-lapse microscopy, and synthetic neuron-like images, despite lower in-distribution performance. Automatic label generation further provides a scalable alternative to manual annotation, with data-augmented models showing consistent generalization improvements as training set size increases. A controlled ablation of annotation geometry reveals that neither perfectly regular nor excessively noisy contours are sufficient for robust generalization, suggesting that the advantage of algorithmically-generated labels arises from a balance between geometric consistency and natural morphological variability.",
+   "url": "https://arxiv.org/abs/2612.16931",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.16764",
+   "title": "Memory Formation and Organization in Adaptive Mechanical Networks",
+   "authors": [
+    "Fabrizio Scarpa",
+    "Abdulla Alhembar",
+    "Chrystel D L Remillat",
+    "Giuliano Allegri",
+    "Charles de Kergariou",
+    "Ludovico Cademartiri"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-10",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "We investigate adaptive mechanical networks composed of nonlinear mechanical neurons coupled through memristive synapses with internal memory variables. Learning emerges from the competition between activity-dependent reinforcement and forgetting, which modifies the effective synaptic connectivity through a multistable memory landscape. Numerical simulations demonstrate memory formation and reconstruction in networks of Duffing, bistable and snap-through neurons. The learned states are characterized through overlap matrices, memory distances and principal-component representations, revealing the formation of structured memory manifolds. Finite-size analyses show that increasing the network size produces progressively larger geometric separation between memories while preserving high memory overlap and near-unity recall performance. Additional robustness studies indicate that the principal observables depend only weakly on variations in network density, neuron potential and forcing protocol. Together, the results suggest that adaptive synaptic dynamics organize memories into increasingly extensive yet strongly correlated manifolds, providing a mechanical framework for studying memory formation, memory robustness and memory organization in adaptive dynamical systems.",
+   "url": "https://arxiv.org/abs/2612.16764",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.16348",
+   "title": "Auditing Biological Plausibility Claims in Neural Architectures with Structural--Functional Connectomic Assays",
+   "authors": [
+    "Yosuke Miyanishi",
+    "Toshihiro Ota",
+    "Keita Mitani"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Biological analogies can guide neural architecture design. Evaluating claims of biological plausibility requires distinguishing hypotheses about fixed wiring, stimulus-conditioned activity, and the link between structure and dynamics. We propose a claim-specific audit that pairs each hypothesis with a measured object, metric, control, and failure mode. The assays measure exact-zero structural sparsity, degree heterogeneity, weighted reciprocity, spectral scale, intrinsic timescales, same-input visual alignment, and correlations between in-degree and timescale. We audit dense language models, visual Transformers, Transformer-equivalent Hopfield retrieval, independently trained static-memory Hopfield models, Brain Dragon Hatchling (BDH), and FORCE and topology-constrained recurrent networks, using biological references from C. elegans, mouse V1, MICrONS, and Allen Mouse resources. Dense weights fail basic anatomical tests. On shared visual stimuli, models show above-random representational alignment with mouse V1 and weak linear prediction of neural responses. Sparse recurrent baselines have sparser wiring, while their in-degree-timescale correlations remain weak or negative. BDH shows a learned positive correlation between effective in-degree and timescale across seeds and on held-out text, supported by permutation and random-initialization controls. Across language and vision, we analyze the retrieval matrix and retrieved content separately. HopfieldLM correlations vary across seeds, whereas ViTH consistently shows positive routing correlations and negative retrieved-content correlations. The audit makes biological plausibility claims testable at the level of individual measurements.",
+   "url": "https://arxiv.org/abs/2612.16348",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.15354",
+   "title": "Reliability and stability of EEG features commonly used to predict neurodevelopmental outcomes",
+   "authors": [
+    "Roman Kessler",
+    "Michael A Skeide"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Features obtained from electroencephalography (EEG) need to be reliable within participants and to discriminate between participants to qualify as clinically relevant predictors of neurodevelopmental outcomes. Little is currently known about how reliability differs between commonly used experimental paradigms, such as visual evoked potentials, auditory oddball tasks, or face perception tasks. Moreover, it is unknown whether amplitude-related features obtained from classical event-related potentials (ERPs) are outperformed in terms of reliability by features derived from resting-state recordings, including power spectra, microstate analyses, or canonical time-series characteristics (catch22). To close these research gaps, we analyzed EEG data sets of over one thousand participants from the Healthy Brain and Child Development (HBCD) cohort, with a focus on the first year of life. Specifically, we scrutinized split-half reliability, long-term stability, and discriminability of the different electrophysiological markers. Our results suggest that simple power-spectral features derived from a resting-state experiment outperformed classical ERPs and microstate features in terms of reliability, long-term stability, and discriminability, followed by catch22-derived features. However, long-term stability was low across features, indicating that stable electrophysiological traits have not yet formed in early life or are not identifiable in such short experimental sessions. Lastly, features closely related to data quality were among the most reliable features. Our work advocates for a reliability-based feature selection approach, offering a decision framework for selecting EEG measures to predict later typical and clinical outcomes.",
+   "url": "https://arxiv.org/abs/2612.15354",
+   "added": "2026-12-11"
+  },
   {
    "id": "doi:10.1093/sleep/zsag320",
    "title": "Late-life trajectories of nighttime sleep and daytime napping duration in relation to neuropathologic findings at autopsy: the Honolulu-Asia Aging Study",
