@@ -1,6 +1,98 @@
 {
- "updated": "2026-12-10T21:38:20.738Z",
+ "updated": "2026-12-11T01:13:30.412Z",
  "items": [
+  {
+   "id": "2612.15488",
+   "title": "On the science of autonomous research and discovery I",
+   "authors": [
+    "Tianze Jiang",
+    "Dayal Singh Kalra",
+    "Dhruva Karkada",
+    "Ethan Lake",
+    "Noam Levi",
+    "Boris Shigida"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-09",
+   "field": "AI",
+   "abstract": "We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoretical models and realistic experiments (frontier LLMs hill-climbing real optimization tasks in a simple harness loop). Our theoretical model allows us to measure the dependence of performance on details of the task and agent, monitor the idea diversity of solutions, and tune the task structure from fully sequential to fully parallelizable. We (empirically and theoretically) find that continual learning monotonically increases up to a certain time and compute scale, after which it saturates and switches to an extremal value behavior, where growth is driven by generation of novel ideas. Looking into where fresh ideas are generated, we define core diversity metrics that allow us to measure diversity collapse and cluster ideas into identifiable families. Finally, we characterize multiagent acceleration by a tradeoff between computational cost and time and show that compute efficiency and acceleration exhibit a power law scaling with the agent count. In our synthetic model, we find that a tuned single agent is almost always more compute efficient than a multiagent team, while the computational cost of acceleration from parallelization depends on the communication pattern, agent strategy, and the task.",
+   "url": "https://arxiv.org/abs/2612.15488",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.15419",
+   "title": "When English Says Only \"You\": Script and Social Register in LLM Generation",
+   "authors": [
+    "Madhu Sudhan Rao Beesetty",
+    "Surbhi Sharma",
+    "Deepa Batlahalli Shivanna"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "ことば×AI",
+   "abstract": "Does requesting Latin-script romanization change the address register an LLM chooses when translating English \"you\"? We test eight models from five vendors on seven languages, with 242 message frames in three social contexts. Under the tested prompts, judges label romanized output as more familiar in every language; the instruction's friend cue may contribute. Judge-derived sensitivity does not detectably decrease in Telugu or Kannada (Telugu is exploratory), and increases in Hindi under both LLM judges. The predicted ordering by romanized volume reverses under the primary judge only. Urdu moves like Hindi; Russian loses sensitivity, mostly through one or two models. Bengali and Japanese estimates depend on judge coding. Hypotheses were preregistered; analysis deviations are disclosed. All effects are judge-derived. Partial post-review human analyses do not replace submitted results: Telugu agreement is below the registered gate, pooled judge-human kappa gaps exceed 0.10 at point estimate for Hindi and Telugu (each informative pooled interval includes 0.10; Kannada's are zero-width), and paired human-label delta is not estimable.",
+   "url": "https://arxiv.org/abs/2612.15419",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.15489",
+   "title": "Learning to Write Contextualized Visual Memories for Personal AI Agents",
+   "authors": [
+    "Thao Nguyen",
+    "Viet Nguyen",
+    "Krishna Kumar Singh",
+    "Eli Shechtman",
+    "Alexei A. Efros",
+    "Yong Jae Lee"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-09",
+   "field": "画像×AI",
+   "abstract": "Standard image captioning describes images in isolation, overlooking the personal context and connections across images that make them meaningful. We introduce pix2mem-agent, a memory-writing agent that learns to transform isolated image captions into contextualized visual memories. Our agent autonomously explores users' long-term photo histories, connects related observations across images and time, and enriches captions with personalized information. We train the agent using reinforcement learning with a dual reward that balances contextual informativeness and visual fidelity, without access to downstream questions. Experiments demonstrate a 12.3% improvement in downstream question-answering scores while reducing task-agent token usage. Our results highlight the importance of learning not just what to see, but what to remember for personal AI agents.",
+   "url": "https://arxiv.org/abs/2612.15489",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.15394",
+   "title": "Nearly coplanar orbits of giant planets with periods between one month and a century, from Gaia DR4 and Hipparcos",
+   "authors": [
+    "Kamil K. Kalinowski",
+    "Simon H. Albrecht"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "宇宙・惑星",
+   "abstract": "Mutual inclination--the angle between the orbital planes of planets--is a key diagnostic of the architecture and dynamical history of multi-planet systems, but remained so far largely unknown for systems hosting multiple long-period giant planets. Transits and radial velocities are not well suited to measure mutual inclinations. \\emph{Gaia} Data Release 4 (DR4) provided epoch astrometry across the entire sky, enabling three-dimensional orbit characterization. Many of the brightest and nearest known multi-outer giant planet systems have already been extensively monitored with radial velocities, making them prime targets for joint Gaia+RV orbit investigation. Adding \\emph{Hipparcos} astrometry additionally allows to constrain the alignment between planets well sampled by Gaia and those on longer orbits. We identify 39 known systems with at least two giant planets and large predicted astrometric signals and jointly fit Gaia DR4 epoch astrometry and archival RVs, adding Hipparcos intermediate astrometry for 23 systems. Our sample favors a population concentrated at low mutual inclinations. We constrained their population-scale mutual-inclination Fisher width to 9.6 degrees. The predominance of low mutual inclinations is consistent with formation in a common disk and retention or subsequent recovery of alignment.",
+   "url": "https://arxiv.org/abs/2612.15394",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.15302",
+   "title": "Global Contraction and Relaxation in Inhibitory Noisy Integrate-and-Fire Networks",
+   "authors": [
+    "Dyuman Bhattacharya"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "脳科学",
+   "abstract": "For the instantaneous nonlinear noisy leaky integrate-and-fire equation with constant diffusion, we prove global exponential relaxation at every inhibitory strength and every pair of reset and firing voltages. The initial density is a smooth compactly supported probability density below threshold. The result includes negative thresholds relative to the leakage equilibrium and places no smallness restriction on the inhibitory coupling or on the perturbation from equilibrium. Both the firing rate and the density in a weighted integral norm converge with an explicit exponent independent of the coupling strength. To compare two solutions driven by their own firing rates, we translate the voltage and add a uniform density between the moving reset and threshold. Exponential averaging of the resulting measure produces a scalar profile whose inverse contracts in oscillation. Its mean fixes the remaining translation. A boundary flux identity transfers the contraction exponent to the physical observables. Every complete classical probability trajectory with bounded firing rate and uniformly bounded second moment is stationary.",
+   "url": "https://arxiv.org/abs/2612.15302",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "2612.15043",
+   "title": "Publish or Perish: The Grant Market in the ReArm Era",
+   "authors": [
+    "Marco Cattaneo",
+    "Natalia Bruno"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "社会と物理",
+   "abstract": "\"Publish or Perish: The Grant Market in the ReArm Era\" is a role-play lasting between 1 h 15 min and 1 h 30 min for approximately 15 to 50 participants, designed for doctoral and early-career researchers. Although it was conceived with quantum technologies in mind, it applies to any research field and can be adapted to other scenarios. Players act as principal investigators (PIs), who must fund their labs, and as junior researchers, who need positions and papers. Every round each PI secretly chooses between public funding, which is uncertain, and military funding, which is almost guaranteed; juniors join labs before they know who funds them. The game does not take an ethical stance a priori. Every player first writes down a real ethical boundary of their own research; the game then confronts them with the dilemma between these boundaries and their careers, in a possible scenario where funding incentives, scarcity, secrecy and career dependence shape individual choices, and it opens an informal debrief on the ethics of dual-use research. This document explains the rules step by step, the reasons behind each rule, what must and must not be disclosed to the players, and how to run the game with the accompanying offline software.",
+   "url": "https://arxiv.org/abs/2612.15043",
+   "added": "2026-12-11"
+  },
   {
    "id": "2612.15491",
    "title": "Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers",
