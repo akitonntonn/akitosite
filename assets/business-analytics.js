@@ -42,6 +42,18 @@
     }
   }
 
+  document.getElementById("site-cost")?.addEventListener("website-cost-calculated", event => {
+    if (["light", "standard", "premium"].includes(event.detail)) {
+      record("service_use", { service_id: "website_cost", recommended_plan: event.detail });
+    }
+  });
+  document.getElementById("cost-plans")?.addEventListener("click", event => {
+    const plan = event.target.closest("a[data-cost-plan]")?.dataset.costPlan;
+    if (["light", "standard", "premium"].includes(plan)) {
+      record("business_link_click", { business_destination: "web", entry_point: "website_cost_result", plan });
+    }
+  });
+
   document.getElementById("game-plan")?.addEventListener("game-plan-generated", event => {
     const { group, minutes } = event.detail || {};
     if (["two", "three_to_four"].includes(group) && [5, 10, 20].includes(minutes)) {

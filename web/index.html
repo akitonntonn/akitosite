@@ -350,6 +350,7 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
       </article>
     </div>
     <p class="fineprint">※最低契約期間は12か月です。13か月目以降は1か月単位で解約できます。ページの追加は1ページ ¥11,000（税込）から承ります。</p>
+    <p class="fineprint">ページ数や修正回数からプランを選びたい方は、<a href="/tools/website-cost/" data-business-destination="website_cost" data-business-entry="web_plans">ホームページ制作費用シミュレーター</a>で総額を比べられます。</p>
 
     <div class="tbl-wrap">
       <table>
@@ -512,6 +513,8 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
   sel.addEventListener("change",calc); yr.addEventListener("input",calc); calc();
 
   document.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("f-plan").value=a.dataset.plan;}));
+  const planFromTool={light:"ライト",standard:"スタンダード",premium:"プレミアム"}[new URLSearchParams(location.search).get("plan")];
+  if(planFromTool){document.getElementById("f-plan").value=planFromTool;}
 
   const form=document.getElementById("form"), msg=document.getElementById("form-msg");
   const value=id=>document.getElementById(id).value.trim();

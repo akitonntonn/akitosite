@@ -21,6 +21,7 @@ FEATURED_PAGES = (
     "/tools/split-bill/",
     "/tools/team-split/",
     "/tools/party-budget/",
+    "/tools/website-cost/",
     "/tools/life-cost/",
     "/tools/worth-buying/",
     "/tools/commute-cost/",
@@ -41,6 +42,8 @@ FEATURED_PAGES = (
     "/media/nba-fiba-rules-difference/",
     "/media/kpop-comeback-guide/",
     "/media/kpop-glossary/",
+    "/media/spending-in-work-hours/",
+    "/media/commute-vs-rent/",
 )
 
 

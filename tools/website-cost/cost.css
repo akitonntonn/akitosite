@@ -1,0 +1,49 @@
+.cost-form { max-width: 42rem; }
+.cost-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cost-fields label { display: block; font-weight: 700; }
+.cost-fields input, .cost-fields select {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: white;
+  color-scheme: light;
+  border: 1px solid #667083;
+  border-radius: 6px;
+  font: inherit;
+}
+.cost-check { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 12px; font-weight: 700; }
+.cost-check input { width: 20px; height: 20px; accent-color: #886b00; }
+.cost-fields input:focus-visible, .cost-fields select:focus-visible, .cost-check input:focus-visible { outline: 3px solid #7049d7; outline-offset: 3px; }
+.cost-error { color: #b3261e; font-weight: 700; }
+#cost-status { font-weight: 700; font-size: 1.1rem; }
+#cost-status:focus { outline: none; }
+.cost-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cost-plan {
+  padding: 16px;
+  border: 2px solid #494958;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.cost-plan.is-best { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(253, 200, 0, .45); }
+.cost-plan.is-unavailable { opacity: .7; }
+.cost-plan h3 { margin: 0 0 4px; }
+.cost-total { margin: 0 0 8px; font-size: 1.25rem; font-weight: 800; }
+.cost-plan ul { margin: 0 0 12px; padding-left: 1.2em; font-size: .95rem; }
+.cost-link { color: var(--ink); font-weight: 700; }
+.cost-table { min-width: 34rem; }
+.cost-table td { white-space: nowrap; }
