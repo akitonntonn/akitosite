@@ -1,303 +1,227 @@
 {
- "updated": "2026-12-10T21:38:20.738Z",
+ "updated": "2026-12-11T09:00:00.000Z",
  "items": [
   {
-   "id": "2612.15491",
-   "title": "Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers",
-   "authors": [
-    "Yunjae Won",
-    "Hyeonbin Hwang",
-    "Minjoon Seo",
-    "Seong Joon Oh"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "AI",
-   "abstract": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propose to contrast a strong teacher with a negatively steered version of itself, using a natural-language description encouraging undesirable behaviors. This removes the need for task-specific RL training while providing a simple and interpretable way to control contrastive rewards. On mathematical reasoning tasks, we show that steering the negative teacher toward incorrect or non-rigorous reasoning substantially improves the reward's training effectiveness, whereas positive steering using privileged information or behavioral descriptions yields only marginal gains. We analyze this asymmetry through the Steering-Success Rate, defined as the probability that a completion from the steered policy is preferred over (for positive steering) or dispreferred to (for negative steering) one from the base policy. We theoretically show that this quantity is related to the converged student's win rate over its KL-regularized reference policy under certain conditions. Through ablations, we show that training performance follows the trend of the Steering-Success Rate of its corresponding contrastive reward. In particular, negative steering consistently achieves higher success rates than positive steering, and improving its reliability further enhances the reward's training effectiveness. Together, our results establish natural-language steering as a simple and intuitive approach to contrastive distillation, while highlighting Steering-Success Rate as a useful criterion for designing effective contrastive rewards.",
-   "url": "https://arxiv.org/abs/2612.15491",
-   "added": "2026-12-10"
-  },
-  {
-   "id": "2612.15433",
-   "title": "Can Language Models Learn from Failures Alone at Test Time?",
-   "authors": [
-    "Songtao Wang",
-    "Quang Hieu Pham",
-    "Xi Ye"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "ことば×AI",
-   "abstract": "Test-time training (TTT), where language models (LMs) undergo parameter updates during inference, has emerged as a promising approach for adapting LMs to individual problems. Prior work on problem-specific TTT often operates in hill-climbing settings, where candidate solutions can be evaluated with a fine-grained scalar reward. This paper asks: how far can test-time training go when learning only from failures, without such fine-grained feedback? We adapt a range of existing optimization methods to this regime and propose Controlled Redistribution (CoRed), which treats failure-only TTT as controlled reshaping of the model's token-level predictive distribution. Across countdown games, math, and code tasks, CoRed improves both solvability and sample efficiency. On challenging math problems, CoRed enables Qwen3-4B-Instruct to solve more than as many problems as the frozen base model within 4,096 attempts, while substantially reducing the number of attempts required to reach the first correct solution on problems that the base model can eventually solve within 4,096 attempts. Our results demonstrate that substantial test-time adaptation is possible even when learning from failures alone.",
-   "url": "https://arxiv.org/abs/2612.15433",
-   "added": "2026-12-10"
-  },
-  {
-   "id": "2612.15490",
-   "title": "StreamJIT: Duplex inference for Timely Proactive Video Interaction",
-   "authors": [
-    "Xuyi Yang",
-    "Xiaohan Wang",
-    "Wenhao Zhang",
-    "Chenlong Wang",
-    "Ziyu Xu",
-    "Hohin Kwan"
-   ],
-   "more_authors": 3,
-   "published": "2026-12-09",
-   "field": "画像×AI",
-   "abstract": "Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-in-Time), which decouples answer preparation from notification delivery to enable low-latency responses and accurate proactive notifications. Its duplex architecture advances perception and candidate answer generation in parallel on shared visual features, moving part of answer computation before triggering while maintaining continuous observation. A temporal notification module learns when to deliver these candidates through request-level sequence supervision, treating valid notification times for each event as alternatives while jointly constraining event coverage, response timing, and notification counts. We further introduce JIT-Respond and request fulfillment rate (RFR) to evaluate complete request fulfillment across single-occurrence, recurring-event, and no-event monitoring scenarios. On JIT-Respond, StreamJIT achieves an RFR of 38.96%, compared with 15.58% for its Qwen3-VL-4B-Instruct backbone baseline. This work highlights the effectiveness of duplex architecture for streaming video models, paving the way for future bounded-memory streaming systems.",
-   "url": "https://arxiv.org/abs/2612.15490",
-   "added": "2026-12-10"
-  },
-  {
-   "id": "2612.15481",
-   "title": "An Excess of Gaia Giant Planets in Systems of Small Inner Planets",
-   "authors": [
-    "Caleb Lammers",
-    "Juan I. Espinoza-Retamal",
-    "Joshua N. Winn"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "宇宙・惑星",
-   "abstract": "Do the conditions that favor the formation of giant planets also promote the formation of small, close-in planets? We investigated this question using time-series astrometry from Gaia DR4, by searching for outer giant planets around $290$ K-type stars with small transiting planets (or candidates) from TESS, and $2900$ carefully matched control stars. We detected outer giant planet candidates around $2.4$% of the TESS targets and $0.9$% of the control stars, with masses mainly between $1$ and $15 M_\\mathrm{J}$ and orbital separations between $1$ and $4$ AU. The results imply an enhancement in the occurrence of outer giants around stars with small inner planets, $P(\\mathrm{OG} | \\mathrm{ISP})/P(\\mathrm{OG}) = 2.7^{+1.4}_{-1.0}$, with a $98$% probability that the enhancement factor exceeds unity. There is evidence for even larger enhancements among metal-rich stars ([Fe/H] $\\gtrsim 0$), stars hosting sub-Neptunes instead of super-Earths, and for more massive outer giants ($\\gtrsim 5 M_\\mathrm{J}$). Our results provide independent support for the positive association inferred from Doppler surveys, and pose a challenge for models in which giant-planet formation generally inhibits the assembly of small inner planets.",
-   "url": "https://arxiv.org/abs/2612.15481",
-   "added": "2026-12-10"
-  },
-  {
-   "id": "2612.15354",
-   "title": "Reliability and stability of EEG features commonly used to predict neurodevelopmental outcomes",
-   "authors": [
-    "Roman Kessler",
-    "Michael A Skeide"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "脳科学",
-   "abstract": "Features obtained from electroencephalography (EEG) need to be reliable within participants and to discriminate between participants to qualify as clinically relevant predictors of neurodevelopmental outcomes. Little is currently known about how reliability differs between commonly used experimental paradigms, such as visual evoked potentials, auditory oddball tasks, or face perception tasks. Moreover, it is unknown whether amplitude-related features obtained from classical event-related potentials (ERPs) are outperformed in terms of reliability by features derived from resting-state recordings, including power spectra, microstate analyses, or canonical time-series characteristics (catch22). To close these research gaps, we analyzed EEG data sets of over one thousand participants from the Healthy Brain and Child Development (HBCD) cohort, with a focus on the first year of life. Specifically, we scrutinized split-half reliability, long-term stability, and discriminability of the different electrophysiological markers. Our results suggest that simple power-spectral features derived from a resting-state experiment outperformed classical ERPs and microstate features in terms of reliability, long-term stability, and discriminability, followed by catch22-derived features. However, long-term stability was low across features, indicating that stable electrophysiological traits have not yet formed in early life or are not identifiable in such short experimental sessions. Lastly, features closely related to data quality were among the most reliable features. Our work advocates for a reliability-based feature selection approach, offering a decision framework for selecting EEG measures to predict later typical and clinical outcomes.",
-   "url": "https://arxiv.org/abs/2612.15354",
-   "added": "2026-12-10"
-  },
-  {
-   "id": "2612.15328",
-   "title": "AI as an epistemic enhancer and its role in scientific understanding",
-   "authors": [
-    "Iulia Georgescu"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "社会と物理",
-   "abstract": "This short essay overviews the history of using AI in physical sciences pre-deep learning and compares AI tools to other epistemic enhancers. It then discusses the difference between scientific discovery and understanding and the participation of human scientists.",
-   "url": "https://arxiv.org/abs/2612.15328",
-   "added": "2026-12-10"
-  },
-  {
-   "id": "1706.03762",
+   "id": "doi:10.1126/science.1192439",
    "classic": true,
    "field": "名作",
-   "published": "2017-06-12",
-   "title": "Attention Is All You Need",
+   "published": "2010-11-12",
+   "title": "A Wandering Mind Is an Unhappy Mind",
    "authors": [
-    "Ashish Vaswani",
-    "Noam Shazeer",
-    "Niki Parmar",
-    "Jakob Uszkoreit",
-    "Llion Jones",
-    "Aidan N. Gomez"
+    "Matthew A. Killingsworth",
+    "Daniel T. Gilbert"
    ],
-   "more_authors": 2,
-   "title_ja": "必要なのは「注意」だけ",
-   "oneliner": "今のチャットAIの土台「Transformer」を作った論文",
+   "more_authors": 0,
+   "source": "DOI",
+   "venue": "Science",
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1126/science.1192439",
+   "abstract": "",
+   "added": "2026-12-11",
+   "title_ja": "さまよう心は、しあわせじゃない心",
+   "oneliner": "「上の空」の時間が長いほど、人は幸せを感じにくい",
    "dialogue": [
     {
      "face": "happy",
-     "text": "最初は超・有名な論文からにゃ！今のチャットAIのご先祖さまだよ。"
-    },
-    {
-     "face": "think",
-     "text": "それまでの翻訳AIは、文を前から1語ずつ順番に読んでたんだ。長い文だと遅いし、最初の方を忘れがちだったの。"
+     "text": "最初は「しあわせ」の名作研究だにゃ！キミ、いま目の前のことに集中してる？"
     },
     {
      "face": "normal",
-     "text": "そこで「注意（アテンション）」っていう仕組みだけで作ったのがTransformer。"
+     "text": "研究チームはスマホアプリで、約2,250人に一日のいろんなタイミングで質問を送ったんだ。"
     },
     {
      "face": "normal",
-     "text": "文の中の全部の単語が「この言葉は、あの言葉と関係が深い」って一気に見比べるイメージだよ。"
+     "text": "「今なにしてる？」「今それ以外のことを考えてた？」「いまの気分は？」ってね。"
     },
     {
      "face": "surprised",
-     "text": "順番待ちがないから並列で計算できて、学習が速くなった！英独・英仏翻訳で当時の最高成績も出したんだ。"
+     "text": "すると、起きてる時間のおよそ半分（46.9%）は、心がよそに行ってたんだって！"
+    },
+    {
+     "face": "think",
+     "text": "しかも心がさまよってるときは、そうでないときより幸せ度が低かった。何をしてるかより、何を考えてるかの方が気分と関係してたんだ。"
     },
     {
      "face": "happy",
-     "text": "実はGPTの「T」は、このTransformerのTなんだにゃ。タイトルもかっこいいよね！"
+     "text": "ボクはひなたぼっこ中、ひなたのことしか考えてないから、たぶん幸せ上手だにゃ。"
     }
    ],
    "points": [
-    "単語どうしの関係を一度に見比べる",
-    "順番に読まないので計算が速い",
-    "今の大規模言語モデルの土台に"
+    "起きている時間の約半分は心がよそに",
+    "心がさまようと幸せ度が低め",
+    "「何を考えるか」が気分と強く関係"
    ],
-   "difficulty": 2,
-   "url": "https://arxiv.org/abs/1706.03762",
-   "abstract": "",
-   "added": "2026-12-10"
+   "life_tip": "ごはんや散歩のとき、ときどき「いま」に意識を戻してみるのもいいかも。気分の変化に気づくきっかけになるよ。",
+   "difficulty": 1
   },
   {
-   "id": "1512.03385",
+   "id": "doi:10.1371/journal.pmed.1000316",
    "classic": true,
    "field": "名作",
-   "published": "2015-12-10",
-   "title": "Deep Residual Learning for Image Recognition",
+   "published": "2010-07-27",
+   "title": "Social Relationships and Mortality Risk: A Meta-analytic Review",
    "authors": [
-    "Kaiming He",
-    "Xiangyu Zhang",
-    "Shaoqing Ren",
-    "Jian Sun"
+    "Julianne Holt-Lunstad",
+    "Timothy B. Smith",
+    "J. Bradley Layton"
    ],
    "more_authors": 0,
-   "title_ja": "画像認識のための深い残差学習",
-   "oneliner": "「近道」をつけて、AIを100層以上に深くできた",
+   "source": "DOI",
+   "venue": "PLOS Medicine",
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1371/journal.pmed.1000316",
+   "abstract": "",
+   "added": "2026-12-11",
+   "title_ja": "人間関係と長生きの関係：これまでの研究のまとめ",
+   "oneliner": "人とのつながりが強い人は、長生きしやすい傾向",
    "dialogue": [
     {
      "face": "normal",
-     "text": "画像を見分けるAIは、層（そう）を重ねるほど賢くなる…はずだったんだ。"
+     "text": "人とのつながりって、心だけじゃなくて体にも関係あるのかな？を調べた研究だよ。"
     },
     {
      "face": "think",
-     "text": "でも深くしすぎると、逆に成績が下がっちゃう謎の現象があったの。ボクもお昼寝しすぎると逆に眠いにゃ…。"
-    },
-    {
-     "face": "happy",
-     "text": "そこでこの論文は、層をとばす「近道（ショートカット）」をつけたよ。"
-    },
-    {
-     "face": "normal",
-     "text": "各層は全部を作り直すんじゃなくて「入力にちょっと足す差分」だけを覚えればいい。これが“残差”学習。"
+     "text": "この論文は新しく実験したんじゃなくて、148本の研究、のべ約30万人分のデータをまとめて分析したんだ。これを「メタ分析」っていうよ。"
     },
     {
      "face": "surprised",
-     "text": "152層もの深いネットで学習できて、2015年の画像認識コンテストで優勝したんだ！"
+     "text": "結果、人とのつながりが強い人は、弱い人より生存の見込みが約50%高かったんだって！"
+    },
+    {
+     "face": "normal",
+     "text": "その影響の大きさは、タバコをやめることと同じくらいだと論文は比べてるよ。"
+    },
+    {
+     "face": "think",
+     "text": "ただ「関係がある」研究のまとめだから、つながりだけが原因とは言い切れない点は気をつけてね。"
     },
     {
      "face": "happy",
-     "text": "この「近道」のアイデアは、今のいろんなAIの中にも入ってるんだにゃ。"
+     "text": "ボクも毎日なでてもらうのが元気の秘けつにゃ。"
     }
    ],
    "points": [
-    "深すぎると成績が落ちる問題に挑戦",
-    "層をとばす近道で差分だけ学ぶ",
-    "152層で画像認識コンテスト優勝"
+    "148研究・約30万人分をまとめて分析",
+    "つながりが強い人は生存の見込みが約50%高い",
+    "影響は禁煙と同じくらいの大きさ"
    ],
-   "difficulty": 2,
-   "url": "https://arxiv.org/abs/1512.03385",
-   "abstract": "",
-   "added": "2026-12-10"
+   "life_tip": "久しぶりの友達に一言メッセージを送ってみるのもいいかも。小さなつながりも大事にしたいね。",
+   "difficulty": 2
   },
   {
-   "id": "2006.11239",
+   "id": "doi:10.1126/science.1241224",
    "classic": true,
    "field": "名作",
-   "published": "2020-06-19",
-   "title": "Denoising Diffusion Probabilistic Models",
+   "published": "2013-10-18",
+   "title": "Sleep Drives Metabolite Clearance from the Adult Brain",
    "authors": [
-    "Jonathan Ho",
-    "Ajay Jain",
-    "Pieter Abbeel"
+    "Lulu Xie",
+    "Hongyi Kang",
+    "Qiwu Xu",
+    "Michael J. Chen",
+    "Yonghong Liao",
+    "Meenakshisundaram Thiyagarajan"
    ],
-   "more_authors": 0,
-   "title_ja": "ノイズを取りのぞく拡散確率モデル",
-   "oneliner": "砂あらしから絵を取り出す、画像生成AIの基本",
+   "more_authors": 5,
+   "source": "DOI",
+   "venue": "Science",
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1126/science.1241224",
+   "abstract": "",
+   "added": "2026-12-11",
+   "title_ja": "眠っているあいだに、脳のゴミが流される",
+   "oneliner": "寝ている間、脳はお掃除モードになる",
    "dialogue": [
     {
      "face": "surprised",
-     "text": "絵をかくAIってどうやって絵を作ってるか知ってる？そのカギになった論文だにゃ！"
+     "text": "寝てる間、脳はお休みしてるだけじゃないんだって！"
     },
     {
      "face": "normal",
-     "text": "まず、きれいな画像に少しずつノイズ（砂あらし）を足して、最後はザラザラだけにしちゃう。"
+     "text": "この研究はマウスの脳を調べたものだよ。脳の細胞のすき間を流れる液体に注目したんだ。"
+    },
+    {
+     "face": "surprised",
+     "text": "眠っているときは、細胞のすき間が起きているときより約60%も広がってた！"
+    },
+    {
+     "face": "normal",
+     "text": "すき間が広がると液体が流れやすくなって、脳にたまる老廃物（いらないもの）が速く運び出されてたんだ。"
     },
     {
      "face": "think",
-     "text": "AIはその逆、「ザラザラから少しだけノイズを取る」練習をひたすらするんだ。"
+     "text": "ただしマウスの研究だから、人にそのまま当てはまるとは限らないよ。"
     },
     {
      "face": "happy",
-     "text": "それを何百回もくり返すと、ただのノイズから新しい画像がうかび上がってくるよ！"
-    },
-    {
-     "face": "normal",
-     "text": "この論文では、それまでの方法に負けないくらい高品質な画像が作れることを示したんだ。"
-    },
-    {
-     "face": "happy",
-     "text": "毛づくろいで少しずつ毛並みが整うみたいで、ボクは好きだにゃ。"
+     "text": "寝るのも大事な仕事なんだにゃ。ボクが一日14時間寝るのも仕方ないにゃ。"
     }
    ],
    "points": [
-    "画像にノイズを足していく過程を考える",
-    "その逆＝ノイズ除去をAIが学ぶ",
-    "くり返すとノイズから画像が生まれる"
+    "マウスの脳の「すき間」を調べた",
+    "睡眠中はすき間が約60%広がった",
+    "老廃物が速く運び出されていた"
    ],
-   "difficulty": 3,
-   "url": "https://arxiv.org/abs/2006.11239",
-   "abstract": "",
-   "added": "2026-12-10"
+   "life_tip": "眠る時間を「何もしていない時間」じゃなく、体と脳のメンテナンス時間だと考えてみるのもいいかも。",
+   "difficulty": 2
   },
   {
-   "id": "2005.14165",
+   "id": "doi:10.1073/pnas.1015950108",
    "classic": true,
    "field": "名作",
-   "published": "2020-05-28",
-   "title": "Language Models are Few-Shot Learners",
+   "published": "2011-01-31",
+   "title": "Exercise training increases size of hippocampus and improves memory",
    "authors": [
-    "Tom B. Brown",
-    "Benjamin Mann",
-    "Nick Ryder",
-    "Melanie Subbiah",
-    "Jared Kaplan",
-    "Prafulla Dhariwal"
+    "Kirk I. Erickson",
+    "Michelle W. Voss",
+    "Ruchika Shaurya Prakash",
+    "Chandramallika Basak",
+    "Amanda Szabo",
+    "Laura Chaddock"
    ],
-   "more_authors": 25,
-   "title_ja": "言語モデルは少しの例で学べる",
-   "oneliner": "巨大なGPT-3は、例を数個見せるだけで新しい課題をこなせた",
+   "more_authors": 10,
+   "source": "DOI",
+   "venue": "PNAS",
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1073/pnas.1015950108",
+   "abstract": "",
+   "added": "2026-12-11",
+   "title_ja": "運動で記憶の脳が大きくなる",
+   "oneliner": "1年のウォーキングで、記憶にかかわる脳の部分が大きくなった",
    "dialogue": [
     {
-     "face": "normal",
-     "text": "GPT-3を発表した論文だよ。パラメータ（調整つまみ）がなんと1750億個！"
+     "face": "happy",
+     "text": "運動と脳の名作研究だにゃ！記憶にかかわる「海馬（かいば）」っていう脳の部分が主役だよ。"
     },
     {
-     "face": "think",
-     "text": "それまでは、翻訳なら翻訳用、Q&AならQ&A用に、たくさんのデータで追加の訓練が必要だったんだ。"
+     "face": "normal",
+     "text": "約120人の高齢者を2つのグループに分けて、1年間つづけてもらったんだ。"
+    },
+    {
+     "face": "normal",
+     "text": "片方は早歩きのような有酸素運動、もう片方はストレッチ中心の運動だよ。"
     },
     {
      "face": "surprised",
-     "text": "でもGPT-3は、質問文の中に例を2〜3個見せるだけで、新しい課題にそこそこ答えられたにゃ！"
-    },
-    {
-     "face": "normal",
-     "text": "これを「フューショット（少数例）学習」っていうよ。モデルを大きくするほど上手になったんだって。"
+     "text": "すると有酸素運動のグループは、海馬が約2%大きくなってた！ストレッチのグループは少し小さくなってたんだ。"
     },
     {
      "face": "think",
-     "text": "ただし苦手な課題もあるし、人が見分けにくいほどの記事を書けちゃう、という注意点も論文で話してるよ。"
+     "text": "2%って小さく見えるけど、年をとって縮む分の1〜2年分を取りもどしたくらいだって。記憶のテストの成績もよくなってたよ。"
     },
     {
      "face": "happy",
-     "text": "「AIに例を見せてお願いする」使い方は、ここから広まったんだね。"
+     "text": "ボクも廊下ダッシュで脳をきたえるにゃ！"
     }
    ],
    "points": [
-    "1750億パラメータの巨大モデル",
-    "例を数個見せるだけで課題をこなす",
-    "大きいほど上手、でも限界と注意点も"
+    "高齢者約120人が1年間運動",
+    "有酸素運動で海馬が約2%大きく",
+    "記憶テストの成績も向上"
    ],
-   "difficulty": 2,
-   "url": "https://arxiv.org/abs/2005.14165",
-   "abstract": "",
-   "added": "2026-12-10"
+   "life_tip": "エレベーターのかわりに階段、一駅歩くなど、続けられる早歩きを日常に入れてみるのもいいかも。",
+   "difficulty": 2
   }
- ]
+ ],
+ "skipped": []
 }

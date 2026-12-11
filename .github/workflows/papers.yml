@@ -1,4 +1,4 @@
-# あっきーの論文ナビ：arXivの新着論文を集めて解説を作り、毎日自動更新する
+# あっきーの論文ナビ：心理学・脳科学など暮らしに役立つ新着論文（Europe PMC・arXiv）を集めて解説を作り、毎日自動更新する
 # 解説づくりには Claude API を使う。リポジトリの Settings → Secrets and variables → Actions に
 # ANTHROPIC_API_KEY を登録してね（未登録でも要旨だけは更新される）
 name: papers data

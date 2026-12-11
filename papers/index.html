@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>あっきーの論文ナビ｜最新の研究論文をキャラクターがやさしく解説【毎日更新】</title>
-<meta name="description" content="arXivに投稿された最新の論文を、案内役の猫のあっきーが会話形式でやさしく解説。AI・宇宙・脳科学などの新着研究を毎日自動で集めて、むずかしい言葉をかみくだいて紹介します。">
+<meta name="description" content="心理学・脳科学・睡眠・人間関係など、毎日の暮らしを少し豊かにしてくれる最新の研究論文を、案内役の猫のあっきーが会話形式でやさしく解説。毎日自動で新着をあつめます。">
 <meta property="og:title" content="あっきーの論文ナビ｜最新論文をやさしく解説">
-<meta property="og:description" content="AI・宇宙・脳科学などの新着論文を、猫のあっきーが会話形式でかみくだいて紹介。毎日自動更新。">
+<meta property="og:description" content="心理学・脳科学・睡眠など、暮らしに役立つ新着論文を猫のあっきーが会話形式でかみくだいて紹介。毎日自動更新。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akitosite.com/papers/">
 <meta property="og:image" content="https://akitosite.com/papers/og.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://akitosite.com/papers/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "あっきーの論文ナビ", "url": "https://akitosite.com/papers/", "description": "arXivの最新論文をキャラクターが会話形式でやさしく解説する、毎日更新の論文紹介サイト。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.com/papers/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "あっきーの論文ナビ", "url": "https://akitosite.com/papers/", "description": "心理学・脳科学など暮らしに役立つ最新論文を、猫のキャラクターが会話形式でやさしく解説する毎日更新の論文紹介サイト。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.com/papers/og.png"}</script>
 <meta name="theme-color" content="#2a2540">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 44 18 8l26 18zM86 44 82 8 56 26z' fill='%23f4a259' stroke='%232a2540' stroke-width='5' stroke-linejoin='round'/%3E%3Cellipse cx='50' cy='58' rx='40' ry='34' fill='%23f4a259' stroke='%232a2540' stroke-width='5'/%3E%3Ccircle cx='36' cy='56' r='6' fill='%232a2540'/%3E%3Ccircle cx='64' cy='56' r='6' fill='%232a2540'/%3E%3Cpath d='M45 70h10l-5 5z' fill='%23ff7f8f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,6 +78,10 @@ p{margin:.4em 0}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute);padding-right:30px}
 .tag{font-weight:900;color:var(--teal);border:1.5px solid currentColor;border-radius:6px;padding:0 6px}
 .tag.classic{color:var(--redD)}
+.tag.pre{color:var(--mute);font-weight:700}
+.tip{background:var(--hl);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0 4px;font-weight:700}
+.tip b{font-family:"Dela Gothic One",sans-serif;font-weight:400;display:block;font-size:15px}
+.tip small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:4px}
 .paper h3{font:900 19px/1.45 "Zen Maru Gothic",sans-serif;margin:8px 0 2px}
 .paper .en{font-size:13px;color:var(--mute);line-height:1.5;margin:0 0 8px}
 .one{background:linear-gradient(transparent 60%,var(--hl) 60%);font-weight:700;display:inline}
@@ -127,8 +131,8 @@ summary{cursor:pointer;font-weight:700;color:var(--mute)}
       <svg id="heroChr" class="chr" data-face="happy" viewBox="0 0 200 240" aria-hidden="true"></svg>
       <div class="bubble"><span class="name">あっきー</span><p id="greet">やっほー！ボクは猫の<b>あっきー</b>。世界中の新しい論文を、わかりやすく話すにゃ！</p></div>
     </div>
-    <p class="lead">世界中の研究者が論文を公開している<a href="https://arxiv.org/" rel="noopener" target="_blank">arXiv（アーカイブ）</a>から、AI・宇宙・脳科学などの<strong>新着論文を毎日あつめて</strong>、案内役の猫のあっきーが会話形式でかみくだいて紹介します。</p>
-    <p class="note">解説はAIが論文の要旨（あらまし）をもとに作っています。まちがいがある場合もあるので、大事なことは必ず原文で確かめてください。</p>
+    <p class="lead"><strong>心理学・脳科学・睡眠・人間関係</strong>など、毎日の暮らしをちょっと豊かにしてくれる研究を、医学・生命科学の論文データベース<a href="https://europepmc.org/" rel="noopener" target="_blank">Europe PMC</a>（PubMedなど）と<a href="https://arxiv.org/" rel="noopener" target="_blank">arXiv</a>から<strong>毎日あつめて</strong>、猫のあっきーが会話形式でかみくだいて紹介します。</p>
+    <p class="note">解説はAIが論文の要旨（あらまし）をもとに作っています。まちがいがある場合もあるので、大事なことは必ず原文で確かめてください。「暮らしのヒント」は研究結果からの考え方の一例で、医療上のアドバイスではありません。体や心の不調は専門家に相談してね。</p>
   </header>
 
   <main>
@@ -159,8 +163,9 @@ summary{cursor:pointer;font-weight:700;color:var(--mute)}
       <div class="after" id="after">
         <p class="disp" style="font-size:17px">ここがポイント！</p>
         <ol id="points"></ol>
+        <p class="tip" id="tip"><b>暮らしのヒント 🐾</b><span id="tipText"></span><small>研究結果からの考え方の一例です。医療上のアドバイスではありません。</small></p>
         <div class="row">
-          <a class="btn sm sub" id="orig" href="#" target="_blank" rel="noopener">原文を見る（arXiv）</a>
+          <a class="btn sm sub" id="orig" href="#" target="_blank" rel="noopener">原文を見る</a>
           <button class="btn sm sub" id="share">Xでシェア</button>
           <button class="btn sm sub" id="again">もう一回聞く</button>
         </div>
@@ -282,6 +287,8 @@ summary{cursor:pointer;font-weight:700;color:var(--mute)}
       const li = el("li", "paper");
       const meta = el("div", "meta");
       meta.append(el("span", "tag" + (p.classic ? " classic" : ""), p.field), el("span", "", p.classic ? `${p.published.slice(0, 4)}年の名作論文` : `公開 ${p.published}`));
+      if (p.peer_reviewed === false) meta.append(el("span", "tag pre", "査読前"));
+      if (p.venue) meta.append(el("span", "", p.venue));
       li.append(meta);
       li.append(el("h3", "", p.title_ja || p.title));
       if (p.title_ja) { const en = el("p", "en", p.title); en.lang = "en"; li.append(en); }
@@ -311,6 +318,9 @@ summary{cursor:pointer;font-weight:700;color:var(--mute)}
     for (const t of p.points || []) $("#points").append(el("li", "", t));
     $("#points").previousElementSibling.style.display = p.points?.length ? "" : "none";
     $("#orig").href = p.url;
+    $("#orig").textContent = "原文を見る（" + (p.venue || p.source || "arXiv") + "）";
+    $("#tipText").textContent = p.life_tip || "";
+    $("#tip").style.display = p.life_tip ? "" : "none";
     $("#abs").textContent = p.abstract || "";
     $("#absBox").style.display = p.abstract ? "" : "none";
     $("#authors").textContent = "著者：" + (p.authors || []).join(", ") + (p.more_authors ? ` ほか${p.more_authors}名` : "");
