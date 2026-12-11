@@ -428,6 +428,7 @@ function homeHTML(){
     ${(S.today && S.today.day===TODAY() && S.today.ans) ? `<button class="btn alt" id="goToday">🌙 今日の結果を見る（${S.today.ans}問・+${S.today.xp}XP）</button>` : ""}
     ${invHTML()}
   </section>
+  <div class="banner"><span>🔀 韓国語アプリの言葉とまぜて復習する「ミックス復習」（韓国語アプリのプレミアム会員向け）</span><a class="btn alt" href="../mix/" style="text-decoration:none">開く</a></div>
   <section class="panel" style="display:flex;flex-direction:column;gap:12px">
     <div class="eyebrow">デイリークエスト</div>
     <ul class="quests">${quests.map(q=>`<li class="${q.done?"done":""}"><span class="qbox">${q.done?"✓":""}</span><span class="t">${q.t}</span><span class="pg">${q.pg}</span></li>`).join("")}</ul>
@@ -832,6 +833,12 @@ function webSpeechDict(){
     onPartial:sub(hp), onFinal:sub(hf), onState:sub(hs)
   };
 }
+
+/* ミックス復習や別タブで進めた記録を、学習中でなければ読み込み直す */
+window.addEventListener("storage", event => {
+  if(event.key !== LS_KEY || !event.newValue || view === "session") return;
+  loadLocal(); grantLevels(levelInfo(S.xp).lv, true); render();
+});
 
 loadLocal();
 grantLevels(levelInfo(S.xp).lv, true);

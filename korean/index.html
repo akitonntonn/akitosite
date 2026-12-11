@@ -692,6 +692,7 @@ function homeHTML(){
   const locked = lockedCount();
   return `${audioOK()?"":`<div class="banner"><span>🔇 いまは音声が出ない設定です</span><button class="btn alt" id="goHow">音声を設定</button></div>`}
   ${!IN_CLAUDE && !isPremium() && extraState==="ok" ? `<div class="banner prem"><span>👑 上級の言葉 ${locked.toLocaleString()} 件・AIで無限に追加・広告なし</span><button class="btn" id="goPrem">プレミアム</button></div>` : ""}
+  ${IN_CLAUDE ? "" : `<div class="banner prem"><span>🔀 英語アプリの言葉とまぜて復習する「ミックス復習」${isPremium()?"":"（プレミアム）"}</span>${isPremium()?`<a class="btn" href="../mix/" style="text-decoration:none">開く</a>`:`<button class="btn" id="goPremMix">詳しく</button>`}</div>`}
   <section class="panel hero">
     <div class="eyebrow">${new Date().toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})} · ${esc(newLabel)}</div>
     <h2>${due.length ? `復習待ち ${due.length} 件からスタート。そのあと新しい言葉とシャッフル復習が終わりなく続きます` : "新しい言葉と学習済みのシャッフル復習が、終えるまで続きます"}</h2>
@@ -915,7 +916,8 @@ function premHTML(){
   const perks = [
     ["🚫","広告なし","ホームと結果画面の広告が消えます"],
     ["📚",`上級の言葉 ${lockedCount()?lockedCount().toLocaleString()+" 件":"すべて"}`,"上級の名詞・形容詞・動詞・慣用表現が学習に加わります"],
-    ["✨","AIで単語が無限に増える","単語帳を使い切ったら、AIが新しい単語とフレーズを自動で追加します"]
+    ["✨","AIで単語が無限に増える","単語帳を使い切ったら、AIが新しい単語とフレーズを自動で追加します"],
+    ["🔀","韓国語×英語ミックス復習","英語アプリ Ten a Day で学んだ言葉とまぜて出題し、言語を切り替えながら思い出す練習ができます"]
   ];
   const perkList = `<ul class="perks">${perks.map(([ic,b,t])=>`<li><span class="ic">${ic}</span><div><b>${esc(b)}</b><span>${esc(t)}</span></div></li>`).join("")}</ul>`;
   const fine = `<p class="fine">いつでも解約できます（次の更新日まで使えます）。お支払いは Stripe で安全に処理され、カード情報はこのサイトに保存されません。<a href="terms.html">利用規約</a>・<a href="privacy.html">プライバシーポリシー</a>・<a href="tokushoho.html">特定商取引法に基づく表記</a></p>`;
@@ -924,6 +926,7 @@ function premHTML(){
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:18px"><span class="crown">👑 プレミアム会員</span></h2><span class="hint">${PRICE[PREM.plan]||""}</span></div>
       <p class="lockline">${PREM.until ? (PREM.cancelAtEnd ? `${dt(PREM.until)} まで使えます（自動更新はオフ）` : `次の更新日：${dt(PREM.until)}`) : ""}</p>
       ${perkList}
+      <a class="btn" href="../mix/" style="text-align:center;text-decoration:none">🔀 ミックス復習を開く</a>
       <div class="eyebrow">会員キー（別の端末で使うときに入力）</div>
       <div class="keybox"><code id="keyText">${esc(PREM.key)}</code><button class="btn alt sm" id="copyKey">コピー</button></div>
       <button class="btn alt" id="manage" ${premBusy?"disabled":""}>プランの変更・解約・お支払い方法</button>
@@ -1068,7 +1071,7 @@ function bind(){
     nextItem(); });
   on("useHint",useHint); on("useBoost",useBoost);
   const toPrem=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); };
-  on("goPrem",toPrem);
+  on("goPrem",toPrem); on("goPremMix",toPrem);
   document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
   on("manage",managePlan);
   on("openRestore",()=>{ restoreOpen=true; render(); const i=document.getElementById("keyIn"); if(i) i.focus(); });
@@ -1183,6 +1186,12 @@ grantLevels(levelInfo(S.xp).lv, true);
 dailyUnlock();
 render();
 loadExtra().then(()=>safeRender());
+if(!IN_CLAUDE && location.hash==="#premium"){ view="me"; render(); requestAnimationFrame(()=>{ const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }); }
+/* ミックス復習や別タブで進めた記録を、学習中でなければ読み込み直す */
+window.addEventListener("storage", e=>{
+  if(e.key===LS_KEY && e.newValue && view!=="session"){ try{ adopt(JSON.parse(e.newValue)); safeRender(); }catch(err){} }
+  if(e.key===PREM_KEY){ try{ PREM = JSON.parse(e.newValue) || {}; }catch(err){ PREM = {}; } _idx = null; safeRender(); }
+});
 if(!IN_CLAUDE){ document.getElementById("legal").hidden=false; document.getElementById("adOff").onclick=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }; premBoot(); }
 if('speechSynthesis' in window){ try{ let lastVoice=null; speechSynthesis.onvoiceschanged=()=>{ const v=koVoice(); const key=v?v.name:""; if(key!==lastVoice){ lastVoice=key; safeRender(); } } }catch(e){} }
 (async()=>{
