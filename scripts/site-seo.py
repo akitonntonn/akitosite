@@ -22,6 +22,10 @@ FEATURED_PAGES = (
     "/tools/party-budget/",
     "/media/party-games-one-phone/",
     "/media/chinchiro-rules/",
+    "/media/party-host-guide/",
+    "/media/",
+    "/media/nonalcohol-party-games/",
+    "/media/ai-site-improvement-log/",
 )
 
 

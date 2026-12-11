@@ -1,4 +1,5 @@
 import { calculateBudget } from "./budget.mjs";
+import { handoffHash } from "../split-bill/handoff.mjs";
 
 const form = document.getElementById("party-budget");
 const guests = document.getElementById("budget-guests");
@@ -28,6 +29,15 @@ function createPlan({ title, payers, total, fee, remainder }) {
     details.append(term, description);
   }
   card.append(heading, details);
+  const hash = handoffHash({ people: payers, total });
+  if (hash) {
+    const link = document.createElement("a");
+    link.className = "budget-handoff";
+    link.href = `/tools/split-bill/${hash}`;
+    link.dataset.budgetHandoff = "split_bill";
+    link.textContent = "この人数と予算で割り勘する";
+    card.append(link);
+  }
   return card;
 }
 

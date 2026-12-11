@@ -1,4 +1,5 @@
 import { MAX_PEOPLE, MAX_TOTAL, splitBill } from "./split.mjs";
+import { readHandoff } from "./handoff.mjs";
 
 const form = document.getElementById("split-bill");
 const total = document.getElementById("bill-total");
@@ -92,6 +93,18 @@ copy.addEventListener("click", async () => {
     copyStatus.textContent = "選択された内訳をコピーしてください。";
   }
 });
+
+const handoff = readHandoff(window.location.hash);
+if (handoff) {
+  people.value = String(handoff.people);
+  total.value = String(handoff.total);
+  const handoffNote = document.getElementById("bill-handoff-note");
+  handoffNote.textContent = `飲み会予算計算機から${handoff.people}人・予算${yen(handoff.total)}を入力しました。レシートの合計に直してから計算してください。`;
+  handoffNote.hidden = false;
+}
+if (window.location.hash.includes("people=") || window.location.hash.includes("total=")) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
 
 updateFields();
 form.hidden = false;

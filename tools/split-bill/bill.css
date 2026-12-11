@@ -54,6 +54,7 @@
 #bill-copy-status { margin: 0; }
 #bill-copy-status:not(:empty) { margin-top: 8px; }
 
+.bill-handoff-note { margin: 0 0 12px; padding: 10px 12px; border-left: 6px solid var(--accent); border-radius: 6px; background: #fff2b8; font-weight: 700; }
 .bill-page-share { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; }
 .bill-status {
   position: absolute;

@@ -34,6 +34,7 @@
 #budget-copy-status:empty, #budget-status:empty { margin: 0; }
 #budget-status:not(:empty) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #budget-copy-fallback { margin-top: 8px; }
+.budget-handoff { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 700; }
 .budget-share { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; }
 
 @media (max-width: 420px) {

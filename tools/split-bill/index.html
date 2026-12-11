@@ -20,8 +20,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/hub.css">
   <link rel="stylesheet" href="./bill.css">
-  <script defer src="/assets/business-analytics.js?v=20261211-split" data-ga4-id="G-58GQMQPTTL"></script>
   <script type="module" src="./calculator.mjs"></script>
+  <script defer src="/assets/business-analytics.js?v=20261211-host-guide" data-ga4-id="G-58GQMQPTTL"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -43,6 +43,7 @@
     <p class="lead">会計と人数を入れると、合計がぴったり合う1人ずつの負担額が分かります。ドリンク代だけ別に分けて、集金の内訳をLINEなどに貼れます。</p>
 
     <form id="split-bill" class="panel" hidden>
+      <p id="bill-handoff-note" class="bill-handoff-note" hidden></p>
       <div class="bill-fields">
         <div>
           <label for="bill-total">会計の合計（円）</label>
@@ -93,6 +94,7 @@
       <p><strong>10,000円を3人で均等割り</strong>なら、3,333円が2人と3,334円が1人で合計10,000円です。</p>
       <p><strong>12,005円を5人で割り、そのうち3,002円のドリンク代を3人で負担</strong>するなら、共通分のみの2人は各1,800円。ドリンク代も負担する3人は2,801円が1人、2,802円が2人で、合計12,005円です。</p>
       <p>1件の会計を日本円で分けるツールです。共通分とドリンク代を1円単位で配分し、同じ負担区分の差は最大1円になります。ドリンク代の対象と端数の負担は参加者で確認してください。</p>
+      <p>飲み会予算計算機から開いた場合は、人数と予算が入力された状態で始まります。予算は予約前の見積もりなので、レシートの合計に直してから計算してください。</p>
       <p>入力した金額と人数はブラウザ内で計算し、保存や送信はしません。Xのリンクで共有するのはツールのURLです。</p>
     </section>
 
@@ -100,6 +102,7 @@
       <h2 id="bill-related">集まりで使えるツール</h2>
       <ul class="cards">
         <li><a href="/tools/party-budget/"><strong>飲み会予算計算機</strong><span>予約前に、コース代から会費の目安を出す。</span></a></li>
+        <li><a href="/media/party-host-guide/"><strong>飲み会幹事の段取りガイド</strong><span>予約から当日の進行、会計までの順番を確認する。</span></a></li>
         <li><a href="/tools/conversation-topics/"><strong>会話ネタジェネレーター</strong><span>初対面や友達との話を、お題から始める。</span></a></li>
         <li><a href="/media/party-games-one-phone/"><strong>スマホ1台で遊べるゲーム3選</strong><span>ゲームの選び方と、始めるときの手順。</span></a></li>
       </ul>

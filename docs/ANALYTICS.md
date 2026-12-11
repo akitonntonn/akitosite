@@ -124,3 +124,12 @@ URL検査から登録をリクエストし、「インデックス登録をリ�
 4. 公開直後はリンク・受信の不良を確認。データ不足・季節性・複数変更の影響がある場合は「判断保留」と記録する。
 
 Core Web Vitalsは公開後にGSC／CrUXでモバイルのLCP・INP・CLSを記録する。未集計の期間はLighthouseのモバイル条件で主要4URLを複数回測定。ラボのTBTと実測INPは別列に置く。[Web Vitals](https://web.dev/articles/vitals)
+
+### 幹事ガイドと予算→割り勘の引き継ぎ（2026-12-11 実装）
+
+| イベント | 発生条件 | 固定パラメータ |
+|---|---|---|
+| `host_guide_click` | `/media/party-host-guide/` から各ツール・ガイドを開く | `step` は `before`、`party`、`payment`。`destination` はツールの識別子 |
+| `tool_handoff` | 予算計算機の結果から割り勘計算機を開く | `service_id=party_budget`、`destination=split_bill` |
+
+人数と予算はURLのハッシュで渡し、割り勘計算機が読み取り後にURLから消す。金額・人数はイベントに含めない。

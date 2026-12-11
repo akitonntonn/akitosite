@@ -113,6 +113,16 @@
       record("service_use", { service_id: "party_budget", mode: event.detail });
     }
   });
+  document.getElementById("budget-options")?.addEventListener("click", event => {
+    if (event.target.closest?.("[data-budget-handoff]")) {
+      record("tool_handoff", { service_id: "party_budget", destination: "split_bill" });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-host-step]")) {
+    link.addEventListener("click", () => {
+      record("host_guide_click", { step: link.dataset.hostStep, destination: link.dataset.hostTool });
+    });
+  }
   for (const link of document.querySelectorAll("[data-budget-share]")) {
     link.addEventListener("click", () => {
       record("share_click", { service_id: "party_budget", method: link.dataset.budgetShare });
