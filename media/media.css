@@ -1,0 +1,20 @@
+.media-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.media-table th, .media-table td {
+  padding: 8px;
+  border-bottom: 1px solid #494958;
+  text-align: start;
+  vertical-align: top;
+}
+.media-table thead th { color: var(--accent); }
+.media-table-wrap { overflow-x: auto; }
+.media-example {
+  padding: 12px 16px;
+  border-left: 6px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(253, 200, 0, .12);
+}
+.media-meta { font-size: .9rem; opacity: .85; }
+.guide-article section .cards { margin-top: 12px; }

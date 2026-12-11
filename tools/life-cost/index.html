@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サブスク・毎日出費の「人生時間換算」シミュレーター｜AKITO SAKAI</title>
+  <meta name="description" content="サブスクや毎日のカフェ代・コンビニ出費を、あなたの時給で「年間の労働時間」と「将来の機会費用（複利運用）」に換算。見直した場合の節約時間もすぐ分かります。無料・登録不要。">
+  <link rel="canonical" href="https://akitosite.com/tools/life-cost/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/life-cost/">
+  <meta property="og:title" content="サブスク・毎日出費の「人生時間換算」シミュレーター">
+  <meta property="og:description" content="毎日のちょっとした出費とサブスク、年間何時間働いて払っていますか？労働時間と将来の機会費用を一画面で可視化。">
+  <meta property="og:image" content="https://akitosite.com/tools/life-cost/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="サブスク・毎日出費の人生時間換算シミュレーター">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./life-cost.css">
+  <script defer src="/assets/business-analytics.js?v=20261211-life-cost" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="module" src="./app.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"人生時間換算シミュレーター","url":"https://akitosite.com/tools/life-cost/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"人生時間換算シミュレーター","item":"https://akitosite.com/tools/life-cost/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="page">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">人生時間換算シミュレーター</span></nav>
+    <h1>人生時間換算シミュレーター</h1>
+    <p class="lead">毎日のコーヒーや使っていないサブスクを、あなたの時給で「年間何時間分の労働か」と「将来の機会費用」に換算します。チェックを外すと、見直した場合に浮く時間と金額もすぐ比べられます。</p>
+
+    <div id="life-cost-app" class="life-app" hidden>
+      <section class="panel life-section" aria-labelledby="wage-heading">
+        <div class="section-head">
+          <h2 id="wage-heading">1. あなたの時間価値と運用条件</h2>
+          <p class="wage-badge" id="effective-wage-badge">換算時給 1,500円/時</p>
+        </div>
+
+        <div class="mode-switch" role="radiogroup" aria-label="時給の入力方法">
+          <label class="mode-pill">
+            <input type="radio" name="wage-mode" value="hourly" checked>
+            <span>時給で入力</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="wage-mode" value="monthly">
+            <span>手取り月収から計算</span>
+          </label>
+        </div>
+
+        <div class="life-grid">
+          <div id="hourly-field">
+            <label for="input-hourly">実質時給（円）</label>
+            <input id="input-hourly" type="number" inputmode="numeric" min="100" max="1000000" step="50" value="1500">
+          </div>
+          <div id="monthly-income-field" hidden>
+            <label for="input-monthly-income">手取り月収（円）</label>
+            <input id="input-monthly-income" type="number" inputmode="numeric" min="10000" max="100000000" step="5000" value="250000" disabled>
+          </div>
+          <div id="monthly-hours-field" hidden>
+            <label for="input-monthly-hours">月の労働時間（時間）</label>
+            <input id="input-monthly-hours" type="number" inputmode="numeric" min="1" max="744" step="1" value="160" disabled>
+          </div>
+          <div>
+            <label for="select-years">機会費用の期間</label>
+            <select id="select-years">
+              <option value="5">5年後</option>
+              <option value="10" selected>10年後</option>
+              <option value="20">20年後</option>
+              <option value="30">30年後</option>
+            </select>
+          </div>
+          <div>
+            <label for="select-rate">想定年利（複利）</label>
+            <select id="select-rate">
+              <option value="0">0%（貯金そのまま）</option>
+              <option value="3">3%（堅実運用）</option>
+              <option value="5" selected>5%（標準目安）</option>
+              <option value="7">7%（積極運用）</option>
+            </select>
+          </div>
+        </div>
+        <p id="wage-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section class="panel life-section" aria-labelledby="expense-heading">
+        <div class="section-head">
+          <h2 id="expense-heading">2. サブスク・毎日の出費を追加</h2>
+          <button type="button" class="text-btn" id="reset-defaults">例に戻す</button>
+        </div>
+
+        <p class="sub-label">ワンタップで追加</p>
+        <div class="preset-chips" id="preset-chips"></div>
+
+        <form class="add-form" id="add-expense-form" autocomplete="off">
+          <div class="add-name">
+            <label for="new-name">項目名</label>
+            <input id="new-name" type="text" maxlength="40" placeholder="例：カフェラテ、Netflix" required>
+          </div>
+          <div class="add-amount">
+            <label for="new-amount">金額（円）</label>
+            <input id="new-amount" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="500" required>
+          </div>
+          <div class="add-freq">
+            <label for="new-freq">頻度</label>
+            <select id="new-freq">
+              <option value="daily">毎日（年365回）</option>
+              <option value="weekly3">週3回（年156回）</option>
+              <option value="weekly2">週2回（年104回）</option>
+              <option value="weekly1">週1回（年52回）</option>
+              <option value="monthly" selected>毎月（年12回）</option>
+              <option value="yearly">毎年（年1回）</option>
+            </select>
+          </div>
+          <div class="add-submit">
+            <button class="action" type="submit">リストに追加</button>
+          </div>
+        </form>
+        <p id="add-error" class="field-error" role="alert" hidden></p>
+
+        <div class="list-header">
+          <p class="sub-label">登録中の出費（チェックを外すと「見直し節約」を試算）</p>
+          <span class="item-count" id="item-count">0件</span>
+        </div>
+        <ul class="expense-list" id="expense-list"></ul>
+        <p class="empty-note" id="empty-list-note" hidden>出費がありません。上のプリセットまたはフォームから追加してください。</p>
+      </section>
+
+      <section class="group results-section" id="results-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">3. 人生時間への換算結果</h2>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <p class="kpi-label">続ける出費の年間労働時間</p>
+            <p class="kpi-value" id="kpi-hours">0時間0分</p>
+            <p class="kpi-sub" id="kpi-days">8時間労働で 0.0日分</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">続ける出費の年間総額</p>
+            <p class="kpi-value" id="kpi-annual">0円</p>
+            <p class="kpi-sub" id="kpi-monthly">月平均 0円</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label" id="kpi-fv-label">10年後の機会費用（年利5%）</p>
+            <p class="kpi-value" id="kpi-fv">0円</p>
+            <p class="kpi-sub" id="kpi-fv-sub">元本 0円 ＋ 運用益 0円</p>
+          </article>
+        </div>
+
+        <article class="savings-banner" id="savings-banner" hidden>
+          <p class="savings-title">見直し中の出費をやめた場合</p>
+          <p class="savings-main" id="savings-main"></p>
+          <p class="savings-sub" id="savings-sub"></p>
+        </article>
+
+        <div class="panel insight-panel" id="insight-panel">
+          <p class="insight-text" id="insight-text"></p>
+          <div class="breakdown-head">
+            <h3>項目別の人生時間インパクト</h3>
+            <span class="breakdown-legend">バー＝登録全体に対する割合</span>
+          </div>
+          <ul class="breakdown-list" id="breakdown-list"></ul>
+        </div>
+
+        <div class="share-actions">
+          <button class="action" id="copy-result" type="button" data-life-share="copy">結果をテキストコピー</button>
+          <a class="share-link" id="share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fakitosite.com%2Ftools%2Flife-cost%2F" target="_blank" rel="noopener noreferrer" data-life-share="x">この結果をXでポスト</a>
+        </div>
+        <p id="copy-status" role="status" aria-atomic="true"></p>
+        <div class="panel" id="copy-fallback" hidden>
+          <label for="copy-fallback-text">コピーするテキスト</label>
+          <textarea id="copy-fallback-text" rows="5" readonly></textarea>
+        </div>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="panel">
+        <p>このシミュレーターのリアルタイム計算にはJavaScriptが必要です。計算の目安は下の例をご確認ください。</p>
+      </div>
+    </noscript>
+
+    <section class="group" aria-labelledby="example-heading">
+      <h2 id="example-heading">計算の考え方と具体例</h2>
+      <p>たとえば時給1,500円の人が、毎日500円のカフェラテ（年365回＝年182,500円）と、月1,490円の動画サブスク（年17,880円）、週3回600円のコンビニ買い物（年156回＝年93,600円）を続けると、合計は年293,980円です。</p>
+      <p>時給1,500円で割ると、これらを払うために<strong>年間約196時間（8時間労働で約24.5日分）</strong>働いている計算になります。仮に同額を毎月積立で年利5%運用できた場合、10年後の機会費用は約380万円に達します。</p>
+      <p>「使うこと自体が悪い」のではなく、1つあたり何時間分の労働に値するかを知ったうえで、納得して続けるもの・手放すものを選ぶためのツールです。入力内容はブラウザ内（localStorage）にのみ保存され、外部サーバーへ送信されません。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-heading">
+      <h2 id="related-heading">あわせて使えるお金・時間ツール</h2>
+      <ul class="cards">
+        <li><a href="/tools/worth-buying/"><strong>衝動買いジャッジ</strong><span>欲しいものの金額を「何時間労働か」と1回あたり単価で判定。</span></a></li>
+        <li><a href="/tools/commute-cost/"><strong>職住近接 vs 郊外シミュレーター</strong><span>通勤時間と家賃の差を時給換算で比べて損益を判定。</span></a></li>
+        <li><a href="/money-game/"><strong>ぬけだせ！給料ぐらし</strong><span>毎月の収入と支出を管理して資産を増やすシミュレーションゲーム。</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-end"><a href="/">トップページ</a><a href="/tools/">便利ツール一覧</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>

@@ -194,48 +194,48 @@ const musicTracks = [
     duration: "3:08",
     description: "Akito Sakaiのトップソングとして表示されている1曲。",
     url: "https://music.apple.com/jp/song/blurred-lines/6763681060",
-    artwork: "assets/music/blurred-lines.jpg",
+    artwork: "assets/music/blurred-lines.webp",
   },
   {
     title: "Fading Light",
     duration: "3:42",
     description: "少し切なさのあるタイトル。",
     url: "https://music.apple.com/jp/song/fading-light/6763681064",
-    artwork: "assets/music/blurred-lines.jpg",
+    artwork: "assets/music/blurred-lines.webp",
   },
   {
     title: "Almost Mine",
     duration: "3:43",
     description: "2026年6月公開の楽曲。恋する人の心情を歌に。",
     url: "https://music.apple.com/jp/song/almost-mine/6776739467",
-    artwork: "assets/music/almost-mine.jpg",
+    artwork: "assets/music/almost-mine.webp",
   },
   {
     title: "Over Drive",
     duration: "3:04",
     description: "テンションを上がるトラック。",
     url: "https://music.apple.com/jp/song/over-drive/6763681063",
-    artwork: "assets/music/blurred-lines.jpg",
+    artwork: "assets/music/blurred-lines.webp",
   },
 ];
 
 const createImages = [
-  { title: "Dragon", caption: "巨大な竜と崩壊する大地。", src: "assets/create-optimized/dragon.jpg" },
-  { title: "Demon", caption: "暗闇から手を伸ばす悪魔。", src: "assets/create-optimized/demon.jpg" },
-  { title: "Fantasy Rebirth", caption: "異世界に誘われる一人称視点。", src: "assets/create-optimized/fantasy-rebirth.jpg" },
-  { title: "Earth from Mars", caption: "火星の地表から地球を見上げるSFビジュアル。", src: "assets/create-optimized/earth-from-mars.jpg" },
-  { title: "Coral Reef", caption: "水中探索の視点で描いた鮮やかな珊瑚礁。", src: "assets/create-optimized/coral-reef.jpg" },
-  { title: "Battle", caption: "海辺で激突する2人のアニメ風バトルシーン。", src: "assets/create-optimized/battle.jpg" },
-  { title: "Amanohashidate Sunset", caption: "天橋立の夕焼けをアニメ映画のように描いた風景。", src: "assets/create-optimized/amanohashidate-sunset.jpg" },
-  { title: "Dinosaur World", caption: "古代恐竜がいた時代の風景。", src: "assets/create-optimized/ancient-adventure-in-the-dinosaur-world.jpg" },
-  { title: "Idol Stage View", caption: "選ばれしアイドルの景色。", src: "assets/create-optimized/idol-stage-view.jpg" },
-  { title: "Arashiyama", caption: "京都が誇る絶景。", src: "assets/create-optimized/Arashiyama.jpg" },
-  { title: "Sky", caption: "遥か上空から眺める小笠原諸島。", src: "assets/create-optimized/sky-diving.jpg" },
-  { title: "Pisa View", caption: "上から眺めたピサの斜塔。", src: "assets/create-optimized/view-from-the-leaning-tower-of-pisa.jpg" },
-  { title: "After Humanity", caption: "人間が絶滅した頃の金閣寺。", src: "assets/create-optimized/kinkakuji-after-humanity.jpg" },
-  { title: "Onomichi", caption: "絶景なる尾道。", src: "assets/create-optimized/onomichi-view.jpg" },
-  { title: "Lord of the Castle", caption: "与えられた城主の名。", src: "assets/create-optimized/lord-of-the-castle.jpg" },
-  { title: "Cats", caption: "猫に囲まれる幸せな日々。", src: "assets/create-optimized/world-surrounded-by-cats.jpg" },
+  { title: "Dragon", caption: "巨大な竜と崩壊する大地。", src: "assets/create-optimized/dragon.webp" },
+  { title: "Demon", caption: "暗闇から手を伸ばす悪魔。", src: "assets/create-optimized/demon.webp" },
+  { title: "Fantasy Rebirth", caption: "異世界に誘われる一人称視点。", src: "assets/create-optimized/fantasy-rebirth.webp" },
+  { title: "Earth from Mars", caption: "火星の地表から地球を見上げるSFビジュアル。", src: "assets/create-optimized/earth-from-mars.webp" },
+  { title: "Coral Reef", caption: "水中探索の視点で描いた鮮やかな珊瑚礁。", src: "assets/create-optimized/coral-reef.webp" },
+  { title: "Battle", caption: "海辺で激突する2人のアニメ風バトルシーン。", src: "assets/create-optimized/battle.webp" },
+  { title: "Amanohashidate Sunset", caption: "天橋立の夕焼けをアニメ映画のように描いた風景。", src: "assets/create-optimized/amanohashidate-sunset.webp" },
+  { title: "Dinosaur World", caption: "古代恐竜がいた時代の風景。", src: "assets/create-optimized/ancient-adventure-in-the-dinosaur-world.webp" },
+  { title: "Idol Stage View", caption: "選ばれしアイドルの景色。", src: "assets/create-optimized/idol-stage-view.webp" },
+  { title: "Arashiyama", caption: "京都が誇る絶景。", src: "assets/create-optimized/Arashiyama.webp" },
+  { title: "Sky", caption: "遥か上空から眺める小笠原諸島。", src: "assets/create-optimized/sky-diving.webp" },
+  { title: "Pisa View", caption: "上から眺めたピサの斜塔。", src: "assets/create-optimized/view-from-the-leaning-tower-of-pisa.webp" },
+  { title: "After Humanity", caption: "人間が絶滅した頃の金閣寺。", src: "assets/create-optimized/kinkakuji-after-humanity.webp" },
+  { title: "Onomichi", caption: "絶景なる尾道。", src: "assets/create-optimized/onomichi-view.webp" },
+  { title: "Lord of the Castle", caption: "与えられた城主の名。", src: "assets/create-optimized/lord-of-the-castle.webp" },
+  { title: "Cats", caption: "猫に囲まれる幸せな日々。", src: "assets/create-optimized/world-surrounded-by-cats.webp" },
 ];
 
 const workContainer = document.querySelector("#workContainer");
@@ -300,7 +300,7 @@ const createMusicTrackCard = (track, index) => {
       <p>${track.description}</p>
     </span>
     <span class="track-card__art" aria-hidden="true">
-      <img src="${track.artwork}" alt="" loading="eager" />
+      <img src="${track.artwork}" alt="" width="600" height="600" loading="lazy" decoding="async" />
     </span>
     <span class="track-card__footer">
       <span>${track.duration}</span>
@@ -455,7 +455,7 @@ const renderCreateGallery = () => {
     const figure = document.createElement("figure");
     figure.className = "create-card";
     figure.innerHTML = `
-      <img src="${image.src}" alt="${image.title}" loading="${index < 4 ? "eager" : "lazy"}" />
+      <img src="${image.src}" alt="${image.title}" width="619" height="1100" loading="lazy" decoding="async" />
       <figcaption>
         <span>${image.title}</span>
         <small>${image.caption}</small>

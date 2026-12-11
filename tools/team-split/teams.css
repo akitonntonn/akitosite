@@ -1,0 +1,72 @@
+.team-form { max-width: 42rem; }
+.team-modes {
+  padding: 0;
+  margin: 0 0 12px;
+  border: 0;
+}
+.team-modes legend, .team-form label, #team-copy-fallback label { font-weight: 700; }
+.team-modes legend { padding: 0; margin-bottom: 4px; }
+.team-mode-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.team-mode-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #667083;
+  cursor: pointer;
+}
+.team-mode-options label:has(input:checked) { background: #fff2b8; border-color: var(--ink); }
+.team-mode-options input { width: 18px; height: 18px; margin: 0; accent-color: #886b00; }
+
+.team-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#team-name-field { grid-column: 1 / -1; }
+.team-fields label, #team-copy-fallback label { display: block; }
+.team-fields input, .team-fields textarea, #team-copy-text {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: white;
+  color-scheme: light;
+  border: 1px solid #667083;
+  border-radius: 6px;
+  font: inherit;
+}
+.team-fields textarea, #team-copy-text { resize: vertical; }
+.team-form [aria-invalid="true"] { border-color: #a11b30; }
+.team-hint { margin: 4px 0 0; font-size: .9rem; }
+.team-error { color: #a11b30; font-weight: 700; margin: 0; }
+.team-error:not(:empty) { margin-top: 12px; }
+.team-form .action { margin-top: 12px; }
+#team-status:not(:empty) { margin-bottom: 8px; }
+#team-status:empty, #team-copy-status:empty { margin: 0; }
+.team-result { margin-top: 12px; }
+.team-result h2 { margin-bottom: 10px; }
+.team-results {
+  margin-block: 0 12px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 192px), 1fr));
+  gap: 10px;
+}
+.team-results > li {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #667083;
+  border-top: 4px solid #c69d00;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+}
+.team-results ul { padding-left: 1.2em; margin-block: 6px 0; }
+.team-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#team-copy { background: #fff2b8; }
+.team-share { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; }

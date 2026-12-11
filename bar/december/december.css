@@ -1,0 +1,210 @@
+:root {
+  --background: #080d18;
+  --surface: #fffcf7;
+  --muted: #d5dbe7;
+  --venue-gold: #f6d58a;
+  --venue-border: #34415c;
+}
+
+.venue-shell {
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.venue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+}
+
+.venue-brand {
+  color: var(--venue-gold);
+  font: 1.4rem Georgia, serif;
+  text-decoration: none;
+}
+
+.venue-access-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-underline-offset: .25em;
+}
+
+.venue-hero {
+  display: grid;
+  align-content: center;
+  min-height: 380px;
+  padding: clamp(24px, 6vw, 72px);
+  border: 1px solid var(--venue-border);
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, #0b1427 4%, #0b1427ef 40%, #0b142730),
+    #0b1427 url("./interior.webp") center / cover;
+}
+
+.venue-kicker {
+  margin: 0 0 12px;
+  color: var(--venue-gold);
+  font-weight: 700;
+}
+
+.venue-hero h1 { font-size: clamp(1.9rem, 6vw, 4.25rem); }
+
+.venue-hero h1,
+.venue-card h2,
+.venue-details h2 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  letter-spacing: 0;
+}
+
+.venue-hero > p:not(.venue-kicker) {
+  max-width: 36ch;
+  margin: 14px 0 20px;
+}
+
+.venue-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.venue-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid #99a8c4;
+  border-radius: 9px;
+  background: #111a2c;
+  color: var(--surface);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.venue-button:hover { background: #24334e; }
+.venue-button-primary { border-color: var(--venue-gold); background: var(--venue-gold); color: #171221; }
+.venue-button-primary:hover { background: #ffe5ad; }
+.venue-button-gift { border-color: #b69ed7; background: #38264e; }
+.venue-button-gift:hover { background: #4e3866; }
+
+.venue-shell a:focus-visible {
+  outline-color: #a9c8ff;
+}
+
+.venue-card,
+.venue-details {
+  margin-top: clamp(20px, 4vw, 36px);
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid var(--venue-border);
+  border-radius: 20px;
+  scroll-margin-top: 16px;
+}
+
+.venue-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  background: #111b2e;
+}
+
+.venue-card h2,
+.venue-details h2 { font-size: clamp(1.45rem, 4vw, 2.4rem); }
+
+.venue-card p,
+.venue-details p { max-width: 43ch; }
+.venue-card-birthday { background: #201831; }
+.venue-card-birthday .venue-button-primary { background: #e9d6ff; border-color: #e9d6ff; }
+.venue-card-birthday .venue-button-primary:hover { background: #f4eaff; }
+
+.venue-highlight {
+  margin: 12px 0;
+  color: var(--venue-gold);
+  font-size: clamp(1.05rem, 2.8vw, 1.4rem);
+  font-weight: 800;
+}
+
+.venue-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.venue-poster {
+  display: block;
+  justify-self: center;
+  width: min(100%, 310px);
+  border-radius: 12px;
+}
+
+.venue-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.venue-details { background: #0f1727; }
+.venue-details address { margin-top: 12px; font-style: normal; }
+.venue-footer { width: 100%; margin-top: 36px; }
+
+.gift-panel {
+  background: radial-gradient(ellipse at top, #2d2142, #111725 75%);
+}
+
+.gift-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 28px);
+  max-width: 680px;
+  padding: 0;
+  margin: 24px auto;
+  list-style: none;
+}
+
+.gift-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  text-align: center;
+}
+
+.gift-image {
+  display: block;
+  width: min(100%, 280px);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px #080d18bd;
+}
+
+.gift-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.gift-card .venue-button {
+  width: min(100%, 280px);
+  padding-inline: 8px;
+  font-size: clamp(.81rem, 2.2vw, 1rem);
+}
+
+@media (max-width: 600px) {
+  .venue-hero {
+    min-height: 0;
+    background-image:
+      linear-gradient(90deg, #0b1427f5, #0b1427c4),
+      url("./interior.webp");
+  }
+
+  .venue-card { grid-template-columns: minmax(0, 1fr); }
+  .venue-actions .venue-button { flex: 1 1 170px; }
+}

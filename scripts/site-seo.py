@@ -13,7 +13,35 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://akitosite.com"
 TOP_LEVEL_PAGES = ("/about/", "/games/", "/tools/", "/diagnosis/", "/business/")
-FEATURED_PAGES = (*TOP_LEVEL_PAGES, "/tools/drink-cost/", "/tools/conversation-topics/", "/media/party-games-one-phone/")
+FEATURED_PAGES = (
+    *TOP_LEVEL_PAGES,
+    "/bar/december/",
+    "/tools/drink-cost/",
+    "/tools/conversation-topics/",
+    "/tools/split-bill/",
+    "/tools/team-split/",
+    "/tools/party-budget/",
+    "/tools/life-cost/",
+    "/tools/worth-buying/",
+    "/tools/commute-cost/",
+    "/tools/screen-time/",
+    "/tools/cook-vs-out/",
+    "/tools/freelance-rate/",
+    "/media/party-games-one-phone/",
+    "/media/chinchiro-rules/",
+    "/media/party-host-guide/",
+    "/media/",
+    "/media/nonalcohol-party-games/",
+    "/media/ai-site-improvement-log/",
+    "/media/darts-beginner-rules/",
+    "/media/first-time-bar-guide/",
+    "/media/ai-website-checklist/",
+    "/media/youtube-ai-disclosure/",
+    "/media/basketball-positions/",
+    "/media/nba-fiba-rules-difference/",
+    "/media/kpop-comeback-guide/",
+    "/media/kpop-glossary/",
+)
 
 
 class Page(HTMLParser):

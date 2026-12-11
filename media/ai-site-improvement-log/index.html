@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIと進めた公式サイト改善の記録｜404・画像の軽量化・計測で直したこと</title>
+  <meta name="description" content="AIのコーディング支援を使い、個人の公式サイトを4日間で点検・改善した記録。存在しないURLの404対応、背景画像の約94%軽量化、動画の読み込み削減、サイトマップと計測の整備、残っている課題を数値つきで紹介します。">
+  <link rel="canonical" href="https://akitosite.com/media/ai-site-improvement-log/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/media/ai-site-improvement-log/">
+  <meta property="og:title" content="AIと進めた公式サイト改善の記録">
+  <meta property="og:description" content="404対応、画像の約94%軽量化、計測の整備。4日間で直したことと残る課題。">
+  <meta property="og:image" content="https://akitosite.com/media/ai-site-improvement-log/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AIと進めた公式サイト改善の記録。404・軽量化・計測。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="../media.css">
+  <script defer src="/assets/business-analytics.js?v=20261211-media" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"記事・ガイド","item":"https://akitosite.com/media/"},{"@type":"ListItem","position":3,"name":"AIと進めた公式サイト改善の記録","item":"https://akitosite.com/media/ai-site-improvement-log/"}]},
+      {"@type":"Article","mainEntityOfPage":"https://akitosite.com/media/ai-site-improvement-log/","headline":"AIと進めた公式サイト改善の記録","image":"https://akitosite.com/media/ai-site-improvement-log/og.png","inLanguage":"ja","datePublished":"2026-12-11","author":{"@type":"Person","@id":"https://akitosite.com/#akito-sakai","name":"AKITO SAKAI","url":"https://akitosite.com/"}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/media/">記事・ガイド</a> / <span aria-current="page">AIと進めたサイト改善の記録</span></nav>
+    <article class="guide-article">
+      <h1>AIと進めた公式サイト改善の記録</h1>
+      <p class="lead">2026年12月8日から11日までの4日間、AIのコーディング支援（OpenAIのCodex、AnthropicのClaude Code）を使って、このサイトを点検し、直しました。見つかった問題、直した結果の数値、まだ確認できていないことを、そのまま記録します。</p>
+
+      <section class="group" aria-labelledby="method-title">
+        <h2 id="method-title">進め方：AIが調べて直し、公開は人が決める</h2>
+        <p>作業はすべて同じ順番で進めました。</p>
+        <ol>
+          <li>AIが公開中のページ、ソースコード、配信の設定を読み、問題を一覧にする</li>
+          <li>優先度の高いものから、AIが手元で修正し、自動テストとブラウザでの表示を確認する</li>
+          <li>変更内容と確認結果を運営者が読み、承認したものだけを本番に公開する</li>
+          <li>公開後、本番のURLで同じ確認をやり直し、作業記録に残す</li>
+        </ol>
+        <p>本番の公開、外部サービスへの登録、費用がかかる操作は、毎回運営者の承認を得てから行っています。</p>
+      </section>
+
+      <section class="group" aria-labelledby="found-title">
+        <h2 id="found-title">見つかった問題と直した結果</h2>
+        <div class="media-table-wrap">
+          <table class="media-table">
+            <caption class="media-meta">点検で見つかった主な問題（2026年12月8日時点）と対応</caption>
+            <thead><tr><th scope="col">問題</th><th scope="col">対応</th><th scope="col">結果</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">存在しないURLを開くと、トップページが「正常」として表示される</th><td>「ページが見つかりません」の専用ページを追加</td><td>存在しないURLは404を返し、一覧ページへの案内を表示</td></tr>
+              <tr><th scope="row">トップの背景画像が約1.6MBのPNG</th><td>同じ画像をWebP形式に変換。古いブラウザとSNSの共有画像には元のPNGを残す</td><td>1,588,022バイトから88,972バイトへ、約94.4%減</td></tr>
+              <tr><th scope="row">トップを開いただけで、スマホでも動画3本の読み込みが始まる</th><td>再生ボタンを押すまでは静止画を表示する形に変更</td><td>スマホで開いた直後の動画ファイルの取得が3件から0件に。静止画3枚の追加は合計87,768バイト</td></tr>
+              <tr><th scope="row">サイトマップが12URLで、公開中のページが一部抜けている</th><td>ページの一覧からサイトマップを生成し、抜けや設定の誤りを自動で検査するスクリプトを用意</td><td>Search Consoleでサイトマップの送信と読み込みの成功を確認</td></tr>
+              <tr><th scope="row">ホームページ制作のページに仮の電話番号が残っている</th><td>電話での受付はしない運用に合わせ、メールでの問い合わせに統一</td><td>問い合わせフォームの内容がメールの下書きに入る形に変更</td></tr>
+              <tr><th scope="row">アクセス解析のGA4が設定されていない</th><td>公式サイト用のGA4を接続。ツールの入力値や問い合わせ内容は送らない設計に</td><td>GA4のリアルタイム表示でページ閲覧とクリックの受信を確認</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="media-meta">画像と静止画の数値はファイルサイズの比較です。表示速度そのものの測定結果ではありません。</p>
+      </section>
+
+      <section class="group" aria-labelledby="new-title">
+        <h2 id="new-title">新しく作ったもの</h2>
+        <p>点検とあわせて、ゲーム・便利ツール・診断・事業の一覧ページと、次の無料ツールを公開しました。いずれも登録不要で、入力した内容を保存したり、このサイトのサーバーに送ったりしません。</p>
+        <ul class="cards">
+          <li><a href="/tools/drink-cost/"><strong>ドリンク原価計算機</strong><span>1杯の原価・原価率・売価を比べる。</span></a></li>
+          <li><a href="/tools/conversation-topics/"><strong>会話ネタジェネレーター</strong><span>場面別に雑談のお題を出す。</span></a></li>
+          <li><a href="/tools/split-bill/"><strong>割り勘計算機</strong><span>1円単位で分け、ドリンク代を別にもできる。</span></a></li>
+          <li><a href="/tools/team-split/"><strong>ランダムチーム分け</strong><span>人数差を1人以内にそろえる。</span></a></li>
+          <li><a href="/tools/party-budget/"><strong>飲み会予算計算機</strong><span>会費の目安と欠席時の負担を比べる。</span></a></li>
+        </ul>
+        <p>計算を行うツールには自動テストを用意し、公開の前にサイトマップやリンクの検査と一緒に実行しています。GitHubの変更依頼（プルリクエスト）でも同じ検査が動きます。</p>
+      </section>
+
+      <section class="group" aria-labelledby="miss-title">
+        <h2 id="miss-title">AIの作業でつまずいたこと</h2>
+        <ul>
+          <li><strong>画面の確認に古いファイルが使われた。</strong>ブラウザの自動操作で画面を撮ったところ、修正前のスクリプトが表示されました。保存データを使わない状態で撮り直し、修正が反映されていることを確かめました。</li>
+          <li><strong>案内文が画面に見えていなかった。</strong>計算機から別の計算機へ値を引き継ぐ機能で、案内文を読み上げ専用の場所に出していたため、画面には表示されていませんでした。表示用の欄を追加して直しました。</li>
+          <li><strong>外部の測定サービスが使えなかった。</strong>Googleの表示速度の測定（PageSpeed Insights）を自動で呼び出したところ、利用制限のエラーが返り、測定できませんでした。</li>
+        </ul>
+        <p>いずれも、テストや画面の確認で人が結果を見たことで気づけました。AIに任せる場合も、確認の手順を決めておくことが欠かせません。</p>
+      </section>
+
+      <section class="group" aria-labelledby="todo-title">
+        <h2 id="todo-title">まだ確認できていないこと</h2>
+        <ul>
+          <li>表示速度の指標（Core Web Vitals）。上記の理由で、公開環境での測定結果がまだありません。</li>
+          <li>新しいページがGoogle検索に登録されたかどうかと、検索からのアクセス数。登録には時間がかかるため、結果が出しだい追記します。</li>
+          <li>新しいツールが実際にどれだけ使われているか。アクセス解析で数日分のデータがたまってから確認します。</li>
+        </ul>
+        <p class="media-meta">掲載日 <time datetime="2026-12-11">2026年12月11日</time>。数値は作業時の記録に基づきます。</p>
+      </section>
+
+      <section class="group" aria-labelledby="cta-title">
+        <h2 id="cta-title">ホームページの点検・制作のご相談</h2>
+        <p>同じ手順で、ホームページの制作や見直しをお手伝いしています。費用や進め方はホームページ制作のページをご覧ください。</p>
+        <p><a class="action" href="/web/">ホームページ制作のページを見る</a></p>
+        <ul class="cards">
+          <li><a href="/business/"><strong>事業・サービス一覧</strong><span>ホームページ制作、BAR、提携先への相談。</span></a></li>
+          <li><a href="/about/"><strong>プロフィール</strong><span>運営者の紹介。</span></a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="site-end"><a href="/">トップページ</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>

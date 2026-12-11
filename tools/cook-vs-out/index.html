@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>「自炊 vs 外食・デリバリー」本当の時給コスパ判定｜AKITO SAKAI</title>
+  <meta name="description" content="自炊の材料費＋調理・片付け時間と、外食・弁当・デリバリー代をあなたの時給で比較。1食あたりの実質コスト、自炊が時給いくら相当になるか、外食の損益分岐点を計算します。無料・登録不要。">
+  <link rel="canonical" href="https://akitosite.com/tools/cook-vs-out/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/cook-vs-out/">
+  <meta property="og:title" content="「自炊 vs 外食・デリバリー」本当の時給コスパ判定">
+  <meta property="og:description" content="材料費＋手間の時間 vs 外食・弁当代。自分の時給で比べたらどっちがお得か一発で計算。">
+  <meta property="og:image" content="https://akitosite.com/tools/cook-vs-out/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="自炊 vs 外食・デリバリー 本当の時給コスパ判定">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./cook-vs-out.css">
+  <script defer src="/assets/business-analytics.js?v=20261211-cook-vs-out" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="module" src="./app.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"自炊 vs 外食・デリバリー 時給コスパ判定","url":"https://akitosite.com/tools/cook-vs-out/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"自炊 vs 外食コスパ判定","item":"https://akitosite.com/tools/cook-vs-out/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="page">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">自炊 vs 外食コスパ判定</span></nav>
+    <h1>「自炊 vs 外食・デリバリー」<br>本当の時給コスパ判定</h1>
+    <p class="lead">材料費だけでなく「買い出し・料理・片付けの時間」もあなたの時給で換算して、外食やコンビニ弁当・デリバリーと比べます。「何円以下なら時間を買った方がトクか」も分かります。</p>
+
+    <div id="cook-app" class="cv-app" hidden>
+      <section class="panel cv-section" aria-labelledby="cv-wage-heading">
+        <div class="section-head">
+          <h2 id="cv-wage-heading">1. あなたの時給と回数</h2>
+          <p class="wage-badge" id="effective-wage-badge">換算時給 1,500円/時</p>
+        </div>
+
+        <p class="sub-label">よくある比較例（タップで反映）</p>
+        <div class="preset-chips" id="preset-chips"></div>
+
+        <div class="mode-switch" role="radiogroup" aria-label="時給の入力方法">
+          <label class="mode-pill">
+            <input type="radio" name="cv-wage-mode" value="hourly" checked>
+            <span>時給で入力</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="cv-wage-mode" value="monthly">
+            <span>手取り月収から計算</span>
+          </label>
+        </div>
+
+        <div class="cv-grid">
+          <div id="cv-hourly-field">
+            <label for="cv-hourly">実質時給（円）</label>
+            <input id="cv-hourly" type="number" inputmode="numeric" min="100" max="1000000" step="50" value="1500">
+          </div>
+          <div id="cv-monthly-income-field" hidden>
+            <label for="cv-monthly-income">手取り月収（円）</label>
+            <input id="cv-monthly-income" type="number" inputmode="numeric" min="10000" max="100000000" step="5000" value="250000" disabled>
+          </div>
+          <div id="cv-monthly-hours-field" hidden>
+            <label for="cv-monthly-hours">月の労働時間（時間）</label>
+            <input id="cv-monthly-hours" type="number" inputmode="numeric" min="1" max="744" step="1" value="160" disabled>
+          </div>
+          <div>
+            <label for="cv-meals-week">週に何回この選択をする？（回）</label>
+            <input id="cv-meals-week" type="number" inputmode="numeric" min="1" max="21" step="1" value="5">
+          </div>
+        </div>
+        <p id="wage-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section class="plans-grid" aria-label="自炊と外食の条件入力">
+        <div class="panel cv-card">
+          <h2>2A. 自炊（1食あたり）</h2>
+          <div>
+            <label for="cook-cost">食材・光熱費の目安（円）</label>
+            <input id="cook-cost" type="number" inputmode="numeric" min="0" max="1000000" step="50" value="400">
+          </div>
+          <div>
+            <label for="cook-minutes">買出・調理・片付けの時間（分）</label>
+            <input id="cook-minutes" type="number" inputmode="numeric" min="0" max="360" step="5" value="25">
+          </div>
+        </div>
+
+        <div class="panel cv-card">
+          <h2>2B. 外食・弁当・デリバリー（1食）</h2>
+          <div>
+            <label for="out-cost">支払い金額（円）</label>
+            <input id="out-cost" type="number" inputmode="numeric" min="0" max="1000000" step="50" value="750">
+          </div>
+          <div>
+            <label for="out-minutes">買いに行く・待ち時間（分）</label>
+            <input id="out-minutes" type="number" inputmode="numeric" min="0" max="360" step="5" value="5">
+          </div>
+        </div>
+      </section>
+      <p id="meal-error" class="field-error" role="alert" hidden></p>
+
+      <section class="group" aria-labelledby="result-heading">
+        <h2 id="result-heading">3. 判定結果（お金＋手間時間）</h2>
+
+        <article class="winner-banner" id="winner-banner">
+          <p class="winner-tag">時間単価込みの1食あたり判定</p>
+          <p class="winner-title" id="winner-title"></p>
+          <p class="winner-sub" id="winner-sub"></p>
+        </article>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <p class="kpi-label">「時間を買う」損益分岐ライン</p>
+            <p class="kpi-value" id="kpi-breakeven">0円以下</p>
+            <p class="kpi-sub">外食・弁当がこの金額以下なら自炊より時間対効果◎</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">自炊の「実質時給」</p>
+            <p class="kpi-value" id="kpi-implied">0円/時</p>
+            <p class="kpi-sub" id="kpi-implied-sub">料理1時間あたりで浮くお金の換算</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label" id="kpi-annual-label">年間の現金・時間差（週5回）</p>
+            <p class="kpi-value" id="kpi-annual-cash">0円</p>
+            <p class="kpi-sub" id="kpi-annual-hours">手間時間の差 0時間/年</p>
+          </article>
+        </div>
+
+        <div class="panel chart-panel">
+          <h3>1食あたりの実質コスト内訳</h3>
+          <div class="compare-bars" id="compare-bars"></div>
+          <p class="legend-row">
+            <span><i class="swatch cash"></i>支払うお金（材料費 / 外食代）</span>
+            <span><i class="swatch time"></i>かかる手間の時給換算</span>
+          </p>
+        </div>
+
+        <div class="share-actions">
+          <button class="action" id="copy-result" type="button" data-cv-share="copy">判定結果をコピー</button>
+          <a class="share-link" id="share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fakitosite.com%2Ftools%2Fcook-vs-out%2F" target="_blank" rel="noopener noreferrer" data-cv-share="x">結果をXでポスト</a>
+        </div>
+        <p id="copy-status" role="status" aria-atomic="true"></p>
+        <div class="panel" id="copy-fallback" hidden>
+          <label for="copy-fallback-text">コピーするテキスト</label>
+          <textarea id="copy-fallback-text" rows="5" readonly></textarea>
+        </div>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="panel">
+        <p>リアルタイム計算にはJavaScriptが必要です。下の計算例をご参照ください。</p>
+      </div>
+    </noscript>
+
+    <section class="group" aria-labelledby="example-heading">
+      <h2 id="example-heading">計算の考え方と具体例</h2>
+      <p>たとえば時給1,500円の人が「材料費400円・調理と片付け25分の自炊」と「750円・買い出し5分の弁当」を比べると、現金は自炊のほうが1食350円安くなります。</p>
+      <p>一方、自炊にかかる余分な手間（20分＝時給換算500円）を足すと、1食の実質コストは自炊1,025円・弁当875円となり、「時給1,500円ベースで時間をお金で買うなら900円以下までは弁当のほうが合理的」という目安が出ます。反対に2,000円のデリバリーと比べれば自炊のほうが1時間あたり約2,500円以上得するため自炊が圧勝します。</p>
+      <p>健康管理や気分転換など金額以外の価値もあるため、あくまで「お金と時間のバランス」の判断材料としてご活用ください。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-heading">
+      <h2 id="related-heading">暮らし・時間お金の関連ツール</h2>
+      <ul class="cards">
+        <li><a href="/tools/life-cost/"><strong>人生時間換算シミュレーター</strong><span>サブスクや毎日の出費を年間労働時間・将来価値に換算。</span></a></li>
+        <li><a href="/tools/commute-cost/"><strong>職住近接 vs 郊外シミュレーター</strong><span>家賃差と通勤時間の差を時給換算で比べて損益を判定。</span></a></li>
+        <li><a href="/kondate/"><strong>AKT献立</strong><span>条件に合わせて献立・レシピ・買い物リストをすぐ作成。</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-end"><a href="/">トップページ</a><a href="/tools/">便利ツール一覧</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>

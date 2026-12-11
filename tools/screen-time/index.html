@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>「そのスマホ時間、一生で何年分？」スクリーンタイム人生換算｜AKITO SAKAI</title>
+  <meta name="description" content="1日のスマホやSNSを見る時間と現在の年齢から、残り人生の合計視聴時間・起きている時間に占める割合・1日少し減らしたときに取り戻せる年数と読書冊数目安を可視化。無料・登録不要。">
+  <link rel="canonical" href="https://akitosite.com/tools/screen-time/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/screen-time/">
+  <meta property="og:title" content="「そのスマホ時間、一生で何年分？」スクリーンタイム人生換算">
+  <meta property="og:description" content="毎日のスマホ時間、残り人生で合計何年分になるか計算。1日1時間減らすだけで戻る人生時間を可視化。">
+  <meta property="og:image" content="https://akitosite.com/tools/screen-time/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="そのスマホ時間、一生で何年分？スクリーンタイム人生換算">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./screen-time.css">
+  <script defer src="/assets/business-analytics.js?v=20261211-screen-time" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="module" src="./app.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"スクリーンタイム人生換算","url":"https://akitosite.com/tools/screen-time/","operatingSystem":"Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"スクリーンタイム人生換算","item":"https://akitosite.com/tools/screen-time/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="page">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">スクリーンタイム人生換算</span></nav>
+    <h1>「そのスマホ時間、一生で何年分？」<br>スクリーンタイム人生換算</h1>
+    <p class="lead">毎日のスクリーンタイムが、これからの人生で合計何年・何時間に積み上がるかを計算します。1日30分〜1時間だけ減らしたときに戻る時間もすぐ分かります。</p>
+
+    <div id="screen-time-app" class="st-app" hidden>
+      <section class="panel st-section" aria-labelledby="st-input-heading">
+        <div class="section-head">
+          <h2 id="st-input-heading">1. 1日のスマホ時間と年齢</h2>
+          <p class="wage-badge" id="effective-wage-badge">換算時給 1,500円/時</p>
+        </div>
+
+        <p class="sub-label">目安から選ぶ（タップで入力）</p>
+        <div class="preset-chips" id="preset-chips"></div>
+
+        <div class="st-grid">
+          <div>
+            <label for="st-hours">1日のスマホ時間（時間）</label>
+            <input id="st-hours" type="number" inputmode="numeric" min="0" max="16" step="1" value="3">
+          </div>
+          <div>
+            <label for="st-minutes">1日のスマホ時間（分）</label>
+            <input id="st-minutes" type="number" inputmode="numeric" min="0" max="59" step="5" value="0">
+          </div>
+          <div>
+            <label for="st-reduce">1日に減らしたい目標（分）</label>
+            <input id="st-reduce" type="number" inputmode="numeric" min="0" max="960" step="15" value="60">
+          </div>
+          <div>
+            <label for="st-age">現在の年齢（歳）</label>
+            <input id="st-age" type="number" inputmode="numeric" min="5" max="119" step="1" value="28">
+          </div>
+          <div>
+            <label for="st-expectancy">想定する寿命の目安（歳）</label>
+            <input id="st-expectancy" type="number" inputmode="numeric" min="10" max="120" step="1" value="85">
+          </div>
+          <div>
+            <label for="st-hourly">比較用の時給（円）</label>
+            <input id="st-hourly" type="number" inputmode="numeric" min="100" max="1000000" step="100" value="1500">
+          </div>
+        </div>
+        <p id="st-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section class="group" aria-labelledby="st-result-heading">
+        <h2 id="st-result-heading">2. 残り人生のスマホ換算結果</h2>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <p class="kpi-label" id="kpi-years-label">残り57年でスマホを見る合計</p>
+            <p class="kpi-value" id="kpi-awake-years">約0.0年分</p>
+            <p class="kpi-sub" id="kpi-total-hours">合計 0時間（起きている時間の 0%）</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">24時間ぶっ通し換算</p>
+            <p class="kpi-value" id="kpi-full-years">約0.0年分</p>
+            <p class="kpi-sub" id="kpi-full-days">24時間 × 0日分（年間 0時間）</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">時給換算の機会価値</p>
+            <p class="kpi-value" id="kpi-wage-total">0万円</p>
+            <p class="kpi-sub" id="kpi-wage-sub">1日の自由時間の 0% を占有</p>
+          </article>
+        </div>
+
+        <article class="recover-banner" id="recover-banner">
+          <p class="recover-tag" id="recover-tag">目標：1日60分減らした場合</p>
+          <p class="recover-main" id="recover-main"></p>
+          <p class="recover-sub" id="recover-sub"></p>
+        </article>
+
+        <div class="panel chart-panel">
+          <h3>1日24時間の配分イメージ（睡眠8h・仕事/学業8h・自由時間8hの想定）</h3>
+          <div class="day-bar" id="day-bar"></div>
+          <p class="legend-row">
+            <span><i class="swatch sleep"></i>睡眠（8h）</span>
+            <span><i class="swatch work"></i>仕事・学業（8h）</span>
+            <span><i class="swatch phone"></i>スマホ時間</span>
+            <span><i class="swatch free"></i>それ以外の自由時間</span>
+          </p>
+        </div>
+
+        <div class="share-actions">
+          <button class="action" id="copy-result" type="button" data-st-share="copy">結果をテキストコピー</button>
+          <a class="share-link" id="share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fakitosite.com%2Ftools%2Fscreen-time%2F" target="_blank" rel="noopener noreferrer" data-st-share="x">この結果をXでポスト</a>
+        </div>
+        <p id="copy-status" role="status" aria-atomic="true"></p>
+        <div class="panel" id="copy-fallback" hidden>
+          <label for="copy-fallback-text">コピーするテキスト</label>
+          <textarea id="copy-fallback-text" rows="5" readonly></textarea>
+        </div>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="panel">
+        <p>リアルタイム計算にはJavaScriptが必要です。下の計算例をご確認ください。</p>
+      </div>
+    </noscript>
+
+    <section class="group" aria-labelledby="example-heading">
+      <h2 id="example-heading">計算の考え方と具体例</h2>
+      <p>たとえば28歳の人が毎日3時間スマホを見て85歳まで生きる場合、残り57年間（20,805日）で合計<strong>62,415時間</strong>を画面の前で過ごす計算になります。</p>
+      <p>1日の起きている時間を16時間とすると、覚醒時間の約18.8%、つまり<strong>「起きている人生の約10.7年分」</strong>をスマホに使っていることになります。ここから1日1時間だけ減らせば、残り人生で<strong>約20,805時間（起きている時間で約3.6年分／本なら約4,161冊分）</strong>の自由時間を取り戻せます。</p>
+      <p>連絡や仕事に必要な時間もあるため、まずはiPhoneの「スクリーンタイム」やAndroidの「Digital Wellbeing」で1日の平均時間を確認し、減らしたい分だけ入力してみてください。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-heading">
+      <h2 id="related-heading">時間×お金の関連ツール</h2>
+      <ul class="cards">
+        <li><a href="/tools/life-cost/"><strong>人生時間換算シミュレーター</strong><span>サブスクや毎日の出費を年間労働時間・将来価値に換算。</span></a></li>
+        <li><a href="/tools/commute-cost/"><strong>職住近接 vs 郊外シミュレーター</strong><span>家賃差と通勤時間の差を時給換算で比べて損益を判定。</span></a></li>
+        <li><a href="/pomodoro/"><strong>ポモドーロ勉強タイマー</strong><span>取り戻した時間を25分集中で使い切るためのタイマー。</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-end"><a href="/">トップページ</a><a href="/tools/">便利ツール一覧</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>

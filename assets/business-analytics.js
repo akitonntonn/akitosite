@@ -32,10 +32,22 @@
         record("game_open_click", { game_id: link.dataset.gameId, entry_point: gameEntry });
       });
     }
-    document.querySelector("[data-game-guide]")?.addEventListener("click", () => {
-      record("game_guide_click", { entry_point: gameEntry });
-    });
+    for (const link of document.querySelectorAll("[data-game-guide]")) {
+      link.addEventListener("click", () => {
+        const guideId = link.dataset.gameGuide;
+        const parameters = { entry_point: gameEntry };
+        if (guideId) parameters.guide_id = guideId;
+        record("game_guide_click", parameters);
+      });
+    }
   }
+
+  document.getElementById("game-plan")?.addEventListener("game-plan-generated", event => {
+    const { group, minutes } = event.detail || {};
+    if (["two", "three_to_four"].includes(group) && [5, 10, 20].includes(minutes)) {
+      record("game_plan_generate", { participant_group: group, duration_minutes: minutes });
+    }
+  });
 
   document.getElementById("inquiry-email-link")?.addEventListener("click", () => {
     record("inquiry_intent", { contact_method: "email_link" });
@@ -65,5 +77,107 @@
     link.addEventListener("click", () => {
       record("share_click", { service_id: "conversation_topics", method: link.dataset.topicShare });
     });
+  }
+
+  document.getElementById("split-bill")?.addEventListener("split-bill-calculated", event => {
+    if (["equal", "drinks_separate"].includes(event.detail)) {
+      record("service_use", { service_id: "split_bill", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-bill-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "split_bill", method: link.dataset.billShare });
+    });
+  }
+
+  document.getElementById("chinchiro-role-check")?.addEventListener("chinchiro-role-checked", () => {
+    record("service_use", { service_id: "chinchiro_role_check" });
+  });
+  document.querySelector("[data-chinchiro-share]")?.addEventListener("click", () => {
+    record("share_click", { service_id: "chinchiro_role_check", method: "x" });
+  });
+
+  document.getElementById("team-split")?.addEventListener("teams-generated", event => {
+    if (["numbers", "names"].includes(event.detail)) {
+      record("service_use", { service_id: "team_split", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-team-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "team_split", method: link.dataset.teamShare });
+    });
+  }
+
+  document.getElementById("party-budget")?.addEventListener("party-budget-calculated", event => {
+    if (["base", "absence"].includes(event.detail)) {
+      record("service_use", { service_id: "party_budget", mode: event.detail });
+    }
+  });
+  document.getElementById("budget-options")?.addEventListener("click", event => {
+    if (event.target.closest?.("[data-budget-handoff]")) {
+      record("tool_handoff", { service_id: "party_budget", destination: "split_bill" });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-host-step]")) {
+    link.addEventListener("click", () => {
+      record("host_guide_click", { step: link.dataset.hostStep, destination: link.dataset.hostTool });
+    });
+  }
+  for (const link of document.querySelectorAll("[data-budget-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "party_budget", method: link.dataset.budgetShare });
+    });
+  }
+
+  document.getElementById("life-cost-app")?.addEventListener("life-cost-calculated", event => {
+    if (["hourly", "monthly"].includes(event.detail)) {
+      record("service_use", { service_id: "life_cost", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-life-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "life_cost", method: link.dataset.lifeShare });
+    });
+  }
+
+  document.getElementById("worth-buying-app")?.addEventListener("worth-buying-calculated", event => {
+    if (["hourly", "monthly"].includes(event.detail)) {
+      record("service_use", { service_id: "worth_buying", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-wb-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "worth_buying", method: link.dataset.wbShare });
+    });
+  }
+
+  document.getElementById("commute-app")?.addEventListener("commute-cost-calculated", event => {
+    if (["hourly", "monthly"].includes(event.detail)) {
+      record("service_use", { service_id: "commute_cost", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-cm-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "commute_cost", method: link.dataset.cmShare });
+    });
+  }
+  const calculators = [
+    { id: "screen-time-app", service: "screen-time", share: "st", modes: ["standard"] },
+    { id: "cook-app", service: "cook-vs-out", share: "cv", modes: ["hourly", "monthly"] },
+    { id: "freelance-app", service: "freelance-rate", share: "fr", modes: ["standard"] },
+  ];
+  for (const { id, service, share, modes } of calculators) {
+    const serviceId = service.replaceAll("-", "_");
+    const calculator = document.getElementById(id);
+    calculator?.addEventListener(`${service}-calculated`, event => {
+      if (modes.includes(event.detail)) {
+        record("service_use", { service_id: serviceId, mode: event.detail });
+      }
+    });
+    for (const link of calculator?.querySelectorAll(`[data-${share}-share]`) ?? []) {
+      link.addEventListener("click", () => {
+        record("share_click", { service_id: serviceId, method: link.getAttribute(`data-${share}-share`) });
+      });
+    }
   }
 })();

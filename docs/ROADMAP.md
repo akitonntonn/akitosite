@@ -13,7 +13,7 @@
 ## URLとホスティング
 
 - 追加実装は `/games/`、`/tools/`、`/diagnosis/` と `/tools/drink-cost/`。既存の `/career/`、`/web/`、`/realestate/`、`/consult/`、診断の個別URL、トップのアンカーを継続利用する。
-- 次に `/about/` と `/business/` を検討。事業見出しは確認済みの既存サービスへリンクする。BARは予約経路を確認してから `/business/bar/` を検討。`/business/career/`、`/business/web/`、`/business/real-estate/` は移行の必要性が確認できるまで既存の公開URLに集約する。
+- `/business/` と `/about/` は公開済み。事業ページへのクリックをGA4で確認した。プロフィールはサイトの運営者、既存の活動と相談先を案内する。BARの独立ページは予約経路を確認してから検討。転職・制作・不動産は既存の公開URLを利用する。
 - `/works/`、`/ai/`、`/music/`、`/videos/`、`/art/`、`/contact/` は現行セクション、記事は `/media/` を候補にする。固有の情報・用途・管理担当が揃ったものから独立させる。
 
 | 外部サービスの扱い | 費用・保守 | 検索面・条件 | 今回 |

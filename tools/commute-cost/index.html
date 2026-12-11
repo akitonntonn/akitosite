@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通勤・家賃「職住近接 vs 郊外」損益シミュレーター｜AKITO SAKAI</title>
+  <meta name="description" content="職場の近く（家賃高め・通勤短め）と郊外（家賃安め・通勤長め）を、あなたの時給換算で比較。年間で奪われる通勤日数と、家賃差の損益分岐点が一目で分かります。無料・登録不要。">
+  <link rel="canonical" href="https://akitosite.com/tools/commute-cost/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/commute-cost/">
+  <meta property="og:title" content="通勤・家賃「職住近接 vs 郊外」損益シミュレーター">
+  <meta property="og:description" content="家賃が安い郊外と職場の近く、通勤時間を時給換算したら結局どっちがお得？損益分岐点の家賃差を計算。">
+  <meta property="og:image" content="https://akitosite.com/tools/commute-cost/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="通勤・家賃 職住近接 vs 郊外 損益シミュレーター">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./commute-cost.css">
+  <script defer src="/assets/business-analytics.js?v=20261211-commute-cost" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="module" src="./app.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"職住近接 vs 郊外 損益シミュレーター","url":"https://akitosite.com/tools/commute-cost/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"職住近接 vs 郊外シミュレーター","item":"https://akitosite.com/tools/commute-cost/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="page">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">職住近接 vs 郊外シミュレーター</span></nav>
+    <h1>通勤・家賃<br>「職住近接 vs 郊外」損益シミュレーター</h1>
+    <p class="lead">家賃は高いが通勤が短い「職場の近く」と、家賃は安いが通勤が長い「郊外」。移動時間をあなたの時給で換算し、どちらが実質トクかと家賃差の損益分岐点を比べます。</p>
+
+    <div id="commute-app" class="cm-app" hidden>
+      <section class="panel cm-section" aria-labelledby="cm-wage-heading">
+        <div class="section-head">
+          <h2 id="cm-wage-heading">1. あなたの時給と勤務条件</h2>
+          <p class="wage-badge" id="effective-wage-badge">換算時給 1,500円/時</p>
+        </div>
+
+        <p class="sub-label">よくある比較例（タップで反映）</p>
+        <div class="preset-chips" id="preset-chips"></div>
+
+        <div class="mode-switch" role="radiogroup" aria-label="時給の入力方法">
+          <label class="mode-pill">
+            <input type="radio" name="cm-wage-mode" value="hourly" checked>
+            <span>時給で入力</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="cm-wage-mode" value="monthly">
+            <span>手取り月収から計算</span>
+          </label>
+        </div>
+
+        <div class="cm-grid">
+          <div id="cm-hourly-field">
+            <label for="cm-hourly">実質時給（円）</label>
+            <input id="cm-hourly" type="number" inputmode="numeric" min="100" max="1000000" step="50" value="1500">
+          </div>
+          <div id="cm-monthly-income-field" hidden>
+            <label for="cm-monthly-income">手取り月収（円）</label>
+            <input id="cm-monthly-income" type="number" inputmode="numeric" min="10000" max="100000000" step="5000" value="250000" disabled>
+          </div>
+          <div id="cm-monthly-hours-field" hidden>
+            <label for="cm-monthly-hours">月の労働時間（時間）</label>
+            <input id="cm-monthly-hours" type="number" inputmode="numeric" min="1" max="744" step="1" value="160" disabled>
+          </div>
+          <div>
+            <label for="cm-work-days">月の出社日数（日）</label>
+            <input id="cm-work-days" type="number" inputmode="numeric" min="1" max="31" step="1" value="20">
+          </div>
+          <div>
+            <label for="cm-years">比較する年数</label>
+            <select id="cm-years">
+              <option value="1">1年間</option>
+              <option value="2">2年間（更新1回）</option>
+              <option value="3" selected>3年間</option>
+              <option value="5">5年間</option>
+              <option value="10">10年間</option>
+            </select>
+          </div>
+        </div>
+        <p id="wage-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section class="plans-grid" aria-label="2つの物件プラン比較入力">
+        <div class="panel cm-plan-card">
+          <h2>2A. プランA（職場の近く）</h2>
+          <div class="cm-plan-fields">
+            <div>
+              <label for="near-name">プラン名</label>
+              <input id="near-name" type="text" maxlength="30" value="職場近く（都心）">
+            </div>
+            <div>
+              <label for="near-rent">家賃＋管理費（円/月）</label>
+              <input id="near-rent" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="110000">
+            </div>
+            <div>
+              <label for="near-minutes">片道の通勤時間（分）</label>
+              <input id="near-minutes" type="number" inputmode="numeric" min="0" max="240" step="5" value="15">
+            </div>
+            <div>
+              <label for="near-transport">自己負担の交通費（円/月）</label>
+              <input id="near-transport" type="number" inputmode="numeric" min="0" max="1000000" step="500" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel cm-plan-card">
+          <h2>2B. プランB（郊外・家賃安め）</h2>
+          <div class="cm-plan-fields">
+            <div>
+              <label for="far-name">プラン名</label>
+              <input id="far-name" type="text" maxlength="30" value="郊外（乗り換えあり）">
+            </div>
+            <div>
+              <label for="far-rent">家賃＋管理費（円/月）</label>
+              <input id="far-rent" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="75000">
+            </div>
+            <div>
+              <label for="far-minutes">片道の通勤時間（分）</label>
+              <input id="far-minutes" type="number" inputmode="numeric" min="0" max="240" step="5" value="55">
+            </div>
+            <div>
+              <label for="far-transport">自己負担の交通費（円/月）</label>
+              <input id="far-transport" type="number" inputmode="numeric" min="0" max="1000000" step="500" value="0">
+            </div>
+          </div>
+        </div>
+      </section>
+      <p id="plan-error" class="field-error" role="alert" hidden></p>
+
+      <section class="group" aria-labelledby="result-heading">
+        <h2 id="result-heading">3. 比較結果（家賃＋通勤時間のトータルコスト）</h2>
+
+        <article class="winner-banner" id="winner-banner">
+          <p class="winner-tag" id="winner-tag">時間単価込みの判定</p>
+          <p class="winner-title" id="winner-title"></p>
+          <p class="winner-sub" id="winner-sub"></p>
+        </article>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <p class="kpi-label">年間で生まれる自由時間の差</p>
+            <p class="kpi-value" id="kpi-time-diff">0時間</p>
+            <p class="kpi-sub" id="kpi-time-days">24時間換算で 0日分（8h労働 0日分）</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">損益分岐点の家賃差（月額）</p>
+            <p class="kpi-value" id="kpi-breakeven">月 0円以内</p>
+            <p class="kpi-sub" id="kpi-breakeven-sub">これ以内なら職住近接の方が実質トク</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label" id="kpi-period-label">3年間の実質コスト差</p>
+            <p class="kpi-value" id="kpi-period-diff">0円</p>
+            <p class="kpi-sub" id="kpi-period-sub">時間価値＋現金支出の合計差</p>
+          </article>
+        </div>
+
+        <div class="panel chart-panel">
+          <h3>月額コストの内訳比較（現金支出 ＋ 通勤時間の価値）</h3>
+          <div class="compare-bars" id="compare-bars"></div>
+          <p class="legend-row">
+            <span><i class="swatch cash"></i>家賃＋自己負担交通費</span>
+            <span><i class="swatch time"></i>通勤時間の時給換算</span>
+          </p>
+        </div>
+
+        <div class="share-actions">
+          <button class="action" id="copy-result" type="button" data-cm-share="copy">比較結果をコピー</button>
+          <a class="share-link" id="share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fakitosite.com%2Ftools%2Fcommute-cost%2F" target="_blank" rel="noopener noreferrer" data-cm-share="x">結果をXでポスト</a>
+        </div>
+        <p id="copy-status" role="status" aria-atomic="true"></p>
+        <div class="panel" id="copy-fallback" hidden>
+          <label for="copy-fallback-text">コピーするテキスト</label>
+          <textarea id="copy-fallback-text" rows="6" readonly></textarea>
+        </div>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="panel">
+        <p>リアルタイム比較にはJavaScriptが必要です。下の計算例をご参照ください。</p>
+      </div>
+    </noscript>
+
+    <section class="group" aria-labelledby="example-heading">
+      <h2 id="example-heading">計算の考え方と具体例</h2>
+      <p>たとえば時給1,500円・月20日出社の人が、<strong>都心（家賃11万円・片道15分）</strong>と<strong>郊外（家賃7.5万円・片道55分）</strong>を比べると、現金支出は郊外のほうが月35,000円安く見えます。</p>
+      <p>しかし、通勤時間の差は往復で1日80分・月26.7時間・<strong>年間320時間（24時間ぶっ通しで約13.3日分）</strong>になります。時給1,500円で換算すると月40,000円分の時間差となり、家賃差35,000円を上回るため「時間単価込みなら職場近くが月5,000円分お得」という結果になります。</p>
+      <p>通勤時間が長くなると自炊や副業・睡眠の時間も削られやすいため、家賃だけでなく「年間何時間を移動に使うか」を判断材料にしてみてください。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-heading">
+      <h2 id="related-heading">お金×時間の関連ツール</h2>
+      <ul class="cards">
+        <li><a href="/tools/life-cost/"><strong>人生時間換算シミュレーター</strong><span>サブスクや毎日の出費を年間労働時間・将来価値に換算。</span></a></li>
+        <li><a href="/tools/worth-buying/"><strong>衝動買いジャッジ</strong><span>欲しいものの金額を「何時間労働か」と1回あたり単価で判定。</span></a></li>
+        <li><a href="/money-game/"><strong>ぬけだせ！給料ぐらし</strong><span>毎月の収入と支出をやりくりする資産シミュレーション。</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-end"><a href="/">トップページ</a><a href="/tools/">便利ツール一覧</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>

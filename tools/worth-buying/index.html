@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>「その買い物、何時間労働？」衝動買いジャッジ｜AKITO SAKAI</title>
+  <meta name="description" content="欲しいものの金額をあなたの時給で「労働時間」に換算。使用頻度からの1回あたり実質コスト、買わずに運用した場合の将来価値、72時間保留リストで衝動買いを冷静に判断できます。無料・登録不要。">
+  <link rel="canonical" href="https://akitosite.com/tools/worth-buying/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/worth-buying/">
+  <meta property="og:title" content="「その買い物、何時間労働？」衝動買いジャッジ">
+  <meta property="og:description" content="欲しいものの値段を「あなたの労働時間」と「1回あたりの実質単価」に換算。買う前に72時間ルールで冷静に判定。">
+  <meta property="og:image" content="https://akitosite.com/tools/worth-buying/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="その買い物、何時間労働？衝動買いジャッジ">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./worth-buying.css">
+  <script defer src="/assets/business-analytics.js?v=20261211-worth-buying" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="module" src="./app.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"その買い物、何時間労働？衝動買いジャッジ","url":"https://akitosite.com/tools/worth-buying/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"衝動買いジャッジ","item":"https://akitosite.com/tools/worth-buying/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="page">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">衝動買いジャッジ</span></nav>
+    <h1>「その買い物、何時間労働？」<br>衝動買いジャッジ</h1>
+    <p class="lead">欲しいものの値段を、あなたの時給で「何時間働いて買うか」と「1回使うあたりの単価」に換算します。迷ったら72時間保留リストに入れて頭を冷やせます。</p>
+
+    <div id="worth-buying-app" class="wb-app" hidden>
+      <section class="panel wb-section" aria-labelledby="item-heading">
+        <div class="section-head">
+          <h2 id="item-heading">1. 買うか迷っているもの</h2>
+          <p class="wage-badge" id="effective-wage-badge">換算時給 1,500円/時</p>
+        </div>
+
+        <p class="sub-label">よくある買い物例（タップで入力）</p>
+        <div class="preset-chips" id="preset-chips"></div>
+
+        <div class="wb-grid">
+          <div class="span-2">
+            <label for="wb-name">欲しいもの</label>
+            <input id="wb-name" type="text" maxlength="40" value="最新スマホ">
+          </div>
+          <div>
+            <label for="wb-price">価格（円）</label>
+            <input id="wb-price" type="number" inputmode="numeric" min="1" max="100000000" step="100" value="150000">
+          </div>
+          <div>
+            <label for="wb-freq">使う頻度</label>
+            <select id="wb-freq">
+              <option value="daily" selected>毎日（年365回）</option>
+              <option value="weekly3">週3回（年156回）</option>
+              <option value="weekly1">週1回（年52回）</option>
+              <option value="monthly2">月2回（年24回）</option>
+              <option value="monthly1">月1回（年12回）</option>
+              <option value="once">1回きり（旅行・体験）</option>
+            </select>
+          </div>
+          <div id="wb-years-field">
+            <label for="wb-use-years">何年使う予定？（年）</label>
+            <input id="wb-use-years" type="number" inputmode="decimal" min="0.5" max="30" step="0.5" value="3">
+          </div>
+        </div>
+        <p id="item-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section class="panel wb-section" aria-labelledby="wage-heading">
+        <h2 id="wage-heading">2. あなたの時給と比較条件</h2>
+        <div class="mode-switch" role="radiogroup" aria-label="時給の入力方法">
+          <label class="mode-pill">
+            <input type="radio" name="wb-wage-mode" value="hourly" checked>
+            <span>時給で入力</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="wb-wage-mode" value="monthly">
+            <span>手取り月収から計算</span>
+          </label>
+        </div>
+
+        <div class="wb-grid">
+          <div id="wb-hourly-field">
+            <label for="wb-hourly">実質時給（円）</label>
+            <input id="wb-hourly" type="number" inputmode="numeric" min="100" max="1000000" step="50" value="1500">
+          </div>
+          <div id="wb-monthly-income-field" hidden>
+            <label for="wb-monthly-income">手取り月収（円）</label>
+            <input id="wb-monthly-income" type="number" inputmode="numeric" min="10000" max="100000000" step="5000" value="250000" disabled>
+          </div>
+          <div id="wb-monthly-hours-field" hidden>
+            <label for="wb-monthly-hours">月の労働時間（時間）</label>
+            <input id="wb-monthly-hours" type="number" inputmode="numeric" min="1" max="744" step="1" value="160" disabled>
+          </div>
+          <div>
+            <label for="wb-invest-years">運用比較の期間</label>
+            <select id="wb-invest-years">
+              <option value="5">5年後</option>
+              <option value="10" selected>10年後</option>
+              <option value="20">20年後</option>
+              <option value="30">30年後</option>
+            </select>
+          </div>
+          <div>
+            <label for="wb-rate">想定年利（複利）</label>
+            <select id="wb-rate">
+              <option value="0">0%（現金のまま）</option>
+              <option value="3">3%（堅実運用）</option>
+              <option value="5" selected>5%（標準目安）</option>
+              <option value="7">7%（積極運用）</option>
+            </select>
+          </div>
+        </div>
+        <p id="wage-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section class="group" aria-labelledby="result-heading">
+        <h2 id="result-heading">3. ジャッジ結果</h2>
+
+        <div class="verdict-banner" id="verdict-banner">
+          <p class="verdict-tag" id="verdict-tag">判定目安</p>
+          <p class="verdict-title" id="verdict-title"></p>
+          <p class="verdict-desc" id="verdict-desc"></p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-highlight">
+            <p class="kpi-label">これを買うための労働時間</p>
+            <p class="kpi-value" id="kpi-labor">0時間0分</p>
+            <p class="kpi-sub" id="kpi-days">8時間労働で 0.0日分</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">1回使うあたりの実質コスト</p>
+            <p class="kpi-value" id="kpi-per-use">0円 / 回</p>
+            <p class="kpi-sub" id="kpi-uses-sub">想定 0回（約0分の労働/回）</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label" id="kpi-fv-label">買わずに10年運用（年利5%）</p>
+            <p class="kpi-value" id="kpi-fv">0円</p>
+            <p class="kpi-sub" id="kpi-fv-sub">差額 ＋0円</p>
+          </article>
+        </div>
+
+        <div class="share-actions">
+          <button class="action" id="hold-add-btn" type="button">72時間保留リストに追加</button>
+          <button class="secondary-btn" id="copy-result" type="button" data-wb-share="copy">結果をコピー</button>
+          <a class="share-link" id="share-x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fakitosite.com%2Ftools%2Fworth-buying%2F" target="_blank" rel="noopener noreferrer" data-wb-share="x">結果をXでポスト</a>
+        </div>
+        <p id="copy-status" role="status" aria-atomic="true"></p>
+        <div class="panel" id="copy-fallback" hidden>
+          <label for="copy-fallback-text">コピーするテキスト</label>
+          <textarea id="copy-fallback-text" rows="5" readonly></textarea>
+        </div>
+      </section>
+
+      <section class="panel wb-section" aria-labelledby="hold-heading">
+        <div class="section-head">
+          <h2 id="hold-heading">4. 72時間保留リスト（頭を冷やすメモ）</h2>
+          <span class="item-count" id="hold-count">0件</span>
+        </div>
+        <p class="sub-label">衝動買いは3日（72時間）寝かせると落ち着くと言われています。気になる商品をここに入れておけます（端末内にのみ保存）。</p>
+        <ul class="hold-list" id="hold-list"></ul>
+        <p class="empty-note" id="hold-empty">保留中のアイテムはまだありません。</p>
+      </section>
+    </div>
+
+    <noscript>
+      <div class="panel">
+        <p>リアルタイム試算にはJavaScriptが必要です。下の計算例をご参照ください。</p>
+      </div>
+    </noscript>
+
+    <section class="group" aria-labelledby="example-heading">
+      <h2 id="example-heading">計算の考え方と具体例</h2>
+      <p>たとえば時給1,500円の人が15万円の最新スマホを検討する場合、購入に必要な労働時間は<strong>100時間（8時間労働で12.5日分）</strong>です。毎日3年間（約1,095回）使うなら1回あたり約137円（約5分分の労働）になりますが、月2回しか使わない趣味アイテム（2年で48回）だと1回あたり約3,125円になります。</p>
+      <p>「価格」だけでなく「何時間分の労働か」と「1回あたりの単価」で比べることで、本当に満足度が高い買い物を選びやすくなります。保留リストはブラウザのlocalStorageにのみ保存され、外部に送信されません。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-heading">
+      <h2 id="related-heading">お金×時間の関連ツール</h2>
+      <ul class="cards">
+        <li><a href="/tools/life-cost/"><strong>人生時間換算シミュレーター</strong><span>サブスクや毎日の出費を年間労働時間・将来価値に換算。</span></a></li>
+        <li><a href="/tools/commute-cost/"><strong>職住近接 vs 郊外シミュレーター</strong><span>通勤時間と家賃の差を時給換算で比べて損益を判定。</span></a></li>
+        <li><a href="/money-game/"><strong>ぬけだせ！給料ぐらし</strong><span>毎月の収入と支出をやりくりする資産シミュレーション。</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-end"><a href="/">トップページ</a><a href="/tools/">便利ツール一覧</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>
