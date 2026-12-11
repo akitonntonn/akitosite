@@ -1,0 +1,55 @@
+:root.english-study {
+  --bg: #eff2fb;
+  --surface-2: #e9edfa;
+  --line: #d6def2;
+  --ink: #172445;
+  --ink-2: #465474;
+  --ink-3: #566683;
+  --jade: #314caa;
+  --jade-soft: #e1e9ff;
+  --cobalt: #137474;
+  --cobalt-soft: #d8efed;
+  --gold: #99630c;
+  --f-display: "Avenir Next", system-ui, sans-serif;
+  --f-ko: "Avenir Next", system-ui, sans-serif;
+  --f-ui: system-ui, "Hiragino Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.english-study:not([data-theme="light"]) {
+    --bg: #111726;
+    --surface: #1a2235;
+    --surface-2: #232e47;
+    --line: #364460;
+    --ink: #ecf0ff;
+    --ink-2: #b8c3de;
+    --ink-3: #a2b0ce;
+    --jade: #9eb5ff;
+    --jade-soft: #2a395f;
+    --cobalt: #71d2cb;
+    --cobalt-soft: #193f43;
+    --gold: #f0b73a;
+    color-scheme: dark;
+  }
+
+  .english-study .btn:not(.alt), .english-study .lvl-badge, .english-study .done .qbox {
+    color: #111726;
+  }
+}
+
+.english-study .logo { font-weight: 800; }
+.english-study .hero {
+  background: linear-gradient(145deg, var(--surface), var(--jade-soft));
+  box-shadow: var(--shadow);
+}
+.english-study .hero h2 { font-size: clamp(20px, 5vw, 29px); }
+.english-study .hero .eyebrow { color: var(--ink-2); }
+.english-study .prompt .ko { overflow-wrap: anywhere; }
+.english-study .tile { font-size: 17px; min-width: 42px; height: 44px; }
+.english-study .study-footer {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.english-study .study-footer a { color: var(--jade); }

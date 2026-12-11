@@ -106,6 +106,14 @@ const workCategories = [
         external: false,
       },
       {
+        title: "Ten a Day｜英語学習",
+        description: "日常会話や旅行で使う英単語とフレーズ200件を、選択クイズ・聞き取り・並べ替えで学習。間隔反復で復習しながら、XPと称号を集めよう。",
+        tag: "Web / Tools",
+        url: "/english/",
+        buttonText: "使う",
+        external: false,
+      },
+      {
         title: "10の力ジム",
         description: "成功につながる10の力（自己認識・自制心・やり抜く力・レジリエンス・共感性・コミュ力・成長マインド＋メタ認知・クリティカルシンキング・運を引き寄せる考え方）を、きょうの問い・ストループ・間隔反復クイズなどで鍛えるアプリ。XP・レベル・連続記録つき。",
         tag: "Web / Tools",

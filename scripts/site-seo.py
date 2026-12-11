@@ -15,6 +15,7 @@ ORIGIN = "https://akitosite.com"
 TOP_LEVEL_PAGES = ("/about/", "/games/", "/tools/", "/diagnosis/", "/business/")
 FEATURED_PAGES = (
     *TOP_LEVEL_PAGES,
+    "/english/",
     "/bar/december/",
     "/tools/drink-cost/",
     "/tools/conversation-topics/",

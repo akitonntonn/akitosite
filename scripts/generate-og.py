@@ -25,6 +25,7 @@ PAGES = {
     "media/kpop-comeback-guide": ("K-POPの「カムバ」とは？", "意味とリリース日の追い方"),
     "media/kpop-glossary": ("K-POP用語集", "カムバ・マンネ・センイルなど16語"),
     "tools": ("便利ツール・学習アプリ", "勉強、暮らし、飲食店の仕事に"),
+    "english": ("Ten a Day", "英単語と英会話フレーズをクイズで学習"),
     "diagnosis": ("無料の診断・相性テスト", "NBA・K-POP・二人の相性"),
     "business": ("事業・サービス一覧", "ホームページ制作・BAR・提携先への相談"),
     "tools/drink-cost": ("ドリンク原価計算機", "1杯の原価・原価率・売価を比較"),
