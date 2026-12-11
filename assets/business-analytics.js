@@ -107,4 +107,15 @@
       record("share_click", { service_id: "team_split", method: link.dataset.teamShare });
     });
   }
+
+  document.getElementById("party-budget")?.addEventListener("party-budget-calculated", event => {
+    if (["base", "absence"].includes(event.detail)) {
+      record("service_use", { service_id: "party_budget", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-budget-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "party_budget", method: link.dataset.budgetShare });
+    });
+  }
 })();

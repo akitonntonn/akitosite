@@ -19,6 +19,7 @@ FEATURED_PAGES = (
     "/tools/conversation-topics/",
     "/tools/split-bill/",
     "/tools/team-split/",
+    "/tools/party-budget/",
     "/media/party-games-one-phone/",
     "/media/chinchiro-rules/",
 )

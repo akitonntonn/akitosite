@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: 22
       - run: python3 scripts/site-seo.py --check
-      - run: node --test scripts/drink-cost.test.mjs scripts/split-bill.test.mjs scripts/chinchiro-rules.test.mjs scripts/team-split.test.mjs
+      - run: node --test scripts/*.test.mjs
