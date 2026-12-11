@@ -62,7 +62,7 @@ async function europePmc(topic) {
       authors: (r.authorList?.author || []).map(a => a.fullName || [a.firstName, a.lastName].filter(Boolean).join(" ")).filter(Boolean),
       authorString: r.authorString || "",
       published: (r.firstPublicationDate || "").slice(0, 10),
-      venue: preprint ? (r.bookOrReportDetails?.publisher || "プレプリント") : (r.journalInfo?.journal?.title || ""),
+      venue: preprint ? (r.bookOrReportDetails?.publisher || "プレプリント") : (r.journalInfo?.journal?.title || "").split(" : ")[0].replace(/\s*\(.*?\)\s*$/, ""),
       source: preprint ? "プレプリント" : "PubMed",
       peer_reviewed: !preprint,
       url: r.doi ? `https://doi.org/${r.doi}` : `https://europepmc.org/article/${r.source}/${r.id}`,
