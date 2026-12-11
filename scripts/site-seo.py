@@ -20,6 +20,7 @@ FEATURED_PAGES = (
     "/tools/split-bill/",
     "/tools/team-split/",
     "/tools/party-budget/",
+    "/tools/life-cost/",
     "/media/party-games-one-phone/",
     "/media/chinchiro-rules/",
     "/media/party-host-guide/",

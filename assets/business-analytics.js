@@ -128,4 +128,15 @@
       record("share_click", { service_id: "party_budget", method: link.dataset.budgetShare });
     });
   }
+
+  document.getElementById("life-cost-app")?.addEventListener("life-cost-calculated", event => {
+    if (["hourly", "monthly"].includes(event.detail)) {
+      record("service_use", { service_id: "life_cost", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-life-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "life_cost", method: link.dataset.lifeShare });
+    });
+  }
 })();
