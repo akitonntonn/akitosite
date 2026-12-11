@@ -3,9 +3,9 @@ bar-ai-poster/node_modules/
 bar-ai-poster/.next/
 bar-ai-poster/out/
 
-# Original high-resolution source images are kept in the repo but the site uses
-# assets/create-optimized/*.jpg for the gallery.
-assets/create/*.png
+# Full-resolution source images (WebP) are kept in the repo but the site uses
+# assets/create-optimized/*.webp for the gallery.
+assets/create/*.webp
 
 # The site uses assets/videos/bar-shift-5s.mp4.
 assets/videos/bar-shift.mov
