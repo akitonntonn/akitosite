@@ -139,4 +139,26 @@
       record("share_click", { service_id: "life_cost", method: link.dataset.lifeShare });
     });
   }
+
+  document.getElementById("worth-buying-app")?.addEventListener("worth-buying-calculated", event => {
+    if (["hourly", "monthly"].includes(event.detail)) {
+      record("service_use", { service_id: "worth_buying", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-wb-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "worth_buying", method: link.dataset.wbShare });
+    });
+  }
+
+  document.getElementById("commute-app")?.addEventListener("commute-cost-calculated", event => {
+    if (["hourly", "monthly"].includes(event.detail)) {
+      record("service_use", { service_id: "commute_cost", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-cm-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "commute_cost", method: link.dataset.cmShare });
+    });
+  }
 })();

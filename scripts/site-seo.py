@@ -22,6 +22,8 @@ FEATURED_PAGES = (
     "/tools/team-split/",
     "/tools/party-budget/",
     "/tools/life-cost/",
+    "/tools/worth-buying/",
+    "/tools/commute-cost/",
     "/media/party-games-one-phone/",
     "/media/chinchiro-rules/",
     "/media/party-host-guide/",
