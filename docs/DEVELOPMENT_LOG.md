@@ -216,3 +216,7 @@ BAR（初めてのダーツ、初めてのバー）、AI（サイト制作の確
 ## 2026-12-11 本番全ページの点検と不足の補修
 
 本番サイトマップの43URLを取得し、HTTP、title、description、canonical、H1、OGP画像と内部リンク92件を検査。OGP画像がなかった `/web/`・`/hininchi/`・`/money-game/`・`/privacy/` に画像（`generate-og.py` で生成）とメタ情報を追加し、H1がなかった `/korean/` のロゴ表示をH1に変更（見た目は維持）。`/hininchi/` の複数H1は画面切替のJSテンプレート内で、初期HTMLのH1は1つ。`/cdn-cgi/l/email-protection` の404はCloudflareのメール保護の仕様で、各ページのメールリンクはハッシュ付きで動作する。本番反映は承認待ち。
+
+## 2026-12-11 画像の軽量化
+
+リポジトリ内の画像合計を約55.6MBから約12.5MBへ。`assets/create/*.png`（ギャラリーの原寸素材、配信対象外）を同じ解像度のWebP（品質90）に置き換えた。表示用WebPが既にある画像の未使用JPG・PNG（`assets/create-optimized/*.jpg`、`assets/music/*.jpg`、`assets/ui/drinking-game-dice.png`）を削除。トップ背景のフォールバックとOGPは `assets/hero-bar-ai.jpg`、12月BARのカード保存は `*-birthday-portrait-full.jpg` に変更（OGPと保存の互換性のためJPG）。過去のコミットには元のPNGが残るため `.git` の容量は減らない。
