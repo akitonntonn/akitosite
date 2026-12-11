@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:16:44.823Z",
+ "updated": "2026-12-11T10:49:36.983Z",
  "items": [
   {
    "date": "2026-10-12",
@@ -219,6 +219,14 @@
   },
   {
    "date": "2026-11-03",
+   "artist": "Rescene",
+   "title": "Pulse",
+   "type": "Other",
+   "src": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music"
+  },
+  {
+   "date": "2026-11-03",
    "artist": "TWS",
    "title": "TO US",
    "type": "EP",
@@ -416,6 +424,14 @@
    "type": "Single",
    "src": "musicbrainz",
    "url": "https://musicbrainz.org/release-group/0ecdcd3d-4ea6-4f36-89a3-61b517aa043f"
+  },
+  {
+   "date": "2026-12-17",
+   "artist": "Stray Kids",
+   "title": "SKZ-Replay 2026 Pt.2",
+   "type": "Other",
+   "src": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music"
   }
  ]
 }
