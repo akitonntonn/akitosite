@@ -17,6 +17,19 @@
 | 表示速度・処理 | トップは1,588,022 BのCSS背景PNG、4書体ファミリー、画面外を含む3本の自動再生動画素材（ファイル計約8.8 MiB）。JSはモバイル用とデスクトップ用の作品カードを個別に作り、ギャラリー全件を複製してアニメーションする。動画の実転送量・メモリ・CPUは未定量 |
 | Core Web Vitals | PageSpeed Insights APIがHTTP 429。公開CrUX値は未確認。LCP・INP・CLSとも判定保留。目標はモバイルの75パーセンタイルで2.5秒、200ms、0.1以下。CrUX／Search Consoleとラボ測定を使い分ける。[Web Vitals](https://web.dev/articles/vitals) |
 
+## ラボ測定（2026-12-11）
+
+PageSpeed Insights APIの制限を避けるため、手元のLighthouse 12（モバイル想定・Brave）で本番を測定。`scripts/lab-vitals.sh` で再実行できる。実利用者のCrUXではなく、1回の測定値。
+
+| URL | スコア | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|
+| `/` | 62 | 7.4 s | 0.001 | 50 ms |
+| `/games/` | 99 | 1.1 s | 0 | 100 ms |
+| `/tools/split-bill/` | 99 | 1.8 s | 0 | 90 ms |
+| `/media/party-host-guide/` | 99 | 2.0 s | 0 | 70 ms |
+
+トップのLCP要素は背景 `.hero-bg`。描画を止める読み込みはGoogle Fonts（4書体）、`style.css`、`script.js`で推定約2.6〜3.3秒。総転送量約4.8 MiBのうち、ゲーム紹介画像（約467 KB）と作品画像（各240〜350 KB）が大きい。次の改善候補は書体の削減、画像のWebP化と遅延読み込み。
+
 ## 公開済みサービス・導線
 
 | 公開先 | 確認できた機能・サイト |

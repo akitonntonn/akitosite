@@ -28,6 +28,14 @@ FEATURED_PAGES = (
     "/media/",
     "/media/nonalcohol-party-games/",
     "/media/ai-site-improvement-log/",
+    "/media/darts-beginner-rules/",
+    "/media/first-time-bar-guide/",
+    "/media/ai-website-checklist/",
+    "/media/youtube-ai-disclosure/",
+    "/media/basketball-positions/",
+    "/media/nba-fiba-rules-difference/",
+    "/media/kpop-comeback-guide/",
+    "/media/kpop-glossary/",
 )
 
 
