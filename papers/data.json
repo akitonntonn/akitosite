@@ -1,6 +1,122 @@
 {
- "updated": "2026-12-11T09:00:00.000Z",
+ "updated": "2026-12-11T02:12:48.464Z",
  "items": [
+  {
+   "id": "doi:10.1007/s00520-026-11591-0",
+   "title": "Daytime napping in adults with cancer: a scoping review of patterns, assessment methods, and sleep, symptom, and functional outcomes",
+   "authors": [
+    "Huang Y",
+    "Wang Y",
+    "Hu Y",
+    "Tan M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Supportive care in cancer : official journal of the Multinational Association of Supportive Care in Cancer",
+   "peer_reviewed": true,
+   "abstract": "Purpose To characterize daytime napping patterns and assessment methods in adults with cancer and identify reported associations with sleep, symptoms, function, and cancer-related outcomes. Methods Following JBI guidance and PRISMA-ScR, five databases were searched from inception to July 26, 2026, with supplementary searches of ClinicalTrials.gov. Studies reporting napping or separately extractable daytime sleep were eligible. Two reviewers independently screened records; extracted data were verified by a second reviewer. Findings were synthesized narratively. Results We identified 5283 database records and 22 ClinicalTrials.gov records. After deduplication, 4154 records were screened, 35 full-text reports were assessed, and 20 studies were included. Napping was assessed using questionnaires, interviews, sleep diaries, actigraphy, sleep sensors, or polysomnography. Evidence suggested adaptive/compensatory, potentially disruptive, and pathology-associated patterns. Longer, later, frequent, or fragmented daytime sleep more often co-occurred with poorer nighttime sleep, insomnia, impaired cognition, or lower quality of life, whereas frequent or involuntary daytime sleep could reflect excessive sleepiness, treatment toxicity, medication effects, or greater disease and symptom burden. Causality remained uncertain. Conclusion Daytime napping in adults with cancer appears to be a context-dependent behavioral and symptom phenotype rather than uniformly beneficial or harmful. Clinical interpretation should consider intentionality, timing, duration, restorative effects, nighttime sleep, and potentially reversible causes. Standardized prospective studies are needed.",
+   "url": "https://doi.org/10.1007/s00520-026-11591-0",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "doi:10.1007/s00213-026-07226-1",
+   "title": "Social stress alters the efficacy of 8-OH-DPAT in zebrafish tests of anxiety-like behavior",
+   "authors": [
+    "Pantoja ARB",
+    "Rodrigues TRR",
+    "de Meneses AOS",
+    "da Costa BPD",
+    "Heymbeeck JA",
+    "de Sousa CLD"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-09",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Psychopharmacology",
+   "peer_reviewed": true,
+   "abstract": "Social hierarchy can lead to a series of distressing states and neurobehavioral adjustments that can result in symptoms of anxiety and depression. Social stress paradigms have been used to model anxiety and distress in non-human models, and have been shown to produce changes in the serotonergic system. Here, zebrafish (Danio rerio Hamilton 1822), a model teleost fish that enters dominance-subordinate hierarchies in the wild, were used to model the effects of these hierarchies on anxiety-like behavior and to investigate the roles of the 5-HT 1A receptor in these effects. 85 adult zebrafish were used, distributed into six groups formed by combining pharmacological treatment with 8-OH-DPAT (0.3 mg/kg) or vehicle and the experimental hierarchy condition. After status determination, the animals underwent behavioral assessments in the Novel Tank Test and Light/Dark Test. Subordinate animals exhibited greater geotaxis and scototaxis compared to the control and dominant groups, an effect that was reversed by the administration of 8-OH-DPAT. 8-OH-DPAT had no behavioral effect in control and dominant animals. Lipid peroxidation in brain tissue was higher in subordinate animals, an effect that was reversed by treatment with 8-OH-DPAT. The effects of 8-OH-DPAT on behavior and oxidative stress in zebrafish are modulated according to social position in the hierarchy, suggesting desensitization of autoreceptors and sensitization of heteroreceptors.",
+   "url": "https://doi.org/10.1007/s00213-026-07226-1",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "doi:10.1037/emo0001765",
+   "title": "The pursuit of children's happiness: Parental happiness goals and links to parent, child, and relationship well-being",
+   "authors": [
+    "Sisson NM",
+    "Zhao Y",
+    "Ford BQ",
+    "Nelson-Coffey SK",
+    "Coffey JK",
+    "Le BM"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-07",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Emotion (Washington, D.C.)",
+   "peer_reviewed": true,
+   "abstract": "Parents often regard their children's happiness as a top priority, even placing their children's happiness above their own. Despite the ubiquity of parents' goals to promote their children's happiness, little is known about how these goals are associated with parents' and children's well-being and the quality of parent-child relationships. We examined these links across five studies with diverse methods, including daily diary data (Study 1, N = 238 parents; Study 3, N = 118 parents), twice-weekly diary data (Study 2, N = 130 parents), longitudinal data (Study 4, N = 203 parents), and triadic data with reports from both parents and their university-student children (Study 5, N = 183 triads). Participants included mothers and fathers from Canada and the United States and children ranging in age from infancy to young adulthood, with a broad range of racial/ethnic identities and socioeconomic backgrounds. Across studies, when parents placed greater importance on their children's happiness during everyday parenting experiences, parents reported more positive and less negative emotion and parent-child relationships that were more satisfying and lower in conflict and perceived more positive and less negative emotion in their children. However, parents who highly ranked the importance of their child's future happiness-relative to other important goals-did not experience these same benefits, suggesting that abstract pursuit of children's future happiness may function differently than contextualized goals to pursue children's happiness in daily life. This research suggests that parents' pursuit of their children's happiness may be an important process that is associated with the emotional and relational well-being of the family as a whole. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "url": "https://doi.org/10.1037/emo0001765",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "doi:10.1093/acamed/wvag379",
+   "title": "Empathy in academic medicine in the age of artificial intelligence: a relational practice",
+   "authors": [
+    "Daly MJ"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Academic medicine : journal of the Association of American Medical Colleges",
+   "peer_reviewed": true,
+   "abstract": "Empathy is central to clinical care, yet its meaning and measurement remain contested. As artificial intelligence shapes communication and decisions, fluent expressions of concern may be mistaken for understanding or accountability. This commentary reframes empathy not as personal virtue or a machine's inner state, but as relational practice: attending to a patient's perspective, communicating understanding, and responding to what matters. Evidence links empathy with patient experience and outcomes, and shows it can be taught and shaped by educational and organizational conditions. Emerging studies suggest chatbots may receive higher empathy ratings than clinicians in text-based comparisons; these ratings do not establish patient benefit or care over time. Algorithmic systems may obscure inequity and displace attention. Here, the author argues that responsible integration requires patient-centered evaluation, transparent and contestable decisions, accountability, and conditions for teaching and practicing empathy. Technology may support care, but humane medicine depends on people and institutions remaining answerable to patients.",
+   "url": "https://doi.org/10.1093/acamed/wvag379",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "doi:10.1002/14651858.cd016428",
+   "title": "Parental interventions to reduce screen time in children below school age",
+   "authors": [
+    "Teoh MW",
+    "Tan ML",
+    "Liong SF",
+    "Rajasingam T",
+    "Shunmugam RH",
+    "Ho JJ"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "The Cochrane database of systematic reviews",
+   "peer_reviewed": true,
+   "abstract": "Objectives This is a protocol for a Cochrane review (intervention). The objectives are as follows: To evaluate the benefits and harms of different parental interventions to reduce screen time in children below school age.",
+   "url": "https://doi.org/10.1002/14651858.cd016428",
+   "added": "2026-12-11"
+  },
+  {
+   "id": "doi:10.1007/s00406-026-02439-z",
+   "title": "Joint trajectories of weight-adjusted waist index and physical activity in relation to incident cognitive impairment",
+   "authors": [
+    "Jia T",
+    "Hao X",
+    "Xu S"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "European archives of psychiatry and clinical neuroscience",
+   "peer_reviewed": true,
+   "abstract": "Background Central adiposity and physical activity (PA) are both relevant to cognitive ageing, but their combined longitudinal patterns have not been well characterized. Whether concurrent trajectories of weight-adjusted waist index (WWI) and PA are associated with later cognitive impairment remains uncertain. Methods We included 3,773 participants from the English Longitudinal Study of Ageing who had repeated WWI and PA assessments at Waves 2, 4, and 6 and remained free of research-defined cognitive impairment during the trajectory assessment period. Group-based multi-trajectory modeling was used to derive joint WWI-PA trajectories. Participants were then followed for incident research-defined cognitive impairment. We quantified adjusted associations using multivariable Cox proportional hazards regression, reporting hazard ratios (HRs) with 95% CIs after accounting for sociodemographic factors, health behaviors, and clinical covariates. Results Four joint trajectories were identified: decreasing WWI with increasing PA (Group 1, 34.8%), modest WWI increase with pronounced PA decline (Group 2, 22.0%), pronounced WWI increase with modest PA decline (Group 3, 29.4%), and stable WWI and PA (Group 4, 13.9%). During a median follow-up of 9.42 years (IQR, 4.33-11.42), research-defined cognitive impairment occurred in 648 participants. Using Group 1 as the reference, the fully adjusted HRs were 1.45 (95% CI, 1.18-1.79) for Group 2, 1.24 (95% CI, 1.02-1.52) for Group 3, and 1.29 (95% CI, 1.00-1.66) for Group 4. Similar patterns were observed in sensitivity analyses. Conclusions Joint trajectories involving WWI increase and/or PA decline were associated with a higher subsequent risk of research-defined cognitive impairment. The strongest association was observed in participants with modest WWI increase accompanied by pronounced PA decline. These findings suggest that central adiposity and physical activity should be considered together as dynamic, interrelated exposures when evaluating cognitive health in later life.",
+   "url": "https://doi.org/10.1007/s00406-026-02439-z",
+   "added": "2026-12-11"
+  },
   {
    "id": "doi:10.1126/science.1192439",
    "classic": true,
