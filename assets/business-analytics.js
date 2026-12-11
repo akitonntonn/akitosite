@@ -96,4 +96,15 @@
   document.querySelector("[data-chinchiro-share]")?.addEventListener("click", () => {
     record("share_click", { service_id: "chinchiro_role_check", method: "x" });
   });
+
+  document.getElementById("team-split")?.addEventListener("teams-generated", event => {
+    if (["numbers", "names"].includes(event.detail)) {
+      record("service_use", { service_id: "team_split", mode: event.detail });
+    }
+  });
+  for (const link of document.querySelectorAll("[data-team-share]")) {
+    link.addEventListener("click", () => {
+      record("share_click", { service_id: "team_split", method: link.dataset.teamShare });
+    });
+  }
 })();

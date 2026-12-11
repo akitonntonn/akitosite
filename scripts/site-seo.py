@@ -18,6 +18,7 @@ FEATURED_PAGES = (
     "/tools/drink-cost/",
     "/tools/conversation-topics/",
     "/tools/split-bill/",
+    "/tools/team-split/",
     "/media/party-games-one-phone/",
     "/media/chinchiro-rules/",
 )
