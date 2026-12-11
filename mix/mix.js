@@ -109,14 +109,14 @@ const langTag = it => `<span class="mix-lang ${it.lang}">${it.lang === "ko" ? "�
 /* ---------- 出題の組み立て ---------- */
 let view = "home", sess = null;
 /* 同じ言語が3問以上続かないように並べ替える（交互練習） */
-function interleave(list){
-  const out = [], rest = list.slice();
+function interleave(list, before = []){
+  const out = before.slice(-2), rest = list.slice(), skip = out.length;
   while(rest.length){
     const run = out.length >= 2 && out.at(-1).lang === out.at(-2).lang ? out.at(-1).lang : null;
     const k = rest.findIndex(x => x.lang !== run);
     out.push(rest.splice(k === -1 ? 0 : k, 1)[0]);
   }
-  return out;
+  return out.slice(skip);
 }
 function pickWeighted(n, pool){
   const cand = pool.slice(), out = [];
@@ -138,7 +138,7 @@ function refill(){
   let pool = allLearned().filter(it => !avoid.has(it.key) && !dueKeys.has(it.key));
   if(!pool.length) pool = allLearned().filter(it => !pend.has(it.key) && !dueKeys.has(it.key));
   const extra = ["ko", "en"].flatMap(lang => pickWeighted(due.length >= 4 ? 1 : 2, pool.filter(it => it.lang === lang)));
-  interleave(shuffle(due.concat(extra))).forEach(it => sess.q.push({key: it.key, lang: it.lang}));
+  interleave(shuffle(due.concat(extra)), sess.q.slice(sess.idx)).forEach(it => sess.q.push({key: it.key, lang: it.lang}));
 }
 function pickMode(it, relearn){
   const lv = cardLevel(cardOf(it));
