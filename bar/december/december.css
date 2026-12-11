@@ -90,6 +90,8 @@
 .venue-button:hover { background: #24334e; }
 .venue-button-primary { border-color: var(--venue-gold); background: var(--venue-gold); color: #171221; }
 .venue-button-primary:hover { background: #ffe5ad; }
+.venue-button-gift { border-color: #b69ed7; background: #38264e; }
+.venue-button-gift:hover { background: #4e3866; }
 
 .venue-shell a:focus-visible {
   outline-color: #a9c8ff;
@@ -151,6 +153,49 @@
 .venue-details { background: #0f1727; }
 .venue-details address { margin-top: 12px; font-style: normal; }
 .venue-footer { width: 100%; margin-top: 36px; }
+
+.gift-panel {
+  background: radial-gradient(ellipse at top, #2d2142, #111725 75%);
+}
+
+.gift-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 28px);
+  max-width: 680px;
+  padding: 0;
+  margin: 24px auto;
+  list-style: none;
+}
+
+.gift-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  text-align: center;
+}
+
+.gift-image {
+  display: block;
+  width: min(100%, 280px);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px #080d18bd;
+}
+
+.gift-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.gift-card .venue-button {
+  width: min(100%, 280px);
+  padding-inline: 8px;
+  font-size: clamp(.81rem, 2.2vw, 1rem);
+}
 
 @media (max-width: 600px) {
   .venue-hero {
