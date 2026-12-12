@@ -46,6 +46,9 @@ FEATURED_PAGES = (
     "/media/kpop-glossary/",
     "/media/spending-in-work-hours/",
     "/media/commute-vs-rent/",
+    "/media/screen-time-life-years/",
+    "/media/cook-vs-eating-out/",
+    "/media/freelance-rate-guide/",
 )
 
 
