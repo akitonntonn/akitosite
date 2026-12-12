@@ -1,6 +1,122 @@
 {
- "updated": "2026-12-11T08:39:48.385Z",
+ "updated": "2026-12-12T11:58:18.292Z",
  "items": [
+  {
+   "id": "doi:10.1016/j.sleep.2026.109421",
+   "title": "Comorbid insomnia and sleep apnea (COMISA) carries higher all-cause mortality than only OSA or insomnia: A 6-year longitudinal study of a military veteran sleep clinic cohort",
+   "authors": [
+    "Wallace DM",
+    "Sweetman A",
+    "Martin JL",
+    "Ramos AR",
+    "Buenaver LF",
+    "Crawford MR"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-09",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Sleep medicine",
+   "peer_reviewed": true,
+   "abstract": "Introduction Comorbid insomnia and obstructive sleep apnea (COMISA) is the most common sleep disorder among veterans attending sleep clinics, yet its association with all-cause mortality relative to insomnia or obstructive sleep apnea (OSA) alone remains understudied. We compared all-cause mortality across these groups in veterans. Methods In a retrospective sleep clinic cohort study spanning a 12-month period (2019-2020), veterans with polygraphy- or polysomnography-confirmed diagnoses were classified into three mutually exclusive groups: clinically significant insomnia symptoms alone (insomnia; n = 394), OSA (AHI/REI ≥15/h; n = 143), and COMISA (n = 314). The outcome was all-cause mortality (mean follow-up 69 months). Cox regression models adjusted sequentially for sociodemographics, comorbidities, and sleep medications, with sensitivity analyses for OSA severity, diagnostic modality, and psychiatric comorbidity. Results Among 851 veterans (mean age 52 ± 15 years, 87% male), crude mortality differed across groups: COMISA = 13%, OSA = 10%, insomnia = 4% (p Conclusions COMISA is associated with significantly higher all-cause mortality than OSA or insomnia alone in veterans attending sleep clinics. Alongside similar civilian findings, these results highlight the need to improve clinical-care pathways for COMISA throughout the health system.",
+   "url": "https://doi.org/10.1016/j.sleep.2026.109421",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "doi:10.1037/emo0001762",
+   "title": "Loneliness and interpersonal emotion regulation in everyday life",
+   "authors": [
+    "Stariolo JB",
+    "Tran A",
+    "Mei K",
+    "Greenaway KH"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Emotion",
+   "peer_reviewed": true,
+   "abstract": "Loneliness is a growing public health concern rooted in emotional distress and social disconnection. Interpersonal emotion regulation-managing ones' own or others' emotions-is a mechanism for strengthening social bonds and fostering emotional health. Their shared socioemotional foundation raises the possibility that loneliness may be connected to how people regulate others and are regulated in turn. Accordingly, we investigated whether loneliness is associated with adaptive and maladaptive interpersonal emotion regulation strategies in the moment and over time. To address this question, we conducted a daily diary ( N = 170, collected 2020; Study 1) and experience sampling study ( N = 239, collected 2021; Study 2). Participants reported on global trait loneliness, then recorded momentary loneliness and use of four strategies as both regulator (regulating others extrinsically) and target of regulation (being regulated by others intrinsically) for 7 days. State loneliness predicted greater invalidation as both regulator and target, and global trait loneliness predicted less physical support as regulator and target. Most consistently, the person-level average of momentary loneliness across the week predicted greater use of all strategies-responsiveness, invalidation, reappraisal, and physical support-both as regulator and target. Methodologically, our findings show the importance of assessing loneliness at different time scales. Theoretically, our findings suggest lonely individuals do actively attempt emotion regulation during interactions, yet they may be just as likely to use maladaptive strategies that undermine connection as adaptive strategies that enhance it. This work underscores the importance of interaction quality in understanding how loneliness persists and might be interrupted. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "url": "https://doi.org/10.1037/emo0001762",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "doi:10.1016/j.jopan.2026.11.017",
+   "title": "The Relationship Between Spiritual Well-Being and Preoperative Anxiety in Surgical Patients",
+   "authors": [
+    "Özdemir BK",
+    "Çetinkaya F"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-11",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Journal of perianesthesia nursing",
+   "peer_reviewed": true,
+   "abstract": "Purpose This study aimed to examine the relationship between spiritual well-being and preoperative anxiety among patients undergoing surgery. Design This study employed a descriptive correlational cross-sectional design. Methods The study included 300 patients scheduled to undergo surgery at Konya City Hospital between September and December 2024. Data were collected using the Introductory Information Form, Three-Factor Spiritual Well-being Scale, and Amsterdam Preoperative Anxiety and Information Scale (APAIS). Findings The total Spiritual Well-being Scale score of the patients in the study was 135.35±10.27, and the total APAIS score was 14.59±3.45. A negative moderate correlation (r=-0.446; p Conclusion The findings indicate that higher levels of spiritual well-being are associated with lower levels of preoperative anxiety among surgical patients.",
+   "url": "https://doi.org/10.1016/j.jopan.2026.11.017",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "doi:10.1016/j.soncn.2026.152443",
+   "title": "A Culture of Kindness: How Parents and Professionals Manage the Transition to End of Life Care in Paediatric Oncology: A Qualitative Interview Study",
+   "authors": [
+    "Smith P",
+    "Closs M",
+    "McAndrew R",
+    "Kelly D"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Seminars in oncology nursing",
+   "peer_reviewed": true,
+   "abstract": "Objectives The difficulties families face throughout childhood cancer are widely known. Less well-understood is the transition from curative intent to end-of-life care. Our study explored this transition in children with cancer and the factors that helped parents and professionals to manage this experience. Methods The 24-month qualitative study was conducted in a Scottish paediatric oncology unit. Seven bereaved families (10 parents) and 10 professionals (four doctors, five nurses, and one play specialist) participated between one and 10 years following a child's death. Data were gathered via in-depth interviews and interpreted using applied theoretical thematic analysis. Additional professionals (two doctors and two nurses) also explored preliminary research themes in a discussion group. The research team worked in a highly analytical way to help ensure rigor and enhance trustworthiness of findings. Results The findings are clustered around three themes: awareness and acknowledgment of change; connections with others and social support systems; and \"a culture of kindness.\" The third theme, \"a culture of kindness\" is the focus of this paper. The theme's components: time, availability, and \"just being there\"; honesty, individuality and continuity; emotions, boundaries, and getting support, explained how staff were enabled to develop and strengthen quality relationships and create an environment which supported parents and themselves during the transition process. Conclusion The research contributes new knowledge of factors which created \"a culture of kindness.\" This helped parents and professionals to endure a profoundly emotional experience and manage the child's transition to end-of-life care. Implications for nursing practice The study provides understanding of the psychosocial factors that created a workplace culture shaped by kindness, which helped professionals support parents, and each other, during a child's transition from active cancer treatment to end-of-life care.",
+   "url": "https://doi.org/10.1016/j.soncn.2026.152443",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "doi:10.5409/wjcp.124664",
+   "title": "Screen time exposure, sleep alterations, and their relationship with excess weight in children and adolescents",
+   "authors": [
+    "Nso-Roca AP",
+    "Cartanyà-Hueso À",
+    "Pastor-Fajardo MT",
+    "Sánchez-Ferrer F",
+    "Delgado-Saborit JM"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "World journal of clinical pediatrics",
+   "peer_reviewed": true,
+   "abstract": "Background The digital era has led to an unprecedented increase in screen time exposure among youth, creating a critical intersection between technology use, sleep hygiene, and metabolic health. Aim To evaluate the association between daily screen time, sleep quality, and the prevalence of overweight and obesity in a pediatric clinical population. Methods A cross-sectional study was conducted on 70 patients (mean age 10.8 years). Subjects were categorized into obese ( n = 44) and non-obese ( n = 26) groups. Anthropometric data, body composition (perivisceral fat), biochemical parameters [insulin, Homeostasis Model Assessment (HOMA), lipid profile], and lifestyle habits (Krece Plus and KIDMED tests) were analyzed. Binary logistic regression was performed to estimate odds ratios (OR) for obesity and sleep disturbances. Results Obesity was significantly associated with higher perivisceral fat ( P P = 0.009), insulin levels ( P = 0.035), and HOMA index ( P = 0.024), alongside lower high-density lipoprotein cholesterol ( P P = 0.006). Regarding lifestyle, obese children reported significantly higher daily screen time (2.9 hours vs 2.1 hours; P = 0.047) and shorter sleep duration (8.4 hours vs 9.1 hours; P = 0.021). The prevalence of chronic sleep disturbances was notably higher in obese subjects (39% vs 8.3%; P = 0.016). After adjusting for confounders, screen time was strongly associated with a higher risk of obesity (OR: 3.08; 95%CI: 1.53-7.90) and sleep problems (OR: 1.65; 95%CI: 0.96-2.99). Conclusion Excessive screen time and poor sleep quality are strongly associated with pediatric obesity and its metabolic comorbidities. Furthermore, lower maternal education level and family history of diabetes are significant compounding factors. Clinical interventions should address digital hygiene and sleep quality as essential pillars in the management of childhood excess weight.",
+   "url": "https://doi.org/10.5409/wjcp.124664",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "doi:10.1007/s00406-026-02422-8",
+   "title": "Exercise as a candidate neuroimmune modulator in depression: integrating molecular mechanisms and clinical translation",
+   "authors": [
+    "Vergara Nieto ÁA",
+    "Diaz AH",
+    "Millán MH",
+    "Oyarzo DS",
+    "Gacitúa JA"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-11",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "European archives of psychiatry and clinical neuroscience",
+   "peer_reviewed": true,
+   "abstract": "Major depressive disorder is a leading cause of global disability, and despite advances in pharmacological treatment, remission rates remain insufficient and adverse effects limit adherence. Physical exercise is a low-risk, low-cost intervention with a plausible, though not yet demonstrated, neurobiological rationale. This narrative review synthesizes evidence from 98 sources published mainly between 2020 and 2026, including randomized controlled trials, systematic reviews, and meta-analyses, examining the effects of aerobic, resistance, concurrent, and high-intensity interval training (HIIT) on depression. The evidence spans diagnosed major depressive disorder, elevated depressive symptoms on validated scales, subthreshold depression, and samples not selected for depression; these strata are distinguished throughout, since findings from non-diagnosed samples do not establish efficacy in major depressive disorder. The 2026 update of the Cochrane review found that exercise may reduce depressive symptoms compared with control conditions (57 trials, 2,189 participants; SMD = - 0.67, 95% CI - 0.82 to - 0.52; low-certainty evidence), with a smaller effect in the seven trials at lowest risk of bias (SMD = - 0.46) and little to no difference from psychological therapy (10 trials, 414 participants; moderate certainty) or pharmacotherapy (5 trials, 330 participants; low certainty). The largest network meta-analysis (218 randomized trials, n = 14,170) reported reductions versus active controls from g = - 0.42 (tai chi or qigong) to g = - 0.62 (walking or jogging), but only one included trial met Cochrane criteria for low risk of bias and confidence in the estimates was low to very low. Pooled estimates in older adults (SMD = - 0.23 to - 0.68 by modality), postpartum women (SMD = - 0.52), breast cancer survivors (SMD = - 0.63), children and adolescents (SMD = - 0.64), multiple sclerosis (Hedges' g = 0.52 favoring exercise) and Parkinson's disease (SMD = - 0.71) point in the same direction, but most come from samples not selected for depression and from small trials at high or unclear risk of bias. Evidence specific to HIIT and concurrent training consists mainly of small or pilot trials, often in non-diagnosed samples and often without significant between-group differences. At the mechanistic level, exercise has been proposed to act on hypothalamic-pituitary-adrenal (HPA) axis regulation, neurotrophic signaling (BDNF, IGF-1), neuroimmune signaling, and dopaminergic and endogenous opioid systems. In humans this evidence is limited to peripheral surrogate biomarkers whose link to symptom change has not been demonstrated; suppression of TLR4 and NLRP3 signaling has been shown only in rodent models; and in depressed populations meta-analyses have found no consistent chronic effect of exercise on IL-6, IL-1β or TNF-α, one of them reporting a small increase, rather than a decrease, in TNF-α. Exercise preserved hippocampal volume in animal models of depression but not in human studies. The gut-brain axis, myokines such as irisin (FNDC5), extracellular vesicles, and lactate signaling are emerging candidate mechanisms that rest predominantly on preclinical evidence. Risk of bias within trials is the dominant limitation (only one of the 218 trials in the largest network meta-analysis met Cochrane criteria for low risk of bias), alongside expectancy effects inherent to unblinded exercise trials, few and small head-to-head comparisons with established treatments, protocol heterogeneity, and scarce long-term and biomarker follow-up. Future research should prioritize adequately powered trials with active comparators, blinded outcome assessment, and mediation analyses that integrate neuroimaging and biomarker measures. Current evidence, which is of low to very low certainty, supports offering supervised exercise as an adjunct to established treatment for depressive symptoms and, consistent with current guidelines, as an option that may be considered for people with mild depression who prefer it, with monitoring of response. Its favorable risk profile, low cost and broader health benefits make it a reasonable option to discuss with patients. Its position relative to psychotherapy and pharmacotherapy, and its role in moderate-to-severe or treatment-resistant depression, await adequately powered trials with active comparators and low risk of bias.",
+   "url": "https://doi.org/10.1007/s00406-026-02422-8",
+   "added": "2026-12-12"
+  },
   {
    "id": "2612.17289",
    "title": "In Silico Analysis of Visual Property Representations Across Cortical Regions and Representational Metrics",
