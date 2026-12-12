@@ -53,3 +53,29 @@
   font-size: 12px;
 }
 .english-study .study-footer a { color: var(--jade); }
+
+.english-study .hero-heading,
+.english-study .study-footer nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.english-study .hero-heading a { color: var(--jade); font-size: 13px; font-weight: 700; }
+.english-study .subscription { display: grid; gap: 14px; }
+.english-study .subscription p, .english-study .subscription ul { margin: 0; }
+.english-study .subscription ul { padding-left: 22px; }
+.english-study .subscription section, .english-study .subscription form { display: grid; gap: 10px; }
+.english-study .subscription summary { cursor: pointer; color: var(--jade); }
+.english-study .subscription a.btn { text-align: center; text-decoration: none; }
+.english-study .subscription input {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+}

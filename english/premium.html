@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja" class="english-study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>プレミアム｜Ten a Day</title>
+<link rel="stylesheet" href="../assets/language-study.css">
+<link rel="stylesheet" href="style.css">
+<script src="membership.js" defer></script>
+<script src="premium.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><a class="logo" href="./">Ten a Day</a></header>
+  <main class="panel subscription">
+    <h1>プレミアム</h1>
+    <ul>
+      <li>英語版を広告なしで学習</li>
+      <li>学んだ英語と韓国語を混ぜて復習</li>
+      <li>韓国語版の上級教材とAIによる単語追加</li>
+    </ul>
+    <p id="billingStatus" role="status">ご利用状況を確認しています…</p>
+    <section id="plans" hidden>
+      <div class="btn-row">
+        <button class="btn" type="button" data-plan="month" disabled>月額480円（税込）</button>
+        <button class="btn" type="button" data-plan="year" disabled>年額3,800円（税込）</button>
+      </div>
+      <p>Stripeの画面でお申し込みいただけます。初回と各更新日に、選んだ料金が請求されます。解約するまで自動更新されます。</p>
+      <p>この画面からいつでも解約できます。解約後も支払い済みの期間は利用できます。</p>
+    </section>
+    <section id="manage" hidden>
+      <div class="btn-row">
+        <a class="btn" href="../mix/">ミックス復習を開く</a>
+        <button class="btn alt" type="button" id="portal">プランの変更・解約・お支払い方法</button>
+      </div>
+      <details>
+        <summary>別の端末で使うための会員キー</summary>
+        <p>このキーはご自身で保管してください。</p>
+        <input type="text" id="memberKey" aria-label="会員キー" readonly>
+      </details>
+    </section>
+    <details id="restore" hidden>
+      <summary>会員キーで復元</summary>
+      <form id="restoreForm">
+        <label for="restoreKey">韓国語版などで発行された会員キー</label>
+        <input type="text" id="restoreKey" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <button class="btn alt" type="submit">復元する</button>
+      </form>
+    </details>
+  </main>
+  <footer class="study-footer">
+    <nav aria-label="規約">
+      <a href="../korean/terms">利用規約</a>
+      <a href="../korean/privacy">プライバシーポリシー</a>
+      <a href="../korean/tokushoho">特定商取引法に基づく表記</a>
+    </nav>
+    <a href="./">英語学習に戻る</a>
+  </footer>
+</div>
+</body>
+</html>

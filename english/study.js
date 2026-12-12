@@ -411,7 +411,7 @@ function homeHTML(){
   const newLabel = `未学習 ${pool.length} / ${BANK.length} 件`;
   return `${audioOK()?"":`<div class="banner"><span>このブラウザでは読み上げを利用できません</span><button class="btn alt" id="goHow">音声を設定</button></div>`}
   <section class="panel hero">
-    <div class="eyebrow">${esc(newLabel)}</div>
+    <div class="hero-heading"><div class="eyebrow">${esc(newLabel)}</div><a href="premium.html">プレミアム</a></div>
     <h2>${due.length ? `復習待ち ${due.length} 件。今日の復習から始めよう。` : "毎日使える英語を、クイズで覚えよう。"}</h2>
     <div class="stats">
       <div class="stat new"><b>${learned.length}</b><span>学習済み</span></div>
@@ -428,7 +428,7 @@ function homeHTML(){
     ${(S.today && S.today.day===TODAY() && S.today.ans) ? `<button class="btn alt" id="goToday">🌙 今日の結果を見る（${S.today.ans}問・+${S.today.xp}XP）</button>` : ""}
     ${invHTML()}
   </section>
-  <div class="banner"><span>🔀 韓国語アプリの言葉とまぜて復習する「ミックス復習」（韓国語アプリのプレミアム会員向け）</span><a class="btn alt" href="../mix/" style="text-decoration:none">開く</a></div>
+  <div class="banner"><span>🔀 韓国語アプリの言葉とまぜて復習する「ミックス復習」（プレミアム会員向け）</span><a class="btn alt" href="../mix/" style="text-decoration:none">開く</a></div>
   <section class="panel" style="display:flex;flex-direction:column;gap:12px">
     <div class="eyebrow">デイリークエスト</div>
     <ul class="quests">${quests.map(q=>`<li class="${q.done?"done":""}"><span class="qbox">${q.done?"✓":""}</span><span class="t">${q.t}</span><span class="pg">${q.pg}</span></li>`).join("")}</ul>

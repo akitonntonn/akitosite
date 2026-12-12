@@ -23,6 +23,7 @@
 const STRIPE = "https://api.stripe.com/v1";
 const STRIPE_VERSION = "2026-11-18.endive"; // 返ってくるデータの形が変わらないよう固定
 const INTEGRATION_ID = "haru_premium_checkout_qkzmtvra"; // ダッシュボードで購入の流れを見分ける目印
+const ENGLISH_PLANS = { month: 480, year: 3800 };
 const ACTIVE = new Set(["active", "trialing", "past_due"]);
 
 const json = (body, status = 200) =>
@@ -67,7 +68,7 @@ async function stripe(env, path, { method = "GET", form } = {}) {
 }
 // サブスクの状態。KV があれば1時間覚えておく（契約が変わると Webhook で消える）
 async function membership(env, customer) {
-  const ck = `mem:${customer}`;
+  const ck = `learning-mem:${customer}`;
   if (env.KOREAN_KV) {
     const hit = await env.KOREAN_KV.get(ck);
     if (hit) { try { return JSON.parse(hit); } catch {} }
@@ -76,20 +77,25 @@ async function membership(env, customer) {
   if (env.KOREAN_KV) await env.KOREAN_KV.put(ck, JSON.stringify(m), { expirationTtl: 3600 });
   return m;
 }
+function learningPriceIds(env) {
+  return [env.STRIPE_PRICE_MONTH, env.STRIPE_PRICE_YEAR].filter(Boolean);
+}
 async function fetchMembership(env, customer) {
   const list = await stripe(env, `/subscriptions?customer=${encodeURIComponent(customer)}&status=all&limit=10`);
+  const eligible = learningPriceIds(env);
   const subs = (list.data || []).filter((s) => ACTIVE.has(s.status));
-  if (!subs.length) return { active: false };
-  const s = subs[0];
-  const item = s.items?.data?.[0];
-  const end = item?.current_period_end ?? s.current_period_end ?? null;
-  const interval = item?.price?.recurring?.interval;
-  return {
-    active: true,
-    plan: interval === "year" ? "year" : "month",
-    until: end ? end * 1000 : null,
-    cancelAtEnd: !!s.cancel_at_period_end,
-  };
+  for (const s of subs) {
+    const item = s.items?.data?.find((entry) => eligible.includes(entry.price?.id));
+    if (!item) continue;
+    const end = item.current_period_end ?? s.current_period_end ?? null;
+    return {
+      active: true,
+      plan: item.price.recurring?.interval === "year" ? "year" : "month",
+      until: end ? end * 1000 : null,
+      cancelAtEnd: !!s.cancel_at_period_end,
+    };
+  }
+  return { active: false };
 }
 
 /* ---------- AI（Claude API）で単語を作る ---------- */
@@ -207,7 +213,7 @@ async function handleWebhook(request, env) {
   if (!customer && event.type === "radar.early_fraud_warning.created" && typeof obj.charge === "string") {
     try { customer = (await stripe(env, `/charges/${obj.charge}`)).customer || null; } catch {}
   }
-  if (customer && env.KOREAN_KV) await env.KOREAN_KV.delete(`mem:${customer}`);
+  if (customer && env.KOREAN_KV) await env.KOREAN_KV.delete(`learning-mem:${customer}`);
   // 返金・異議申し立て・不審請求はログに残す（Cloudflare のログと Stripe ダッシュボードで確認して対応）
   if (/^(charge\.|radar\.)/.test(event.type) || event.type === "invoice.payment_failed")
     console.log("stripe webhook", event.type, event.id, customer || "-");
@@ -222,18 +228,38 @@ export async function onRequestPost({ request, env, params }) {
   }
   const origin = request.headers.get("Origin");
   const self = new URL(request.url);
-  if (origin && new URL(origin).host !== self.host) return json({ error: "forbidden" }, 403);
+  if (origin && origin !== self.origin) return json({ error: "forbidden" }, 403);
   let body = {};
-  try { body = await request.json(); } catch { body = {}; }
+  try { body = (await request.json()) || {}; } catch { body = {}; }
   const action = params.action;
+  const english = body?.app === "english";
+  const liveSite = self.hostname === "akitosite.com";
+  const billingReady = !!(env.STRIPE_SECRET_KEY && env.LICENSE_SECRET
+    && (!liveSite || /^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY)));
+  const plans = {
+    month: billingReady && !!env.STRIPE_PRICE_MONTH,
+    year: billingReady && !!env.STRIPE_PRICE_YEAR,
+  };
+  if (action === "availability") return json({ plans });
 
   if (!env.STRIPE_SECRET_KEY || !env.LICENSE_SECRET) return json({ error: "not_configured" }, 503);
 
   try {
     if (action === "checkout") {
+      if (english && !Object.hasOwn(ENGLISH_PLANS, body.plan)) return json({ error: "bad_request" }, 400);
+      if (english && !plans[body.plan]) return json({ error: "not_configured" }, 503);
       const price = body.plan === "year" ? env.STRIPE_PRICE_YEAR : env.STRIPE_PRICE_MONTH;
       if (!price) return json({ error: "not_configured" }, 503);
-      const base = `${self.protocol}//${self.host}/korean/`;
+      if (english) {
+        const configuredPrice = await stripe(env, `/prices/${encodeURIComponent(price)}`);
+        if (!configuredPrice.active || configuredPrice.currency !== "jpy"
+          || configuredPrice.unit_amount !== ENGLISH_PLANS[body.plan]
+          || configuredPrice.recurring?.interval !== body.plan
+          || configuredPrice.recurring?.interval_count !== 1) {
+          return json({ error: "not_configured" }, 503);
+        }
+      }
+      const base = self.origin + (english ? "/english/premium" : "/korean/");
       const s = await stripe(env, "/checkout/sessions", {
         method: "POST",
         form: {
@@ -243,8 +269,10 @@ export async function onRequestPost({ request, env, params }) {
           success_url: `${base}?session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: base,
           locale: "ja",
-          allow_promotion_codes: "true",
-          integration_identifier: INTEGRATION_ID,
+          ...(english ? {
+            "metadata[learning_app]": "english",
+            "custom_text[submit][message]": "選択した料金が初回と更新ごとに請求されます。解約するまで自動更新されます。アプリのプレミアム画面から解約でき、お支払い済みの期間終了までご利用いただけます。",
+          } : { allow_promotion_codes: "true", integration_identifier: INTEGRATION_ID }),
         },
       });
       return json({ url: s.url });
@@ -254,10 +282,14 @@ export async function onRequestPost({ request, env, params }) {
       const id = String(body.session_id || "");
       if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return json({ error: "bad_request" }, 400);
       const s = await stripe(env, `/checkout/sessions/${id}`);
-      if (s.status !== "complete" || !["paid", "no_payment_required"].includes(s.payment_status) || !s.customer)
+      if (s.mode !== "subscription" || s.status !== "complete"
+        || !["paid", "no_payment_required"].includes(s.payment_status) || !s.customer)
         return json({ error: "not_paid" }, 402);
       const customer = typeof s.customer === "string" ? s.customer : s.customer.id;
-      return json({ key: await makeKey(env, customer), ...(await membership(env, customer)) });
+      const member = await fetchMembership(env, customer);
+      if (!member.active) return json({ error: "not_member" }, 402);
+      if (env.KOREAN_KV) await env.KOREAN_KV.delete(`learning-mem:${customer}`);
+      return json({ key: await makeKey(env, customer), ...member });
     }
 
     const customer = await readKey(env, body.key);
@@ -268,7 +300,7 @@ export async function onRequestPost({ request, env, params }) {
     if (action === "portal") {
       const s = await stripe(env, "/billing_portal/sessions", {
         method: "POST",
-        form: { customer, return_url: `${self.protocol}//${self.host}/korean/` },
+        form: { customer, return_url: self.origin + (english ? "/english/premium" : "/korean/") },
       });
       return json({ url: s.url });
     }

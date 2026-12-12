@@ -233,7 +233,7 @@ function lockHTML(){
       <li>復習の間隔・XP・今日の記録は、それぞれのアプリに反映されます</li>
     </ul>
     ${lapsed ? `<p class="hint" style="margin:0;text-align:left">会員期間が終了しています。韓国語アプリで更新するとまた使えます。</p>` : ""}
-    <a class="btn big" href="../korean/#premium" style="text-align:center;text-decoration:none">韓国語アプリでプレミアムを見る</a>
+    <a class="btn big" href="../english/premium.html" style="text-align:center;text-decoration:none">プレミアムを見る</a>
     <p class="hint" style="margin:0;text-align:left">月額480円・年額3,800円。登録済みの方は、韓国語アプリの「称号・実績」で会員キーを復元すると、この端末でも使えます。</p>
   </section>`;
 }
