@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>明日の逆算ボード｜出発・起床・就寝時刻を計算</title>
+  <meta name="description" content="明日の到着時刻から、出発・起床・就寝時刻を逆算。移動や身支度の時間を入力し、準備が10分延びた場合も比較できます。">
+  <link rel="canonical" href="https://akitosite.com/tools/reverse-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://akitosite.com/tools/reverse-planner/">
+  <meta property="og:title" content="明日の逆算ボード">
+  <meta property="og:description" content="到着時刻から出発・起床・就寝を逆算。準備が10分延びた場合も比較。">
+  <meta property="og:image" content="https://akitosite.com/tools/reverse-planner/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="明日の逆算ボード">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="./planner.css">
+  <script type="module" src="./planner.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"明日の逆算ボード","url":"https://akitosite.com/tools/reverse-planner/","operatingSystem":"Web","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"明日の逆算ボード","item":"https://akitosite.com/tools/reverse-planner/"}]}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-top">
+    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
+    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/business/">事業</a></nav>
+  </header>
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">明日の逆算ボード</span></nav>
+    <h1>明日の逆算ボード</h1>
+    <p class="lead">何時に寝れば間に合う？ 明日の到着時刻から、出発・起床・就寝を逆算します。</p>
+    <div class="planner">
+      <form id="plan" class="planner-inputs" aria-labelledby="input-title">
+        <h2 id="input-title">明日の予定</h2>
+        <label>到着時刻<input name="arrival" type="time" value="09:00" required></label>
+        <label>移動（分）<input name="travel" type="number" min="0" max="1440" value="45" required inputmode="numeric"></label>
+        <label>身支度（分）<input name="prep" type="number" min="0" max="1440" value="45" required inputmode="numeric"></label>
+        <label>睡眠（時間）<input name="sleepHours" type="number" min="0" max="24" value="7" required inputmode="numeric"></label>
+        <label>睡眠（分）<input name="sleepMinutes" type="number" min="0" max="59" value="30" required inputmode="numeric"></label>
+        <p id="plan-error" role="status" hidden>到着時刻と所要時間を入力してください。睡眠は24時間まで指定できます。</p>
+      </form>
+      <section class="planner-result" aria-labelledby="result-title">
+        <h2 id="result-title">就寝から到着まで</h2>
+        <noscript><p>時刻の計算には JavaScript を有効にしてください。</p></noscript>
+        <table id="timeline" hidden aria-live="polite">
+          <thead><tr><td></td><th scope="col">通常</th><th scope="col">身支度＋10分</th></tr></thead>
+          <tbody>
+            <tr data-step="bed"><th scope="row">就寝</th><td></td><td></td></tr>
+            <tr data-step="wake"><th scope="row">起床</th><td></td><td></td></tr>
+            <tr data-step="leave"><th scope="row">出発</th><td></td><td></td></tr>
+            <tr data-step="arrival"><th scope="row">到着</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <footer class="site-end"><a href="/tools/">便利ツール一覧へ</a></footer>
+</body>
+</html>

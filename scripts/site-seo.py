@@ -25,6 +25,7 @@ FEATURED_PAGES = (
     "/tools/life-cost/",
     "/tools/worth-buying/",
     "/tools/commute-cost/",
+    "/tools/reverse-planner/",
     "/tools/screen-time/",
     "/tools/cook-vs-out/",
     "/tools/freelance-rate/",
