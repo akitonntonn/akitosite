@@ -1,6 +1,129 @@
 {
- "updated": "2026-12-12T11:58:18.292Z",
+ "updated": "2026-12-13T09:46:43.939Z",
  "items": [
+  {
+   "id": "doi:10.1097/nnr.0000000000000967",
+   "title": "Characteristics, Symptoms, and Functional Performance in Comorbid Insomnia and Sleep- Disordered Breathing in Stable Heart Failure",
+   "authors": [
+    "LaFleur KA",
+    "Jeon S",
+    "Wang Z",
+    "Conley S",
+    "Redeker NS"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Nursing research",
+   "peer_reviewed": true,
+   "abstract": "Background Sleep-disordered breathing and insomnia are common among adults with heart failure (HF), and these conditions often co-occur. However, little is known about the characteristics of comorbid insomnia and sleep apnea (COMISA) among adults with chronic stable HF, a group at high risk for the adverse effects of poor sleep. Objectives We characterized COMISA among adults with HF, compared demographic and clinical characteristics, sleep characteristics, symptoms, and functional performance across groups with COMISA (apnea-hypopnea index ≥15 and chronic insomnia symptoms), insomnia, sleep-disordered breathing, and normal sleep, and examined the proportions of people with COMISA in the presence of these factors. Methods We conducted a secondary analysis of a cross-sectional observational study of adults with stable HF. We assessed sleep using unattended ambulatory polysomnography, self-reported insomnia symptoms (Sleep Heart Health Study Sleep Habits Questionnaire), and sleep quality (Pittsburgh Sleep Quality Index). We measured daytime symptoms, including daytime sleepiness (Epworth Sleepiness Scale), fatigue (Multi-Dimensional Assessment of Fatigue Scale/Global Fatigue Index), pain (Medical Outcomes Study 36-Item Short Form [SF-36] Bodily Pain Subscale), depression (Center for Epidemiologic Studies Depression Scale), and functional performance (Six-Minute Walk Test; Medical Outcomes Study SF-36 Physical Function Subscale). Results The sample included 170 adults with stable HF. Those with COMISA had the shortest total sleep time and the poorest sleep efficiency compared with those with no significant sleep disorders. Nearly three quarters of adults with sleep-disordered breathing and depression had COMISA compared with those with insomnia only. Although there were significant overall differences in symptom severity across the sleep groups, symptoms were not more severe in COMISA than in the others. Discussion About a quarter of adults with stable HF had COMISA. COMISA was associated with poor objectively measured sleep. Future larger studies are needed to better understand the predictors of COMISA and its negative consequences, and to develop interventions that address co-occurring sleep disorders in these patients.",
+   "url": "https://doi.org/10.1097/nnr.0000000000000967",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "doi:10.1136/bmjopen-2026-128809",
+   "title": "Scaling mindfulness-based stress reduction for adults with stress-related difficulties through general practice: a protocol for a longitudinal programme theory evaluation",
+   "authors": [
+    "Juul L",
+    "Skovbjerg S",
+    "Jensen SL",
+    "Oestergaard LG",
+    "Prior A",
+    "Soendergaard A"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-11",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "BMJ open",
+   "peer_reviewed": true,
+   "abstract": "Introduction Stress-related mental health problems are a major public health challenge. Sustainable models for integrating evidence-based stress reduction interventions into routine healthcare early in the course of stress-related difficulties remain limited. Mindfulness-based stress reduction (MBSR) has demonstrated positive effects on mental health outcomes. However, less is known about how standardised MBSR can be scaled through routine healthcare and how implementation and outcomes unfold under real-world conditions. This research programme aims to evaluate a regional scaling strategy for MBSR delivered through general practice. The evaluation integrates implementation, hypothesised mechanisms of impact, mental health outcomes and register-based societal outcomes within a longitudinal programme theory approach. Methods and analysis This prospective longitudinal programme theory evaluation examines a horizontal scaling strategy implemented through a phased regional scale-up across all 19 municipalities in the Central Denmark Region, Denmark, between 2025 and 2026. The strategy establishes a referral pathway from routine general practice to standardised 8-week MBSR for adults experiencing stress-related difficulties. Approximately 1000 referrals are expected. Implementation is evaluated at general practice and individual levels. Hypothesised mechanisms of impact and mental health outcomes are assessed at baseline and 3, 6 and 12 months. Participant data will be linked to Danish national registers to assess sickness absence, labour-market participation and healthcare utilisation. Analyses will examine implementation, longitudinal changes, mechanism-outcome associations and associations of preceding changes in mechanisms and mental health with subsequent societal outcomes. Ethics and dissemination The Regional Committees on Health Research Ethics for the Central Denmark Region determined that the study does not require ethical approval under Danish legislation. The study is registered in Aarhus University's register of research projects in accordance with the General Data Protection Regulation. Findings will be disseminated through peer-reviewed publications and communication with healthcare and public health stakeholders. Trial registration details Not applicable.",
+   "url": "https://doi.org/10.1136/bmjopen-2026-128809",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "doi:10.1016/j.actpsy.2026.108276",
+   "title": "Social support and subjective well-being among college students with and without sensory disabilities: Trait gratitude and group differences",
+   "authors": [
+    "Du Y",
+    "He J",
+    "Liu H",
+    "Wang Y",
+    "Su L"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Acta psychologica",
+   "peer_reviewed": true,
+   "abstract": "Drawing on the conservation of resources theory, this study examined the association between social support and subjective well-being, and the indirect association through trait gratitude, in university students without disabilities and those with hearing or visual impairments. Cross-sectional questionnaire data from 1923 students were analyzed using a unified regression framework adjusting for demographic characteristics. Social support was positively associated with subjective well-being. Conditional indirect associations through trait gratitude were positive in all three groups, with 95% bootstrap confidence intervals excluding zero. In this sample, the social support-trait gratitude association was weaker among students with hearing impairments than among the other two groups. Exploratory contrasts of conditional indirect associations showed the same pattern. Neither set of comparisons provides clear evidence of a difference between students without disabilities and those with visual impairments, suggesting that social support and appreciation for positive life experiences help explain university students' subjective well-being, with a shared positive indirect association pattern varying in strength across groups. These group contrasts should be interpreted cautiously because institutional and regional differences could not be separated from group membership.",
+   "url": "https://doi.org/10.1016/j.actpsy.2026.108276",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "doi:10.1037/ser0001105",
+   "title": "Veteran identity disruption following transition to civilian life: Associations with relationship functioning, thriving, and health and the moderating role of social support",
+   "authors": [
+    "Watson JD",
+    "Bedrov A",
+    "Amuan M",
+    "Delgado RE",
+    "Bouldin ED",
+    "Pugh MJ"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Psychological services",
+   "peer_reviewed": true,
+   "abstract": "The transition from military to civilian life can disrupt a well-established sense of self, with potential consequences for psychological and relational functioning. This cross-sectional study examined associations between identity disruption and relationship functioning, thriving, and physical and mental health-related quality of life among post-9/11 veterans ( N = 190) with caregivers. Identity disruption was assessed using two items capturing perceived loss of self following military separation. Outcomes included dyadic relationship quality, psychological thriving, and physical and mental health-related quality of life. Blockwise linear regressions controlled for demographic, military, and health-related covariates. Greater identity disruption was significantly associated with poorer relationship functioning, lower thriving, and worse mental health-related quality of life. No significant association emerged for physical health-related quality of life. Moderation analyses indicated that neither resilience nor perceived social support significantly moderated the associations between identity disruption and relationship functioning or thriving. Perceived social support significantly moderated the association between identity disruption and mental health-related quality of life; however, the negative association remained significant across all levels of perceived social support and was stronger at higher levels of support. Findings underscore identity disruption as a salient factor in postservice adjustment and identify resilience and perceived social support as important correlates of veteran well-being. The unexpected moderation observed for mental health-related quality of life highlights the need for longitudinal research to better understand the interplay between identity disruption, perceived social support, and veteran reintegration. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "url": "https://doi.org/10.1037/ser0001105",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "doi:10.1007/s10548-026-01264-w",
+   "title": "Alpha Suppression is Associated with Curiosity",
+   "authors": [
+    "Julku H",
+    "Österman S",
+    "Dawson C",
+    "Elovaara K",
+    "Simola J"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-12",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Brain topography",
+   "peer_reviewed": true,
+   "abstract": "Curiosity is a fundamental driver of information-seeking, but its electrophysiological correlates are poorly understood. To investigate how information quality and curiosity affected neural activity during information-seeking, we recorded electroencephalography (EEG) while participants collected information in a multi-armed bandit. This addition is crucial for the task description. Participants (N = 60) read statements of varying scientific quality to decide their stance on health-related topics. After reading each statement, participants rated their state curiosity level, the usefulness and clarity of the statements, and their confidence of the usefulness rating. We also measured participants' trait curiosity (n = 53) with a questionnaire and asked whether they had searched for more information about the topics after the experiment. The EEG analyses included a cluster-based permutation analysis (N = 60), which indicated two clusters where alpha power differed between information quality categories: frontal and parietal. Then, by using generalized linear mixed effects modeling (n = 53), we tested whether information quality, trait and state curiosity, other statement related ratings, and thinking about or searching for more information about the topics after the laboratory experiment predicted alpha power in these clusters. A decrease in frontal alpha power was associated with an increase in state curiosity and deprivation sensitivity dimension of trait curiosity. A decrease in parietal alpha was related to an increase in deprivation sensitivity and searching for more information about the topics. These results show that lower alpha power is associated with higher curiosity and may reflect the strength of cognitive engagement during information-seeking.",
+   "url": "https://doi.org/10.1007/s10548-026-01264-w",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "doi:10.1186/s42466-026-00561-w",
+   "title": "Investigating the association of physical activity and muscular fitness with structural brain changes and cognitive performance",
+   "authors": [
+    "Schellin J",
+    "Herden M",
+    "Neumann M",
+    "Petersen M",
+    "Nägele FL",
+    "Bischoff LL"
+   ],
+   "more_authors": 5,
+   "published": "2026-12-11",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Neurological research and practice",
+   "peer_reviewed": true,
+   "abstract": "Background Physical activity (PA) is a modifiable factor linked to cognitive decline, but its relationship with structural brain changes remains inconsistent. We studied associations of self-reported PA and handgrip strength with brain structure and cognition. Methods We examined middle-aged to elderly participants from the population-based Hamburg City Health Study, who underwent brain MRI and cognitive testing. PA was assessed via questionnaires (overall PA, sport participation, strength training frequency), and handgrip strength indexed muscular fitness. MRI markers included among others peak width of skeletonized mean diffusivity (PSMD), cortical thickness, and structural connectivity metrics. Cognition was assessed with CERAD-Plus subtests. Associations were examined using multivariable linear regression and mediation analysis. Results Among 2,618 participants (mean age 64 ± 8.3 years; 44% female), higher handgrip strength was associated with lower PSMD (β = -0.117, 95% CI [-0.194, -0.041]), greater cortical thickness (β = 0.100, 95% CI [0.019, 0.181]), and faster processing speed (β = -0.155, 95% CI [-0.234, -0.076]). Self-reported PA showed no associations with brain structure. Sport participation was associated with faster processing speed (β = -0.059, 95% CI [-0.105, -0.014]), better executive function (β = -0.045, 95% CI [-0.088, -0.002]), and better verbal memory (β = 0.052, 95% CI [0.007, 0.097]). PSMD partially mediated the association between handgrip strength and processing speed (ab = -0.008, 95% CI [-0.019, -0.001]). Conclusions Handgrip strength, unlike self-reported PA, was associated with brain structure and cognitive performance, highlighting the importance of PA assessment modality in brain health research. Mediation of associations between handgrip strength and cognition by PSMD suggests white matter microstructural injury as one pathway linking neuromuscular and cognitive function. Clinical trial registration ClinicalTrials.gov number, NCT03934957.",
+   "url": "https://doi.org/10.1186/s42466-026-00561-w",
+   "added": "2026-12-13"
+  },
   {
    "id": "doi:10.1016/j.sleep.2026.109421",
    "title": "Comorbid insomnia and sleep apnea (COMISA) carries higher all-cause mortality than only OSA or insomnia: A 6-year longitudinal study of a military veteran sleep clinic cohort",
