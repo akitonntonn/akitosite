@@ -1,0 +1,4 @@
+.akt-move { background:#e2f7f0; color:#103c34; margin:0; padding:8px 14px; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:0 18px; font:700 14px/1.6 var(--sf-body); text-align:center }
+.akt-move a { display:inline-flex; align-items:center; min-height:40px; color:inherit; text-decoration:underline; text-underline-offset:4px }
+.akt-move a:hover { color:#00655c }
+@media(max-width:520px){.akt-move { gap:0 12px; font-size:13px; padding:4px 10px }}

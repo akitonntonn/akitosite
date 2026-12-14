@@ -1,0 +1,10 @@
+body { margin:0; background:#f6f9f7; color:#152a38; line-height:1.75 }
+main { max-width:680px; margin:auto; padding:24px 16px 48px }
+main h1,main h2 { font-family:var(--sf-body); font-weight:800; line-height:1.4 }
+h1 { font-size:clamp(1.55rem,4vw,2rem) }
+h2 { margin:0; font-size:1.35rem }
+section { padding:20px; margin:22px 0; border-radius:18px; border:1px solid #d4dfdc; background:white }
+section a { color:#096158; font-weight:700; text-underline-offset:4px }
+button { display:block; width:100%; border:0; border-radius:10px; padding:13px; background:#08675c; color:white; font:inherit; font-weight:bold; cursor:pointer; margin-top:18px }
+button:disabled { opacity:.6; cursor:default }
+[role=status]:empty { display:none }
