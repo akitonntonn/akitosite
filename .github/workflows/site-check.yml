@@ -20,4 +20,5 @@ jobs:
         with:
           node-version: 22
       - run: python3 scripts/site-seo.py --check
+      - run: python3 scripts/site-frame.py --check
       - run: node --test scripts/*.test.mjs

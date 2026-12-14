@@ -30,12 +30,23 @@
     ]
   }
   </script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
 </head>
 <body>
-  <header class="site-top">
-    <a class="logo" href="/"><span aria-hidden="true">AS</span> AKITO SAKAI</a>
-    <nav class="nav" aria-label="サービス"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/business/">事業</a></nav>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/" aria-current="true">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
   </header>
+  <!-- /site-frame:header -->
   <main class="wrap">
     <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/media/">記事・ガイド</a> / <span aria-current="page">AIと進めたサイト改善の記録</span></nav>
     <article class="guide-article">
@@ -118,6 +129,14 @@
       </section>
     </article>
   </main>
-  <footer class="site-end"><a href="/">トップページ</a><a href="/privacy/">プライバシーポリシー</a></footer>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
 </body>
 </html>

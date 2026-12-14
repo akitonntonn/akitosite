@@ -1,0 +1,128 @@
+/* Shared site frame: fonts, header and footer for every page.
+   Applied by scripts/site-frame.py; loaded last in <head> so the font
+   variables below override each page's own definitions. */
+:root {
+  --sf-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  --sf-heading: "Dela Gothic One", "Black Han Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --sf-dark: #101014;
+  --sf-light: #fbfbf9;
+  --sf-accent: #fdc800;
+  --sf-ink: #18243a;
+
+  /* Map each page family's font variables onto the shared fonts. */
+  --font-body: var(--sf-body);
+  --font-heading: var(--sf-heading);
+  --font-mono: var(--sf-body);
+  --f-body: var(--sf-body);
+  --f-display: var(--sf-heading);
+  --f-ui: var(--sf-body);
+}
+
+html { overflow-x: clip; }
+body { font-family: var(--sf-body); }
+
+body h1, body h2, body h3 {
+  font-family: var(--sf-heading);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: .01em;
+}
+
+/* ---------- header ---------- */
+.sf-top, .sf-end {
+  position: static;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--sf-light);
+  background: var(--sf-dark);
+  font-family: var(--sf-body);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  width: auto;
+  max-width: none;
+}
+/* Span the full window even when the page gives <body> side padding. */
+.sf-top, .sf-end { margin-inline: calc(50% - 50vw); }
+.sf-top { border-bottom: 1px solid #2c2c36; }
+
+.sf-in {
+  width: min(100% - 32px, 960px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-block: 6px;
+}
+
+.sf-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--sf-light);
+  font-family: var(--sf-heading);
+  font-size: 1rem;
+  letter-spacing: .02em;
+  text-decoration: none;
+  background: none;
+}
+.sf-logo span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  color: var(--sf-ink);
+  background: var(--sf-accent);
+  font-size: .85rem;
+}
+
+.sf-nav, .sf-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.sf-nav a, .sf-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sf-light);
+  font-size: .92rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.sf-nav a:hover, .sf-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sf-nav a[aria-current] { color: var(--sf-accent); }
+.sf-top a:focus-visible, .sf-end a:focus-visible {
+  outline: 3px solid var(--sf-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- footer ---------- */
+.sf-end { margin-top: 48px; border-top: 1px solid #2c2c36; }
+.sf-end .sf-in { padding-block: 20px 28px; align-items: flex-start; }
+.sf-links { gap: 0 16px; flex: 1 1 360px; justify-content: flex-end; }
+.sf-links a { font-weight: 400; font-size: .85rem; color: #dedde4; }
+.sf-copy { width: 100%; margin: 4px 0 0; color: #9c9ba8; font-size: .78rem; }
+
+@media (max-width: 560px) {
+  .sf-in { gap: 0 14px; }
+  .sf-nav { gap: 0 14px; }
+  .sf-nav a { font-size: .86rem; }
+  .sf-links { justify-content: flex-start; }
+}

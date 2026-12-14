@@ -25,8 +25,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="10の力ジム">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f2eee6,#17151f);--card:light-dark(#fffdf8,#221f2c);--ink:light-dark(#20202b,#f3f0ea);
@@ -38,7 +36,7 @@ word-break:auto-phrase;line-break:strict;overflow-wrap:break-word;text-wrap:pret
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .wrap{max-width:540px;margin:0 auto;padding:18px 15px 56px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.logo{font:400 clamp(19px,5.2vw,24px)/1.1 "Dela Gothic One",sans-serif;letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:8px}
+.logo{font:400 clamp(19px,5.2vw,24px)/1.1 var(--sf-heading);letter-spacing:.02em;margin:0;display:flex;align-items:center;gap:8px}
 .logo b{color:var(--a)}
 .top .right{display:flex;gap:8px;align-items:center}
 .icon-btn,.back{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;padding:9px 13px;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:2px 2px 0 var(--line)}
@@ -47,7 +45,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .muted{color:var(--mute)}
 .hero{display:flex;gap:12px;align-items:stretch}
 .hero .stat{flex:1;background:var(--soft);border-radius:14px;padding:10px 8px;text-align:center}
-.hero .stat b{display:block;font:400 clamp(22px,7vw,30px)/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.hero .stat b{display:block;font:400 clamp(22px,7vw,30px)/1 var(--sf-heading);font-variant-numeric:tabular-nums}
 .hero .stat span{font-size:11px;color:var(--mute);font-weight:700}
 .rank{text-align:center;margin:12px 0 2px;font:900 15px/1.3 "Zen Kaku Gothic New",sans-serif}
 .rank em{font-style:normal;color:var(--a);font-size:18px}
@@ -72,7 +70,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 .sc-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .sc-head .emoji{font-size:30px}
-.sc-head h1{font:400 clamp(20px,5.6vw,26px)/1.15 "Dela Gothic One",sans-serif;margin:0}
+.sc-head h1{font:400 clamp(20px,5.6vw,26px)/1.15 var(--sf-heading);margin:0}
 .sc-head .sub{font-size:12px;color:var(--mute);font-weight:700;margin-top:2px}
 .btn{border:2.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:900 15px/1 "Zen Kaku Gothic New",sans-serif;padding:14px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s;white-space:nowrap}
 .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
@@ -103,7 +101,7 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
 .range{width:100%;accent-color:var(--a);height:26px}
 .rangeval{font:900 15px "Zen Kaku Gothic New";text-align:center}
 /* stroop */
-.stroop-word{font:400 clamp(44px,15vw,72px)/1.2 "Dela Gothic One",sans-serif;text-align:center;margin:10px 0 4px;min-height:1.3em;letter-spacing:.04em}
+.stroop-word{font:400 clamp(44px,15vw,72px)/1.2 var(--sf-heading);text-align:center;margin:10px 0 4px;min-height:1.3em;letter-spacing:.04em}
 .stroop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .stroop-grid .btn{padding:16px 4px;font-size:15px}
 .big-timer{font:400 clamp(30px,10vw,44px)/1 "Dela Gothic One";font-variant-numeric:tabular-nums;text-align:center}
@@ -128,7 +126,7 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .q-stats{display:flex;gap:7px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
 .q-stats span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--mute)}
-.q-stats b{color:var(--ink);font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}
+.q-stats b{color:var(--ink);font-family:var(--sf-heading);font-weight:400;font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}
 .endless-note{font-size:11.5px;color:var(--mute);text-align:center;margin:12px 0 0;line-height:1.5}
 .t-tag{display:inline-block;font-size:11px;font-weight:900;margin:0 0 7px}
 .srs-badge{display:inline-block;font-size:11.5px;font-weight:700;color:var(--mute);margin-top:2px}
@@ -149,8 +147,23 @@ label.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mute);margin
 </style>
 <meta name="google-adsense-account" content="ca-pub-7692472736078099">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
 </head>
 <body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="true">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
 <div class="wrap">
 
   <header class="top">
@@ -806,5 +819,14 @@ $('#resetBtn').onclick=()=>{if(confirm('すべての記録（レベル・連続�
 buildItems();
 renderHome();
 </script>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
 </body>
 </html>

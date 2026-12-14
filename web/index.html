@@ -18,9 +18,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: 白地に黒の大きな文字。英語の大見出し＋日本語の小見出しで区切り、角丸の大きなカードと広い余白で構成する */
 :root{
@@ -203,8 +200,23 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
 </style>
 <meta name="google-adsense-account" content="ca-pub-7692472736078099">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
 </head>
 <body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/" aria-current="true">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
 
 
 <div class="wrap">
@@ -548,5 +560,14 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
 })();
 </script>
 
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
 </body>
 </html>

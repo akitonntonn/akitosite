@@ -19,8 +19,6 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NBA選手タイプ診断", "url": "https://akitosite.com/nba-shindan/", "description": "10問の性格診断で、NBA30チームのスター選手からあなたに似た1人がわかります。バスケを知らなくても楽しめます。", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.com/nba-shindan/og.png"}</script>
 <meta name="theme-color" content="#f26b1d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f26b1d' stroke='%2322170f' stroke-width='6'/%3E%3Cpath d='M4 50h92M50 4v92M20 20c14 16 14 44 0 60M80 20c-14 16-14 44 0 60' fill='none' stroke='%2322170f' stroke-width='6'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
 <style>
 /* VOICE: 明るく親しみやすい。バスケを知らない人にも「自分のこと」として読める
    IDEA: 体育館の床（ハードウッド）とスカウトカード
@@ -36,7 +34,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;
 background-image:repeating-linear-gradient(90deg,transparent 0 46px,color-mix(in srgb,var(--bg2) 70%,transparent) 46px 48px);min-height:100vh}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1,h2,.disp{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1,h2,.disp{font-family:var(--sf-heading);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,8vw,46px)}
 h2{font-size:clamp(24px,6vw,32px)}
 p{margin:.5em 0}
@@ -104,8 +102,23 @@ details summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;alig
 </style>
 <meta name="google-adsense-account" content="ca-pub-7692472736078099">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
 </head>
 <body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/" aria-current="true">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
 <div class="wrap">
 
 <section id="start" class="pop">
@@ -336,5 +349,14 @@ const fromHash=()=>{const h=location.hash.slice(1);const i=P.findIndex(p=>slug(p
 window.addEventListener("hashchange",fromHash);fromHash();
 }
 </script>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
 </body>
 </html>

@@ -17,9 +17,6 @@
 <meta name="theme-color" content="#2b7de9">
 <link rel="icon" href="connectia-logo.png" type="image/png">
 <link rel="apple-touch-icon" href="connectia-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "相談は本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、相談は無料です。見直しや導入をするかどうかは、話を聞いてから決めて大丈夫です。"}}, {"@type": "Question", "name": "このページの運営者（AKITO SAKAI）が保険を販売するの？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。運営者は保険の募集・販売・勧誘を行っていません。ご相談はボタンから開く提携先（Connectia）の公式LINEで受け付け、提携先が対応します。"}}, {"@type": "Question", "name": "どんなことを相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "保険の見直し、会社やお店の福利厚生、通信費・光熱費などの生活費の見直しなど、暮らしとお金に関することを幅広く相談できます。内容によって対応できない場合もあります。"}}, {"@type": "Question", "name": "相談内容や個人情報は誰に届きますか？", "acceptedAnswer": {"@type": "Answer", "text": "ボタンから開くLINEは提携先の公式アカウントです。相談内容は提携先が直接受け取り、同社のプライバシーポリシーに基づいて管理されます。運営者は受け取りません。"}}, {"@type": "Question", "name": "しつこく勧誘されませんか？", "acceptedAnswer": {"@type": "Answer", "text": "話を聞くだけでも大丈夫です。不要な場合ははっきり断っていただいて構いません。"}}, {"@type": "Question", "name": "会社やお店（法人）としての相談もできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。従業員向けの福利厚生や、会社・お店の経費の見直しなども相談してみてください。"}}]}</script>
 <style>
 :root{
@@ -32,12 +29,12 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.8;overflow-x:hidden;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sf-body);line-height:1.8;overflow-x:hidden;padding-bottom:84px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1,h2,h3,p{margin-top:0}
 img,svg{max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
-.num{font-family:Inter,"Noto Sans JP",sans-serif}
+.num{font-family:var(--sf-body)}
 .todo{background:#fff6c7;outline:2px dashed #e0a800;outline-offset:1px;border-radius:4px;padding:0 4px;font-weight:700;color:#7a5a00}
 
 /* PR + header */
@@ -46,7 +43,7 @@ img,svg{max-width:100%}
 .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;color:var(--navy);font-size:15px;white-space:nowrap}
-.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;font-style:normal;font-family:Inter;font-size:13px}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;font-style:normal;font-family:var(--sf-body);font-size:13px}
 .brand small{display:block;font-size:10px;font-weight:700;color:var(--mute);line-height:1}
 .nav{display:none;gap:26px;font-size:14px;font-weight:700}
 .nav a{text-decoration:none;color:var(--text)}
@@ -91,7 +88,7 @@ h1 em{font-style:normal;color:var(--blue);background:linear-gradient(transparent
 section{padding:clamp(56px,9vw,96px) 0}
 .soft{background:var(--soft)}
 .head{text-align:center;margin-bottom:clamp(28px,5vw,48px)}
-.head .en{display:block;font-family:Inter;font-weight:800;letter-spacing:.18em;font-size:13px;color:var(--blue);margin-bottom:8px}
+.head .en{display:block;font-family:var(--sf-body);font-weight:800;letter-spacing:.18em;font-size:13px;color:var(--blue);margin-bottom:8px}
 h2{font-size:clamp(24px,4vw,36px);line-height:1.4;font-weight:900;color:var(--navy);margin-bottom:12px}
 .head p{color:var(--mute);margin:0 auto;max-width:640px}
 
@@ -119,7 +116,7 @@ h2{font-size:clamp(24px,4vw,36px);line-height:1.4;font-weight:900;color:var(--na
 .ba div{border-radius:12px;padding:12px 14px;font-size:14px}
 .ba .b{background:var(--soft)}
 .ba .a{background:#eafaf0;border:2px solid var(--line)}
-.ba .lbl{display:block;font-family:Inter;font-weight:800;font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.ba .lbl{display:block;font-family:var(--sf-body);font-weight:800;font-size:11px;letter-spacing:.12em;color:var(--mute)}
 .ba .a .lbl{color:var(--line-d)}
 .ba .big{display:block;font-size:20px;font-weight:900;color:var(--navy);line-height:1.4}
 .ba .big .num{font-size:1.4em}
@@ -160,7 +157,7 @@ h2{font-size:clamp(24px,4vw,36px);line-height:1.4;font-weight:900;color:var(--na
 .flow{display:grid;gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
 @media(min-width:900px){.flow{grid-template-columns:repeat(4,1fr)}}
 .flow li{counter-increment:s;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-s);padding:24px 20px;position:relative}
-.flow li::before{content:"STEP " counter(s);font-family:Inter;font-weight:800;font-size:12px;letter-spacing:.1em;color:#fff;background:var(--blue);border-radius:999px;padding:3px 12px;display:inline-block;margin-bottom:12px}
+.flow li::before{content:"STEP " counter(s);font-family:var(--sf-body);font-weight:800;font-size:12px;letter-spacing:.1em;color:#fff;background:var(--blue);border-radius:999px;padding:3px 12px;display:inline-block;margin-bottom:12px}
 .flow li:nth-child(-n+2)::before{background:var(--line-d)}
 .flow .ic{width:56px;height:56px;color:var(--blue);margin-bottom:8px}
 .flow h3{font-size:17px;color:var(--navy);margin-bottom:6px}
@@ -178,7 +175,7 @@ h2{font-size:clamp(24px,4vw,36px);line-height:1.4;font-weight:900;color:var(--na
 .btn-copy:hover{background:var(--sky)}
 .tpl-steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:t}
 .tpl-steps li{counter-increment:t;display:flex;gap:12px;align-items:center;margin-bottom:12px;font-weight:700}
-.tpl-steps li::before{content:counter(t);flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Inter;font-size:14px}
+.tpl-steps li::before{content:counter(t);flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--sf-body);font-size:14px}
 
 /* partner */
 .partner{max-width:760px;margin:0 auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-s);padding:26px}
@@ -191,7 +188,7 @@ h2{font-size:clamp(24px,4vw,36px);line-height:1.4;font-weight:900;color:var(--na
 .faq details{background:#fff;border-radius:12px;box-shadow:var(--shadow-s);margin-bottom:12px}
 .faq summary{cursor:pointer;list-style:none;padding:18px 50px 18px 20px;font-weight:700;position:relative;color:var(--navy)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"Q";font-family:Inter;font-weight:800;color:var(--blue);margin-right:10px}
+.faq summary::before{content:"Q";font-family:var(--sf-body);font-weight:800;color:var(--blue);margin-right:10px}
 .faq summary::after{content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;border:solid var(--blue);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .faq details p{margin:0;padding:0 20px 18px 44px;color:#3a4756;font-size:15px}
@@ -224,20 +221,20 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
 .sim label{display:block;font-weight:900;color:var(--navy);margin-bottom:8px}
 .sim-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .sim input[type=range]{flex:1;min-width:200px;accent-color:var(--blue);height:28px}
-.sim output{font-family:Inter,"Noto Sans JP";font-weight:800;font-size:22px;color:var(--navy);min-width:120px}
+.sim output{font-family:var(--sf-body);font-weight:800;font-size:22px;color:var(--navy);min-width:120px}
 .sim-grid{display:grid;gap:14px;margin-top:22px}
 @media(min-width:700px){.sim-grid{grid-template-columns:1fr 1fr}}
 .sim-box{border-radius:14px;padding:18px}
 .sim-box.b{background:var(--soft)}
 .sim-box.a{background:#eafaf0;border:2px solid var(--line)}
 .sim-box .lbl{display:block;font-size:13px;font-weight:700;color:var(--mute)}
-.sim-box .v{display:block;font-family:Inter,"Noto Sans JP";font-weight:800;font-size:clamp(26px,4vw,34px);color:var(--navy);line-height:1.3}
+.sim-box .v{display:block;font-family:var(--sf-body);font-weight:800;font-size:clamp(26px,4vw,34px);color:var(--navy);line-height:1.3}
 .sim-box.a .v{color:var(--line-d)}
 .sim-save{margin:18px 0 0;text-align:center;font-weight:900;font-size:clamp(17px,2.6vw,21px);color:var(--navy)}
-.sim-save b{font-family:Inter,"Noto Sans JP";color:var(--warm);font-size:1.4em}
+.sim-save b{font-family:var(--sf-body);color:var(--warm);font-size:1.4em}
 .cost{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
 .cost th,.cost td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left}
-.cost td:last-child{text-align:right;font-family:Inter,"Noto Sans JP";font-weight:700;white-space:nowrap}
+.cost td:last-child{text-align:right;font-family:var(--sf-body);font-weight:700;white-space:nowrap}
 .cost tr.hl td{background:#fff5ee;color:#c25a12}
 .cost caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--mute);padding-top:10px}
 
@@ -251,7 +248,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
 .svc article:nth-child(1) .ic{background:var(--blue)}
 .svc article:nth-child(2) .ic{background:var(--warm)}
 .svc article:nth-child(3) .ic{background:var(--line-d)}
-.svc-top small{display:block;font-family:Inter;font-weight:800;font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.svc-top small{display:block;font-family:var(--sf-body);font-weight:800;font-size:11px;letter-spacing:.14em;color:var(--mute)}
 .svc-top h3{margin:0;font-size:21px;color:var(--navy);line-height:1.4}
 .svc-body{padding:0 22px 24px;flex:1;display:flex;flex-direction:column}
 .svc-body p{font-size:14px;color:#3a4756;margin-bottom:14px}
@@ -265,7 +262,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
 .check-list input{width:22px;height:22px;accent-color:var(--blue);flex:none}
 .check-list label:has(input:checked){border-color:var(--blue);background:var(--sky)}
 .check-result{border-radius:14px;padding:18px;text-align:center;background:var(--soft)}
-.check-result .cnt{font-family:Inter,"Noto Sans JP";font-weight:800;font-size:clamp(28px,5vw,40px);color:var(--navy);line-height:1.2}
+.check-result .cnt{font-family:var(--sf-body);font-weight:800;font-size:clamp(28px,5vw,40px);color:var(--navy);line-height:1.2}
 .check-result .cnt b{color:var(--warm)}
 .check-result p{margin:6px 0 0;font-weight:700;color:var(--navy)}
 .who{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -279,7 +276,7 @@ footer .copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);paddin
 .eyebrow::before{display:none}
 h1 em{background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;box-shadow:inset 0 -.18em 0 rgba(134,209,61,.25)}
 .brand .logo{width:40px;height:40px;border-radius:50%}
-.brand .cg{background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Inter,"Noto Sans JP"}
+.brand .cg{background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--sf-body)}
 .stats{background:linear-gradient(120deg,#123a2a 0%,#0f2747 55%,#103a7a 100%)}
 .stats li{background:transparent}
 .stats ul{background:rgba(255,255,255,.1)}
@@ -292,7 +289,7 @@ h1 em{background:var(--cg-grad);-webkit-background-clip:text;background-clip:tex
 .flow li:nth-child(-n+2)::before{background:#4fae2a}
 .partner-logo{display:flex;align-items:center;gap:18px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
 .partner-logo img{width:84px;height:84px;border-radius:50%}
-.partner-logo b{display:block;font-family:Inter;font-size:24px;background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.partner-logo b{display:block;font-family:var(--sf-body);font-size:24px;background:var(--cg-grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
 .partner-logo span{font-size:14px;color:var(--mute);font-weight:700}
 .final{background:linear-gradient(140deg,#1d5c2e 0%,#0f2747 45%,#1f56c8 100%)}
 .final h2 span{color:#b6ec7f}
@@ -302,8 +299,23 @@ h1 em{background:var(--cg-grad);-webkit-background-clip:text;background-clip:tex
 </style>
 <meta name="google-adsense-account" content="ca-pub-7692472736078099">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
 </head>
 <body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/" aria-current="true">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
 
 <!-- icon sprites -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -603,5 +615,14 @@ h1 em{background:var(--cg-grad);-webkit-background-clip:text;background-clip:tex
   document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){if(typeof window.gtag==='function'){window.gtag('event','line_click',{cta_position:a.dataset.cta,page:'consult'})}})});
 })();
 </script>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
 </body>
 </html>

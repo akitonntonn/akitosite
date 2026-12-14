@@ -96,7 +96,7 @@ button:focus-visible {
 }
 
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   z-index: 20;
@@ -167,6 +167,11 @@ button:focus-visible {
   border-bottom: var(--border);
   padding: 118px var(--section-x) 72px;
   background: var(--bg);
+}
+
+/* The header is sticky below the shared site bar, so it already takes space. */
+@media (min-width: 901px) {
+  .hero { padding-top: 52px; }
 }
 
 .hero-bg,

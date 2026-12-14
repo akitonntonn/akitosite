@@ -19,8 +19,6 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "K-POPカムバカレンダー", "url": "https://akitosite.com/kpop-comeback/", "description": "K-POPのカムバック（新曲・アルバム）のリリース日を毎日自動更新するカレンダー。", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.com/kpop-comeback/og.png"}</script>
 <meta name="theme-color" content="#e9408f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='18' width='80' height='74' rx='12' fill='%23fffafd' stroke='%231b1530' stroke-width='6'/%3E%3Cpath d='M10 30a12 12 0 0 1 12-12h56a12 12 0 0 1 12 12v12H10z' fill='%23e9408f' stroke='%231b1530' stroke-width='6'/%3E%3Cpath d='M50 80 36 66a8 8 0 0 1 14-10 8 8 0 0 1 14 10z' fill='%23e9408f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
 <style>
 /* VOICE: 推し活仲間に話すような、明るく短い言葉
    IDEA: ライブ会場のペンライト × 卓上カレンダー
@@ -35,7 +33,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;
 background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 16%,transparent) 1.2px,transparent 1.6px);background-size:22px 22px;min-height:100vh}
 .wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
-h1,h2,.disp{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1,h2,.disp{font-family:var(--sf-heading);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
 h1{font-size:clamp(30px,8vw,44px)}
 h2{font-size:clamp(21px,5.4vw,27px)}
 p{margin:.5em 0}
@@ -56,20 +54,20 @@ a{color:inherit}
 .sec>h2{margin-bottom:10px}
 .next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .cd{display:grid;place-items:center;min-width:92px;padding:10px 8px;border:2px solid var(--line);border-radius:14px;background:var(--ball);color:#fff;text-align:center;line-height:1.1}
-.cd b{font:400 34px "Dela Gothic One",sans-serif}
+.cd b{font:400 34px var(--sf-heading)}
 .cd span{font-size:12px;font-weight:900}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips button{appearance:none;min-height:40px;padding:6px 14px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .chips button.on{background:var(--ink);color:var(--card)}
 .search{width:100%;min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 16px "Zen Kaku Gothic New",sans-serif}
-.month{margin:22px 0 8px;font:400 20px "Dela Gothic One",sans-serif}
+.month{margin:22px 0 8px;font:400 20px var(--sf-heading)}
 .list{display:grid;gap:10px}
 .it{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;box-shadow:3px 3px 0 var(--line)}
 .it.fav{background:var(--fav)}
 .it.past{opacity:.72}
 .dt{display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;line-height:1.1;background:var(--card)}
 .dt i{display:block;width:100%;font-style:normal;font-size:11px;font-weight:900;background:var(--ink);color:var(--card);padding:2px 0}
-.dt b{font:400 24px "Dela Gothic One",sans-serif;padding:4px 0 0}
+.dt b{font:400 24px var(--sf-heading);padding:4px 0 0}
 .dt span{font-size:11px;font-weight:700;padding:0 0 4px}
 .ar{font-weight:900;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
 .ti{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
@@ -99,8 +97,23 @@ a{color:inherit}
 </style>
 <meta name="google-adsense-account" content="ca-pub-7692472736078099">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7692472736078099" crossorigin="anonymous"></script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
 </head>
 <body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
 <div class="wrap">
 <a class="top-link" href="/">← AKITO SAKAI | Creative Hub</a>
 
@@ -304,5 +317,14 @@ $("nm").onclick=()=>{CM=new Date(CM.getFullYear(),CM.getMonth()+1,1);renderCal()
   if(q0)$("q").scrollIntoView({block:"start"});
 }catch(e){$("upd").textContent="データを読み込めませんでした。時間をおいて再読み込みしてください。"}})();
 </script>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
 </body>
 </html>

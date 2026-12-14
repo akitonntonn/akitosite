@@ -19,8 +19,6 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "あっきーの論文ナビ", "url": "https://akitosite.com/papers/", "description": "心理学・脳科学など暮らしに役立つ最新論文を、猫のキャラクターが会話形式でやさしく解説する毎日更新の論文紹介サイト。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://akitosite.com/papers/og.png"}</script>
 <meta name="theme-color" content="#2a2540">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 44 18 8l26 18zM86 44 82 8 56 26z' fill='%23f4a259' stroke='%232a2540' stroke-width='5' stroke-linejoin='round'/%3E%3Cellipse cx='50' cy='58' rx='40' ry='34' fill='%23f4a259' stroke='%232a2540' stroke-width='5'/%3E%3Ccircle cx='36' cy='56' r='6' fill='%232a2540'/%3E%3Ccircle cx='64' cy='56' r='6' fill='%232a2540'/%3E%3Cpath d='M45 70h10l-5 5z' fill='%23ff7f8f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
 /* VOICE: 案内役の猫「あっきー」が友達に話すような、やさしいタメ口（ときどき「にゃ」）
    IDEA: 図書館の机 × ノベルゲームの会話ウィンドウ
@@ -34,7 +32,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
 background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:100% 30px}
 .wrap{max-width:720px;margin:0 auto;padding:18px 16px 140px}
-h1,h2,.disp{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+h1,h2,.disp{font-family:var(--sf-heading);font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
 h1{font-size:clamp(28px,7.6vw,42px)}
 h2{font-size:clamp(20px,5vw,25px)}
 a{color:inherit}
@@ -64,7 +62,7 @@ p{margin:.4em 0}
 .bubble{position:relative;background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:5px 5px 0 var(--line);font-weight:700;margin-bottom:56px}
 .bubble::before{content:"";position:absolute;left:-14px;bottom:22px;border:12px solid transparent;border-right-color:var(--line);border-left:0}
 .bubble::after{content:"";position:absolute;left:-9px;bottom:24px;border:10px solid transparent;border-right-color:var(--card);border-left:0}
-.name{display:inline-block;font:400 13px "Dela Gothic One",sans-serif;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:0 10px;margin-bottom:4px}
+.name{display:inline-block;font:400 13px var(--sf-heading);background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:0 10px;margin-bottom:4px}
 .lead{margin-top:14px}
 .note{font-size:13px;color:var(--mute);border-left:4px solid var(--red);padding:4px 10px;margin:12px 0 0}
 
@@ -80,7 +78,7 @@ p{margin:.4em 0}
 .tag.classic{color:var(--redD)}
 .tag.pre{color:var(--mute);font-weight:700}
 .tip{background:var(--hl);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0 4px;font-weight:700}
-.tip b{font-family:"Dela Gothic One",sans-serif;font-weight:400;display:block;font-size:15px}
+.tip b{font-family:var(--sf-heading);font-weight:400;display:block;font-size:15px}
 .tip small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:4px}
 .paper h3{font:900 19px/1.45 "Zen Maru Gothic",sans-serif;margin:8px 0 2px}
 .paper .en{font-size:13px;color:var(--mute);line-height:1.5;margin:0 0 8px}
@@ -121,8 +119,23 @@ summary{cursor:pointer;font-weight:700;color:var(--mute)}
 .abs{font-size:13px;line-height:1.6;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.chr *,.stage{animation:none!important;transition:none!important}}
 </style>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
 </head>
 <body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="true">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
 <div class="wrap">
   <a class="top-link" href="/tools/">← 便利ツール・学習アプリ</a>
   <header>
@@ -389,5 +402,14 @@ summary{cursor:pointer;font-weight:700;color:var(--mute)}
   });
 })();
 </script>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
 </body>
 </html>
