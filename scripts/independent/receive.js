@@ -17,7 +17,15 @@
         const raw = event.data.records[key];
         if (typeof raw !== "string") continue;
         const data = JSON.parse(raw);
-        if (site === "languages" ? data?.v !== 1 || !data.cards : !data?.prof || !data.logs) throw Error();
+        const object = value => !!value && typeof value === "object" && !Array.isArray(value);
+        if (!object(data)) throw Error();
+        if (site === "languages") {
+          if (data.v !== 1 || !object(data.cards) || !Number.isFinite(data.xp)) throw Error();
+          if (key === "ten-a-day-english-v1" && !["settings","items","quest","badges"].every(field => object(data[field]))) throw Error();
+        } else {
+          if (!["prof","pref","logs","checked"].every(field => object(data[field]))) throw Error();
+          if (!Number.isFinite(data.prof.h) || !Number.isFinite(data.prof.w)) throw Error();
+        }
         rows.push({key, name, raw, before:localStorage.getItem(key)});
       }
       if (!rows.length) throw Error();
