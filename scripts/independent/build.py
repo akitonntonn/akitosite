@@ -1,0 +1,143 @@
+"""Build two independent Cloudflare Pages bundles. Run from scripts/independent."""
+from pathlib import Path
+import json
+import re
+import shutil
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+LANG, MEAL = "languages", "kondate"
+SITE = sys.argv[1]
+assert SITE in (LANG, MEAL)
+STUDY = SITE == LANG
+NAME = "AKT語学" if STUDY else "AKT献立"
+ORIGIN = "https://akt-" + SITE + ".pages.dev"
+OUT = HERE / "dist" / SITE
+if OUT.exists():
+    shutil.rmtree(OUT)
+OUT.mkdir(parents=True)
+
+
+def write(path, text):
+    dest = OUT / path
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    dest.write_text(text, encoding="utf-8")
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def copy(path, dest=None):
+    target = OUT / (dest or path)
+    target.parent.mkdir(exist_ok=True, parents=True)
+    shutil.copyfile(ROOT / path, target)
+
+
+NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/mix/", "ミックス復習")] if STUDY else [("/guide/", "使い方"), ("/privacy/", "プライバシー")]
+FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV
+FOOT = FOOT + [("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("https://akitosite.com/about/", "運営者")]
+
+
+def navigation(path, footer=False):
+    links = "".join('<a href="{}"{}>{}</a>'.format(url, ' aria-current="page"' if url == path else '', label)
+                    for url, label in (FOOT if footer else NAV))
+    tag, css, section = ("footer", "end", "links") if footer else ("header", "top", "nav")
+    icon = "語" if STUDY else "食"
+    return f'''<{tag} class="sf-{css}"><div class="sf-in">
+    <a class="sf-logo" href="/"><span aria-hidden="true">{icon}</span>{NAME}</a>
+    <nav class="sf-{section}" aria-label="{'関連リンク' if footer else 'サイト内メニュー'}">{links}</nav>
+    </div></{tag}>'''
+
+
+def page(path, title, description, content, noindex=False):
+    image = "/korean/og.png" if STUDY else "/og.png"
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    return f'''<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title><meta name="description" content="{description}">
+<link rel="canonical" href="{ORIGIN}{path}">{robots}
+<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
+<meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}">
+<meta property="og:image" content="{ORIGIN}{image}">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/site-frame.css">
+<link rel="stylesheet" href="/assets/guide.css">
+</head><body>{navigation(path)}<main>{content}</main>{navigation(path, True)}</body></html>'''
+
+
+def app_html(src, path):
+    html = read(src)
+    for block in ("header", "footer"):
+        html, count = re.subn(rf"<!-- site-frame:{block} -->.*?<!-- /site-frame:{block} -->",
+                              navigation(path, block == "footer"), html, flags=re.S)
+        assert count == 1, src
+    html = html.replace("https://akitosite.com/", ORIGIN + "/")
+    # Keep the new sites ad-free until each has been reviewed separately.
+    html = re.sub(r'^<(?:meta name="google-adsense-account"|script async src="https://pagead2\.|script src="advertising.js").*\n', "", html, flags=re.M)
+    if STUDY:
+        html = html.replace('href="../english/premium"', 'href="/english/premium"')
+        if src == "korean/index.html":
+            html = re.sub(r'let adLoaded = false;.*?\n}\nconst esc =', 'function updateAds() {}\nconst esc =', html, flags=re.S)
+            html = re.sub(r'    <div class="plans">\s*<button class="plan" data-buy="month".*?\n    </div>',
+                          '    <p class="fine">新規購入は準備中です。無料の学習はそのまま利用できます。</p>', html, flags=re.S)
+            html = html.replace(':"いつでも解約OK"', ':"新規受付休止中"')
+        if src == "korean/privacy.html":
+            html = html.replace('</main>', '<p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
+    else:
+        html = html.replace("/kondate/", "/")
+        html = html.replace('<div class="wrap"><a class="back" href="/">← トップへ</a></div>', '')
+    return html
+
+
+copy("assets/favicon.svg")
+frame = read("assets/site-frame.css")
+frame += "\n.sf-top .sf-logo, .sf-end .sf-logo {font-weight:800} .sf-nav a{font-size:.85rem}\n"
+frame += ":root{--sf-dark:#112d39;--sf-accent:#80e1c7}" if STUDY else ":root{--sf-dark:#123c2a;--sf-accent:#ffdc70}"
+write("assets/site-frame.css", frame)
+copy(HERE / "guide.css", "assets/guide.css")
+if STUDY:
+    urls = ["/", "/korean/", "/english/"]
+    write("index.html", page("/", "AKT語学｜韓国語と英語をクイズで学ぶ",
+        "韓国語と英語の単語や会話を、音声やクイズで練習。2つの言語を同じブラウザで学習でき、復習のタイミングも記録します。",
+        read(HERE / "language.inc")))
+    copy("assets/language-study.css")
+    for folder in ("english", "korean", "mix"):
+        for src in sorted((ROOT / folder).iterdir()):
+            dest = src.relative_to(ROOT)
+            if src.suffix == ".html":
+                path = "/" + str(dest).replace("index.html", "").removesuffix(".html")
+                write(dest, app_html(str(dest), path))
+            elif src.name != "advertising.js" and src.suffix in (".js", ".json", ".png", ".css"):
+                copy(dest)
+    # Only expose the language application's API on this project.
+    api = read("functions/api/korean/[action].js").replace('self.hostname === "akitosite.com"', 'self.protocol === "https:"')
+    write("_worker.js", api + "\n" + read(HERE / "routes.inc"))
+    write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*"], "exclude": []}))
+else:
+    urls = ["/", "/guide/"]
+    write("index.html", app_html("kondate/index.html", "/"))
+    for f in ("icon-192.png", "icon-512.png", "apple-touch-icon.png", "og.png"):
+        copy("kondate/" + f, f)
+    write("manifest.webmanifest", read("kondate/manifest.webmanifest").replace("/kondate/", "/"))
+    copy(HERE / "offline.js", "sw.js")
+    write("guide/index.html", page("/guide/", "AKT献立の使い方", "手元の食材と人数から献立を決め、買い物リストを使う手順。", read(HERE / "meal.inc")))
+    write("privacy/index.html", page("/privacy/", "プライバシーポリシー｜AKT献立", "AKT献立の記録の保存と削除について。", read(HERE / "privacy.inc")))
+    write("_redirects", "/kondate/ / 301\n")
+write("transfer/index.html", page("/transfer/", "記録の引き継ぎ｜" + NAME, "以前のブラウザの記録を引き継ぎます。",
+      read(HERE / "receive.inc").replace("{{SITE}}", SITE).replace("{{NAME}}", NAME), True))
+copy(HERE / "receive.js", "assets/receive.js")
+write("404.html", page("/404", "ページが見つかりません｜" + NAME, "", '<h1>ページが見つかりません</h1><a href="/">トップに戻る</a>', True))
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + "".join(f"  <url><loc>{ORIGIN}{url}</loc></url>\n" for url in urls) + "</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n")
+write("_headers", """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+/transfer/*
+  Cache-Control: no-store
+  Content-Security-Policy: default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+""")
+print(f"{NAME}: {OUT}")
