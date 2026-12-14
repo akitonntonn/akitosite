@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手取り計算機【2026年度】年収から手取りを計算｜年収別の早見表つき</title>
+  <meta name="description" content="会社員の年収（額面）を入れると、健康保険・厚生年金・雇用保険・子ども・子育て支援金と、所得税・住民税を引いた手取りの年額と月額を計算する無料ツール。2026年度の保険料率と令和8・9年分の税制で計算し、年収150万〜1,000万円の早見表も掲載。">
+  <link rel="canonical" href="https://akitosite.com/tools/take-home/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/take-home/">
+  <meta property="og:title" content="手取り計算機【2026年度】｜AKITO SAKAI">
+  <meta property="og:description" content="年収から社会保険料と税金を引いた手取りを計算。年収別の早見表つき。">
+  <meta property="og:image" content="https://akitosite.com/tools/take-home/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="手取り計算機。年収から手取りを計算。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="/media/media.css">
+  <link rel="stylesheet" href="../tax-saving/tax.css">
+  <script type="module" src="./app.mjs"></script>
+  <script defer src="/assets/business-analytics.js?v=20261214-money-tools" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"手取り計算機","url":"https://akitosite.com/tools/take-home/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"手取り計算機","item":"https://akitosite.com/tools/take-home/"}]}
+    ]
+  }
+  </script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
+</head>
+<body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="true">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">手取り計算機</span></nav>
+    <h1>手取り計算機</h1>
+    <p class="lead">会社員の年収（額面）を入れると、社会保険料と税金を引いた手取りの年額と月額を計算します。2026年度の保険料率と、改正後の所得税・住民税で計算します。</p>
+    <p class="media-meta">賞与なしで毎月同じ給与、独身・扶養なしの場合の目安です。入力した内容は保存も送信もしません。</p>
+
+    <form class="panel tx-form" id="take-home" novalidate hidden>
+      <div class="tx-fields">
+        <div><label for="th-pay">年収（額面・円）</label><input id="th-pay" type="text" inputmode="numeric" value="5000000" required></div>
+        <div><label for="th-rate">健康保険料率（%）<small>協会けんぽ全国平均9.90%。健康保険組合の人は組合の率に</small></label><input id="th-rate" type="text" inputmode="decimal" value="9.90" required></div>
+      </div>
+      <div class="tx-work">
+        <label><input type="checkbox" id="th-age"> 40歳以上65歳未満（介護保険料がかかる）</label>
+      </div>
+      <p id="th-error" class="tx-error" role="alert" hidden>年収は0以上の整数、健康保険料率は5〜15%の範囲で入れてください。</p>
+      <button class="action" type="submit">手取りを計算する</button>
+    </form>
+
+    <section id="th-result" class="group" aria-labelledby="th-result-title" hidden>
+      <h2 id="th-result-title">計算結果</h2>
+      <p id="th-status" tabindex="-1" role="status"></p>
+      <ul id="th-cards" class="tx-cards"></ul>
+      <p class="media-meta">住民税は前の年の所得にかかるため、同じ年収が続いた場合の額です。就職1年目は住民税がかからず、手取りはこれより多くなります。</p>
+    </section>
+
+    <section class="group" aria-labelledby="table-title">
+      <h2 id="table-title">年収別の手取り早見表（2026年度）</h2>
+      <p>40歳未満・協会けんぽ全国平均・賞与なし・独身の場合です。</p>
+      <div class="panel media-table-wrap">
+        <table class="media-table tx-table">
+          <thead><tr><th scope="col">年収</th><th scope="col">手取り（年）</th><th scope="col">手取り（月）</th><th scope="col">社会保険料</th><th scope="col">所得税＋住民税</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">150万円</th><td>1,265,884円</td><td>105,490円</td><td>220,716円</td><td>13,400円</td></tr>
+            <tr><th scope="row">200万円</th><td>1,649,696円</td><td>137,474円</td><td>294,304円</td><td>56,000円</td></tr>
+            <tr><th scope="row">250万円</th><td>2,029,132円</td><td>169,094円</td><td>367,868円</td><td>103,000円</td></tr>
+            <tr><th scope="row">300万円</th><td>2,413,856円</td><td>201,154円</td><td>441,444円</td><td>144,700円</td></tr>
+            <tr><th scope="row">350万円</th><td>2,798,568円</td><td>233,214円</td><td>515,032円</td><td>186,400円</td></tr>
+            <tr><th scope="row">400万円</th><td>3,177,104円</td><td>264,758円</td><td>588,596円</td><td>234,300円</td></tr>
+            <tr><th scope="row">450万円</th><td>3,554,340円</td><td>296,195円</td><td>662,160円</td><td>283,500円</td></tr>
+            <tr><th scope="row">500万円</th><td>3,931,352円</td><td>327,612円</td><td>735,748円</td><td>332,900円</td></tr>
+            <tr><th scope="row">600万円</th><td>4,660,700円</td><td>388,391円</td><td>882,900円</td><td>456,400円</td></tr>
+            <tr><th scope="row">700万円</th><td>5,315,548円</td><td>442,962円</td><td>1,030,052円</td><td>654,400円</td></tr>
+            <tr><th scope="row">800万円</th><td>5,951,896円</td><td>495,991円</td><td>1,158,904円</td><td>889,200円</td></tr>
+            <tr><th scope="row">900万円</th><td>6,614,056円</td><td>551,171円</td><td>1,214,544円</td><td>1,171,400円</td></tr>
+            <tr><th scope="row">1000万円</th><td>7,271,304円</td><td>605,942円</td><td>1,270,196円</td><td>1,458,500円</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>年収が上がるほど所得税の税率が上がるため、手取りの割合は下がっていきます。</p>
+    </section>
+
+    <section class="group" aria-labelledby="how-title">
+      <h2 id="how-title">計算のしかた</h2>
+      <ul>
+        <li><strong>社会保険料</strong>（本人負担）：健康保険9.90%、介護保険1.62%（40〜64歳）、子ども・子育て支援金0.23%、厚生年金18.30%をそれぞれ会社と半分ずつ負担し、雇用保険は給与の0.5%で計算しています。月の給与をそのまま標準報酬月額として使い、厚生年金は月65万円、健康保険は月139万円を上限にしています。</li>
+        <li><strong>所得税</strong>：給与所得控除（最低74万円）、社会保険料控除、基礎控除（最大104万円）を引いた額に税率をかけ、復興特別所得税2.1%を足しています。</li>
+        <li><strong>住民税</strong>：基礎控除43万円を引いた額の10%から調整控除を引き、均等割5,000円（森林環境税1,000円を含む）を足しています。</li>
+      </ul>
+      <p>実際の保険料は、標準報酬月額の等級、勤め先の都道府県や健康保険組合、賞与の有無で変わります。子ども・子育て支援金は2026年4月分から始まったため、2026年に実際に引かれる額はこれより少なくなります。正確な金額は給与明細や源泉徴収票で確認してください。</p>
+    </section>
+
+    <section class="group" aria-labelledby="up-title">
+      <h2 id="up-title">手取りを増やすには</h2>
+      <ul>
+        <li><a href="/tools/tax-saving/">節税シミュレーター</a>で、iDeCoやふるさと納税でどれだけ税金が減るかを確認できます。</li>
+        <li>パートやアルバイトで扶養の範囲を気にしている場合は、<a href="/tools/income-walls/">年収の壁チェッカー</a>で次の壁まであといくらかを確認できます。</li>
+        <li>医療費が多かった年や、副業をしている場合は、<a href="/tools/tax-return-check/">確定申告チェッカー</a>で申告が必要かを確認できます。</li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="related-title">
+      <h2 id="related-title">関連ページ</h2>
+      <ul class="cards">
+        <li><a href="/tools/freelance-rate/"><strong>フリーランス単価逆算機</strong><span>会社員と同じ手取りを目指す場合の必要売上と請求単価を試算。</span></a></li>
+        <li><a href="/career/" data-business-destination="career" data-business-entry="take_home_related"><strong>転職サポート【PR】</strong><span>働き方や希望条件の見直しを、提携の転職エージェントにLINEで相談できます。</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
+</body>
+</html>

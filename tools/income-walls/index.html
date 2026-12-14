@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>年収の壁チェッカー【2026年・2027年】119万・136万・178万など あといくらで超えるか</title>
+  <meta name="description" content="パート・アルバイトの年収を入れると、住民税（119万円）、親や配偶者の扶養（136万円）、社会保険の扶養（130万円・150万円）、所得税（178万円）の壁まであといくらかがわかる無料ツール。令和8・9年分の改正後の金額で判定します。">
+  <link rel="canonical" href="https://akitosite.com/tools/income-walls/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/income-walls/">
+  <meta property="og:title" content="年収の壁チェッカー【2026年・2027年】｜AKITO SAKAI">
+  <meta property="og:description" content="住民税・扶養・社会保険・所得税の壁まで、あといくら働けるかを確認。">
+  <meta property="og:image" content="https://akitosite.com/tools/income-walls/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="年収の壁チェッカー。あといくらで壁を超えるか。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="/media/media.css">
+  <link rel="stylesheet" href="../tax-saving/tax.css">
+  <link rel="stylesheet" href="./walls.css">
+  <script type="module" src="./app.mjs"></script>
+  <script defer src="/assets/business-analytics.js?v=20261214-money-tools" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"年収の壁チェッカー","url":"https://akitosite.com/tools/income-walls/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"年収の壁チェッカー","item":"https://akitosite.com/tools/income-walls/"}]}
+    ]
+  }
+  </script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
+</head>
+<body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="true">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">年収の壁チェッカー</span></nav>
+    <h1>年収の壁チェッカー</h1>
+    <p class="lead">パートやアルバイトの1年間の給与（見込み）を入れると、住民税、親や配偶者の扶養、社会保険、所得税の「壁」まで、あといくら働けるかがわかります。2026年の税制改正で、壁の金額は大きく変わりました。</p>
+    <p class="media-meta">2026年（令和8年）・2027年（令和9年）の1〜12月の給与で判定します。収入が給与だけの場合の目安で、入力した内容は保存も送信もしません。</p>
+
+    <form class="panel tx-form" id="income-walls" novalidate hidden>
+      <fieldset>
+        <legend>1年間の給与</legend>
+        <div class="tx-fields">
+          <div><label for="iw-pay">1〜12月の給与の合計（見込み・円）<small>交通費（非課税分）は除く</small></label><input id="iw-pay" type="text" inputmode="numeric" value="1200000" required></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>扶養</legend>
+        <div class="tx-work">
+          <label><input type="radio" name="iw-role" value="child" checked> 親の扶養に入っている</label>
+          <label><input type="radio" name="iw-role" value="spouse"> 配偶者の扶養に入っている</label>
+          <label><input type="radio" name="iw-role" value="self"> 扶養に入っていない</label>
+        </div>
+        <div class="iw-checks" id="iw-age-wrap">
+          <label><input type="checkbox" id="iw-age"> 12月31日時点で19〜22歳</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>働き方</legend>
+        <div class="iw-checks">
+          <label><input type="checkbox" id="iw-weekly"> 週の契約時間が20時間以上</label>
+          <label><input type="checkbox" id="iw-large"> 勤め先の従業員が51人以上</label>
+          <label><input type="checkbox" id="iw-student"> 昼間の学校に通う学生</label>
+        </div>
+      </fieldset>
+      <p id="iw-error" class="tx-error" role="alert" hidden>給与の合計を0以上の整数で入れてください。</p>
+      <button class="action" type="submit">壁を確認する</button>
+    </form>
+
+    <section id="iw-result" class="group" aria-labelledby="iw-result-title" hidden>
+      <h2 id="iw-result-title">判定結果</h2>
+      <p id="iw-status" tabindex="-1" role="status"></p>
+      <ul id="iw-cards" class="tx-cards"></ul>
+    </section>
+
+    <section class="group" aria-labelledby="list-title">
+      <h2 id="list-title">2026年・2027年の年収の壁一覧</h2>
+      <p>収入が給与だけの場合の金額です。税金の壁は1〜12月の給与の合計、社会保険の扶養は働く契約から見込まれる年収で判定します。</p>
+      <div class="panel media-table-wrap">
+        <table class="media-table iw-table">
+          <thead><tr><th scope="col">給与の年額</th><th scope="col">超えると起きること</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">119万円</th><td>自分に住民税がかかり始める（独身。市区町村により少し低い場合あり）</td></tr>
+            <tr><th scope="row">130万円</th><td>親や配偶者の健康保険の扶養から外れる（19〜22歳の子は150万円）</td></tr>
+            <tr><th scope="row">136万円</th><td>親の扶養控除がなくなる（19〜22歳を除く）。配偶者控除が配偶者特別控除に変わる（控除額は同じ）</td></tr>
+            <tr><th scope="row">159万円</th><td>19〜22歳の子の場合、親の控除（63万円）が減り始める</td></tr>
+            <tr><th scope="row">169万円</th><td>配偶者特別控除（38万円）が減り始める</td></tr>
+            <tr><th scope="row">178万円</th><td>自分に所得税がかかり始める</td></tr>
+            <tr><th scope="row">197万円</th><td>19〜22歳の子の場合、親の控除がなくなる</td></tr>
+            <tr><th scope="row">207万円</th><td>配偶者特別控除がなくなる</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>このほか、<strong>週20時間以上・従業員51人以上の勤め先</strong>で働く場合は、年収にかかわらず勤め先の社会保険に入ります（学生を除く）。以前の「106万円の壁」と呼ばれた月8.8万円の条件は、2026年10月になくなりました。従業員数の条件は、2027年10月から36人以上に広がる予定です。</p>
+    </section>
+
+    <section class="group" aria-labelledby="change-title">
+      <h2 id="change-title">何が変わったのか</h2>
+      <ul>
+        <li><strong>所得税の壁は178万円に</strong>：令和8年度の税制改正で、基礎控除が最大104万円、給与所得控除の最低額が74万円になりました。2026年12月1日に施行され、2026年分の所得税から適用されます（会社員は12月の年末調整で反映）。</li>
+        <li><strong>扶養に入れる上限は136万円に</strong>：扶養される人の合計所得の上限が62万円になり、給与だけなら136万円までです。</li>
+        <li><strong>住民税は119万円に</strong>：2026年の給与にかかる住民税（2027年度分）から、給与所得控除の最低額が74万円になります。</li>
+        <li><strong>社会保険の130万円は変わらない</strong>：2026年4月から、残業などで一時的に130万円を超えても、働く契約の内容で見込まれる年収が130万円未満なら、原則として扶養のままと扱われます。</li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="note-title">
+      <h2 id="note-title">注意すること</h2>
+      <ul>
+        <li>社会保険の扶養から外れると、自分で保険料を払うため、手取りが大きく減ることがあります。130万円の少し上で働くと、130万円未満のときより手取りが少なくなる場合があります。</li>
+        <li>配偶者の控除は、配偶者自身の所得が900万円以下の場合の金額です。それより高いと控除額は小さくなります。</li>
+        <li>健康保険組合によっては、扶養の基準や確認方法が異なります。家族の勤め先や健康保険組合にも確認してください。</li>
+        <li>住民税の金額や、自治体の手当・給付の条件は、市区町村によって異なります。</li>
+      </ul>
+      <p class="media-meta">出典：<a href="https://www.nta.go.jp/users/gensen/2026kiso/index.htm" rel="noopener">国税庁 令和8年度税制改正による所得税の基礎控除の引上げ等</a>、<a href="https://www.city.edogawa.tokyo.jp/e013/kurashi/zeikin/juminzei/r9kaisei.html" rel="noopener">江戸川区 2027年度分住民税から適用されるもの</a>、<a href="https://www.nenkin.go.jp/oshirase/taisetu/2025/202508/0819.html" rel="noopener">日本年金機構 19歳以上23歳未満の被扶養者認定</a>、<a href="https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202605/0501.html" rel="noopener">日本年金機構 労働契約内容による被扶養者の認定</a>（2026年12月14日確認）。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-title">
+      <h2 id="related-title">関連ページ</h2>
+      <ul class="cards">
+        <li><a href="/tools/take-home/"><strong>手取り計算機</strong><span>年収から税金と社会保険料を引いた手取りを計算。</span></a></li>
+        <li><a href="/tools/tax-saving/"><strong>節税シミュレーター</strong><span>iDeCo・ふるさと納税・青色申告で税金がいくら減るか。</span></a></li>
+        <li><a href="/tools/tax-return-check/"><strong>確定申告チェッカー</strong><span>確定申告が必要か、すると税金が戻るかを判定。</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
+</body>
+</html>

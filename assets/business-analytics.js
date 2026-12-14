@@ -60,6 +60,16 @@
     }
   });
 
+  document.getElementById("income-walls")?.addEventListener("income-walls-checked", event => {
+    if (["self", "child", "spouse"].includes(event.detail)) record("service_use", { service_id: "income_walls", dependent_role: event.detail });
+  });
+  document.getElementById("take-home")?.addEventListener("take-home-calculated", () => {
+    record("service_use", { service_id: "take_home" });
+  });
+  document.getElementById("tax-return-check")?.addEventListener("tax-return-checked", event => {
+    if (["required", "refund", "none"].includes(event.detail)) record("service_use", { service_id: "tax_return_check", result: event.detail });
+  });
+
   document.getElementById("game-plan")?.addEventListener("game-plan-generated", event => {
     const { group, minutes } = event.detail || {};
     if (["two", "three_to_four"].includes(group) && [5, 10, 20].includes(minutes)) {

@@ -1,0 +1,10 @@
+.tx-card p:last-child { margin: 0; font-size: .95rem; }
+.tx-card.is-loss { border-color: #b3261e; }
+.iw-checks { display: grid; gap: 4px; }
+.iw-checks label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
+.iw-checks input { width: 20px; height: 20px; accent-color: #886b00; flex: none; }
+#iw-status { font-weight: 700; font-size: 1.1rem; }
+#iw-status:focus { outline: none; }
+.iw-table { min-width: 34rem; }
+#trc-status { font-weight: 700; font-size: 1.1rem; }
+#trc-status:focus { outline: none; }

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>確定申告チェッカー【2026年分】必要か・すると税金が戻るかを判定</title>
+  <meta name="description" content="会社員・個人事業主・年金受給者・退職した人が、2026年分（令和8年分）の確定申告が必要かどうかを、質問に答えて判定する無料ツール。副業20万円、医療費控除、ふるさと納税、住宅ローン控除など、申告すると税金が戻るケースもわかります。">
+  <link rel="canonical" href="https://akitosite.com/tools/tax-return-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/tax-return-check/">
+  <meta property="og:title" content="確定申告チェッカー【2026年分】｜AKITO SAKAI">
+  <meta property="og:description" content="確定申告が必要か、申告すると税金が戻るかを質問に答えて判定。">
+  <meta property="og:image" content="https://akitosite.com/tools/tax-return-check/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="確定申告チェッカー。必要か、税金が戻るかを判定。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="/media/media.css">
+  <link rel="stylesheet" href="../tax-saving/tax.css">
+  <link rel="stylesheet" href="../income-walls/walls.css">
+  <script type="module" src="./app.mjs"></script>
+  <script defer src="/assets/business-analytics.js?v=20261214-money-tools" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"確定申告チェッカー","url":"https://akitosite.com/tools/tax-return-check/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"確定申告チェッカー","item":"https://akitosite.com/tools/tax-return-check/"}]}
+    ]
+  }
+  </script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
+</head>
+<body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="true">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">確定申告チェッカー</span></nav>
+    <h1>確定申告チェッカー</h1>
+    <p class="lead">当てはまるものを選ぶだけで、2026年分（2026年1〜12月）の確定申告が必要かどうかと、申告すると税金が戻る可能性があるかを判定します。</p>
+    <p class="media-meta">日本に住んでいる個人の所得税の目安です。入力した内容は保存も送信もしません。</p>
+
+    <form class="panel tx-form" id="tax-return-check" novalidate hidden>
+      <fieldset>
+        <legend>2026年の働き方</legend>
+        <div class="tx-work">
+          <label><input type="radio" name="trc-work" value="employee" checked> 会社員・パート（年末調整あり）</label>
+          <label><input type="radio" name="trc-work" value="freelance"> 個人事業主・フリーランス</label>
+          <label><input type="radio" name="trc-work" value="pension"> 年金を受け取っている</label>
+          <label><input type="radio" name="trc-work" value="retired"> 年の途中で退職し、年末調整を受けていない</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>当てはまるものをすべて選んでください</legend>
+        <div class="iw-checks">
+          <label data-works="employee"><input type="checkbox" name="over20m"> 給与の収入が2,000万円を超える</label>
+          <label data-works="employee pension retired"><input type="checkbox" name="side20"> 副業などの所得（収入−経費）や2か所目の給与が、合わせて20万円を超える</label>
+          <label data-works="employee pension retired"><input type="checkbox" name="sideSmall"> 副業などの所得はあるが、20万円以下</label>
+          <label data-works="freelance"><input type="checkbox" name="profit"> 所得（売上−経費）が、基礎控除（最大104万円）や社会保険料などの控除の合計を超える</label>
+          <label data-works="freelance"><input type="checkbox" name="withheld"> 報酬から所得税を差し引かれている（支払調書や請求書の源泉徴収）</label>
+          <label data-works="pension"><input type="checkbox" name="pension400"> 公的年金などの収入が400万円を超える</label>
+          <label data-works="employee freelance pension retired"><input type="checkbox" name="medical"> 1年間の医療費が10万円を超えた（家族の分も合わせて）</label>
+          <label data-works="employee freelance pension retired"><input type="checkbox" name="furusato"> ふるさと納税の寄付先が6自治体以上、またはワンストップ特例の申請をしていない</label>
+          <label data-works="employee freelance pension retired"><input type="checkbox" name="housing"> 住宅ローンで家を買い、2026年に住み始めた</label>
+          <label data-works="employee"><input type="checkbox" name="missed"> iDeCoや生命保険料の控除を年末調整で出し忘れた</label>
+        </div>
+      </fieldset>
+      <button class="action" type="submit">判定する</button>
+    </form>
+
+    <section id="trc-result" class="group" aria-labelledby="trc-result-title" hidden>
+      <h2 id="trc-result-title">判定結果</h2>
+      <p id="trc-status" tabindex="-1" role="status"></p>
+      <ul id="trc-cards" class="tx-cards"></ul>
+    </section>
+
+    <section class="group" aria-labelledby="when-title">
+      <h2 id="when-title">2026年分の確定申告はいつ？</h2>
+      <ul>
+        <li><strong>申告と納税の期間</strong>：2027年2月16日（火）〜3月15日（月）</li>
+        <li><strong>税金が戻る還付申告</strong>：2027年1月1日から5年間提出できます。2月16日を待たずに出せます。</li>
+        <li><strong>ふるさと納税のワンストップ特例</strong>：申請書の提出期限は2027年1月10日です。確定申告をする人は使えません。</li>
+      </ul>
+      <p>スマートフォンやパソコンから、<a href="https://www.keisan.nta.go.jp/" rel="noopener">国税庁の確定申告書等作成コーナー</a>で作成し、e-Taxで提出できます。</p>
+    </section>
+
+    <section class="group" aria-labelledby="rule-title">
+      <h2 id="rule-title">確定申告が必要な主な人</h2>
+      <div class="panel media-table-wrap">
+        <table class="media-table iw-table">
+          <thead><tr><th scope="col">働き方</th><th scope="col">確定申告が必要な主なケース</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">会社員・パート</th><td>給与が2,000万円を超える／副業などの所得や2か所目の給与が20万円を超える</td></tr>
+            <tr><th scope="row">個人事業主・フリーランス</th><td>所得が控除の合計を超えて、所得税がかかる</td></tr>
+            <tr><th scope="row">年金を受け取っている人</th><td>公的年金などの収入が400万円を超える／年金以外の所得が20万円を超える</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>「20万円」は収入ではなく、収入から経費を引いた<strong>所得</strong>で判断します。20万円以下で確定申告をしない場合でも、住民税の申告は必要です。</p>
+      <p>このほか、不動産や株の売却、相続などがあった場合も申告が必要になることがあります。くわしくは<a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/index.htm" rel="noopener">国税庁の確定申告特集</a>や税務署で確認してください。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-title">
+      <h2 id="related-title">関連ページ</h2>
+      <ul class="cards">
+        <li><a href="/tools/tax-saving/"><strong>節税シミュレーター</strong><span>iDeCo・ふるさと納税・青色申告で税金がいくら減るか。</span></a></li>
+        <li><a href="/tools/take-home/"><strong>手取り計算機</strong><span>年収から税金と社会保険料を引いた手取りを計算。</span></a></li>
+        <li><a href="/tools/income-walls/"><strong>年収の壁チェッカー</strong><span>扶養・住民税・所得税の壁まであといくらか。</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
+</body>
+</html>
