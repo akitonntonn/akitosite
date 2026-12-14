@@ -1,6 +1,127 @@
 {
- "updated": "2026-12-13T09:46:43.939Z",
+ "updated": "2026-12-14T10:11:14.076Z",
  "items": [
+  {
+   "id": "doi:10.1016/j.smrv.2026.102419",
+   "title": "How do pharmacotherapy and CBT-I affect REM sleep in insomnia? A systematic review and network meta-analysis",
+   "authors": [
+    "Palagini L",
+    "Caiazza C",
+    "Grenno G",
+    "Gambini M",
+    "Gemignani A",
+    "Ferini Strambi L"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-09",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Sleep medicine reviews",
+   "peer_reviewed": true,
+   "abstract": "Background Insomnia disorder is a major public health concern associated with severe nocturnal and diurnal impairments. Emerging neurobiological frameworks highlight rapid eye movement (REM) sleep instability and fragmentation as core mechanisms driving persistent multi-systemic hyperarousal. Treatments for insomnia, including pharmacotherapy and Cognitive Behavioral Therapy (CBT-I), target multiple neurotransmitter networks to modify sleep parameters. However, the comparative impact of these interventions on REM sleep architecture remains unestablished. Objectives To compare the effects of insomnia disorder interventions on polysomnographic REM sleep duration, proportion, and latency. Methods We systematically searched PubMed, EMBASE, CENTRAL, and ClinicalTrials.gov until 10/27/2026, for randomized controlled trials (RCTs) in adults with insomnia disorder reporting REM sleep outcomes. We conducted frequentist random-effects network meta-analyses of endpoint values, with separate treatment nodes for each drug and dose. We employed standardized mean differences (SMDs) with 95% confidence intervals (CIs), assessed risk of bias using RoB2, and evaluated confidence in evidence using CINeMA. Results The review included 52 studies from 50 publications. Compared with placebo, REM duration was significantly longer with daridorexant 25 mg (SMD = 0.31, 95%CI[0.02; 0.60]), daridorexant 50 mg (SMD = 0.65,95%CI[0.30; 1.01]), and lemborexant 10 mg (SMD = 0.67,95%CI[0.32; 1.02]). REM proportion was significantly higher with lemborexant 10 mg (SMD = 0.34,95%CI[0.10; 0.59]), suvorexant 20 mg (SMD = 0.21,95%CI[0.01; 0.42]), and suvorexant 40 mg (SMD = 0.30,95%CI[0.10; 0.50]), whereas daridorexant did not significantly differ from placebo on this outcome. REM latency was significantly shorter with suvorexant 40 mg, lemborexant 5 and 10 mg, suvorexant 20 mg, and ramelteon 8 mg. Flunitrazepam 2 mg was associated with shorter REM duration, lower REM proportion, and longer REM latency. Selected doses of other benzodiazepines, some Z-drugs, and low-dose doxepin were also associated with lower REM proportion. CBT-I showed a nonsignificant difference vs. placebo in REM proportion. Conclusions Insomnia interventions show different effects on REM sleep macroarchitecture according to the investigated molecule and dose. Dual orexin receptor antagonists were associated with preservation or increases in REM parameters, whereas several GABAergic modulators were associated with reduced REM proportion or delayed REM onset.",
+   "url": "https://doi.org/10.1016/j.smrv.2026.102419",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "doi:10.1155/da/9120104",
+   "title": "Rumination, Anxiety, and Depressive Symptoms in Parents of Adolescents With Depression: A Comparative Mediation Analysis Between Mothers and Fathers",
+   "authors": [
+    "Wang Y",
+    "Wen Z",
+    "Li J",
+    "Huang B",
+    "Zhou Y",
+    "Zou X"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-11",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Depression and anxiety",
+   "peer_reviewed": true,
+   "abstract": "Parents of children with depression often experience heightened caregiving burden, while little attention has been paid to their increased depression risk and the mechanism underlying their depressive symptoms. Based on data collected from 1410 parents of adolescents diagnosed with major depressive disorder (MDD) across 9 different provinces in China, this study first used mediation analysis and the bootstrap method to examine the association between parental and adolescent depressive symptoms, and to test the mediating role of parental rumination and anxiety. Then, subgroup analysis was used to explore differences between mothers and fathers. Results show a significantly positive association between parental and adolescent depressive symptoms ( β = 0.037, p = 0.008), with parental rumination (estimated indirect effect = 0.005, 95% CI = [0.001, 0.010]) and parental anxiety (estimated indirect effect = 0.026, 95% CI = [0.008, 0.045]) serving as indirect pathways, suggesting that more severe adolescent depression is linked to more rumination, anxiety, and depressive symptoms in parents. Subgroup analysis further identified gender-specific indirect association patterns: for mothers, the positive association between maternal and adolescent depressive symptoms was mediated by maternal anxiety (estimated indirect effect = 0.026, 95% CI = [0.004, 0.048]) rather than rumination. In contrast, for fathers, paternal rumination (estimated indirect effect = 0.014, 95% CI = [0.004, 0.029]), rather than anxiety, mediated the association, suggesting that mothers and fathers may exhibit different patterns of psychological response in rearing adolescent offspring with depression. Findings of this study can provide new evidence for alleviating the psychological burden of caregivers and offer gender-specific insights for family-based intervention strategies in adolescent depression.",
+   "url": "https://doi.org/10.1155/da/9120104",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "doi:10.1016/j.actpsy.2026.108296",
+   "title": "Ageing and food well-being: Insights from older adults in India",
+   "authors": [
+    "Prabha S",
+    "Kaladharan S",
+    "Rejikumar G",
+    "Manayath D"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Acta psychologica",
+   "peer_reviewed": true,
+   "abstract": "Food well-being (FWB) refers to a positive psychological, physical, emotional, and social relationship with food at both individual and societal levels. Existing FWB research largely treats the consumer as a stable subject and says little about how well-being is produced when sensory, physical, cognitive, and social capacities change with age. This study examines how older adults in urban India perceive, experience, and navigate contemporary commercial and digital food environments in relation to FWB. A qualitative research design was employed using semi-structured interviews with 19 adults aged 60 years and above who were familiar with restaurants and food delivery platforms. Data were analysed using deductive qualitative analysis guided by the FWB framework, particularly dimensions such as food literacy, food socialisation, food availability, food marketing, and food policy, while also allowing inductive themes to emerge. Findings support the continued relevance of five FWB domains but show that ageing changes in how they are experienced. Drawing on embodiment, adaptation, and socially distributed cognition, the study proposes two concepts: embodied food literacy, where bodily feedback and accumulated experience guide food decisions, and reverse socialisation, where younger family members help older adults navigate digital food practices. Convenience was valued, but digital reliance also brought dependency, affordability concerns, promotional pressure, and informational complexity, alongside strong concerns about safety, transparency, and age inclusivity. The study theorises later-life FWB as an adaptive, relational process shaped by person-food environment fit, contributing to the FWB and ageing literature.",
+   "url": "https://doi.org/10.1016/j.actpsy.2026.108296",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "doi:10.1037/fam0001503",
+   "title": "Prenatal social support buffers the impact of posttraumatic stress disorder symptoms on parenting quality",
+   "authors": [
+    "Franz MR",
+    "Archibald EA",
+    "Nuttall AK",
+    "Bogat GA",
+    "Lonstein JS",
+    "Martinez-Torteya C"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-07",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Journal of family psychology",
+   "peer_reviewed": true,
+   "abstract": "Maternal perinatal posttraumatic stress disorder (PTSD) can negatively influence caregiving quality and the development of healthy parent-child attachment. Increasing awareness of the transmission of trauma across generations underscores the need for research identifying protective factors during the prenatal period that might mitigate these effects. We examined the extent to which perceived social support during early pregnancy buffers the effect of maternal PTSD severity on observed parenting 6 months postpartum. Participants were 446 at-risk pregnant women (i.e., exposure to past-year intimate partner violence, family conflict, neighborhood violence, or financial strain). PTSD symptoms and amount and type of social support were measured via questionnaire at 15 weeks of pregnancy. At 6 months postpartum, parents and children engaged in a free play task, which was coded for five distinct parenting domains, together constituting a latent variable representing positive parenting. Structural equation modeling revealed that number of social supports, b = -0.02, SE = 0.01, p b = -0.20, SE = 0.08, p < .05, moderated the effect of PTSD severity on positive parenting. Specifically, having six or more close supports and experiencing average or higher levels of emotional support buffered the risk to positive parenting posed by PTSD symptoms. Tangible support had no moderating effect. Findings suggest interventions focused on amplifying the amount and quality of social support during early pregnancy might promote positive parenting among mothers with symptoms of PTSD. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "url": "https://doi.org/10.1037/fam0001503",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "doi:10.1371/journal.pone.0362752",
+   "title": "Do Guinea baboons learn for the sake of it? Evidence consistent with curiosity driven by learning progress in Papio papio",
+   "authors": [
+    "Baudouin N",
+    "Ten A",
+    "Mercier H",
+    "Claidière N"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "PloS one",
+   "peer_reviewed": true,
+   "abstract": "Recent studies have highlighted the multifaceted nature of curiosity to explain a larger range of exploratory behaviors. In particular, learning-progress-driven curiosity has been proposed to account for situations in which individuals expose themselves to uncertainty in order to gain mastery over their environment. However, research on curiosity in non-human animals has never directly targeted this type of curiosity. To address this gap, we designed a novel task in which Guinea baboons (Papio papio) chose between five forced-choice memory tasks differing in difficulty, and thus in potential for improvement. We compared a baseline reinforcement learning model in which choices depended only on participants' history of rewards with a model in which successes are weighted by task complexity. Most participants were best fitted by the baseline reinforcement learning model, but two individuals' decisions were best accounted for by the complexity-weighted model. These results show that some non-human primates forgo immediate rewards to choose more complex tasks. Because task complexity is only an indirect proxy for learning progress, this pattern is consistent with, but does not directly demonstrate, learning-progress-driven curiosity.",
+   "url": "https://doi.org/10.1371/journal.pone.0362752",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "doi:10.1177/00187208261515251",
+   "title": "Cognitive Performance and Subjective Fatigue Following Walking-Desk Use in Healthy Adults: Effects of Various Degrees of Cognitive Demand and Walking Speed",
+   "authors": [
+    "Grosprêtre S",
+    "Duclos M",
+    "Guirado T",
+    "Thivel D",
+    "Metz L"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-12",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Human factors",
+   "peer_reviewed": true,
+   "abstract": "ObjectiveTo explore the effects of varied physical and cognitive demands during active desk use on cognitive executive function and perceived workload.BackgroundActive desks have been widely studied for their effects on energy metabolism and cardiometabolic health. However, their cognitive implications remain largely underexplored.MethodsFifteen healthy young male participants (mean age: 23.4 ± 2.9 years) completed 4 randomized experimental sessions on separate days. Each session consisted of a dual task of 45 minutes involving walking on a treadmill while performing a cognitive task (CT). Two different levels of difficulty were implemented (CT1 and CT2), and two walking velocities (V1 and V2). Therefore, the 4 conditions were implemented as follows: V1 + CT1, V1 + CT2, V2 + CT1, and V2 + CT2. Before and after each condition, scales measuring subjective fatigue, mental, and physical workload were used. A battery of standardized tests was implemented to assess executive functions such as inhibition (Stroop Task), flexibility (Trail Making Test), or working memory.ResultsSubjective fatigue was equally affected after all conditions. While remaining low, perceived mental demand was higher for CT2 as compared to CT1, and physical demand higher in V2 as compared to V1, without interactions. Scores in mental calculus, inhibition, and selective attention were improved after all conditions, with greater effect for V1CT1. Other cognitive functions were not affected significantly.ConclusionWalking desks do not seem to impair subsequent cognitive performance, and in some case, even promote it.ApplicationWalking desk could be a strategy to reduce sedentary time without compromising cognitive efficiency.",
+   "url": "https://doi.org/10.1177/00187208261515251",
+   "added": "2026-12-14"
+  },
   {
    "id": "doi:10.1097/nnr.0000000000000967",
    "title": "Characteristics, Symptoms, and Functional Performance in Comorbid Insomnia and Sleep- Disordered Breathing in Stable Heart Failure",
