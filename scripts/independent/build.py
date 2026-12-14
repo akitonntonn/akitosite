@@ -68,32 +68,33 @@ def page(path, title, description, content, noindex=False):
 
 
 def app_html(src, path):
-    html = read(src)
+    html = read(src).replace("https://akitosite.com/", ORIGIN + "/")
     for block in ("header", "footer"):
         html, count = re.subn(rf"<!-- site-frame:{block} -->.*?<!-- /site-frame:{block} -->",
                               navigation(path, block == "footer"), html, flags=re.S)
         assert count == 1, src
-    html = html.replace("https://akitosite.com/", ORIGIN + "/")
     # Keep the new sites ad-free until each has been reviewed separately.
     html = re.sub(r'^<(?:meta name="google-adsense-account"|script async src="https://pagead2\.|script src="advertising.js").*\n', "", html, flags=re.M)
     if STUDY:
         html = html.replace('href="../english/premium"', 'href="/english/premium"')
         if src == "korean/index.html":
             html = re.sub(r'let adLoaded = false;.*?\n}\nconst esc =', 'function updateAds() {}\nconst esc =', html, flags=re.S)
-            html = re.sub(r'    <div class="plans">\s*<button class="plan" data-buy="month".*?\n    </div>',
-                          '    <p class="fine">新規購入は準備中です。無料の学習はそのまま利用できます。</p>', html, flags=re.S)
-            html = html.replace(':"いつでも解約OK"', ':"新規受付休止中"')
+            html = re.sub(r'^  .*?id="goPrem(?:Mix)?".*\n', '', html, flags=re.M)
+            html = re.sub(r'function premHTML\(\)\{.*?\n\}\nfunction meHTML',
+                          'function premHTML(){ return ""; }\nfunction meHTML', html, flags=re.S)
         if src == "korean/privacy.html":
             html = html.replace('</main>', '<p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
     else:
         html = html.replace("/kondate/", "/")
+        html = html.replace('体調と減量に合わせて、今日食べるものを決める', '家にある食材と人数から、今日の献立を決める')
+        html = html.replace('</head>', '<style>@media(max-width:460px){.row:has(#date){grid-template-columns:1fr} .top p{font-size:14px}}</style></head>')
         html = html.replace('<div class="wrap"><a class="back" href="/">← トップへ</a></div>', '')
     return html
 
 
 copy("assets/favicon.svg")
 frame = read("assets/site-frame.css")
-frame += "\n.sf-top .sf-logo, .sf-end .sf-logo {font-weight:800} .sf-nav a{font-size:.85rem}\n"
+frame += "\n.sf-top .sf-logo, .sf-end .sf-logo {font-weight:700;font-family:var(--sf-body)} .sf-nav a{font-size:.85rem}\n"
 frame += ":root{--sf-dark:#112d39;--sf-accent:#80e1c7}" if STUDY else ":root{--sf-dark:#123c2a;--sf-accent:#ffdc70}"
 write("assets/site-frame.css", frame)
 copy(HERE / "guide.css", "assets/guide.css")
@@ -109,6 +110,12 @@ if STUDY:
             if src.suffix == ".html":
                 path = "/" + str(dest).replace("index.html", "").removesuffix(".html")
                 write(dest, app_html(str(dest), path))
+            elif src.name == "premium.js":
+                write(dest, read(src).replace("restore.hidden = subscribed", "restore.hidden = !enabled || subscribed"))
+            elif src.name == "mix.js":
+                text = read(src).replace("韓国語アプリで更新するとまた使えます。", "")
+                write(dest, re.sub(r'月額480円・年額3,800円。登録済みの方は.*?</p>',
+                                   '現在は新規受付を休止しています。韓国語と英語はそれぞれ無料で学習できます。</p>', text))
             elif src.name != "advertising.js" and src.suffix in (".js", ".json", ".png", ".css"):
                 copy(dest)
     # Only expose the language application's API on this project.
