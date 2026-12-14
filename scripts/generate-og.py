@@ -41,6 +41,7 @@ PAGES = {
     "tools/cook-vs-out": ("自炊 vs 外食・デリバリー", "食費と手間を時給換算して比較"),
     "tools/freelance-rate": ("フリーランス単価逆算機", "会社員の手取りから必要売上と請求単価を試算"),
     "tools/website-cost": ("ホームページ制作費用シミュレーター", "ページ数と修正回数から総額を試算"),
+    "tools/tax-saving": ("節税シミュレーター", "iDeCo・ふるさと納税・青色申告でいくら減るか"),
     "media/spending-in-work-hours": ("その買い物は何時間分の労働？", "時給で考える出費の見直し方"),
     "media/commute-vs-rent": ("職場の近くか、郊外か", "通勤時間をお金に換算して家賃と比べる"),
     "media/screen-time-life-years": ("1日3時間のスマホは一生で何年分？", "スマホ時間の計算と無理なく減らす方法"),

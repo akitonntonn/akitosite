@@ -1,0 +1,28 @@
+.tx-form { max-width: 46rem; }
+.tx-form fieldset { margin: 0 0 12px; padding: 12px; border: 1px solid #494958; border-radius: 10px; }
+.tx-form legend { padding: 0 6px; font-weight: 800; }
+.tx-work { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.tx-work label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
+.tx-work input { width: 20px; height: 20px; accent-color: #886b00; }
+.tx-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px; }
+.tx-fields > div { display: flex; flex-direction: column; justify-content: flex-end; }
+.tx-fields > div[hidden] { display: none; }
+.tx-fields label { display: block; font-weight: 700; }
+.tx-fields small { display: block; font-weight: 400; opacity: .8; }
+.tx-fields input, .tx-fields select {
+  width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 10px;
+  color: var(--ink); background: white; color-scheme: light;
+  border: 1px solid #667083; border-radius: 6px; font: inherit;
+}
+.tx-fields input:focus-visible, .tx-fields select:focus-visible, .tx-work input:focus-visible { outline: 3px solid #7049d7; outline-offset: 3px; }
+.tx-error { color: #b3261e; font-weight: 700; }
+#tx-status { font-weight: 700; font-size: 1.1rem; }
+#tx-status:focus { outline: none; }
+.tx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tx-card { padding: 16px; border: 2px solid #494958; border-radius: 12px; background: var(--surface); color: var(--ink); }
+.tx-card.is-gain { border-color: #2e7d4f; }
+.tx-card.is-furusato { border-color: var(--accent); }
+.tx-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.tx-big { margin: 0 0 8px; font-size: 1.3rem; font-weight: 800; }
+.tx-card ul { margin: 0; padding-left: 1.2em; font-size: .95rem; }
+.tx-table { min-width: 36rem; }

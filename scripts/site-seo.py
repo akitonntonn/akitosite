@@ -30,6 +30,7 @@ FEATURED_PAGES = (
     "/tools/screen-time/",
     "/tools/cook-vs-out/",
     "/tools/freelance-rate/",
+    "/tools/tax-saving/",
     "/media/party-games-one-phone/",
     "/media/chinchiro-rules/",
     "/media/party-host-guide/",

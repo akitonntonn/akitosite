@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>節税シミュレーター｜iDeCo・ふるさと納税・青色申告でいくら税金が減るか計算</title>
+  <meta name="description" content="年収または所得を入れると、iDeCo、ふるさと納税、小規模企業共済、青色申告、医療費控除でそれぞれ所得税と住民税がいくら減るかを試算する無料ツール。会社員と個人事業主・フリーランスに対応。2026・2027年の税制で計算します。">
+  <link rel="canonical" href="https://akitosite.com/tools/tax-saving/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="AKITO SAKAI">
+  <meta property="og:url" content="https://akitosite.com/tools/tax-saving/">
+  <meta property="og:title" content="節税シミュレーター｜AKITO SAKAI">
+  <meta property="og:description" content="iDeCo・ふるさと納税・青色申告などで、所得税と住民税がいくら減るかを試算。">
+  <meta property="og:image" content="https://akitosite.com/tools/tax-saving/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="節税シミュレーター。iDeCo・ふるさと納税・青色申告でいくら減るか。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/hub.css">
+  <link rel="stylesheet" href="/media/media.css">
+  <link rel="stylesheet" href="./tax.css">
+  <script type="module" src="./app.mjs"></script>
+  <script defer src="/assets/business-analytics.js?v=20261214-tax-saving" data-ga4-id="G-58GQMQPTTL"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"節税シミュレーター","url":"https://akitosite.com/tools/tax-saving/","operatingSystem":"Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://akitosite.com/"},{"@type":"ListItem","position":2,"name":"便利ツール","item":"https://akitosite.com/tools/"},{"@type":"ListItem","position":3,"name":"節税シミュレーター","item":"https://akitosite.com/tools/tax-saving/"}]}
+    ]
+  }
+  </script>
+  <!-- site-frame:head -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
+  <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
+  <!-- /site-frame:head -->
+</head>
+<body>
+  <!-- site-frame:header -->
+  <header class="sf-top">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-nav" aria-label="サイト全体"><a href="/games/">ゲーム</a><a href="/tools/" aria-current="true">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a></nav>
+    </div>
+  </header>
+  <!-- /site-frame:header -->
+  <main class="wrap">
+    <nav class="crumb" aria-label="パンくず"><a href="/">トップ</a> / <a href="/tools/">便利ツール</a> / <span aria-current="page">節税シミュレーター</span></nav>
+    <h1>節税シミュレーター</h1>
+    <p class="lead">年収（個人事業主は所得）を入れると、iDeCo、ふるさと納税、小規模企業共済、青色申告、医療費控除で、所得税と住民税がそれぞれいくら減るかを試算します。どの対策から始めると効果が大きいかを比べられます。</p>
+    <p class="media-meta"><time datetime="2026-12-14">2026年12月14日</time>時点で国税庁が公表している令和8・9年分（2026・2027年）の基礎控除・給与所得控除で計算します。独身・扶養なしを想定した目安で、入力した内容は保存も送信もしません。</p>
+
+    <form class="panel tx-form" id="tax-saving" novalidate hidden>
+      <fieldset>
+        <legend>働き方</legend>
+        <div class="tx-work">
+          <label><input type="radio" name="tx-work" value="employee" checked> 会社員・公務員</label>
+          <label><input type="radio" name="tx-work" value="freelance"> 個人事業主・フリーランス</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>収入と社会保険料（1年分）</legend>
+        <div class="tx-fields">
+          <div><label for="tx-amount" id="tx-amount-label">年収（額面）</label><input id="tx-amount" type="text" inputmode="numeric" value="5000000" required></div>
+          <div><label for="tx-social">社会保険料（円）<small id="tx-social-hint"></small></label><input id="tx-social" type="text" inputmode="numeric" placeholder="例 750000"></div>
+          <div data-for="freelance" hidden><label for="tx-blue">今の確定申告</label>
+            <select id="tx-blue">
+              <option value="white">白色申告</option>
+              <option value="blue10">青色申告（10万円控除）</option>
+              <option value="blue65">青色申告（65万円控除）</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>試したい対策（0なら計算しません）</legend>
+        <div class="tx-fields">
+          <div><label for="tx-ideco">iDeCoの掛金（月・円）<small>上限は働き方と企業年金で異なります</small></label><input id="tx-ideco" type="text" inputmode="numeric" value="23000"></div>
+          <div data-for="freelance" hidden><label for="tx-kyosai">小規模企業共済の掛金（月・円）<small>1,000〜70,000円</small></label><input id="tx-kyosai" type="text" inputmode="numeric" value="30000"></div>
+          <div><label for="tx-medical">1年間の医療費（円）<small>保険などで戻った分を引いた額</small></label><input id="tx-medical" type="text" inputmode="numeric" value="0"></div>
+          <div><label for="tx-other">その他の所得控除（円）<small>生命保険料控除など。わからなければ0</small></label><input id="tx-other" type="text" inputmode="numeric" value="0"></div>
+        </div>
+      </fieldset>
+      <p id="tx-error" class="tx-error" role="alert" hidden></p>
+      <button class="action" type="submit">節税額を計算する</button>
+    </form>
+
+    <section id="tx-result" class="group" aria-labelledby="tx-result-title" hidden>
+      <h2 id="tx-result-title">試算結果</h2>
+      <p id="tx-status" tabindex="-1" role="status"></p>
+      <ul id="tx-cards" class="tx-cards"></ul>
+      <p class="media-meta">住民税は翌年の6月以降に払う分が減ります。個人事業税、国民健康保険料、配偶者控除・扶養控除、住宅ローン控除などは計算に含めていません。</p>
+    </section>
+
+    <section class="group" aria-labelledby="how-title">
+      <h2 id="how-title">節税のしかた</h2>
+      <p>どれも、国の制度として認められている所得控除です。税金が減る額は「控除される金額 × 自分の税率（所得税5〜45%＋住民税10%）」が目安で、所得が高い人ほど効果が大きくなります。</p>
+      <div class="panel media-table-wrap">
+        <table class="media-table tx-table">
+          <thead><tr><th scope="col">対策</th><th scope="col">使える人</th><th scope="col">差し引かれる額</th><th scope="col">手続き</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">iDeCo</th><td>会社員・公務員・個人事業主など</td><td>掛金の全額</td><td>会社員は年末調整、個人事業主は確定申告</td></tr>
+            <tr><th scope="row">ふるさと納税</th><td>所得税・住民税を払っている人</td><td>寄付額から2,000円を引いた額（上限あり）</td><td>ワンストップ特例か確定申告</td></tr>
+            <tr><th scope="row">小規模企業共済</th><td>個人事業主・小さな会社の役員</td><td>掛金の全額（月1,000〜70,000円）</td><td>年末調整か確定申告</td></tr>
+            <tr><th scope="row">青色申告</th><td>個人事業主・フリーランス</td><td>所得から最大65万円</td><td>事前に青色申告の承認申請、確定申告</td></tr>
+            <tr><th scope="row">医療費控除</th><td>医療費が多かった人</td><td>医療費から10万円（所得200万円未満は所得の5%）を引いた額</td><td>確定申告</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>iDeCo（個人型確定拠出年金）</h3>
+      <ul>
+        <li>自分で掛金を積み立てて運用する年金です。掛金が全額所得控除になるので、続ける限り毎年税金が減ります。</li>
+        <li>原則60歳まで引き出せません。受け取るときは退職所得控除などの対象ですが、税金がかかる場合があります。口座の手数料もかかります。</li>
+        <li>掛金の上限は2027年1月の掛金から引き上げられ、企業年金のない会社員は月2.3万円から6.2万円、個人事業主は国民年金基金と合わせて月6.8万円から7.5万円になる予定です。くわしくは<a href="https://www.ideco-koushiki.jp/" rel="noopener">iDeCo公式サイト</a>で確認してください。</li>
+      </ul>
+      <h3>ふるさと納税</h3>
+      <ul>
+        <li>好きな自治体に寄付すると、寄付額から2,000円を引いた分が所得税と住民税から差し引かれます。上限を超えた分は自己負担になります。</li>
+        <li>確定申告をしない会社員は、寄付先が5自治体以内なら「ワンストップ特例」の申請で手続きできます。</li>
+        <li>その年の分は12月31日の寄付までです。年収が確定する前なので、上限ぎりぎりではなく少し余裕をもたせると安心です。</li>
+      </ul>
+      <h3>小規模企業共済</h3>
+      <ul>
+        <li>個人事業主や小さな会社の役員のための退職金の積み立てです。掛金は月1,000〜70,000円で、全額所得控除になります。</li>
+        <li>加入期間が短いうちに自分から解約すると、受け取る額が掛金より少なくなる場合があります。くわしくは<a href="https://www.smrj.go.jp/kyosai/skyosai/" rel="noopener">中小機構</a>で確認してください。</li>
+      </ul>
+      <h3>青色申告</h3>
+      <ul>
+        <li>帳簿をきちんとつける個人事業主は、所得から最大65万円を差し引けます。複式簿記で記帳し、期限内にe-Taxで申告することなどが条件です。</li>
+        <li>始めるには、青色申告をしたい年の3月15日まで（その年の1月16日以後に開業した場合は開業から2か月以内）に「青色申告承認申請書」を税務署に出します。</li>
+        <li>令和8年度の税制改正で、2027年分から控除額と条件が見直されます。くわしくは<a href="https://www.nta.go.jp/" rel="noopener">国税庁</a>で確認してください。</li>
+      </ul>
+      <h3>医療費控除</h3>
+      <ul>
+        <li>1年間に払った医療費（保険などで戻った分を除く）が10万円を超えると、超えた分を所得から差し引けます。所得が200万円未満の人は、所得の5%を超えた分です。</li>
+        <li>家族の分もまとめられます。確定申告が必要なので、領収書を保管しておきましょう。</li>
+      </ul>
+    </section>
+
+    <section class="group" aria-labelledby="example-title">
+      <h2 id="example-title">計算例</h2>
+      <p class="media-example"><strong>会社員・年収500万円・社会保険料75万円</strong> 今の税金は所得税90,300円・住民税235,500円の合計325,800円。iDeCoに月23,000円積み立てると、所得税14,100円・住民税27,600円で<strong>年41,700円</strong>減ります。月62,000円なら年112,400円です。ふるさと納税の上限の目安は57,000円です。</p>
+      <p class="media-example"><strong>個人事業主・所得500万円・白色申告・社会保険料80万円</strong> 今の税金は所得税284,300円・住民税374,500円。青色申告で65万円を差し引くと、所得が489万円以下になって基礎控除も67万円から104万円に増えるため、<strong>年192,600円</strong>減ります。</p>
+    </section>
+
+    <section class="group" aria-labelledby="calc-title">
+      <h2 id="calc-title">計算のしかた</h2>
+      <ul>
+        <li>所得税は、所得から社会保険料・iDeCoなどの控除と基礎控除を引いた課税所得に税率をかけ、復興特別所得税（2.1%）を足しています。</li>
+        <li>令和8・9年分の基礎控除は、合計所得489万円以下で104万円、655万円以下で67万円、2,350万円以下で62万円です。給与所得控除の最低額は74万円です（<a href="https://www.nta.go.jp/users/gensen/2026kiso/index.htm" rel="noopener">国税庁</a>）。</li>
+        <li>住民税は、基礎控除43万円を引いた額の10%から調整控除を引いて計算しています。均等割は含めていません。</li>
+        <li>ふるさと納税の上限は「住民税の所得割 × 20% ÷（90% − 所得税率 × 1.021）＋ 2,000円」で計算しています。</li>
+      </ul>
+      <p>この計算は目安です。実際の税額は家族構成やほかの控除で変わります。申告の前に、税務署や税理士にも確認してください。</p>
+    </section>
+
+    <section class="group" aria-labelledby="related-title">
+      <h2 id="related-title">関連ページ</h2>
+      <ul class="cards">
+        <li><a href="/tools/freelance-rate/"><strong>フリーランス単価逆算機</strong><span>会社員と同じ手取りを目指す場合の必要売上と請求単価を試算。</span></a></li>
+        <li><a href="/media/freelance-rate-guide/"><strong>会社員と同じ手取りに必要な単価は？</strong><span>フリーランスの売上と時間単価を逆算する考え方。</span></a></li>
+        <li><a href="/tools/life-cost/"><strong>人生時間換算シミュレーター</strong><span>サブスクや毎日の出費を、労働時間と将来の機会費用に換算。</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <!-- site-frame:footer -->
+  <footer class="sf-end">
+    <div class="sf-in">
+      <a class="sf-logo" href="/"><span aria-hidden="true">AS</span>AKITO SAKAI</a>
+      <nav class="sf-links" aria-label="サイトの案内"><a href="/">トップ</a><a href="/about/">プロフィール</a><a href="/games/">ゲーム</a><a href="/tools/">便利ツール</a><a href="/media/">記事</a><a href="/diagnosis/">診断</a><a href="/business/">事業</a><a href="/privacy/">プライバシーポリシー</a></nav>
+      <p class="sf-copy">© AKITO SAKAI</p>
+    </div>
+  </footer>
+  <!-- /site-frame:footer -->
+</body>
+</html>

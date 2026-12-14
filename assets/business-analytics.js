@@ -54,6 +54,12 @@
     }
   });
 
+  document.getElementById("tax-saving")?.addEventListener("tax-saving-calculated", event => {
+    if (["employee", "freelance"].includes(event.detail)) {
+      record("service_use", { service_id: "tax_saving", work_style: event.detail });
+    }
+  });
+
   document.getElementById("game-plan")?.addEventListener("game-plan-generated", event => {
     const { group, minutes } = event.detail || {};
     if (["two", "three_to_four"].includes(group) && [5, 10, 20].includes(minutes)) {
