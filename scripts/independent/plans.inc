@@ -66,3 +66,24 @@ qty.addEventListener('input',recalc);window.addEventListener('pageshow',recalc);
 <small>メールアプリで送信すると希望が届きます。体重などの個人情報は不要です。</small>
 <small>送信先<br>matudairakinomasa@gmail.com<br><a href="/privacy/">メールアドレスの取り扱い</a></small></section>
 <p style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between"><a href="/">← 無料で献立をつくる</a><a href="/pro/">Proにログイン →</a></p>
+<p><a href="/sales/">販売条件・特商法表記</a></p>
+<script>
+(async()=>{
+  const response=await fetch('/pro/api/account',{cache:'no-store'});
+  if(!response.ok)return;
+  const info=await response.json();
+  if(!info.sales&&!info.membership)return;
+  const test=info.sales==='test'||info.membership?.test;
+  document.querySelector('.brand span:last-child').textContent=test?'テスト専用':'月額プラン';
+  document.querySelector('.price-row span').textContent='月額480円（税込）';
+  document.querySelector('tbody tr td:last-child span:last-child').textContent='（税込）';
+  const cta=document.querySelector('.pitch a');
+  cta.href=info.membership||info.name?'/pro/':'/pro/#join';
+  cta.textContent=info.membership||info.name?'契約を確認する →':test?'テスト登録へ →':'Proに申し込む →';
+  const n=document.getElementById('notice');
+  const title=document.createElement('h2');
+  title.textContent=test?'テスト環境・実際の請求なし':'月額480円（税込）・毎月自動更新';
+  n.replaceChildren(title,cta.cloneNode(true));
+  n.lastElementChild.className='button';
+})().catch(()=>{});
+</script>

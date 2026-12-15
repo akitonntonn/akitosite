@@ -36,7 +36,7 @@ async function sandboxBilling(env, user, route, reply, fail) {
   const current = subscriptions.data.find(s=>s.metadata?.app===label && !['canceled','incomplete_expired'].includes(s.status));
   if (route === 'GET /pro/api/billing') return reply(200,{yen,status:current?.status??null,cancelAtPeriodEnd:Boolean(current?.cancel_at_period_end)});
   if (route === 'POST /pro/api/billing/portal') {
-    const portal = await stripe('billing_portal/sessions',{customer,return_url:home+'return'});
+    const portal = await stripe('billing_portal/sessions',{customer,return_url:home+'return',...(env.KONDATE_PORTAL_CONFIG?{configuration:env.KONDATE_PORTAL_CONFIG}:{})});
     return reply(200,{url:portal.url});
   }
   if (!checkout) return fail(404,'この操作は利用できません。');

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import worker from './dist/kondate/_worker.js';
 const db=new DatabaseSync(':memory:');
 db.exec(readFileSync('schema.sql','utf8'));
+db.exec(readFileSync('subscriptions.sql','utf8'));
 const env={DB:{prepare(sql){const s=db.prepare(sql);let params=[];return {bind(...p){params=p;return this},run(){return {meta:s.run(...params)}},first(){return s.get(...params)}}},batch:queries=>queries.map(q=>q.run())}};
 const origin='https://kondate.akitosite.com';
 const req=(method,path,cookie='',data)=>worker.fetch(new Request(origin+'/pro/api/'+path,{method,headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),env);
@@ -75,4 +76,61 @@ try{
   assert.equal((await (await billing('/portal')).json()).url,'https://billing.stripe.com/test');
   assert.equal((await req('GET','state',phone)).status,200);
   console.log('Stripe sandbox mock OK');
+}finally{globalThis.fetch=originalFetch}
+
+const testKey='karada_'+'x'.repeat(43);
+assert.equal((await req('POST','register','',{key:testKey})).status,403);
+Object.assign(env,{KONDATE_PAYMENT_MODE:'test',KONDATE_PORTAL_CONFIG:'bpc_mock',KONDATE_PRICE:'price_mock',KONDATE_WEBHOOK_SECRET:'whsec_fake',KONDATE_SIGNUPS:'open'});
+const signup=await req('POST','register','',{key:testKey});
+assert.equal(signup.status,200);
+const member=signup.headers.get('set-cookie').split(';')[0];
+const action=name=>req('POST','membership/'+name,member);
+const account=async()=> (await (await req('GET','account',member)).json()).membership;
+assert.equal((await req('GET','state',member)).status,401);
+const memberId=db.prepare('SELECT member_id FROM subscriptions').get().member_id;
+const meta={app:'akt-kondate-monthly-v1',member:memberId};
+let subs=[],sessions=[];
+globalThis.fetch=async(url,{body})=>{
+  const path=new URL(url).pathname;
+  if(path==='/v1/customers')return Response.json({id:'cus_member',livemode:false});
+  if(path==='/v1/subscriptions')return Response.json({data:subs});
+  if(path==='/v1/checkout/sessions'){
+    if(!body)return Response.json({data:sessions});
+    assert.equal(body.get('subscription_data[metadata][member]'),memberId);
+    assert.equal(body.get('line_items[0][price]'),'price_mock');
+    sessions=[{metadata:meta,url:'https://checkout.stripe.com/test'}];
+    return Response.json(sessions[0]);
+  }
+  if(path==='/v1/billing_portal/sessions')return Response.json({url:'https://billing.stripe.com/test'});
+  throw Error('unexpected');
+};
+const {createHmac}=await import('node:crypto');
+async function notify(offset=0,bad=false){
+  const t=Math.floor(Date.now()/1000)+offset;
+  const body=JSON.stringify({type:'invoice.paid',livemode:false,data:{object:{customer:'cus_member'}}});
+  const sig=createHmac('sha256',bad?'wrong':env.KONDATE_WEBHOOK_SECRET).update(t+'.'+body).digest('hex');
+  return worker.fetch(new Request(origin+'/pro/api/stripe/webhook',{method:'POST',headers:{'Stripe-Signature':'t='+t+',v1='+sig},body}),env);
+}
+try{
+  assert.equal((await action('checkout')).status,200);
+  assert.equal((await action('checkout')).status,200);
+  assert.equal((await account()).active,false);
+  assert.equal((await notify(0,true)).status,400);
+  assert.equal((await notify(-600)).status,400);
+  const item={current_period_end:Math.floor(Date.now()/1000)+3600,quantity:1,price:{id:'price_mock',unit_amount:480,currency:'jpy',recurring:{interval:'month',interval_count:1}}};
+  subs=[{customer:'cus_member',livemode:false,metadata:meta,status:'active',latest_invoice:{status:'paid',amount_paid:480,currency:'jpy'},items:{data:[item]}}];
+  for(let i=0;i<2;i++)assert.equal((await notify()).status,200);
+  assert.equal((await account()).active,true);
+  assert.equal((await req('GET','state',member)).status,200);
+  assert.equal((await action('checkout')).status,409);
+  assert.equal((await action('portal')).status,200);
+  subs[0].cancel_at_period_end=true;
+  await action('refresh');assert.equal((await account()).cancelPending,true);
+  subs[0].status='past_due';await notify();
+  assert.equal((await req('GET','state',member)).status,401);
+  subs[0].status='canceled';await notify();
+  assert.equal((await account()).active,false);
+  assert.equal((await req('POST','personal/login','',{key:testKey})).status,200);
+  assert.equal((await req('GET','state',phone)).status,200);
+  console.log('Signup, billing events, expiry and account isolation OK');
 }finally{globalThis.fetch=originalFetch}

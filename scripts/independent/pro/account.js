@@ -144,7 +144,71 @@ window.KaradaAccount = (() => {
     };
   }
 
+  function showMembership(account) {
+    const m=account.membership;
+    get('availability').textContent=account.sales==='test' || m?.test ? 'テストモードです。実際の請求はありません。'
+      : account.sales ? '月額480円（税込）・毎月自動更新' : '新規受付は現在停止中です。';
+    get('join').hidden=Boolean(!account.sales || m || account.name);
+    if(!get('join').hidden){
+      const key='karada_'+btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+      get('newKey').value=key;
+      get('copyKey').onclick=async()=>{
+        try{await navigator.clipboard.writeText(key);get('joinNote').textContent='コピーしました。安全な場所に保存してください。'}
+        catch{get('newKey').select();get('joinNote').textContent='選択したキーをコピーしてください。'}
+      };
+      get('savedKey').checked=false;
+      get('register').disabled=true;
+      get('savedKey').onchange=()=>get('register').disabled=!get('savedKey').checked;
+      get('register').onclick=async()=>{
+        get('register').disabled=true;
+        try{await request('register','POST',{key});location.replace('/pro/')}
+        catch(e){get('joinNote').textContent=e.message;get('register').disabled=false}
+      };
+      if(location.hash==='#join')get('join').open=true;
+    }
+    if(!m)return;
+    const panel=get('membership');
+    panel.hidden=false;
+    if(m.active)get('testBilling').before(panel);
+    get('memberTitle').textContent=m.test?'Pro 契約テスト（請求なし）':'Pro 契約管理';
+    get('memberStatus').textContent=!m.available?'契約先に接続できません。運営者にお問い合わせください。':
+      m.active?(m.cancelPending?'解約予約済み・利用期限 ':'契約中・次回更新予定 ')+new Date(m.until*1000).toLocaleDateString('ja-JP'):
+      ['none','new'].includes(m.state)?'現在、有効な契約はありません。':'お支払い状況をご確認ください。';
+    get('offer').hidden=!account.sales || !m.available || !['none','new'].includes(m.state);
+    get('manage').hidden=get('recheck').hidden=!m.customer || !m.available;
+    get('memberLogout').hidden=m.active;
+    get('memberLogout').onclick=()=>get('logout').click();
+    async function visit(action,button){
+      button.disabled=true;
+      try{
+        if(m.active && !await flush())return;
+        const result=await request('membership/'+action,'POST');
+        if(action==='refresh'){location.replace('/pro/');return}
+        const target=new URL(result.url);
+        if(target.origin!==(action==='checkout'?'https://checkout.stripe.com':'https://billing.stripe.com'))throw Error('決済先を確認できません。');
+        location.assign(target.href);
+      }catch(e){get('memberStatus').textContent=e.message}
+      finally{button.disabled=false}
+    }
+    for(const [id,action] of [['subscribe','checkout'],['manage','portal'],['recheck','refresh']]){
+      get(id).onclick=()=>visit(action,get(id));
+    }
+  }
+
   async function open(account) {
+    const returning=new URLSearchParams(location.search).has('billing');
+    if(account.membership && returning){
+      history.replaceState(null,'',location.pathname);
+      try{await request('membership/refresh','POST');account=await request('account')}catch{}
+    }
+    showMembership(account);
+    if(account.membership && !account.name){
+      get('auth').hidden=false;
+      get('appShell').hidden=true;
+      get('personalAuthForm').hidden=true;
+      get('authHint').textContent='ログイン済みです。契約の確認と管理ができます。';
+      return;
+    }
     cloudMode = account.mode === 'cloud' || account.mode === 'personal';
     if (!account.name) return showAuth(account);
     const result = await request('state');
@@ -170,6 +234,7 @@ window.KaradaAccount = (() => {
       get('iphoneUrlRow').hidden = false;
       get('iphoneSetupHint').hidden = true;
     }
+    if (account.membership && returning) document.querySelector('.nav [data-view="profile"]').click();
     if (account.billingEnabled) {
       get('testBilling').hidden = false;
       loadBilling();

@@ -44,7 +44,7 @@ def copy(path, dest=None):
 
 
 NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
-FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー")]
+FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー"), ("/sales/", "特商法表記")]
 FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
@@ -183,6 +183,7 @@ if STUDY:
     write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*"], "exclude": []}))
 else:
     urls = ["/", "/guide/", "/recipes/", "/plans/"]
+    write("sales/index.html", page("/sales/", "特定商取引法に基づく表記｜AKT献立 Pro", "月額料金、支払い、解約方法と連絡先", read(HERE / "sales.inc")))
     write("plans/index.html", page("/plans/", "AKT献立 Pro｜無料版との違い・料金と機能", "食べたものの記録、増量・減量の計画、在庫の差し引き、端末間同期を紹介。買い足し量の計算を試せます。", read(HERE / "plans.inc")))
 
     def promotion(label, anchor=""):
@@ -195,7 +196,7 @@ else:
     copy("ads.txt")
     for name in ("index.html", "account.js", "diary.js", "phase.js", "sync.js", "backup.js"):
         copy(HERE / "pro" / name, "pro/" + name)
-    write("_worker.js", read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "pro-api.js"))
+    write("_worker.js", read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "subscriptions.js") + "\n" + read(HERE / "pro-api.js"))
     write("_routes.json", json.dumps({"version":1,"include":["/pro/api/*"],"exclude":[]}))
     write("recipes/index.html", page("/recipes/", "卵とほうれん草の献立3選｜AKT献立", "雑炊、混ぜごはん、豆腐の卵とじを1人分の材料で作ります。", read(HERE / "recipes.inc") + promotion("在庫の計算を試す", "#stock") + read(HERE / "ads.inc")))
     html = app_html("kondate/index.html", "/").replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099"></head>')
@@ -209,6 +210,16 @@ else:
                         promotion("買い足す量を計算する", "#stock"))
     html = insert_after(html, '<div class="hist" id="hist"></div>',
                         promotion("MacとiPhoneで記録を同期", "#compare"))
+    html = html.replace("</body>", """<script>
+    fetch('/pro/api/account',{cache:'no-store'}).then(r=>r.json()).then(a=>{
+      if(a.sales!=='live')return;
+      const info=document.querySelector('.kp-price');
+      info.children[1].textContent='月額480円（税込）';
+      info.children[2].textContent='受付中';
+      const banner=document.querySelector('.kp-banner');
+      banner.href='/plans/';banner.querySelector('b').textContent='Proの詳細・申込み →';
+    }).catch(()=>{});
+    </script></body>""")
     write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草の献立3選 →</a></p></section></main>'))
     for f in ("icon-192.png", "icon-512.png", "apple-touch-icon.png", "og.png"):
         copy("kondate/" + f, f)

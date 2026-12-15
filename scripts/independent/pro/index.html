@@ -33,9 +33,32 @@
 </head>
 <body>
 <section id="auth" class="card auth-card" aria-labelledby="authTitle">
-  <a href="/" style="color:inherit">← 無料の献立へ</a><p>運営者限定の試用版です。</p><p><a href="/plans/" style="color:inherit">Proの機能と公開案内 →</a></p>
+  <a href="/" style="color:inherit">← 無料の献立へ</a><p id="availability">受付状況を確認中です。</p><p><a href="/plans/" style="color:inherit">Proの機能と公開案内 →</a></p>
   <h1 id="authTitle">AKT献立 Pro</h1>
   <p id="authHint">アカウントを確認しています…</p>
+  <details id="join" hidden class="profile-options">
+    <summary>新しいアカウントを作る</summary>
+    <p>このキーでMacとiPhoneにログインできます。再発行はできないため、パスワード管理アプリに保存してください。</p>
+    <textarea id="newKey" aria-label="新しいログインキー" readonly rows="3" style="width:100%;overflow-wrap:anywhere;font-size:16px"></textarea>
+    <button type="button" id="copyKey" class="btn ghost">キーをコピー</button>
+    <p><label><input type="checkbox" style="width:auto" id="savedKey"> キーを安全に保存しました</label></p>
+    <button type="button" id="register" class="btn dark" disabled>アカウントを作成</button>
+    <p id="joinNote" role="status"></p>
+  </details>
+  <div id="membership" hidden class="profile-options">
+    <h3 id="memberTitle">AKT献立 Pro</h3>
+    <p id="memberStatus" role="status"></p>
+    <div id="offer" hidden>
+      <p>月額480円（税込）。Stripeで初回決済後、解約するまで毎月自動更新されます。次回更新前に契約管理から解約すると、支払い済みの期間まで利用できます。</p>
+      <p><a href="/sales/" target="_blank" rel="noopener">販売条件・特商法表記</a> · <a href="/privacy/" target="_blank" rel="noopener">プライバシー</a></p>
+      <button class="btn dark" type="button" id="subscribe">Stripeで申込内容を確認</button>
+    </div>
+    <div class="form-actions">
+      <button class="btn ghost" type="button" id="manage">支払い方法・解約</button>
+      <button class="btn ghost" type="button" id="recheck">契約状況を更新</button>
+      <button class="btn ghost" type="button" id="memberLogout">ログアウト</button>
+    </div>
+  </div>
   <form id="authForm" hidden>
     <div class="field"><label for="authName">アカウント名</label><input id="authName" required maxlength="40" autocomplete="username"></div>
     <div class="field"><label for="authPassword">パスワード</label><input id="authPassword" type="password" required minlength="12" maxlength="128" aria-describedby="authPasswordHelp"><small id="authPasswordHelp">12文字以上</small></div>

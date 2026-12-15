@@ -9,11 +9,14 @@ export default {
     const reply = (status, data) => Response.json(data,{status,headers});
     const fail = (status,error) => reply(status,{error});
     const cookie = (value,age) => headers.set('Set-Cookie',session+'='+value+'; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age='+age);
-    if(url.origin !== origin || (request.method !== 'GET' && request.headers.get('Origin') !== origin))
+    const config=paymentConfig(env);
+    const notification=request.method==='POST' && url.pathname==='/pro/api/stripe/webhook';
+    if(url.origin !== origin || (!notification && request.method !== 'GET' && request.headers.get('Origin') !== origin))
       return fail(403,'kondate.akitosite.com から操作してください。');
     const route = request.method+' '+url.pathname;
     try {
       const db = env.DB;
+      if(notification)return await webhook(request,env,config,reply,fail);
       const token = request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-kondate=([a-f0-9-]{72})(?:;|$)/)?.[1];
       const digest = token ? await hash(token) : null;
       if(route === 'POST /pro/api/logout'){
@@ -31,21 +34,52 @@ export default {
         }
         try {return JSON.parse(text+decoder.decode())}catch{return null}
       };
-      if(route === 'POST /pro/api/personal/login'){
+      const signup=route==='POST /pro/api/register';
+      if(signup || route==='POST /pro/api/personal/login'){
         const key=(await body(512))?.key;
-        const user=typeof key==='string' && /^karada_[a-zA-Z0-9_-]{43}$/.test(key) &&
-          await db.prepare('SELECT id FROM members WHERE key_hash=? AND '+eligible).bind(await hash(key)).first();
-        if(!user) return fail(401,'ログインキーと利用期限をご確認ください。');
+        if(typeof key!=='string'||!/^karada_[a-zA-Z0-9_-]{43}$/.test(key))return fail(401,'ログインキーを確認してください。');
+        const keyHash=await hash(key);
+        let user;
+        if(signup){
+          if(!config?.sales || digest && await db.prepare('SELECT 1 FROM sessions WHERE token_hash=? AND expires>unixepoch()').bind(digest).first())
+            return fail(403,'受付状況またはログイン状態を確認してください。');
+          const bucket=await hash((request.headers.get('CF-Connecting-IP')||'local')+':'+Math.floor(Date.now()/3600000));
+          await db.prepare('DELETE FROM signup_limits WHERE expires<unixepoch()').run();
+          const rate=await db.prepare('INSERT INTO signup_limits VALUES (?,1,unixepoch()+3600) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits').bind(bucket).first();
+          if(rate.hits>10)return fail(429,'時間をおいて再度お試しください。');
+          user={id:crypto.randomUUID()};
+          await db.batch([
+            db.prepare("INSERT INTO members(id,key_hash,plan) VALUES(?,?,'inactive')").bind(user.id,keyHash),
+            db.prepare("INSERT INTO subscriptions(member_id,mode) VALUES(?,?)").bind(user.id,config.mode)
+          ]);
+        }else{
+          user=await db.prepare('SELECT id FROM members WHERE key_hash=? AND ('+eligible+' OR EXISTS(SELECT 1 FROM subscriptions WHERE member_id=members.id))').bind(keyHash).first();
+        }
+        if(!user) return fail(401,'ログインキーを確認してください。');
         const value=crypto.randomUUID()+crypto.randomUUID();
         await db.batch([db.prepare('DELETE FROM sessions WHERE expires<=unixepoch()'),
           db.prepare('INSERT INTO sessions VALUES (?,?,unixepoch()+604800)').bind(await hash(value),user.id)]);
         cookie(value,604800);
         return reply(200,{});
       }
-      const user=digest && await db.prepare('SELECT id,plan FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch() AND '+eligible).bind(digest).first();
-      if(route==='GET /pro/api/account') return reply(200,{mode:'personal',name:user ? (user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,billingEnabled:sandboxEnabled(env,user)});
-      if(!user) return fail(401,'ログインしてください。');
+      const user=digest && await db.prepare('SELECT id,plan,paid_until,'+eligible+' AS eligible FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch()').bind(digest).first();
+      const contract=user && user.plan!=='owner' && await db.prepare('SELECT mode,state,cancel_pending,customer FROM subscriptions WHERE member_id=?').bind(user.id).first();
+      const matched=contract && contract.mode===config?.mode;
+      const access=Boolean(user?.eligible && (!contract || matched));
+      if(route==='GET /pro/api/account')return reply(200,{
+        mode:'personal',name:access?(user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,
+        billingEnabled:!config?.live && sandboxEnabled(env,user),sales:config?.sales?config.mode:null,
+        membership:contract?{active:access,available:Boolean(matched),test:contract.mode==='test',until:user.paid_until,
+          customer:Boolean(contract.customer),state:contract.state,cancelPending:Boolean(contract.cancel_pending)}:null
+      });
+      if(contract && route.startsWith('POST /pro/api/membership/')){
+        if(!matched)return fail(503,'契約の接続設定を確認してください。');
+        try{return await memberBilling(env,config,user,url.pathname.split('/').pop(),reply,fail)}
+        catch{return fail(502,'Stripeの処理を確認できませんでした。少し待ってから契約状況を更新してください。')}
+      }
+      if(!access) return fail(401,'ログインしてください。');
       if(['GET /pro/api/billing','POST /pro/api/billing/checkout','POST /pro/api/billing/portal'].includes(route)){
+        if(config?.live)return fail(404,'テストは無効です。');
         try { return await sandboxBilling(env,user,route,reply,fail); }
         catch { return fail(502,'Stripeのテスト設定と接続をご確認ください。'); }
       }
