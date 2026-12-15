@@ -31,7 +31,20 @@ function stripeClient(key){
       method:form?"POST":"GET",headers,body:form?new URLSearchParams(form):undefined,
       redirect:"error",signal:AbortSignal.timeout(8000)
     });
-    if(!resp.ok)throw Error(resp.status===404?"missing":"unavailable");
+    if(!resp.ok){
+      const err=Error(resp.status===404?"missing":"unavailable");
+      const detail=(await resp.json().catch(()=>null))?.error;
+      const step=path.split(/[/?]/)[0];
+      const allowed=["account","webhook_endpoints","billing_portal","prices","products","checkout"];
+      const fields=["integration_identifier","api_version","id","url","mode","payment_method_types","currency","line_items","metadata","lookup_key","features","subscription_data","custom_text"];
+      const issues=["api_key_expired","parameter_unknown","parameter_missing","permission_error","invalid_api_key","resource_missing","invalid_request_error","account_invalid","idempotency_error","rate_limit"];
+      err.diagnostic={step:allowed.includes(step)?step:"other",write:!!form,status:resp.status,
+        field:fields.find(f=>detail?.param?.split?.("[")[0]===f),
+        issue:issues.find(c=>detail?.code===c||detail?.type===c),
+        permissions:String(detail?.message||"").match(/\brak_[a-z_]{2,48}_(?:read|write)\b/g)?.slice(0,5),
+        version:/invalid stripe version|invalid api version/i.test(detail?.message||"")};
+      throw err;
+    }
     return resp.json();
   };
 }
@@ -86,7 +99,7 @@ async function plansAPI(request,env,action){
   const live=base.origin===DOMAIN;
   if((!live&&!local)||request.headers.get("Origin")!==base.origin ||
      !request.headers.get("Content-Type")?.startsWith("application/json"))return sendPlan({error:"forbidden"},403);
-  const key=live?env.AKT_STRIPE_SECRET_KEY:env.AKT_STRIPE_TEST_KEY;
+  const key=(live?env.AKT_STRIPE_SECRET_KEY:env.AKT_STRIPE_TEST_KEY)?.trim();
   const enabled=live?/^(sk|rk)_live_[a-zA-Z0-9_]+$/.test(key):/^(sk|rk)_test_[a-zA-Z0-9_]+$/.test(key);
   const bad=()=>sendPlan({error:"invalid"},400);
   const unavailable=()=>sendPlan({error:"unavailable"},503);
@@ -172,6 +185,13 @@ async function plansAPI(request,env,action){
       paymentIssue:["past_due","unpaid","incomplete"].includes(sub.status),
       ...(action==="claim"?{key:"akt2."+app+"."+subId+"."+secret}:{})});
   }catch(error){
+    if(live&&env.AKT_BILLING&&sales&&["availability","checkout"].includes(action)){
+      const data=error.diagnostic||{step:"internal",timeout:error.name==="TimeoutError"};
+      const k="setup-error-v1-"+action;
+      try{
+        if(!await env.AKT_BILLING.get(k))await env.AKT_BILLING.put(k,JSON.stringify(data),{expirationTtl:120});
+      }catch{}
+    }
     if(error.message==="missing"&&["status","claim","portal"].includes(action))return denied();
     return unavailable();
   }
