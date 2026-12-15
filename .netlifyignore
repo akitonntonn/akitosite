@@ -8,5 +8,4 @@ bar-ai-poster/out/
 assets/create/*.png
 
 # The site uses assets/videos/bar-shift-5s.mp4.
-assets/videos/bar-shift.mov
 assets/videos/bar-shift-10s.mp4
