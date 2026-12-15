@@ -7,11 +7,10 @@ async function requestRecovery(env,request,user,input,verify,ctx,reply,fail){
   if(email.length>254||!/^[-a-z0-9_+.]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email))return fail(400,'メールアドレスを確認してください。');
   const db=env.DB, emailHash=await hash('kondate-email-v1:'+email);
   const purpose=verify?'verify':'reset';
-  const bucket=Math.floor(Date.now()/900);
   const count=async who=>(await db.prepare('INSERT INTO signup_limits VALUES (?,1,unixepoch()+900) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits')
-    .bind(await hash('mail:'+purpose+':'+bucket+':'+who)).first()).hits;
+    .bind(await hash('mail:'+purpose+':'+who)).first()).hits;
   const generic=()=>reply(200,{message:recoveryNotice});
-  await db.prepare('DELETE FROM signup_limits WHERE expires<unixepoch()').run();
+  await db.prepare('DELETE FROM signup_limits WHERE expires<=unixepoch()').run();
   if(await count(request.headers.get('CF-Connecting-IP')||'local')>15||await count(emailHash)>3)
     return verify?fail(429,'15分ほど待って再度お試しください。'):generic();
   const send=async()=>{

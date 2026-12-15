@@ -223,6 +223,15 @@ try{
   db.exec('UPDATE recovery_links SET expires=unixepoch()-1');
   assert.equal((await recovery('reset',{...changedCreds,token:expired})).status,400);
   assert.deepEqual(await (await recovery('request',{email})).json(),unknown);
+  const now=Date.now;
+  try{
+    Date.now=()=>now()+60000;
+    assert.deepEqual(await (await recovery('request',{email})).json(),unknown);
+    assert.equal(inbox.length,3);
+    db.exec('UPDATE signup_limits SET expires=unixepoch()-1');
+    assert.deepEqual(await (await recovery('request',{email})).json(),unknown);
+    assert.equal(inbox.length,4);
+  }finally{Date.now=now}
   const reset={...changedCreds,token:inbox[2]};
   assert.equal((await recovery('reset',{...reset,email:newInfo.email})).status,400);
   assert.equal((await recovery('reset',reset)).status,200);

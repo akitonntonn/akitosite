@@ -8,11 +8,10 @@ async function credentials(input){
   return {emailHash,salt,verifier:await hash('kondate-v1:'+salt+':'+input.proof)};
 }
 async function throttle(db,request,id){
-  const period=Math.floor(Date.now()/900);
   const address=request.headers.get('CF-Connecting-IP')||'local';
   const hits=async scope=>(await db.prepare('INSERT INTO signup_limits VALUES (?,1,unixepoch()+900) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits')
-    .bind(await hash('auth:'+scope+':'+period)).first()).hits;
-  await db.prepare('DELETE FROM signup_limits WHERE expires<unixepoch()').run();
+    .bind(await hash('auth:'+scope)).first()).hits;
+  await db.prepare('DELETE FROM signup_limits WHERE expires<=unixepoch()').run();
   return await hits('ip:'+address)>50 || await hits('account:'+id)>15;
 }
 function insertLogin(db,id,info){
