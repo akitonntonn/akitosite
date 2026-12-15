@@ -99,6 +99,10 @@ async function memberBilling(env,config,user,action,reply,fail){
     await db.prepare('UPDATE subscriptions SET customer=? WHERE member_id=? AND customer IS NULL').bind(c.id,user.id).run();
     row.customer=(await db.prepare('SELECT customer FROM subscriptions WHERE member_id=?').bind(user.id).first()).customer;
   }
+  const price=await stripeCall(config,'prices/'+config.price);
+  if(!price.active || price.livemode!==config.live || price.currency!=='jpy' || price.unit_amount!==480 ||
+      price.recurring?.interval!=='month'||price.recurring.interval_count!==1 || price.tax_behavior!=='inclusive')
+    return fail(503,'料金設定を確認中です。決済は開始されていません。');
   const pending=await stripeCall(config,'checkout/sessions?'+new URLSearchParams({customer:row.customer,status:'open',limit:'100'}));
   if((await syncContract(db,config,row)).current)return fail(409,'契約があります。契約管理を開いてください。');
   const existing=pending.data.find(s=>s.metadata?.member===user.id && s.metadata?.app===productTag);
@@ -109,7 +113,7 @@ async function memberBilling(env,config,user,action,reply,fail){
     'subscription_data[metadata][app]':productTag,'line_items[0][quantity]':'1',
     'line_items[0][price]':config.price,
     'custom_text[submit][message]':'月額480円（税込）で毎月自動更新。次回更新前に契約管理から解約できます。',
-    'payment_method_types[0]':'card'
+    'allowed_payment_method_types[0]':'card'
   },'kondate-checkout-'+user.id+'-'+Math.floor(Date.now()/300000));
   return reply(200,{url:checkout.url});
 }

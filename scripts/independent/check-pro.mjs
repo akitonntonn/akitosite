@@ -92,12 +92,14 @@ const meta={app:'akt-kondate-monthly-v1',member:memberId};
 let subs=[],sessions=[];
 globalThis.fetch=async(url,{body})=>{
   const path=new URL(url).pathname;
+  if(path==='/v1/prices/price_mock')return Response.json({active:true,livemode:false,currency:'jpy',unit_amount:480,recurring:{interval:'month',interval_count:1},tax_behavior:'inclusive'});
   if(path==='/v1/customers')return Response.json({id:'cus_member',livemode:false});
   if(path==='/v1/subscriptions')return Response.json({data:subs});
   if(path==='/v1/checkout/sessions'){
     if(!body)return Response.json({data:sessions});
     assert.equal(body.get('subscription_data[metadata][member]'),memberId);
     assert.equal(body.get('line_items[0][price]'),'price_mock');
+    assert.equal(body.get('allowed_payment_method_types[0]'),'card');
     sessions=[{metadata:meta,url:'https://checkout.stripe.com/test'}];
     return Response.json(sessions[0]);
   }
