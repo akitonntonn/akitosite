@@ -1,6 +1,122 @@
 {
- "updated": "2026-12-14T10:11:14.076Z",
+ "updated": "2026-12-15T16:16:03.601Z",
  "items": [
+  {
+   "id": "doi:10.1080/07420528.2026.2768331",
+   "title": "Trait anxiety and insomnia severity in college students: A moderated mediation model of sleep reactivity and chronotype",
+   "authors": [
+    "Lu YA",
+    "Apriliyasari RW",
+    "Yeh YH",
+    "Tsai PS"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-13",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Chronobiology international",
+   "peer_reviewed": true,
+   "abstract": "Insomnia is common among college students, and trait anxiety is a vulnerability factor for sleep disturbance. Sleep reactivity, the tendency for sleep to be disrupted by stress, may help explain this association, while chronotype may influence its strength. This exploratory cross-sectional study included 90 college students. Covariate-adjusted multiple linear regression and moderated mediation analyses (PROCESS Model 8) assessed sleep reactivity as a mediator and chronotype as a moderator. Chronotype was independently associated with trait anxiety ( p = 0.023), sleep reactivity ( p p = 0.003). Sleep reactivity partially mediated the association between trait anxiety and insomnia severity (B = 0.10, 95% confidence interval [CI]: 0.04, 0.18). Chronotype significantly moderated both the direct (B = -0.02, 95% CI: -0.03, -0.001) and indirect effects (B = -0.005, 95% CI: -0.011, -0.001) of trait anxiety on insomnia severity. These preliminary findings suggest that psychological and circadian factors may jointly contribute to individual vulnerability to insomnia. The cross-sectional design precludes conclusions about temporal ordering or causality. Further longitudinal studies are warranted to clarify the temporal relationships among these factors and assess their relevance for early identification of students at risk for insomnia.",
+   "url": "https://doi.org/10.1080/07420528.2026.2768331",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1037/apl0001431",
+   "title": "Beyond destructive rumination: Unpacking the role of constructive rumination in shaping employee performance following customer mistreatment",
+   "authors": [
+    "Li CJ",
+    "Xu E",
+    "Huang X",
+    "Ma L",
+    "Zhou Y"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-14",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "The Journal of applied psychology",
+   "peer_reviewed": true,
+   "abstract": "This research challenges the prevailing view that employees respond to customer mistreatment exclusively with destructive rumination. Drawing on cognitive theories of rumination and the action-state orientation framework of self-regulation, we propose that customer mistreatment elicits both destructive and constructive forms of rumination: state-oriented rumination and action-oriented rumination, leading to maladaptive and adaptive performance outcomes, respectively. We further identify employees' temporal focus (past and future focus) as critical boundary conditions. Using experience-sampling surveys across two independent studies, we found that (a) daily customer mistreatment induced both nighttime state-oriented and action-oriented rumination; (b) unexpectedly, it did not influence next-day job performance via state-oriented rumination; (c) as expected, it positively influenced next-day job performance via action-oriented rumination; and (d) future focus strengthened this positive indirect effect of customer mistreatment on job performance via action-oriented rumination, whereas past focus showed no significant moderating effect on the state-oriented rumination pathway. These findings offer new insights into how employees cognitively adapt to interpersonal adversity and suggest that action-oriented rumination can serve a functional, performance-enhancing role. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "url": "https://doi.org/10.1037/apl0001431",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1007/s11606-026-11048-4",
+   "title": "Creating a Well-Being Ecosystem for the Health Care Workforce",
+   "authors": [
+    "Agarwal AK",
+    "Bellini L",
+    "Gonzales R",
+    "Southwick L",
+    "Merchant RM"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-14",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Journal of general internal medicine",
+   "peer_reviewed": true,
+   "abstract": "Burnout in health care affects nearly half of US physicians and contributes to attrition, medical errors, and diminished patient satisfaction. Health systems continue to address workforce well-being through isolated, episodic interventions. This perspective argues that a piecemeal approach is structurally insufficient given the dynamic, heterogeneous nature of clinical work and the workforce itself. Drawing on a decade of experience at a large academic health system, we describe the case for a multi-modal well-being ecosystem, an integrated set of measurement, support, cultural, and operational programs that function as an adaptive organizational capability rather than a fixed intervention. We outline the components of this model, the rationale for integration, and the leadership and policy conditions required for success. We call on health system leaders, accrediting bodies, and policymakers to treat workforce well-being infrastructure as a quality and patient safety imperative.",
+   "url": "https://doi.org/10.1007/s11606-026-11048-4",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1038/s41583-026-01108-3",
+   "title": "A conceptual framework for empathy",
+   "authors": [
+    "Hong W",
+    "Smith ML"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-14",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Nature reviews. Neuroscience",
+   "peer_reviewed": true,
+   "abstract": "Empathy - the capacity to share another individual's affective, sensory or physiological state or to understand another's experience or perspective - encompasses multiple processes that shape social interactions. Advances in rodent behavioural paradigms and circuit-level tools have enabled mechanistic investigation of specific components of empathy, particularly affective state sharing. However, interpreting these findings requires distinguishing the processes under study from the measures used to infer them. Here we propose a framework that distinguishes three levels of analysis: what is shared or represented (form), how it is expressed and measured (manifestation) and how it is implemented (mechanism). Form encompasses motor, physiological and emotional states, as well as cognitive representations, with potential overlap among these domains. Manifestations include neural activity, bodily changes, behaviour and task performance. Mechanism comprises the supporting circuits and neuromodulatory processes. These distinctions clarify what each paradigm measures, whether its findings support state correspondence rather than other socially regulated responses and how evidence can be compared across paradigms. We review neural circuits and neuromodulatory systems implicated in state sharing and prosocial behaviour, examining both overlapping involvement and specificity across tasks. The conceptual framework also distinguishes state sharing from prosocial action and highlights priorities for testing when shared states contribute to helping; how motor, physiological, emotional and cognitive domains interact; and how sharing extends from negative to positive affect.",
+   "url": "https://doi.org/10.1038/s41583-026-01108-3",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1037/pag0001053",
+   "title": "The role of prior knowledge in epistemic curiosity across adulthood",
+   "authors": [
+    "Abrahamse M",
+    "Murayama K",
+    "Ten A",
+    "Sakaki M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-14",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Psychology and aging",
+   "peer_reviewed": true,
+   "abstract": "Recent studies suggest that older adults maintain high levels of state curiosity when presented with epistemic materials, despite age-related declines in personality traits related to curiosity. We hypothesized that this age-related preservation in state curiosity is explained by older adults' rich prior knowledge, given that knowledge acts as a key driver of state curiosity across the adult lifespan. To test this idea, we conducted two experiments that examined older and younger adults' curiosity to learn the answers to questions in low- and high-knowledge domains. Experiment 1 (N = 216) used learning materials characterized by large population-level differences in prior knowledge, but limited variation across age groups. The results showed that prior knowledge substantially affects state curiosity, irrespective of age, while the effect of age on state curiosity was minimal. Experiment 2 (N = 216) explicitly accounted for age differences in knowledge by orthogonalizing the effects of knowledge and age. We found that relative to younger adults, older adults experienced stronger curiosity for high-knowledge domains, whereas in other domains where younger adults were more knowledgeable, older adults experienced weaker curiosity relative to younger adults. Such age-related differences in curiosity were mediated by age-related differences in knowledge. These findings point to the important role of prior knowledge in curiosity across younger and older adults, extending theoretical notions on curiosity. Our results also suggest that previously observed age differences in state curiosity might be partly attributable to age-related differences in knowledge. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "url": "https://doi.org/10.1037/pag0001053",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "doi:10.1136/jech-2025-225100",
+   "title": "Prospective associations of diet quality and device-measured physical activity with midlife cognitive function: evidence from the 1970 British cohort study",
+   "authors": [
+    "Atkinson RW",
+    "Blodgett JM",
+    "Hamer M",
+    "Maddock J",
+    "Winpenny EM",
+    "Mitchell JJ"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-12",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of epidemiology and community health",
+   "peer_reviewed": true,
+   "abstract": "Background Physical activity (PA) is a widely recognised modifiable risk factor for cognitive health. The role of diet and their combined associations on cognition in midlife remains unclear. We assessed the additive and interactive associations of moderate-to-vigorous PA (MVPA) and diet quality on cognition in midlife. Methods At age 46, participants from the 1970 British Cohort Study wore activPAL accelerometers for 1 week and completed the Oxford WebQ dietary questionnaire, from which the Pyramid-Based Mediterranean Diet Score (PyrMDS) was derived. Global cognitive z-scores were derived from standardised tests of processing speed, verbal memory and fluency at age 46 and 51. Multivariate linear regression examined independent and mutually adjusted associations between MVPA and PyrMDS at age 46 with cognitive z-scores at both timepoints. Combined MVPA-PyrMDS tertiles and interaction terms were also tested. Results In a sample of n=3028 (55% female), mean MVPA was 52±25 min/day and mean PyrMDS was 6.31±1.65. In mutually adjusted models at age 51, only PyrMDS was associated with global cognitive z-scores after covariate adjustment (per hour MVPA: β=0.228, 95% CI -0.026 to 0.481; per point PyrMDS: β=0.045, 95% CI 0.025 to 0.065). In combined analyses, PyrMDS was associated with better age 51 global cognitive z-scores irrespective of MVPA (high-PyrMDS:low-MVPA vs low-PyrMDS:low-MVPA: β=0.185, 95% CI 0.046 to 0.325). No interactions were observed. Conclusion Diet quality demonstrated prospective associations with better cognition independently of MVPA, with associations remaining more consistent than for PA after adjustment of confounders. Diet quality may represent an under-recognised lifestyle target for cognitive health.",
+   "url": "https://doi.org/10.1136/jech-2025-225100",
+   "added": "2026-12-15"
+  },
   {
    "id": "doi:10.1016/j.smrv.2026.102419",
    "title": "How do pharmacotherapy and CBT-I affect REM sleep in insomnia? A systematic review and network meta-analysis",
