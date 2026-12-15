@@ -206,7 +206,7 @@ else:
     copy("ads.txt")
     for name in ("index.html", "account.js", "diary.js", "phase.js", "sync.js", "backup.js"):
         copy(HERE / "pro" / name, "pro/" + name)
-    write("_worker.js", read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "subscriptions.js") + "\n" + read(HERE / "pro-api.js"))
+    write("_worker.js", read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "subscriptions.js") + "\n" + read(HERE / "credentials.js") + "\n" + read(HERE / "pro-api.js"))
     write("_routes.json", json.dumps({"version":1,"include":["/pro/api/*"],"exclude":[]}))
     write("recipes/index.html", page("/recipes/", "卵とほうれん草の献立3選｜AKT献立", "雑炊、混ぜごはん、豆腐の卵とじを1人分の材料で作ります。", read(HERE / "recipes.inc") + promotion("在庫の計算を試す", "#stock") + read(HERE / "ads.inc")))
     html = app_html("kondate/index.html", "/").replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099"></head>')

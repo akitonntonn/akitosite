@@ -32,6 +32,10 @@
     .device-pref{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;min-height:44px;font-weight:650}
     .device-pref input[type=checkbox]{appearance:auto;width:19px;height:19px;min-height:0;flex:none;accent-color:var(--green);margin:0}
     .device-help{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+    #signupForm,.auth-card #passwordLogin,#savePassword{display:grid;gap:12px}
+    .auth-card #passwordLogin[hidden]{display:none}
+    #signupForm input,#passwordLogin input,#savePassword input{font-size:16px}
+    #login-settings{scroll-margin-top:24px}#passwordNote{overflow-wrap:anywhere}
   </style>
 </head>
 <body>
@@ -41,14 +45,17 @@
   <p id="authHint">アカウントを確認しています…</p>
   <details id="join" hidden class="profile-options">
     <summary>新しいアカウントを作る</summary>
-    <p>このキーでMacとiPhoneにログインできます。再発行はできないため、パスワード管理アプリに保存してください。</p>
+    <form id="signupForm" method="post">
+    <p>登録済みの方は下のログイン欄を使ってください。新規登録だけでは課金されません。</p><div class="field"><label for="signupEmail">メールアドレス</label><input id="signupEmail" type="email" maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="username" required></div><div class="field"><label for="signupPass">パスワード（12文字以上）</label><input id="signupPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div><div class="field"><label for="signupRepeat">パスワードを再入力</label><input id="signupRepeat" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+    <details><summary>復旧キーを保存する（推奨）</summary>
+    <p>パスワードを忘れたときに使います。再表示やメールでの再発行はできません。本人だけが見られる場所に保管してください。</p>
     <textarea id="newKey" aria-label="新しいログインキー" readonly rows="3" style="width:100%;overflow-wrap:anywhere;font-size:16px"></textarea>
     <button type="button" id="copyKey" class="btn ghost">キーをコピー</button>
-    <p><label><input type="checkbox" style="width:auto" id="savedKey"> キーを安全に保存しました</label></p>
+    </details>
     <label class="device-pref"><input type="checkbox" id="rememberSignup" aria-describedby="rememberSignupHint">この端末でログインを維持</label>
     <p class="device-help" id="rememberSignupHint">オンにすると、Proを開いた日から約90日間有効です。自分の端末でのみ選択してください。</p>
-    <button type="button" id="register" class="btn dark" disabled>アカウントを作成</button>
-    <p id="joinNote" role="status"></p>
+    <button type="submit" id="register" class="btn dark">アカウントを作成</button>
+    <p id="joinNote" role="status"></p></form>
   </details>
   <div id="membership" hidden class="profile-options">
     <h3 id="memberTitle">AKT献立 Pro</h3>
@@ -77,13 +84,21 @@
     <button class="btn ghost" id="editEmail" type="button" hidden>メールアドレスを変更・再送</button>
     <p id="emailAuthError" class="error" role="alert"></p>
   </form>
-  <form id="personalAuthForm" hidden>
+  <form id="passwordLogin" method="post" hidden>
+    <div class="field"><label for="loginEmail">メールアドレス</label><input id="loginEmail" type="email" maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="username" required></div><div class="field"><label for="loginPass">パスワード</label><input id="loginPass" type="password" minlength="12" maxlength="128" autocomplete="current-password" required></div>
+    <label class="device-pref"><input id="keepPassword" type="checkbox">この端末でログインを維持</label>
+    <button type="submit" class="btn dark">ログイン</button>
+    <p class="error" id="passwordError" role="alert"></p>
+    <p class="device-help">初めてキーから切り替える方は、下の「ログインキーを使う」からログイン後、からだ設定で登録してください。</p>
+  </form>
+  <details class="profile-options" id="keyOption" hidden><summary>ログインキーを使う・パスワードを忘れた方</summary>
+  <form id="personalAuthForm" method="post" hidden>
     <div class="field"><label for="ownerKey">個人ログインキー</label><input id="ownerKey" type="password" required maxlength="60" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
     <label class="device-pref"><input type="checkbox" id="rememberLogin" aria-describedby="rememberLoginHint">この端末でログインを維持</label>
     <p class="device-help" id="rememberLoginHint">オンにすると、Proを開いた日から約90日間有効です。自分の端末でのみ選択してください。</p>
     <button class="btn dark" id="ownerLogin" type="submit">ログイン</button>
     <p id="ownerLoginError" class="error" role="alert"></p>
-  </form>
+  </form></details>
 </section>
 <div class="shell" id="appShell" hidden>
   <aside class="side">
@@ -248,6 +263,20 @@
         </article>
         <article class="card span12">
           <div class="card-head"><div><h3>アカウント</h3><p id="ownerName"></p></div><button class="btn ghost" id="logout" type="button">ログアウト</button></div>
+    <details class="profile-options" id="login-settings">
+      <summary id="passwordLabel">メールアドレスとパスワードを登録</summary>
+      <form id="savePassword" method="post" style="max-width:440px">
+        <p class="device-help">このアカウントの記録と契約はそのままです。メールアドレスはログインIDとして使います。確認メールは送信されません。</p>
+        <div id="checkExisting" hidden>
+          <p>変更すると他の端末はログアウトします。メールアドレスの変更には復旧キーが必要です。</p>
+          <div class="field"><label for="oldPass">現在のパスワード</label><input type="password" id="oldPass" autocomplete="current-password" maxlength="128"></div>
+          <div class="field"><label for="resetKey">または、ログインキー・復旧キー</label><input type="password" id="resetKey" autocomplete="off" maxlength="60"></div>
+        </div>
+        <div class="field"><label for="setEmail">メールアドレス</label><input id="setEmail" type="email" maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="username" required></div><div class="field"><label for="setPass">パスワード（12文字以上）</label><input id="setPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div><div class="field"><label for="setRepeat">パスワードを再入力</label><input id="setRepeat" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+        <button type="submit" class="btn dark">ログイン方法を保存</button>
+        <p id="passwordNote" role="status"></p>
+      </form>
+    </details>
     <label class="device-pref"><input type="checkbox" id="rememberDevice" aria-describedby="rememberDeviceHint">この端末でログインを維持</label>
     <p class="device-help" id="rememberDeviceHint">オンにすると、Proを開いた日から約90日間有効です。共有端末ではオフにして、使用後にログアウトしてください。</p>
     <p role="status" class="device-help" id="deviceStatus"></p>

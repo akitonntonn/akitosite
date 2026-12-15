@@ -61,7 +61,70 @@ window.KaradaAccount = (() => {
     };
   }
 
+  async function deriveProof(email,password){
+    const enc=new TextEncoder();
+    const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,
+      salt:enc.encode('kondate-login-v1:'+email.trim().toLowerCase())},base,256);
+    return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  async function passwordFields(prefix){
+    const email=get(prefix+'Email').value.trim().toLowerCase();
+    const password=get(prefix+'Pass').value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('メールアドレスを確認してください。');
+    if(password.length<12 || password.length>128)throw Error('パスワードは12〜128文字で入力してください。');
+    if(prefix!=='login' && password!==get(prefix+'Repeat').value)throw Error('パスワードが一致しません。');
+    return {email,proof:await deriveProof(email,password)};
+  }
+
+  function bindForm(id,status,action){
+    const form=get(id);
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const button=form.querySelector('button[type="submit"]');
+      if(button.disabled)return;
+      button.disabled=true;
+      get(status).textContent='確認中…';
+      try{await action(form);form.reset()}
+      catch(error){get(status).textContent=error instanceof TypeError?'接続を確認して再度お試しください。':error.message}
+      finally{button.disabled=false}
+    };
+  }
+
+  function configurePassword(account){
+    const panel=get('login-settings');
+    const update=exists=>{
+      get('checkExisting').hidden=!exists;
+      get('passwordLabel').textContent=exists?'パスワード・メールアドレスを変更':'メールアドレスとパスワードを登録';
+    };
+    update(account.hasPassword);
+    if(account.membership && !account.name)get('membership').append(panel);
+    bindForm('savePassword','passwordNote',async()=>{
+      const fields=await passwordFields('set');
+      if(get('oldPass').value)fields.previous=await deriveProof(fields.email,get('oldPass').value);
+      fields.backup=get('resetKey').value.trim();
+      await request('password/set','POST',fields);
+      get('passwordNote').textContent='保存しました。次回からメールアドレスとパスワードでログインできます。';
+      update(true);
+    });
+    if(location.hash==='#login-settings'){
+      panel.open=true;
+      requestAnimationFrame(()=>{
+        if(account.name)document.querySelector('.nav [data-view="profile"]').click();
+        panel.scrollIntoView({block:'start'});
+      });
+    }
+  }
+
   function showPersonalAuth() {
+    get('keyOption').hidden=false;
+    get('keyOption').open=['#login-settings','#personalAuthForm'].includes(location.hash);
+    get('passwordLogin').hidden=false;
+    bindForm('passwordLogin','passwordError',async()=>{
+      await request('password/login','POST',{...await passwordFields('login'),remember:get('keepPassword').checked});
+      location.replace('/pro/');
+    });
     const form = get('personalAuthForm');
     const input = get('ownerKey');
     const button = get('ownerLogin');
@@ -156,14 +219,10 @@ window.KaradaAccount = (() => {
         try{await navigator.clipboard.writeText(key);get('joinNote').textContent='コピーしました。安全な場所に保存してください。'}
         catch{get('newKey').select();get('joinNote').textContent='選択したキーをコピーしてください。'}
       };
-      get('savedKey').checked=false;
-      get('register').disabled=true;
-      get('savedKey').onchange=()=>get('register').disabled=!get('savedKey').checked;
-      get('register').onclick=async()=>{
-        get('register').disabled=true;
-        try{await request('register','POST',{key,remember:get('rememberSignup').checked});location.replace('/pro/')}
-        catch(e){get('joinNote').textContent=e.message;get('register').disabled=false}
-      };
+      bindForm('signupForm','joinNote',async()=>{
+        await request('register','POST',{key,remember:get('rememberSignup').checked,...await passwordFields('signup')});
+        location.replace('/pro/');
+      });
       if(location.hash==='#join')get('join').open=true;
     }
     if(!m)return;
@@ -202,6 +261,11 @@ window.KaradaAccount = (() => {
       try{await request('membership/refresh','POST');account=await request('account')}catch{}
     }
     showMembership(account);
+    if(account.name || account.membership){
+      get('passwordLogin').hidden=true;
+      get('keyOption').hidden=true;
+      configurePassword(account);
+    }
     if(account.membership && !account.name){
       get('auth').hidden=false;
       get('appShell').hidden=true;

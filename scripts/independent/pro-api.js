@@ -37,24 +37,37 @@ export default {
         try {return JSON.parse(text+decoder.decode())}catch{return null}
       };
       const signup=route==='POST /pro/api/register';
-      if(signup || route==='POST /pro/api/personal/login'){
-        const input=await body(512);
+      const passwordLogin=route==='POST /pro/api/password/login';
+      if(signup || passwordLogin || route==='POST /pro/api/personal/login'){
+        const input=await body(2048);
         const key=input?.key;
         const keep=input?.remember===true;
-        if(typeof key!=='string'||!/^karada_[a-zA-Z0-9_-]{43}$/.test(key))return fail(401,'ログインキーを確認してください。');
-        const keyHash=await hash(key);
+        if(!passwordLogin && (typeof key!=='string'||!/^karada_[a-zA-Z0-9_-]{43}$/.test(key)))return fail(401,'ログインキーを確認してください。');
+        const keyHash=passwordLogin?null:await hash(key);
         let user;
-        if(signup){
+        if(passwordLogin){
+          const info=await credentials(input);
+          if(!info)return fail(400,'メールアドレスとパスワードを確認してください。');
+          if(await throttle(db,request,info.emailHash))return fail(429,'しばらく待ってから再度お試しください。');
+          const row=await db.prepare('SELECT member_id,salt,verifier FROM login_credentials WHERE email_hash=?').bind(info.emailHash).first();
+          if(!await verifyProof(row,input.proof))return fail(401,'メールアドレスとパスワードを確認してください。');
+          user={id:row.member_id};
+        }else if(signup){
           if(!config?.sales || digest && await db.prepare('SELECT 1 FROM sessions WHERE token_hash=? AND expires>unixepoch()').bind(digest).first())
             return fail(403,'受付状況またはログイン状態を確認してください。');
           const bucket=await hash((request.headers.get('CF-Connecting-IP')||'local')+':'+Math.floor(Date.now()/3600000));
           await db.prepare('DELETE FROM signup_limits WHERE expires<unixepoch()').run();
           const rate=await db.prepare('INSERT INTO signup_limits VALUES (?,1,unixepoch()+3600) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits').bind(bucket).first();
           if(rate.hits>10)return fail(429,'時間をおいて再度お試しください。');
+          const info=await credentials(input);
+          if((input.email!==undefined||input.proof!==undefined)&&!info)return fail(400,'登録内容をご確認ください。');
+          if(info && await db.prepare('SELECT 1 FROM login_credentials WHERE email_hash=?').bind(info.emailHash).first())
+            return fail(409,'このアドレスは登録できません。ログインするか別のアドレスを使用してください。');
           user={id:crypto.randomUUID()};
           await db.batch([
             db.prepare("INSERT INTO members(id,key_hash,plan) VALUES(?,?,'inactive')").bind(user.id,keyHash),
-            db.prepare("INSERT INTO subscriptions(member_id,mode) VALUES(?,?)").bind(user.id,config.mode)
+            db.prepare("INSERT INTO subscriptions(member_id,mode) VALUES(?,?)").bind(user.id,config.mode),
+            ...(info?[insertLogin(db,user.id,info)]:[])
           ]);
         }else{
           user=await db.prepare('SELECT id FROM members WHERE key_hash=? AND ('+eligible+' OR EXISTS(SELECT 1 FROM subscriptions WHERE member_id=members.id))').bind(keyHash).first();
@@ -66,8 +79,29 @@ export default {
         cookie(value,sessionAge(keep));
         return reply(200,{});
       }
-      const user=digest && await db.prepare('SELECT id,plan,paid_until,expires-unixepoch() AS remaining,'+eligible+' AS eligible FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch()').bind(digest).first();
+      const user=digest && await db.prepare('SELECT id,plan,paid_until,EXISTS(SELECT 1 FROM login_credentials WHERE member_id=members.id) AS has_password,expires-unixepoch() AS remaining,'+eligible+' AS eligible FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch()').bind(digest).first();
       const remembered=Boolean(user && token.startsWith('r'));
+      if(route==='POST /pro/api/password/set'){
+        if(!user)return fail(401,'ログインしてください。');
+        const input=await body(2048);
+        const info=await credentials(input);
+        if(!info)return fail(400,'メールアドレスとパスワードを確認してください。');
+        if(await throttle(db,request,user.id))return fail(429,'しばらく待ってから再度お試しください。');
+        const current=await db.prepare('SELECT * FROM login_credentials WHERE member_id=?').bind(user.id).first();
+        if(current){
+          const backup=typeof input.backup==='string' && /^karada_[a-zA-Z0-9_-]{43}$/.test(input.backup) &&
+            await db.prepare('SELECT 1 FROM members WHERE id=? AND key_hash=?').bind(user.id,await hash(input.backup)).first();
+          if(!backup && !(current.email_hash===info.emailHash && await verifyProof(current,input.previous)))
+            return fail(403,'登録済みのメールアドレスと現在のパスワード、または復旧キーを確認してください。');
+        }
+        if(await db.prepare('SELECT 1 FROM login_credentials WHERE email_hash=? AND member_id<>?').bind(info.emailHash,user.id).first())
+          return fail(409,'このアドレスは登録できません。');
+        const write=current?db.prepare('UPDATE login_credentials SET email_hash=?,salt=?,verifier=? WHERE member_id=? AND verifier=?')
+          .bind(info.emailHash,info.salt,info.verifier,user.id,current.verifier):insertLogin(db,user.id,info);
+        const result=await db.batch(current?[write,db.prepare('DELETE FROM sessions WHERE member_id=? AND token_hash<>?').bind(user.id,digest)]:[write]);
+        if(!result[0].meta.changes)return fail(409,'設定を更新してから再度お試しください。');
+        return reply(200,{});
+      }
       if(route==='POST /pro/api/session'){
         if(!user)return fail(401,'再ログインしてください。');
         const keep=(await body(128))?.remember;
@@ -89,7 +123,7 @@ export default {
       const matched=contract && contract.mode===config?.mode;
       const access=Boolean(user?.eligible && (!contract || matched));
       if(route==='GET /pro/api/account')return reply(200,{
-        mode:'personal',remembered,name:access?(user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,
+        mode:'personal',remembered,hasPassword:Boolean(user?.has_password),name:access?(user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,
         billingEnabled:!config?.live && sandboxEnabled(env,user),sales:config?.sales?config.mode:null,
         membership:contract?{active:access,available:Boolean(matched),test:contract.mode==='test',until:user.paid_until,
           customer:Boolean(contract.customer),state:contract.state,cancelPending:Boolean(contract.cancel_pending)}:null
