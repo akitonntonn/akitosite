@@ -92,7 +92,41 @@ window.KaradaAccount = (() => {
     };
   }
 
+  function recoveryPage(){
+    const match=location.hash.match(/^#(verify|reset)=([a-f0-9-]{72})$/);
+    if(!match)return false;
+    history.replaceState(null,'',location.pathname);
+    const [,kind,token]=match;
+    const verifying=kind==='verify';
+    get('authTitle').textContent=verifying?'メールアドレスの確認':'パスワードの再設定';
+    get('availability').hidden=true;
+    get('authHint').textContent=verifying?'このアカウントでパスワードの再設定メールを受け取れるようにします。':'メールを受け取ったアドレスと、新しいパスワードを入力してください。変更すると全端末でログアウトします。';
+    get('resetFields').hidden=verifying;
+    get('resetFields').disabled=verifying;
+    get('finishRecovery').hidden=false;
+    get('finishButton').textContent=verifying?'このメールアドレスを確認する':'新しいパスワードを保存';
+    get('backToLogin').hidden=false;
+    bindForm('finishRecovery','finishNote',async()=>{
+      const fields=verifying?{}:await passwordFields('reset');
+      await request('recovery/'+kind,'POST',{token,...fields});
+      get('finishRecovery').hidden=true;
+      get('authHint').textContent=verifying?'メールアドレスを確認しました。今後はメールでパスワードを再設定できます。':'パスワードを変更しました。新しいパスワードでログインしてください。';
+    });
+    return true;
+  }
+
+  function configureRecovery(account){
+    const available=account.mailReady && account.hasPassword;
+    get('verifyPanel').hidden=!available;
+    get('verificationState').textContent=account.verified?'確認済みです。パスワードを忘れたときにメールで再設定できます。':'ログイン用のメールアドレスを入力し、受信したリンクをこのブラウザで開いてください。';
+    get('verifyForm').hidden=Boolean(account.verified);
+    if(available)bindForm('verifyForm','verifyNote',async()=>{
+      const result=await request('recovery/send-verification','POST',{email:get('verifyAddress').value});
+      get('verifyNote').textContent=result.message;
+    });
+  }
   function configurePassword(account){
+    configureRecovery(account);
     const panel=get('login-settings');
     const update=exists=>{
       get('checkExisting').hidden=!exists;
@@ -107,6 +141,9 @@ window.KaradaAccount = (() => {
       await request('password/set','POST',fields);
       get('passwordNote').textContent='保存しました。次回からメールアドレスとパスワードでログインできます。';
       update(true);
+      configureRecovery(await request('account'));
+      get('verifyAddress').value=fields.email;
+      if(!get('verifyPanel').hidden && !get('verifyForm').hidden)get('verifyPanel').scrollIntoView({block:'center'});
     });
     if(location.hash==='#login-settings'){
       panel.open=true;
@@ -259,6 +296,18 @@ window.KaradaAccount = (() => {
     if(account.membership && returning){
       history.replaceState(null,'',location.pathname);
       try{await request('membership/refresh','POST');account=await request('account')}catch{}
+    }
+    get('forgot').hidden=Boolean(account.name||account.membership);
+    get('forgotForm').hidden=!account.mailReady;
+    get('forgotHelp').textContent=account.mailReady
+      ?'事前に受信確認を済ませたメールアドレスを入力してください。未確認の方は復旧キーでログインできます。'
+      :'メール送信の準備中です。下の「ログインキー・復旧キーを使う」でログインし、からだ設定でパスワードを変更してください。';
+    if(!get('forgot').hidden){
+      get('forgot').open=location.hash==='#forgot';
+      bindForm('forgotForm','forgotNote',async()=>{
+        const result=await request('recovery/request','POST',{email:get('forgotEmail').value});
+        get('forgotNote').textContent=result.message;
+      });
     }
     showMembership(account);
     if(account.name || account.membership){
@@ -481,6 +530,11 @@ window.KaradaAccount = (() => {
   }
 
   async function init({ start, update, clean }) {
+    window.addEventListener('hashchange',()=>{
+      if(/^#(?:verify|reset)=[a-f0-9-]{72}$/.test(location.hash))location.reload();
+      else if(location.hash==='#forgot'&&!get('forgot').hidden)get('forgot').open=true;
+    });
+    if(recoveryPage())return;
     startApp = start;
     applyRemote = update;
     canRefresh = clean;

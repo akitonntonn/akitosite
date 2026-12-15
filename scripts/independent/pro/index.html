@@ -36,6 +36,9 @@
     .auth-card #passwordLogin[hidden]{display:none}
     #signupForm input,#passwordLogin input,#savePassword input{font-size:16px}
     #login-settings{scroll-margin-top:24px}#passwordNote{overflow-wrap:anywhere}
+    #verifyForm,#forgotForm,#finishRecovery,#resetFields{display:grid;gap:12px;max-width:440px}
+    #verifyForm input,#forgotForm input,#finishRecovery input{font-size:16px}
+    #verifyPanel{margin:0 0 18px;padding:14px;background:#eef4eb;border-radius:12px}
   </style>
 </head>
 <body>
@@ -48,7 +51,7 @@
     <form id="signupForm" method="post">
     <p>登録済みの方は下のログイン欄を使ってください。新規登録だけでは課金されません。</p><div class="field"><label for="signupEmail">メールアドレス</label><input id="signupEmail" type="email" maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="username" required></div><div class="field"><label for="signupPass">パスワード（12文字以上）</label><input id="signupPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div><div class="field"><label for="signupRepeat">パスワードを再入力</label><input id="signupRepeat" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
     <details><summary>復旧キーを保存する（推奨）</summary>
-    <p>パスワードを忘れたときに使います。再表示やメールでの再発行はできません。本人だけが見られる場所に保管してください。</p>
+    <p>パスワードを忘れたときに使います。このキーは後から表示できません。本人だけが見られる場所に保管してください。</p>
     <textarea id="newKey" aria-label="新しいログインキー" readonly rows="3" style="width:100%;overflow-wrap:anywhere;font-size:16px"></textarea>
     <button type="button" id="copyKey" class="btn ghost">キーをコピー</button>
     </details>
@@ -91,7 +94,25 @@
     <p class="error" id="passwordError" role="alert"></p>
     <p class="device-help">初めてキーから切り替える方は、下の「ログインキーを使う」からログイン後、からだ設定で登録してください。</p>
   </form>
-  <details class="profile-options" id="keyOption" hidden><summary>ログインキーを使う・パスワードを忘れた方</summary>
+  <details id="forgot" hidden class="profile-options"><summary>パスワードを忘れた方</summary>
+    <p class="device-help" id="forgotHelp"></p>
+    <form id="forgotForm" method="post">
+      <div class="field"><label for="forgotEmail">メールアドレス</label><input id="forgotEmail" type="email" maxlength="254" autocomplete="email" required></div>
+      <button type="submit" class="btn dark">再設定メールを送る</button>
+      <p id="forgotNote" role="status"></p>
+    </form>
+  </details>
+  <form id="finishRecovery" method="post" hidden>
+    <fieldset id="resetFields" style="padding:0;border:0;margin:0">
+      <div class="field"><label for="resetEmail">メールアドレス</label><input id="resetEmail" type="email" autocomplete="username" maxlength="254" required></div>
+      <div class="field"><label for="resetPass">新しいパスワード（12文字以上）</label><input id="resetPass" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+      <div class="field"><label for="resetRepeat">新しいパスワードを再入力</label><input id="resetRepeat" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+    </fieldset>
+    <button id="finishButton" class="btn dark" type="submit">確認</button>
+    <p id="finishNote" role="alert"></p>
+  </form>
+  <a id="backToLogin" href="/pro/" hidden style="color:inherit">AKT献立 Proへ戻る</a>
+  <details class="profile-options" id="keyOption" hidden><summary>ログインキー・復旧キーを使う</summary>
   <form id="personalAuthForm" method="post" hidden>
     <div class="field"><label for="ownerKey">個人ログインキー</label><input id="ownerKey" type="password" required maxlength="60" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
     <label class="device-pref"><input type="checkbox" id="rememberLogin" aria-describedby="rememberLoginHint">この端末でログインを維持</label>
@@ -265,8 +286,17 @@
           <div class="card-head"><div><h3>アカウント</h3><p id="ownerName"></p></div><button class="btn ghost" id="logout" type="button">ログアウト</button></div>
     <details class="profile-options" id="login-settings">
       <summary id="passwordLabel">メールアドレスとパスワードを登録</summary>
+      <section id="verifyPanel" class="profile-options" hidden>
+        <h3>パスワード再設定用のメール</h3>
+        <p id="verificationState" class="device-help"></p>
+        <form id="verifyForm" method="post">
+          <div class="field"><label for="verifyAddress">登録したメールアドレス</label><input type="email" maxlength="254" autocomplete="email" id="verifyAddress" required></div>
+          <button class="btn dark" type="submit">確認メールを送る</button>
+          <p id="verifyNote" role="status"></p>
+        </form>
+      </section>
       <form id="savePassword" method="post" style="max-width:440px">
-        <p class="device-help">このアカウントの記録と契約はそのままです。メールアドレスはログインIDとして使います。確認メールは送信されません。</p>
+        <p class="device-help">このアカウントの記録と契約はそのままです。メールアドレスはログインIDとして使います。</p>
         <div id="checkExisting" hidden>
           <p>変更すると他の端末はログアウトします。メールアドレスの変更には復旧キーが必要です。</p>
           <div class="field"><label for="oldPass">現在のパスワード</label><input type="password" id="oldPass" autocomplete="current-password" maxlength="128"></div>

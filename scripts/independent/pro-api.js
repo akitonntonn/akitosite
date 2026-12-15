@@ -5,7 +5,7 @@ const session = '__Host-kondate';
 const sessionAge = remember => (remember ? 90 : 7) * 86400;
 const makeToken = remember => (remember ? 'r' : '') + crypto.randomUUID() + crypto.randomUUID();
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const headers = new Headers({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});
     const reply = (status, data) => Response.json(data,{status,headers});
@@ -80,6 +80,10 @@ export default {
         return reply(200,{});
       }
       const user=digest && await db.prepare('SELECT id,plan,paid_until,EXISTS(SELECT 1 FROM login_credentials WHERE member_id=members.id) AS has_password,expires-unixepoch() AS remaining,'+eligible+' AS eligible FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch()').bind(digest).first();
+      if(route==='POST /pro/api/recovery/send-verification'||route==='POST /pro/api/recovery/request')
+        return await requestRecovery(env,request,user,await body(2048),route.endsWith('/send-verification'),ctx,reply,fail);
+      if(route==='POST /pro/api/recovery/verify'||route==='POST /pro/api/recovery/reset')
+        return await consumeRecovery(db,user,await body(2048),route.endsWith('/verify'),reply,fail);
       const remembered=Boolean(user && token.startsWith('r'));
       if(route==='POST /pro/api/password/set'){
         if(!user)return fail(401,'ログインしてください。');
@@ -123,7 +127,8 @@ export default {
       const matched=contract && contract.mode===config?.mode;
       const access=Boolean(user?.eligible && (!contract || matched));
       if(route==='GET /pro/api/account')return reply(200,{
-        mode:'personal',remembered,hasPassword:Boolean(user?.has_password),name:access?(user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,
+        mode:'personal',remembered,mailReady:mailReady(env),
+        verified:Boolean(user?.has_password && await db.prepare('SELECT 1 FROM verified_recovery v JOIN login_credentials c ON c.member_id=v.member_id AND c.email_hash=v.email_hash WHERE v.member_id=?').bind(user.id).first()),hasPassword:Boolean(user?.has_password),name:access?(user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,
         billingEnabled:!config?.live && sandboxEnabled(env,user),sales:config?.sales?config.mode:null,
         membership:contract?{active:access,available:Boolean(matched),test:contract.mode==='test',until:user.paid_until,
           customer:Boolean(contract.customer),state:contract.state,cancelPending:Boolean(contract.cancel_pending)}:null

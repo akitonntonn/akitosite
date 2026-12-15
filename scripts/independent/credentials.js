@@ -1,4 +1,4 @@
-// Email is an unverified login identifier, never proof of ownership or a reset destination.
+// Login identifiers become recovery destinations only after explicit inbox verification.
 async function credentials(input){
   const email=typeof input?.email==='string'?input.email.trim().toLowerCase():'';
   if(email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
