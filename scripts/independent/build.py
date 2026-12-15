@@ -20,6 +20,10 @@ OUT.mkdir(parents=True)
 
 
 def write(path, text):
+    if STUDY and str(path).endswith(".html"):
+        # Verification only. No advertising script or ad slots are activated.
+        assert text.count("</head>") == 1 and 'name="google-adsense-account"' not in text, path
+        text = text.replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099">\n</head>')
     if STUDY and str(path).endswith(".html") and path not in ("move/index.html", "transfer/index.html", "404.html"):
         text = text.replace("</body>", '<script src="/assets/move-link.js" defer></script></body>')
     dest = OUT / path
@@ -130,6 +134,7 @@ write("assets/site-frame.css", frame if STUDY else frame + "\n" + read(HERE / "p
 copy(HERE / "guide.css", "assets/guide.css")
 if STUDY:
     urls = ["/", "/korean/", "/english/"]
+    copy("ads.txt")
     from lessons import publish
     urls += publish(page, write, read, HERE)
     copy("assets/language-study.css")

@@ -72,3 +72,13 @@ for scene in SCENES:
 assert 'href="/about/"' in home and 'href="mailto:' in (study / 'about/index.html').read_text()
 assert '広告を配信していません' in (study / 'korean/privacy.html').read_text()
 print("Lessons OK")
+
+# The seller listed at the site root and the AdSense ownership tag must agree.
+seller = (study / "ads.txt").read_text().strip().split(", ")
+assert seller == ["google.com", "pub-7692472736078099", "DIRECT", "f08c47fec0942fa0"]
+for page in study.rglob("*.html"):
+    html = page.read_text()
+    head = html.split("</head>", 1)[0]
+    assert head.count(f'<meta name="google-adsense-account" content="ca-{seller[1]}">') == 1, page
+    assert "pagead2.googlesyndication.com" not in html, page
+print("AdSense verification OK")
