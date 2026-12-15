@@ -82,3 +82,17 @@ for page in study.rglob("*.html"):
     assert head.count(f'<meta name="google-adsense-account" content="ca-{seller[1]}">') == 1, page
     assert "pagead2.googlesyndication.com" not in html, page
 print("AdSense verification OK")
+
+for slug in ("quiz", "meicho"):
+    route = f"/{slug}/"
+    assert f'href="{route}"' in home and "https://aktlanguages.com" + route in sitemap
+    app = (study / slug / "index.html").read_text()
+    assert f'rel="canonical" href="https://aktlanguages.com{route}"' in app
+assert "renderLearn(" in (study / "meicho/index.html").read_text()
+assert "https://akitosite.com/meicho/" in (study / "meicho/index.html").read_text()
+assert (study / "quiz/ocr/jpn.traineddata.gz").is_file()
+assert (study / "quiz/ocr/eng.traineddata.gz").is_file()
+assert (study / "quiz/ocr/tesseract-core-lstm.wasm.js").is_file()
+assert "connect-src 'self'" in (study / "_headers").read_text().split("/quiz/*")[1]
+assert not (root / "quiz").exists()
+print("Quiz routes and assets OK")

@@ -69,7 +69,7 @@ def publish(page,write,read,here):
         html=page(path,title,desc,body)
         html=html.replace("</head>",'<link rel="stylesheet" href="/assets/talk.css"><script src="/assets/talk.js" defer></script></head>')
         write(path.lstrip("/")+"index.html",html)
-    render("/", "AKT語学｜韓国語と英語の旅行会話・単語クイズ", "旅先の6場面で韓国語と英語の会話を聞き比べ、表現の違いをクイズで練習。日本語の解説と単語帳付き。登録不要。",home(read(here/"language.inc")))
+    render("/", "AKT語学｜韓国語・英語の会話練習、名著クイズと自作問題集", "旅先の6場面で韓国語と英語の会話を聞き比べ、表現の違いをクイズで練習。名著の4択クイズや、講義ノートの写真から自分で作れる問題集も。登録不要。",home(read(here/"language.inc")))
     for i,s in enumerate(SCENES):
         path="/lessons/"+s["slug"]+"/"
         paths.append(path)

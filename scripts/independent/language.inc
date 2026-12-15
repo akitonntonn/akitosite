@@ -5,6 +5,12 @@
     <div class="courses"><a href="/korean/">韓国語を学ぶ　→</a><a href="/english/">英語を学ぶ　→</a></div>
     <p class="note">登録不要・無料で練習できます</p></div>
     {{QUIZ}}</div>
+    <section class="quizlinks" aria-label="クイズで学ぶ">
+      <a href="/meicho/"><img src="/quiz/books.svg" alt="" width="150" height="112">
+        <div><h2>名著クイズ</h2><p>1,000冊の名著から、考え方やキーワードを4択で復習。</p><b>本の分野を選ぶ　→</b></div></a>
+      <a href="/quiz/"><img src="/quiz/owl.svg" alt="" width="150" height="112">
+        <div><h2>AKTクイズ</h2><p>板書やノートの写真から問題を作って、無料で50問まで保存。</p><b>問題集を作る　→</b></div></a>
+    </section>
     <section id="lessons"><div class="catalog"><div><div class="eyebrow">CONVERSATION</div><h2>場面別会話</h2></div>
     <label hidden class="search">会話を検索<input type="search" placeholder="例　氷、짐、ticket" maxlength="64"></label></div>
     <p id="found" role="status" hidden></p>

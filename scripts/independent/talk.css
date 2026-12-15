@@ -146,3 +146,20 @@ main{padding:0 18px}
 .show-line{color:#08695e;padding:10px 0 2px;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
 .search input{font-size:16px}
 @media(min-width:761px){.intro p{max-width:25em}}
+
+/* Books and personal study are separate from the six conversation scenes. */
+main .quizlinks{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.quizlinks a{display:flex;align-items:center;gap:17px;padding:22px 22px 22px 16px;border:1px solid #d3dfdb;border-radius:20px;background:#e6f6ee;text-decoration:none;color:#08695e}
+.quizlinks a:first-child{background:#fff2df;border-color:#edd8b9;color:#95471c}
+.quizlinks img{width:32%;height:auto}
+.quizlinks h2{font-size:1.4rem;color:#142f3b;margin:0}
+.quizlinks p{color:#344f57;font-size:.9rem;line-height:1.65;font-weight:500;margin:6px 0 9px}
+.quizlinks b{font-size:.86rem}
+.quizlinks a:is(:focus-visible,:hover){border-color:currentColor;box-shadow:0 4px 0 #1232}
+@media(max-width:850px){
+ main .quizlinks{grid-template-columns:1fr;gap:12px}
+ .quizlinks a{padding:16px 16px 16px 10px;gap:12px}
+ .quizlinks img{width:min(31%,140px)}
+ .quizlinks h2{font-size:1.12rem}
+ .quizlinks p{font-size:.84rem;margin:4px 0}
+}

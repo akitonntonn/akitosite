@@ -101,6 +101,7 @@
   const root=one(".drill");
   if(!root)return;
   const all=JSON.parse(root.dataset.questions), box=one(".challenge",root), count=one(".count",root);
+  const round={};
   let lang="ko", queue=all, index=0, missed=[], picked=null;
   const home=!!one(".opening");
   toggle(one(".drilltop .toggle"),btn=>{
@@ -135,10 +136,13 @@
         else if(i===picked){b.classList.add("wrong");key.textContent="×";}
       }
       b.append(key,label);
-      b.onclick=()=>{
+      b.onclick=async()=>{
         if(picked!==null)return;
         picked=i;
-        if(i!==q.correct)missed.push(q);
+        if(i!==q.correct){
+          missed.push(q);
+          await window.AKTRoundAds?.miss(round,queue.length>=5);
+        }
         render(true);
       };
       box.append(b);
@@ -166,7 +170,12 @@
       actions.append(link);
     }
     const next=make("button",index+1===queue.length?"結果を見る":"次の問題へ →","next");
-    next.onclick=()=>{index++;picked=null;render(true);};
+    next.onclick=async()=>{
+      if(next.disabled)return;
+      next.disabled=true;
+      if(index+1===queue.length)await window.AKTRoundAds?.finish(round);
+      index++;picked=null;render(true);
+    };
     actions.append(next);
     box.append(actions);
     if(focus)result.focus({preventScroll:true});

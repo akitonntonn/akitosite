@@ -21,7 +21,9 @@ OUT.mkdir(parents=True)
 
 def write(path, text):
     if STUDY and str(path).endswith(".html"):
-        # Verification only. No advertising script or ad slots are activated.
+        # No Google tag or requests until H5 approval and consent configuration.
+        if str(path) in ("english/index.html","korean/index.html") or 'class="drill"' in text:
+            text = text.replace("</head>", '<script src="/assets/round-ads.js"></script></head>')
         assert text.count("</head>") == 1 and 'name="google-adsense-account"' not in text, path
         text = text.replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099">\n</head>')
     if STUDY and str(path).endswith(".html") and path not in ("move/index.html", "transfer/index.html", "404.html"):
@@ -41,7 +43,7 @@ def copy(path, dest=None):
     shutil.copyfile(ROOT / path, target)
 
 
-NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
+NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
 FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー")]
 FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
@@ -102,13 +104,13 @@ def app_html(src, path):
             html = html.replace('上級の${lockedCount()}件とAIの追加はプレミアムで','学習済みの言葉を復習しましょう')
             html = html.replace("新しい言葉と学習済みのシャッフル復習が、終えるまで続きます","韓国語の単語とフレーズを練習しよう。")
         if src == "korean/privacy.html":
-            html = html.replace("および両アプリのミックス復習", "、ミックス復習および場面別会話")
-            html = html.replace("本サービスの無料版では、第三者配信の広告サービス「Google AdSense」を利用しています。", "現在、aktlanguages.com では広告を配信していません。今後 Google AdSense を導入する場合の情報の取り扱いは以下のとおりです。")
+            html = html.replace("および両アプリのミックス復習", "、ミックス復習、場面別会話、名著クイズ道場およびAKTクイズ")
+            html = html.replace("本サービスの無料版では、第三者配信の広告サービス「Google AdSense」を利用しています。", "無料クイズでは不正解時にスキップできる自社広告を表示します。自社広告に回答の外部送信はありません。現在、Google の広告を配信していません。今後 Google AdSense を導入する場合の情報の取り扱いは以下のとおりです。")
             html = html.replace("プレミアム会員には広告を表示しません。","")
             html = html.replace("<p></p>","")
             html = html.replace("<li><b>音声入力", "<li><b>音声の再生</b>：場面別会話の読み上げには端末・ブラウザの合成音声を使います。音声の種類によっては、読み上げる例文が音声サービスに送られることがあります。</li>\n<li><b>音声入力")
             html = html.replace("各事業者に、必要な範囲で情報が送られます。","各事業者に、該当する機能の利用時に必要な範囲で情報が送られる場合があります。")
-            html = html.replace('</main>', '<p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
+            html = html.replace('</main>', '<h2>名著クイズとAKTクイズ</h2><p>名著クイズの学習記録はブラウザに保存します。AKTクイズの問題集や学習記録もお使いのブラウザに保存します。写真の文字認識は端末内で行い、写真やノートの本文をサーバーに送りません。「答えを隠す」で作った問題では写真も端末内に保存されます。不要な問題集はメニューから削除できます。サイトデータを消すと記録も消えます。</p><p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
     else:
         html = html.replace("/kondate/", "/").replace("家にある・余っている食材（、で区切る）", "家にある食材（読点で区切る）").replace("サンプル値です。自分の値に変えてください","初期値を変更できます")
         html = html.replace('体調と減量に合わせて、今日食べるものを決める', '食材と人数から、今日の献立を決める')
@@ -123,18 +125,37 @@ frame += "\n.sf-top .sf-logo, .sf-end .sf-logo {font-weight:700;font-family:var(
 frame += ":root{--sf-dark:#112d39;--sf-accent:#80e1c7}" if STUDY else ":root{--sf-dark:#123c2a;--sf-accent:#ffdc70}"
 if STUDY:
     frame += """
+    @media(max-width:680px){
+      .sf-top .sf-in{display:block;padding:3px 0 5px}
+      .sf-top .sf-logo{min-height:38px}
+      .sf-top .sf-logo span{height:26px;width:26px}
+      .sf-top .sf-nav{justify-content:space-between;gap:3px;flex-wrap:nowrap}
+      .sf-top .sf-nav a{font-size:clamp(.68rem,3.18vw,.84rem);min-height:36px;white-space:nowrap}
+    }
     @media(max-width:420px){
       .sf-top .sf-in{width:calc(100% - 24px);gap:6px}
       .sf-top .sf-logo{font-size:.88rem;gap:6px}
-      .sf-top .sf-nav{gap:10px}
-      .sf-top .sf-nav a{font-size:.79rem}
+
     }
     """
 write("assets/site-frame.css", frame if STUDY else frame + "\n" + read(HERE / "promo.css"))
 copy(HERE / "guide.css", "assets/guide.css")
 if STUDY:
-    urls = ["/", "/korean/", "/english/"]
+    urls = ["/", "/korean/", "/english/", "/meicho/", "/quiz/"]
+    for file in ("apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png"):
+        copy("meicho/" + file)
+    write("meicho/manifest.webmanifest", read("meicho/manifest.webmanifest").replace("名著100冊", "名著1000冊"))
+    books = app_html("meicho/index.html", "/meicho/").replace("← Hub", "← AKT語学")
+    books = books.replace("を、思い出す練習（クイズ）でインストール。正解した名著は間隔をあけて自動で再出題され、忘れる前に復習する「分散学習」で、読まなくても中身が定着します。", "を4択で練習できます。初めての本は要点を読んでからクイズに挑戦。正解した本も日を空けて復習できます。")
+    books = books.replace('<section id="home" class="screen on">','<section id="home" class="screen on"><p class="lede">このサイトの記録はブラウザに保存されます。<a href="https://akitosite.com/meicho/" style="color:inherit">旧サイトの記録で続ける</a></p>')
+    write("meicho/index.html", books)
+    quiz = HERE / "quiz"
+    for asset in quiz.rglob("*"):
+        if asset.is_file() and asset.suffix in {".js", ".css", ".svg", ".txt", ".gz"}:
+            copy(asset, "quiz/" + asset.relative_to(quiz).as_posix())
+    write("quiz/index.html", read(quiz/"page.inc").replace("{{SYMBOLS}}", read(quiz/"symbols.inc")))
     copy("ads.txt")
+    copy(HERE / "round-ads.js", "assets/round-ads.js")
     from lessons import publish
     urls += publish(page, write, read, HERE)
     copy("assets/language-study.css")
@@ -230,7 +251,10 @@ write("_headers", """/*
 """)
 if STUDY:
     headers = read(OUT / "_headers")
-    write("_headers", headers + "/move/*" + headers.split("/transfer/*", 1)[1])
+    write("_headers", headers + "/move/*" + headers.split("/transfer/*", 1)[1] + """
+/quiz/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+""")
 if not STUDY:
     write("_headers", read(OUT / "_headers") + """
 /pro/*

@@ -290,7 +290,7 @@ function autoAudio(){
   if(cur.kind==="intro" && S.settings.auto) say(it.en);
   else if(cur.mode==="listen") say(it.en);
 }
-function answer(ok, opts={}){
+async function answer(ok, opts={}){
   if(sess.answered) return; stopMic(); sess.answered=true;
   const cur=current(), it=itemById(cur.id); const dt=(performance.now()-sess.shownAt)/1000;
   const first = !(cur.id in sess.firstTry);
@@ -328,7 +328,15 @@ function answer(ok, opts={}){
   if(S.boostLeft>0){ S.boostLeft--; if(!S.boostLeft) toast("⚡ XPブーストが終わりました"); }
   checkBadges();
   sess.lastOk = ok;
-  persist(); render();
+  persist();
+  if(!ok && window.AKTRoundAds){
+    const round = sess;
+    round.showingSpot = true;
+    try { await window.AKTRoundAds.miss(round, true, englishMembership.active(englishMembership.read())); }
+    finally { round.showingSpot = false; }
+    if(sess !== round || view !== "session" || round.done) return;
+  }
+  render();
   // スマホで「つぎへ」が画面の外に隠れないようにする
   const fb=document.querySelector(".fb"); if(fb){ const r=fb.getBoundingClientRect(); if(r.bottom>innerHeight) fb.scrollIntoView({block:"end",behavior:"smooth"}); }
   if(S.settings.auto) say(it.en);
@@ -388,6 +396,7 @@ function renderBar(){
 const tooSoon = () => sess && sess.shownAt && performance.now()-sess.shownAt < 280;
 let lastHTML="";
 function render(){
+  if(sess?.showingSpot) return;
   renderBar();
   const v=$("#view");
   const html = view==="home" ? homeHTML() : view==="book" ? bookHTML() : view==="how" ? howHTML() : view==="me" ? meHTML() : view==="today" ? todayHTML()
@@ -543,7 +552,7 @@ function feedbackHTML(it){
     <div class="fb-h">${ok?"正解！":"惜しい！"}</div>
     <div class="fb-ans">${spkBtn(it.en)}<div><div class="ko" lang="en">${esc(it.en)}</div><div class="ja">${esc(it.ja)}</div></div></div>
     <div class="note">${ok ? `<span class="stars">${stars(lv)}</span> ${LV_NAME[lv]} · 次の復習は${next}` : "少しあとでもう一度出題します。間違えた言葉ほど、思い出し直すことで記憶が強くなります。"}</div>
-    <button class="btn" id="next">つぎへ</button></div>`;
+    <button class="btn" id="next">${sess.count % ROUND === 0 ? "次のラウンドへ" : "つぎへ"}</button></div>`;
 }
 function summaryHTML(){
   const acc = sess.right+sess.wrong ? Math.round(sess.right/(sess.right+sess.wrong)*100) : 0;
@@ -723,7 +732,16 @@ function bind(){
     addStudyTime((performance.now()-(sess.shownAt||performance.now()))/1000);
     if(!S.cards[it.id]){ S.seq=(S.seq||0)+1; S.cards[it.id]={e:2.5,i:0,d:TODAY(),r:0,l:0,s:TODAY(),n:S.seq}; sess.news++; }
     sess.xp+=addXP(3); checkBadges(); persist(); nextItem(); });
-  on("next",()=>nextItem());
+  on("next",async()=>{
+    const round = sess;
+    if(!round?.answered || round.advancing) return;
+    round.advancing = true;
+    if(round.count % ROUND === 0 && window.AKTRoundAds){
+      await window.AKTRoundAds.finish(round, englishMembership.active(englishMembership.read()));
+    }
+    round.advancing = false;
+    if(sess === round && !round.done && view === "session") nextItem();
+  });
   document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ if(sess.answered || tooSoon()) return; sess.picked=b.dataset.pick; answer(b.dataset.pick===current().id); });
   document.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{ if(tooSoon()) return; const cur=current(); const i=+b.dataset.tile; if(!cur.built.includes(i)){ cur.built.push(i); render(); } });
   document.querySelectorAll("[data-unt]").forEach(b=>b.onclick=()=>{ const cur=current(); const i=+b.dataset.unt; cur.built=cur.built.filter(x=>x!==i); render(); });
