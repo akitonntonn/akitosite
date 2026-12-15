@@ -110,7 +110,7 @@ def app_html(src, path):
             html = html.replace("各事業者に、必要な範囲で情報が送られます。","各事業者に、該当する機能の利用時に必要な範囲で情報が送られる場合があります。")
             html = html.replace('</main>', '<p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
     else:
-        html = html.replace("/kondate/", "/")
+        html = html.replace("/kondate/", "/").replace("家にある・余っている食材（、で区切る）", "家にある食材（読点で区切る）").replace("サンプル値です。自分の値に変えてください","初期値を変更できます")
         html = html.replace('体調と減量に合わせて、今日食べるものを決める', '食材と人数から、今日の献立を決める')
         html = html.replace('</head>', '<style>.top.band{padding-bottom:24px}.kp-intro{padding:clamp(12px,2vw,20px) max(5vw,16px)}.kp-intro .kp-banner{margin:0}.kp-intro + .grid2{margin-top:0}@media(max-width:460px){.row:has(#date){grid-template-columns:1fr} .top p{font-size:14px}}</style></head>')
         html = html.replace('<div class="wrap"><a class="back" href="/">← トップへ</a></div>', '')
@@ -174,26 +174,26 @@ else:
     copy("ads.txt")
     for name in ("index.html", "account.js", "diary.js", "phase.js", "sync.js", "backup.js"):
         copy(HERE / "pro" / name, "pro/" + name)
-    write("_worker.js", read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "pro-api.js"))
+    write("_worker.js", read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "pro-api.js"))
     write("_routes.json", json.dumps({"version":1,"include":["/pro/api/*"],"exclude":[]}))
-    write("recipes/index.html", page("/recipes/", "卵とほうれん草の献立3選｜AKT献立", "雑炊、混ぜごはん、豆腐の卵とじを1人分の材料で作ります。", read(HERE / "recipes.inc") + promotion("余った食材を差し引く在庫計算を試す", "#stock") + read(HERE / "ads.inc")))
+    write("recipes/index.html", page("/recipes/", "卵とほうれん草の献立3選｜AKT献立", "雑炊、混ぜごはん、豆腐の卵とじを1人分の材料で作ります。", read(HERE / "recipes.inc") + promotion("在庫の計算を試す", "#stock") + read(HERE / "ads.inc")))
     html = app_html("kondate/index.html", "/").replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099"></head>')
     html = insert_after(html, "<main>", """
     <div class="wrap kp-intro">
     <a class="kp-banner" href="/plans/#stock"><span><strong>食事と筋トレをまとめて記録</strong>
-    <small>AKT献立 Pro　月額480円予定 ・ <span style="display:inline-block">公開準備中</span></small></span><b>Proの在庫計算を試す →</b></a></div>""")
+    <small class="kp-price"><span>AKT献立 Pro</span><span>月額480円予定</span><span>準備中</span></small></span><b>Proの在庫計算を試す →</b></a></div>""")
     html = insert_after(html, '<p class="locked" id="lockNote" hidden></p>',
-                        promotion("実際に食べた分を記録して、今日の目標と比べる"))
+                        promotion("食べた量を目標と比べる"))
     html = insert_after(html, '<div class="shop" id="shop"></div>',
-                        promotion("冷蔵庫の残量を引いて、買い足す量を計算してみる", "#stock"))
+                        promotion("買い足す量を計算する", "#stock"))
     html = insert_after(html, '<div class="hist" id="hist"></div>',
-                        promotion("MacとiPhoneで記録を共有するには？　無料版と比較", "#compare"))
-    write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草を使い切る、3通りの献立 →</a></p></section></main>'))
+                        promotion("MacとiPhoneで記録を同期", "#compare"))
+    write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草の献立3選 →</a></p></section></main>'))
     for f in ("icon-192.png", "icon-512.png", "apple-touch-icon.png", "og.png"):
         copy("kondate/" + f, f)
     write("manifest.webmanifest", read("kondate/manifest.webmanifest").replace("/kondate/", "/"))
     copy(HERE / "offline.js", "sw.js")
-    write("guide/index.html", page("/guide/", "AKT献立の使い方", "手元の食材と人数から献立を決め、買い物リストを使う手順。", read(HERE / "meal.inc") + promotion("食事記録と端末間同期について、無料版と比較", "#compare") + read(HERE / "ads.inc")))
+    write("guide/index.html", page("/guide/", "AKT献立の使い方", "手元の食材と人数から献立を決め、買い物リストを使う手順。", read(HERE / "meal.inc") + promotion("食事記録と同期の機能を比較", "#compare") + read(HERE / "ads.inc")))
     write("privacy/index.html", page("/privacy/", "プライバシーポリシー｜AKT献立", "AKT献立の記録の保存と削除について。", read(HERE / "privacy.inc")))
     write("_redirects", "/kondate/ / 301\n")
 transfer = read(HERE / "receive.inc")

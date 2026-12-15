@@ -15,3 +15,7 @@ CREATE TABLE IF NOT EXISTS records (
   revision INTEGER NOT NULL,
   payload TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS sandbox_customers (
+  member_id TEXT PRIMARY KEY REFERENCES members(id) ON DELETE CASCADE,
+  customer TEXT NOT NULL UNIQUE
+);

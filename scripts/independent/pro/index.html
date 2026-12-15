@@ -25,11 +25,15 @@
     .meal-form{margin-top:17px}.meal-form details{margin:14px 0}.meal-form summary{cursor:pointer;font-weight:750}.meal-form details .form-grid{margin-top:10px}.diary-entry,.intake-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.diary-entry p,.intake-row small{margin:0;color:var(--muted);overflow-wrap:anywhere}.diary-entry b,.meal p{overflow-wrap:anywhere}.intake-row small{grid-column:1/-1}.intake-overview{padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:6px;font-size:13px}.intake-overview p{margin:3px 0 0}.account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.account-actions p{margin:0;font-size:13px;color:var(--muted)}.form-actions .danger{color:var(--red)}
     @media(max-width:680px){.nav button{padding:5px 7px}.meal>button{grid-column:2;justify-self:start}.section-title{flex-wrap:wrap}}
     .phase-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}.phase-strip p{margin:1px 0 0;font-size:13px;color:var(--muted)}.profile-options{margin:20px 0 0;border-top:1px solid var(--line);padding-top:14px}.profile-options summary{font-weight:750;cursor:pointer;margin-bottom:12px}.phase-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.phase-stats div{background:rgba(255,255,255,.09);border-radius:10px;padding:9px 11px}.phase-stats dt{font-size:12px;color:#d4e3d7}.phase-stats dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}.phase-timeline{margin:14px 0;padding-left:1.4em;font-size:13px}.phase-timeline li{margin:6px 0;padding-left:3px}.profile-summary .phase-alert{color:#fce4a5}.profile-summary .phase-hint{color:#d4e3d7}.profile-summary .energy-separator{border:0;border-top:1px solid #ffffff2b;margin:18px 0}
+      h1,h2,h3,.btn,.badge,.nav button,.account-actions,.phase-strip p{line-break:strict;text-wrap:balance}
+    p,li,small{line-break:strict;text-wrap:pretty}
+    .auth-card a,.btn{overflow-wrap:break-word}
+    @media(max-width:480px){.card-head{flex-wrap:wrap}.card-head .btn,.account-actions .btn{flex-shrink:0}.auth-card{margin-top:8vh}.auth-card h1{font-size:26px}}
   </style>
 </head>
 <body>
 <section id="auth" class="card auth-card" aria-labelledby="authTitle">
-  <a href="/" style="color:inherit">← 無料の献立へ</a><p>運営者限定の試用版です。<a href="/plans/" style="color:inherit">Proの機能と公開案内を見る →</a></p>
+  <a href="/" style="color:inherit">← 無料の献立へ</a><p>運営者限定の試用版です。</p><p><a href="/plans/" style="color:inherit">Proの機能と公開案内 →</a></p>
   <h1 id="authTitle">AKT献立 Pro</h1>
   <p id="authHint">アカウントを確認しています…</p>
   <form id="authForm" hidden>
@@ -231,7 +235,8 @@
             <p class="small" id="iphoneUrlRow" hidden>iPhoneで開くURL　<a id="iphoneUrl" style="overflow-wrap:anywhere"></a></p>
           </div>
           <div id="testBilling" hidden>
-            <h3 style="margin-top:16px">月額プラン（テスト）</h3>
+            <h3 style="margin-top:16px">Pro決済テスト</h3>
+            <p class="small">実際の請求はありません。オーナーの利用権は変わりません。</p>
             <p id="billingNote" role="status"></p>
             <button class="btn dark" id="testCheckout" type="button" hidden>Stripeでテスト契約</button>
             <button class="btn ghost" id="testPortal" type="button" hidden>テスト契約を管理</button>

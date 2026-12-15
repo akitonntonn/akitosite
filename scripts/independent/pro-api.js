@@ -43,8 +43,12 @@ export default {
         return reply(200,{});
       }
       const user=digest && await db.prepare('SELECT id,plan FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch() AND '+eligible).bind(digest).first();
-      if(route==='GET /pro/api/account') return reply(200,{mode:'personal',name:user ? (user.plan==='owner'?'オーナー':'Pro会員'):null,local:false});
+      if(route==='GET /pro/api/account') return reply(200,{mode:'personal',name:user ? (user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,billingEnabled:sandboxEnabled(env,user)});
       if(!user) return fail(401,'ログインしてください。');
+      if(['GET /pro/api/billing','POST /pro/api/billing/checkout','POST /pro/api/billing/portal'].includes(route)){
+        try { return await sandboxBilling(env,user,route,reply,fail); }
+        catch { return fail(502,'Stripeのテスト設定と接続をご確認ください。'); }
+      }
       if(route==='GET /pro/api/state'){
         const row=await db.prepare('SELECT revision,payload FROM records WHERE member_id=?').bind(user.id).first();
         return reply(200,row?{revision:row.revision,data:JSON.parse(row.payload)}:{revision:0,data:null});

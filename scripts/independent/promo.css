@@ -15,3 +15,23 @@
   .sf-top .sf-nav{gap:8px}
   .sf-top .sf-nav a[href="/plans/"]{padding:5px 8px}
 }
+/* Keep short Japanese labels and their units on the same line. */
+:where(h1,h2,h3,p,small,li,th,td,label,button,summary,.kp-link,.sf-links a){line-break:strict;word-break:normal;overflow-wrap:break-word}
+:where(h1,h2,h3,.kp-link span,.small,.tag,th,td,.sf-links a){text-wrap:balance}
+:where(p,li){text-wrap:pretty}
+.kp-price{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.kp-banner .kp-price{display:flex}
+.kp-price span,.sf-nav a,.sf-links a,.sf-logo,.chip,.m b,.big small{white-space:nowrap}
+.kp-banner strong{line-height:1.5}
+.kp-link span{line-height:1.75}
+details.box summary{flex-wrap:wrap}
+@media(max-width:480px){
+ .kp-price{gap:3px 9px}
+ .kp-banner .kp-price{font-size:12px}
+ .kp-banner b{padding-inline:8px}
+ .kp-link{padding:12px;gap:6px}
+ .pbtn button,.btns button{flex:1 1 auto}
+ .sf-links{justify-content:flex-start;gap:0 14px}
+ .card .big{flex-wrap:wrap}
+ .top p,.phead h2{line-height:1.45}
+}
