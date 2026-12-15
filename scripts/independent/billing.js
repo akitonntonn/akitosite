@@ -12,7 +12,7 @@ async function sandboxBilling(env, user, route, reply, fail) {
     const headers = {Authorization: 'Bearer ' + env.KONDATE_STRIPE_TEST_KEY};
     if (idempotency) headers['Idempotency-Key'] = idempotency;
     const r = await fetch('https://api.stripe.com/v1/' + path, {
-      method: form ? 'POST' : 'GET', headers, redirect:'error',
+      method: form ? 'POST' : 'GET', headers, redirect:'manual',
       body: form ? new URLSearchParams(form) : undefined
     });
     if (!r.ok) throw Error('Stripe sandbox unavailable');

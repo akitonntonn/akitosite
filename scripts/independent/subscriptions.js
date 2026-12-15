@@ -12,10 +12,15 @@ async function stripeCall(config,path,form,idempotency) {
   const headers={Authorization:'Bearer '+config.key};
   if(idempotency)headers['Idempotency-Key']=idempotency;
   const r=await fetch('https://api.stripe.com/v1/'+path,{
-    method:form?'POST':'GET',headers,redirect:'error',
+    method:form?'POST':'GET',headers,redirect:'manual',
     body:form?new URLSearchParams(form):undefined
   });
-  if(!r.ok)throw Error('stripe');
+  if(!r.ok){
+    const detail=await r.json().catch(()=>null);
+    const code=detail?.error?.code;
+    const reason=/^[a-z_]{1,60}$/.test(code||'')?code:'rejected';
+    throw Object.assign(Error('stripe'),{stripeStatus:r.status,reason});
+  }
   const result=await r.json();
   if(result.livemode!==undefined && result.livemode!==config.live)throw Error('mode');
   return result;

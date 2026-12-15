@@ -50,6 +50,7 @@ const product={app:'kondate-pro-v1'};
 globalThis.fetch=async(url,init)=>{
   const u=new URL(url);
   assert.equal(u.origin,'https://api.stripe.com');
+  assert.equal(init.redirect,'manual');
   const form=init.body;
   switch(u.pathname){
     case '/v1/customers':return Response.json({id:'cus_123',livemode:false});
@@ -83,7 +84,8 @@ try{
 const testKey='karada_'+'x'.repeat(43);
 assert.equal((await req('POST','register','',{key:testKey})).status,403);
 Object.assign(env,{KONDATE_PAYMENT_MODE:'test',KONDATE_PORTAL_CONFIG:'bpc_mock',KONDATE_PRICE:'price_mock',KONDATE_WEBHOOK_SECRET:'whsec_fake',KONDATE_SIGNUPS:'open'});
-const signup=await req('POST','register','',{key:testKey});
+const purchaser={email:'buyer@example.test',proof:'8'.repeat(64)};
+const signup=await req('POST','register','',{key:testKey,...purchaser});
 assert.equal(signup.status,200);
 const member=signup.headers.get('set-cookie').split(';')[0];
 const action=name=>req('POST','membership/'+name,member);
@@ -92,7 +94,8 @@ assert.equal((await req('GET','state',member)).status,401);
 const memberId=db.prepare('SELECT member_id FROM subscriptions').get().member_id;
 const meta={app:'akt-kondate-monthly-v1',member:memberId};
 let subs=[],sessions=[];
-globalThis.fetch=async(url,{body})=>{
+globalThis.fetch=async(url,{body,redirect})=>{
+  assert.equal(redirect,'manual');
   const path=new URL(url).pathname;
   if(path==='/v1/prices/price_mock')return Response.json({active:true,livemode:false,currency:'jpy',unit_amount:480,recurring:{interval:'month',interval_count:1},tax_behavior:'inclusive'});
   if(path==='/v1/customers')return Response.json({id:'cus_member',livemode:false});
@@ -128,11 +131,21 @@ try{
   assert.equal((await req('GET','state',member)).status,200);
   assert.equal((await action('checkout')).status,409);
   assert.equal((await action('portal')).status,200);
+  const buyerLogin=async()=>{const r=await req('POST','password/login','',purchaser);assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0]};
+  const secondDevice=await buyerLogin();
+  assert.equal((await (await req('GET','account',secondDevice)).json()).membership.active,true);
+  assert.equal((await req('PUT','state',secondDevice,state)).status,200);
+  assert.equal((await (await req('GET','state',member)).json()).revision,1);
+  await req('POST','logout',secondDevice);
+  assert.equal((await req('GET','state',secondDevice)).status,401);
+  const returningBuyer=await buyerLogin();
+  assert.equal((await (await req('GET','state',returningBuyer)).json()).revision,1);
   subs[0].cancel_at_period_end=true;
   await action('refresh');assert.equal((await account()).cancelPending,true);
   subs[0].status='past_due';await notify();
   assert.equal((await req('GET','state',member)).status,401);
   subs[0].status='canceled';await notify();
+  assert.equal((await req('GET','state',returningBuyer)).status,401);
   assert.equal((await account()).active,false);
   assert.equal((await req('POST','personal/login','',{key:testKey})).status,200);
   assert.equal((await req('GET','state',phone)).status,200);

@@ -136,13 +136,16 @@ export default {
       if(contract && route.startsWith('POST /pro/api/membership/')){
         if(!matched)return fail(503,'契約の接続設定を確認してください。');
         try{return await memberBilling(env,config,user,url.pathname.split('/').pop(),reply,fail)}
-        catch{return fail(502,'Stripeの処理を確認できませんでした。少し待ってから契約状況を更新してください。')}
+        catch(error){
+          const code=error.stripeStatus?error.stripeStatus+'_'+error.reason:'connection';
+          return reply(424,{error:'Stripeの処理を確認できませんでした。少し待ってから契約状況を更新してください。',code});
+        }
       }
       if(!access) return fail(401,'ログインしてください。');
       if(['GET /pro/api/billing','POST /pro/api/billing/checkout','POST /pro/api/billing/portal'].includes(route)){
         if(config?.live)return fail(404,'テストは無効です。');
         try { return await sandboxBilling(env,user,route,reply,fail); }
-        catch { return fail(502,'Stripeのテスト設定と接続をご確認ください。'); }
+        catch { return fail(424,'Stripeのテスト設定と接続をご確認ください。'); }
       }
       if(route==='GET /pro/api/state'){
         const row=await db.prepare('SELECT revision,payload FROM records WHERE member_id=?').bind(user.id).first();
