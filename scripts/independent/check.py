@@ -40,6 +40,12 @@ for site in ("languages", "kondate"):
     if site == "kondate":
         assert json.loads((root / "manifest.webmanifest").read_text())["scope"] == "/"
         assert not (root / "korean").exists()
+        plans = (root / "plans/index.html").read_text()
+        assert all(marker in plans for marker in ('id="compare"', 'id="stock"', 'id="notice"', 'mailto:', 'href="/pro/"'))
+        for path in ("index.html", "guide/index.html", "recipes/index.html"):
+            content = (root / path).read_text()
+            assert 'href="/plans/' in content and 'href="/pro/"' not in content
+        assert 'kp-banner' in (root / "index.html").read_text()
     else:
         assert not (root / "kondate").exists()
         assert 'data-buy="' not in (root / "korean/index.html").read_text()

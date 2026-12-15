@@ -1,0 +1,10 @@
+.sf-top .sf-nav a[href="/plans/"]{background:#ffdc70;color:#123c2a;font-weight:800;border-radius:30px;padding:6px 13px;min-height:32px;align-self:center;text-decoration:none}
+.sf-top .sf-nav a[href="/plans/"]:hover,.kp-banner:hover b{background:#ffedac}
+.kp-banner,.kp-link{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;line-height:1.55}
+.kp-banner{margin:18px auto 0;padding:18px 22px;background:#123c2a;color:#fff;border-radius:18px}
+.kp-banner strong,.kp-banner small{display:block}.kp-banner strong{font-size:clamp(16px,2vw,20px)}.kp-banner small{font-size:13px;color:#deebdd;margin-top:4px}
+.kp-banner b{border-radius:30px;background:#ffdc70;color:#123c2a;padding:11px 18px;font-size:14px;white-space:nowrap}
+.kp-link{font-size:14px;margin:18px 0 0;border-radius:12px;background:#e5f1e7;color:#154832;padding:13px 16px;font-weight:700}
+.kp-link:hover{text-decoration:underline}.kp-link:after{content:"→";font-size:18px}.kp-link span:before{content:"Pro";display:inline-block;color:#ffdc70;background:#123c2a;border-radius:6px;padding:1px 6px;margin-right:8px;font-size:12px}
+#lockNote[hidden]+.kp-link{display:none}
+@media(max-width:580px){.kp-banner{align-items:flex-start;flex-direction:column;gap:10px;padding:15px 16px;margin-top:12px}.kp-banner b{padding:8px 14px}.sf-top .sf-in{column-gap:8px}.sf-top .sf-nav{gap:0 10px}.sf-top .sf-nav a{font-size:13px}.sf-top .sf-nav a[href="/plans/"]{padding:5px 10px}}
