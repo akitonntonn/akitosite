@@ -25,6 +25,7 @@ global.fetch=async(input,opts)=>{
  const u=new URL(input),path=u.pathname.replace('/v1/',''),f=opts.body,params=f?Object.fromEntries(f):{};
  calls.push(path);
  assert.equal(u.origin,'https://api.stripe.com');
+ assert.equal(opts.redirect,'manual');
  assert.equal(opts.headers.Authorization,'Bearer sk_live_mock');
  let data;
  if(path==='account')data={id:accountId,charges_enabled:accountReady,capabilities:{card_payments:'active'}};

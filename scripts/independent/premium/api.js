@@ -29,7 +29,9 @@ function stripeClient(key){
     if(idempotency)headers["Idempotency-Key"]=idempotency;
     const resp=await fetch("https://api.stripe.com/v1/"+path,{
       method:form?"POST":"GET",headers,body:form?new URLSearchParams(form):undefined,
-      redirect:"error",signal:AbortSignal.timeout(8000)
+      // Pages with our compatibility date rejects redirect:"error" before sending.
+      // Keep the bearer token on the Stripe origin and reject 3xx via resp.ok.
+      redirect:"manual",signal:AbortSignal.timeout(8000)
     });
     if(!resp.ok){
       const err=Error(resp.status===404?"missing":"unavailable");
