@@ -172,6 +172,16 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
     </div>
 
     <div class="card">
+      <h2>本を指定して復習</h2>
+      <div id="bookPro" hidden>
+        <input type="search" id="bookSearch" placeholder="書名や著者名を入力" aria-label="本を検索" style="font:inherit;width:100%;padding:10px;border:1px solid;border-radius:9px">
+        <div id="bookHits" style="display:grid;gap:8px;margin:10px 0"></div>
+        <button class="btn" id="retryBooks">苦手な本を復習</button>
+      </div>
+      <p class="lede" id="bookOffer">書名や著者で検索したり、前回間違えた本だけを復習したりできます。</p>
+      <a style="color:var(--a);font-weight:bold" id="bookPlans" href="/premium/?app=meicho">名著クイズのプレミアムを見る →</a>
+    </div>
+    <div class="card">
       <h2>🧠 科学的に“覚える”しくみ</h2>
       <ul style="margin:0;padding-left:1.1em;font-size:13px;line-height:1.75">
         <li><b>想起練習（テスト効果）</b>：読むより「思い出す」ほうが記憶に残る。毎問、まず答えを思い出してから選びます。</li>
@@ -1328,6 +1338,7 @@ function touchDay(){
 }
 function schedule(i,ok){
   var now=Date.now();var c=st.cards[i]||{b:-1,d:0,s:0,c:0};
+  c.lastMiss=!ok;
   c.s++;if(ok)c.c++;
   if(c.b<0)c.b=0;
   if(ok)c.b=Math.min(c.b+1,MAX_BOX);else c.b=Math.max(c.b-1,0);
@@ -1363,6 +1374,7 @@ function renderHome(){
   $("sLearn").textContent=all.learn;
   $("sStreak").textContent=st.dayStreak;
   $("bookCount").textContent=BOOKS.length;
+  renderBookPro();
   var sel=counts(true);
   $("startInfo").textContent="きょうの復習 "+sel.due+" 枚＋はじめての名著 "+sel.fresh+" 冊（まず内容を見て覚えてから出題）";
 }
@@ -1470,9 +1482,41 @@ function buildQ(i){
 
 /* ---- 進行 ---- */
 var run=null;
-function startSession(){
+function selectedBooks(ids){
+  if(!window.AKTAccess?.has("meicho")||!ids.length)return;
+  startSession(ids);
+}
+function missedBooks(){
+  return BOOKS.map((_,i)=>i).filter(i=>st.cards[i]?.lastMiss);
+}
+function renderBookPro(){
+  const active=window.AKTAccess?.has("meicho");
+  $("bookPro").hidden=!active;
+  $("bookOffer").hidden=active;
+  $("bookPlans").textContent=active?"名著クイズの契約管理 →":"名著クイズのプレミアムを見る →";
+  const misses=missedBooks();
+  $("retryBooks").textContent="前回間違えた本を復習（"+misses.length+"冊）";
+  $("retryBooks").disabled=!misses.length;
+  $("retryBooks").onclick=()=>selectedBooks(shuffle(misses));
+}
+$("bookSearch").oninput=function(){
+  const list=$("bookHits");list.replaceChildren();
+  const normalize=t=>t.normalize("NFKC").toLowerCase().replace(/\s/g,"");
+  const q=normalize(this.value);
+  if(!q||!window.AKTAccess?.has("meicho"))return;
+  const ids=BOOKS.map((b,i)=>normalize(b.t+" "+b.a).includes(q)?i:-1).filter(i=>i>=0);
+  list.textContent=ids.length>12?ids.length+"冊のうち12冊を表示中":ids.length+"冊";
+  for(const i of ids.slice(0,12)){
+    const b=document.createElement("button");
+    b.className="mini";b.style.whiteSpace="normal";b.style.textAlign="left";
+    b.textContent=BOOKS[i].t+" ／ "+BOOKS[i].a+" →";
+    b.onclick=()=>selectedBooks([i]);list.appendChild(b);
+  }
+};
+window.addEventListener("akt-access",renderBookPro);
+function startSession(ids){
   touchDay();
-  run={queue:buildQueue(),i:0,correct:0,answered:0,streak:0,log:[],requeued:{}};
+  run={queue:Array.isArray(ids)?ids:buildQueue(),i:0,correct:0,answered:0,streak:0,log:[],requeued:{}};
   if(!run.queue.length){toast("分野を1つ以上選んでね");return;}
   renderQ();show("quiz");
 }

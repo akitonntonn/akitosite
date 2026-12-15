@@ -178,8 +178,8 @@ const ADSENSE_CLIENT = "ca-pub-7692472736078099", ADSENSE_SLOT = "";
 let PREM = (()=>{ try{ return JSON.parse(localStorage.getItem(PREM_KEY)) || {}; }catch(e){ return {}; } })();
 let premBusy = false, restoreOpen = false;
 function savePrem(){ try{ localStorage.setItem(PREM_KEY, JSON.stringify(PREM)); }catch(e){} }
-// 期限が過ぎても、通信できないときのために3日だけ猶予（6時間ごとにサーバーで確かめ直す）
-const isPremium = () => IN_CLAUDE || !!(PREM.key && PREM.active && (!PREM.until || Date.now() < PREM.until + 3*86400e3));
+// AKT語学では対象のサービスの契約だけを確認する。
+const isPremium = () => IN_CLAUDE || (window.AKTAccess ? AKTAccess.has("korean") : !!(PREM.key && PREM.active && (!PREM.until || Date.now() < PREM.until + 3*86400e3)));
 async function api(action, body){
   const r = await fetch(API+action, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body||{})});
   let j = {}; try{ j = await r.json(); }catch(e){}
@@ -476,12 +476,16 @@ function pickMode(it, relearn){
    shuffle : 学習済みの言葉すべてをシャッフルして出し続ける（分散・交互練習）
    weak    : 間違えたことのある言葉を中心に出し続ける */
 const ROUND = 10;
-function startSession(kind){
+function startSession(kind, first){
   dailyUnlock();
   if(kind!=="endless" && !learnedItems().length){ toast("まだ学習した言葉がありません"); return; }
   sess = {kind,q:[],idx:0,combo:0,firstTry:{},right:0,wrong:0,xp:0,ups:[],news:0,answered:false,count:0,recent:[],queuedDue:new Set(),soldOutTold:false};
   refill();
   if(!sess.q.length){ toast("出題できる言葉がありません"); sess=null; return; }
+  if(first && kind==="endless" && isPremium()){
+    sess.q=sess.q.filter(x=>x.id!==first.id);
+    sess.q.unshift({id:first.id,kind:"intro"},{id:first.id,kind:"quiz",fresh:true});
+  }
   S.quest.sessions++;
   view="session"; render(); autoAudio();
 }
@@ -611,7 +615,7 @@ function finishSession(){
 let aiBusy=false, aiFailAt=0;
 const AI_THEMES=["日常会話","カフェ・レストラン","ショッピング","K-POP・推し活","韓国ドラマのセリフ","恋愛","友達とのLINE","職場","学校","旅行・観光","交通","天気と季節","感情表現","趣味","健康・病院","家・家事","料理","スラング・若者言葉","あいづち","お願い・断り"];
 // claude.ai の中では sample 機能、Webサイト版ではプレミアム会員だけサーバー（Claude API）で作る
-const canAI = () => !!sampleFn || (!IN_CLAUDE && isPremium() && !!PREM.key);
+const canAI = () => !!sampleFn || (!window.AKTAccess && !IN_CLAUDE && isPremium() && !!PREM.key);
 async function aiFetch(){
   if(!canAI() || aiBusy || Date.now()-aiFailAt<60000) return 0;
   aiBusy=true;
@@ -736,6 +740,8 @@ function homeHTML(){
     ${invHTML()}
   </section>
   <section class="panel" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between"><a class="btn alt" href="/premium/?app=korean">${isPremium()?"韓国語の契約管理":"上級教材・広告なし"}</a><a class="btn alt" href="/mix/">ミックス復習</a></div>
+    ${isPremium()&&EXTRA.some(it=>it.pro&&!S.cards[it.id])?'<button id="advanced" class="btn">上級の言葉から始める</button>':""}
     <div class="eyebrow">デイリークエスト</div>
     <ul class="quests">${quests.map(q=>`<li class="${q.done?"done":""}"><span class="qbox">${q.done?"✓":""}</span><span class="t">${q.t}</span><span class="pg">${q.pg}</span></li>`).join("")}</ul>
   </section>
@@ -1094,6 +1100,12 @@ function bind(){
     if(cur.kind==="intro"){ const j=sess.q.findIndex((x,i)=>i>sess.idx && i<sess.idx+6 && x.id===cur.id && x.kind==="quiz"); if(j>0) sess.q.splice(j,1); }
     nextItem(); });
   on("useHint",useHint); on("useBoost",useBoost);
+  on("advanced",()=>{
+    if(!isPremium())return;
+    const first=shuffle(EXTRA.filter(it=>it.pro&&!S.cards[it.id]))[0];
+    if(!first)return;
+    startSession("endless",first);
+  });
   const toPrem=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); };
   on("goPrem",toPrem); on("goPremMix",toPrem);
   document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
@@ -1210,22 +1222,24 @@ window.addEventListener("error", e=>recordError(e.message, e.error && e.error.st
 window.addEventListener("unhandledrejection", e=>{ const r=e.reason; if(r && r.code) return; recordError(r && r.message || r, r && r.stack); });
 /* 答えたのに結果が出ていない状態を見つけたら直す */
 setInterval(()=>{ try{
-  if(view==="session" && sess && !sess.done && sess.answered && !document.querySelector(".fb") && !pointerDown){ recordError("answered-without-feedback",""); }
+  if(view==="session" && sess && !sess.done && !sess.showingSpot && sess.answered && !document.querySelector(".fb") && !pointerDown){ recordError("answered-without-feedback",""); }
 }catch(e){} }, 1500);
 
 /* ================= 起動 ================= */
+window.addEventListener("akt-access",()=>{_idx=null;safeRender();});
 adopt(loadLocal());
 grantLevels(levelInfo(S.xp).lv, true);
 dailyUnlock();
 render();
 loadExtra().then(()=>safeRender());
-if(!IN_CLAUDE && location.hash==="#premium"){ view="me"; render(); requestAnimationFrame(()=>{ const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }); }
+if(!IN_CLAUDE && window.AKTAccess && location.hash==="#premium")location.replace("/premium/?app=korean");
+else if(!IN_CLAUDE && location.hash==="#premium"){ view="me"; render(); requestAnimationFrame(()=>{ const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }); }
 /* ミックス復習や別タブで進めた記録を、学習中でなければ読み込み直す */
 window.addEventListener("storage", e=>{
   if(e.key===LS_KEY && e.newValue && view!=="session"){ try{ adopt(JSON.parse(e.newValue)); safeRender(); }catch(err){} }
   if(e.key===PREM_KEY){ try{ PREM = JSON.parse(e.newValue) || {}; }catch(err){ PREM = {}; } _idx = null; safeRender(); }
 });
-if(!IN_CLAUDE){ document.getElementById("legal").hidden=false; document.getElementById("adOff").onclick=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }; premBoot(); }
+if(!IN_CLAUDE){ document.getElementById("legal").hidden=false; document.getElementById("adOff").onclick=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }; if(!window.AKTAccess)premBoot(); }
 if('speechSynthesis' in window){ try{ let lastVoice=null; speechSynthesis.onvoiceschanged=()=>{ const v=koVoice(); const key=v?v.name:""; if(key!==lastVoice){ lastVoice=key; safeRender(); } } }catch(e){} }
 (async()=>{
   if(!IN_CLAUDE){ dict = webSpeechDict(); safeRender(); return; }

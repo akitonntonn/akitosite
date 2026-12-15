@@ -1,0 +1,50 @@
+body{background:#f6f9f6;color:#142f3b}
+main{max-width:926px;padding:34px 22px 12px}
+.pricing p{margin:6px 0 12px}
+.introPlan{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;padding:0 20px 10px 0}
+.introPlan img{width:24%;max-width:198px}
+body main h1{font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;margin:2px 0 10px}
+.pricing .label{font:bold .78rem/1.5 system-ui;color:#007564;letter-spacing:.12em;margin:0 0 6px}
+#chooser{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+#chooser a{background:white;border:1px solid #d5e2dd;border-radius:12px;text-align:center;text-decoration:none;padding:12px 2px;color:#254852}
+#chooser a[aria-current],#purchase,#portal{background:#006f60;color:white;border-color:#006f60}
+.planbox{background:#fff;border:1px solid #dae4df;border-radius:22px;margin:0!important;padding:clamp(18px,4vw,36px);box-shadow:0 8px 26px #133c3108}
+.planbox h2{font-size:clamp(1.28rem,4vw,1.65rem);margin:6px 0 18px}
+#comparison p{display:flex;gap:12px;padding:11px 0;margin:0;border-top:1px solid #e3eae6;font-size:.95rem}
+#comparison b{flex:0 0 7em}#comparison p+p b{color:#007366}
+#notice{background:#ecf6f1;border-radius:12px;padding:12px 16px;font-size:.92rem;color:#135c51;font-weight:600;margin:16px 0}
+#rates:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#rates button{background:#fff;color:#1e3842;border:2px solid #c8dbd6;display:flex;flex-direction:column;align-items:flex-start;padding:16px 20px;line-height:1.65;gap:4px}
+#rates button:enabled{border-color:#007764;cursor:pointer}
+#rates button:enabled:hover{background:#effaf5}
+#rates button:disabled{opacity:1;cursor:default}
+#rates b{font-size:2rem}
+#rates small{font-size:.92rem;margin-left:5px}
+#rates em{font-size:.78rem;font-style:normal;color:#86521a;padding:4px 9px;background:#ffefc8;border-radius:8px}
+#rates .action{font-size:.85rem;color:#007565}
+#rates button:disabled .action{color:#52646a}
+#terms,.fine,.legal{color:#4f636a;font-size:.86rem}
+#terms{margin:17px 0}
+#confirmBox{border:1px solid #b8d8cd;background:#f6fbf9;border-radius:16px;padding:14px 20px;margin-bottom:15px}
+.pricing h3{margin:0}
+.pricing button{padding:11px 16px;margin:2px 0 7px}
+.pricing .alt{background:#ebf0ed;color:#184944}
+.pricing input{border:1px solid #9fb7b0;border-radius:8px;padding:10px;width:100%;font-size:16px;display:block;margin:8px 0}
+.pricing [hidden]{display:none!important}
+.pricing .fine{margin:15px 0}
+.legal{display:flex;gap:8px 18px;flex-wrap:wrap;margin:24px 0}
+@media(max-width:580px){
+ main{padding:24px 14px}
+ .introPlan{position:relative;padding:0}
+ .introPlan p{font-size:.85rem}
+ .introPlan img{width:76px;position:absolute;right:0;top:-9px}
+ #chooser{grid-template-columns:1fr 1fr;gap:6px}
+ #chooser a{font-size:.92rem;padding:9px 2px}
+ #comparison p{font-size:.85rem;display:block}
+ #comparison b{display:block}
+ #rates:not([hidden]){grid-template-columns:1fr;gap:6px}
+ #rates button{padding:10px 14px;gap:0;position:relative;font-size:.9rem}
+ #rates b{font-size:1.48rem}
+ #rates .action{position:absolute;bottom:15px;right:12px;font-size:.75rem}
+}
+@media(max-width:380px){.introPlan img{display:none}}

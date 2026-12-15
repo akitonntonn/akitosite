@@ -5,7 +5,7 @@ const LANG = {
   ko: {key: "haru10-v1", name: "韓国語", locale: "ko-KR", voice: /^ko/i, app: "../korean/"},
   en: {key: "ten-a-day-english-v1", name: "英語", locale: "en-US", voice: /^en/i, app: "../english/"},
 };
-const PREM_KEY = "haru10-prem", API = "/api/korean/";
+
 const ROUND = 10;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -15,20 +15,7 @@ function TODAY(){ const d = new Date(); return Math.floor((d.getTime() - d.getTi
 function toast(msg, cls){ const el = document.createElement("div"); el.className = "toast " + (cls || ""); el.textContent = msg; $("#toasts").appendChild(el); setTimeout(() => el.remove(), 2200); }
 
 /* ---------- 会員状態（韓国語アプリと同じキーと判定） ---------- */
-let PREM = readJSON(PREM_KEY) || {};
-const isPremium = () => !!(PREM.key && PREM.active && (!PREM.until || Date.now() < PREM.until + 3 * 86400e3));
-async function recheckPremium(){
-  if(!PREM.key || Date.now() - (PREM.checkedAt || 0) < 6 * 3600e3) return;
-  try {
-    const r = await fetch(API + "status", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({key: PREM.key})});
-    const j = await r.json().catch(() => ({}));
-    if(r.ok) PREM = {key: PREM.key, active: !!j.active, plan: j.plan || null, until: j.until || null, cancelAtEnd: !!j.cancelAtEnd, checkedAt: Date.now()};
-    else if(r.status === 401) PREM = {...PREM, active: false};
-    else return;
-    writeJSON(PREM_KEY, PREM);
-    if(!isPremium() && view !== "lock"){ sess = null; view = "lock"; render(); toast("プレミアムの期間が終了しています"); }
-  } catch {}
-}
+const isPremium = () => AKTAccess.has("english")||AKTAccess.has("korean");
 
 /* ---------- 保存：答えるたびに最新の記録を読み直してから書く（ほかのタブで進めた分を消さない） ---------- */
 function readJSON(key){ try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
@@ -223,7 +210,7 @@ function finish(){ if(!sess) return; speechSynthesis?.cancel?.(); sess.done = tr
 
 /* ---------- 画面 ---------- */
 function lockHTML(){
-  const lapsed = PREM.key && !PREM.active;
+
   return `<section class="panel mix-lock" style="display:flex;flex-direction:column;gap:14px">
     <div class="eyebrow">👑 プレミアム会員の機能</div>
     <h2 style="margin:0;font-size:20px">韓国語と英語を、まぜて復習</h2>
@@ -232,9 +219,8 @@ function lockHTML(){
       <li>同じ言語が続きすぎないように並べ、毎回思い出し直す練習（交互練習）にします</li>
       <li>復習の間隔・XP・今日の記録は、それぞれのアプリに反映されます</li>
     </ul>
-    ${lapsed ? `<p class="hint" style="margin:0;text-align:left">会員期間が終了しています。韓国語アプリで更新するとまた使えます。</p>` : ""}
-    <a class="btn big" href="../english/premium.html" style="text-align:center;text-decoration:none">プレミアムを見る</a>
-    <p class="hint" style="margin:0;text-align:left">月額480円・年額3,800円。登録済みの方は、韓国語アプリの「称号・実績」で会員キーを復元すると、この端末でも使えます。</p>
+    <a class="btn big" href="/premium/?app=english" style="text-align:center;text-decoration:none">プレミアムを見る</a>
+    <p class="hint" style="margin:0;text-align:left">韓国語または英語のプレミアム契約があれば利用できます。契約済みの方はプレミアム画面で対象サービスを選び、会員キーを復元してください。</p>
   </section>`;
 }
 function homeHTML(){
@@ -322,10 +308,17 @@ document.addEventListener("keydown", e => {
 });
 // ほかのタブで各アプリを進めたら、ホームの数字を更新する
 window.addEventListener("storage", e => {
-  if(e.key === PREM_KEY){ PREM = readJSON(PREM_KEY) || {}; if(view !== "session") render(); }
   if((e.key === LANG.ko.key || e.key === LANG.en.key) && view === "home"){ STATES = {ko: readState("ko"), en: readState("en")}; render(); }
 });
 
 /* ---------- 起動 ---------- */
 view = isPremium() ? "home" : "lock";
-loadKorean().then(() => { render(); recheckPremium(); });
+function updateAccess(){
+  if(!isPremium()){sess=null;view="lock";}
+  else if(view==="lock")view="home";
+  if(view!=="session")render();
+}
+Promise.all([loadKorean(),AKTAccess.refresh()]).then(()=>{
+  window.addEventListener("akt-access",updateAccess);
+  updateAccess();
+});

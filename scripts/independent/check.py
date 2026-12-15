@@ -96,3 +96,13 @@ assert (study / "quiz/ocr/tesseract-core-lstm.wasm.js").is_file()
 assert "connect-src 'self'" in (study / "_headers").read_text().split("/quiz/*")[1]
 assert not (root / "quiz").exists()
 print("Quiz routes and assets OK")
+
+assert "/api/plans/*" in json.loads((study/"_routes.json").read_text())["include"]
+for slug in ("korean","english","quiz","meicho","mix","premium"):
+    assert (study/slug/"index.html").read_text().count('src="/assets/access.js"') == 1, slug
+assert not (study/"premium/api.js").exists()
+assert not (study/"english/membership.js").exists()
+assert "共通プレミアム" not in (study/"korean/tokushoho.html").read_text()
+assert "AKT_STRIPE_SECRET_KEY" in (study/"_worker.js").read_text()
+assert "AKT_STRIPE_SECRET_KEY" not in (root/"_worker.js").read_text()
+print("Independent premium routes OK")

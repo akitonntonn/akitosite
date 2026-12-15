@@ -21,6 +21,8 @@ OUT.mkdir(parents=True)
 
 def write(path, text):
     if STUDY and str(path).endswith(".html"):
+        if str(path) in ("korean/index.html","english/index.html","meicho/index.html","quiz/index.html","mix/index.html","premium/index.html") or 'class="drill"' in text:
+            text=text.replace("<head>",'<head><script src="/assets/access.js"></script>',1)
         # No Google tag or requests until H5 approval and consent configuration.
         if str(path) in ("english/index.html","korean/index.html") or 'class="drill"' in text:
             text = text.replace("</head>", '<script src="/assets/round-ads.js"></script></head>')
@@ -43,8 +45,8 @@ def copy(path, dest=None):
     shutil.copyfile(ROOT / path, target)
 
 
-NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
-FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー"), ("/sales/", "特商法表記")]
+NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ"), ("/premium/", "料金")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
+FOOT = [("/premium/", "プレミアム"), ("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー"), ("/sales/", "特商法表記")]
 FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
@@ -91,11 +93,15 @@ def app_html(src, path):
             help_text = f'<noscript><p>単語クイズにはJavaScriptが必要です。<a href="/#lessons">場面別会話</a>では{lang}の例文と日本語の解説をそのまま読めます。</p></noscript>'
             html = html.replace('<!-- /site-frame:header -->','<!-- /site-frame:header -->'+help_text)
         if src == "english/index.html":
-            html = html.replace('<a href="premium.html">プレミアム</a>', '<a href="/#lessons">場面別会話</a>')
+            html = html.replace('<script src="membership.js" defer></script>', '')
+            html = html.replace('<a href="premium.html">プレミアム</a>', '<a href="/premium/?app=english">プレミアム</a>')
         if src in ("korean/privacy.html","korean/terms.html","korean/tokushoho.html"):
             html = html.replace('最終更新日：2026年12月11日','最終更新日：2026年12月16日')
-            html = html.replace('</h1>', '</h1><p>AKT語学の単語クイズと場面別会話は無料です。現在、プレミアムの新規受付は休止しています。</p>',1)
-            html = html.replace('Ten a Day のプレミアムに戻る','英語学習に戻る').replace('href="/english/premium"', 'href="/english/"')
+            html = html.replace('</h1>', '</h1><p>基本機能は無料です。プレミアムはサービスごとの個別契約です。<a href="/premium/">料金と受付状況</a></p>',1)
+            html = html.replace('Ten a Day のプレミアムに戻る','料金と契約管理').replace('href="/english/premium"', 'href="/premium/"')
+            html = html.replace("英語学習「Ten a Day」・韓国語学習「하루 열 단어」の共通プレミアム","韓国語・英語・名著クイズ・AKTクイズの各プレミアム（サービスごとの個別契約）")
+            html = html.replace("プレミアム月額プラン","各サービスにつき月額プラン")
+            html = html.replace("英語版の「プレミアム」画面、または韓国語版の「称号・実績」画面のプレミアム欄にある「プランの変更・解約・お支払い方法」","契約したサービスのプレミアム画面にある「支払い方法・解約」")
         if src == "korean/index.html":
             html = re.sub(r'let adLoaded = false;.*?\n}\nconst esc =', 'function updateAds() {}\nconst esc =', html, flags=re.S)
             html = re.sub(r'^  .*?id="goPrem(?:Mix)?".*\n', '', html, flags=re.M)
@@ -104,9 +110,11 @@ def app_html(src, path):
             html = html.replace('上級の${lockedCount()}件とAIの追加はプレミアムで','学習済みの言葉を復習しましょう')
             html = html.replace("新しい言葉と学習済みのシャッフル復習が、終えるまで続きます","韓国語の単語とフレーズを練習しよう。")
         if src == "korean/privacy.html":
+            html = re.sub(r'<li><b>AIによる単語追加</b>.*?</li>', '', html).replace('AI（Anthropic）、','')
             html = html.replace("および両アプリのミックス復習", "、ミックス復習、場面別会話、名著クイズ道場およびAKTクイズ")
             html = html.replace("本サービスの無料版では、第三者配信の広告サービス「Google AdSense」を利用しています。", "無料クイズでは不正解時にスキップできる自社広告を表示します。自社広告に回答の外部送信はありません。現在、Google の広告を配信していません。今後 Google AdSense を導入する場合の情報の取り扱いは以下のとおりです。")
-            html = html.replace("プレミアム会員には広告を表示しません。","")
+            html = html.replace("プレミアム会員には広告を表示しません。","プレミアム契約中のサービスでは広告を表示しません。")
+            html = html.replace("Stripe の顧客IDに署名を付けたもの","サービス名、契約IDおよび本人確認用のランダムな文字列")
             html = html.replace("<p></p>","")
             html = html.replace("<li><b>音声入力", "<li><b>音声の再生</b>：場面別会話の読み上げには端末・ブラウザの合成音声を使います。音声の種類によっては、読み上げる例文が音声サービスに送られることがあります。</li>\n<li><b>音声入力")
             html = html.replace("各事業者に、必要な範囲で情報が送られます。","各事業者に、該当する機能の利用時に必要な範囲で情報が送られる場合があります。")
@@ -130,7 +138,7 @@ if STUDY:
       .sf-top .sf-logo{min-height:38px}
       .sf-top .sf-logo span{height:26px;width:26px}
       .sf-top .sf-nav{justify-content:space-between;gap:3px;flex-wrap:nowrap}
-      .sf-top .sf-nav a{font-size:clamp(.68rem,3.18vw,.84rem);min-height:36px;white-space:nowrap}
+      .sf-top .sf-nav a{font-size:clamp(.64rem,3.00vw,.84rem);min-height:36px;white-space:nowrap}
     }
     @media(max-width:420px){
       .sf-top .sf-in{width:calc(100% - 24px);gap:6px}
@@ -141,7 +149,14 @@ if STUDY:
 write("assets/site-frame.css", frame if STUDY else frame + "\n" + read(HERE / "promo.css"))
 copy(HERE / "guide.css", "assets/guide.css")
 if STUDY:
-    urls = ["/", "/korean/", "/english/", "/meicho/", "/quiz/"]
+    urls = ["/", "/korean/", "/english/", "/meicho/", "/quiz/", "/premium/"]
+    paid = HERE/"premium"
+    copy(paid/"access.js","assets/access.js")
+    for file in ("page.js","style.css"):
+        copy(paid/file, "premium/"+file)
+    pricing=page("/premium/","プレミアムの料金と契約管理｜AKT語学","韓国語、英語、名著クイズ、AKTクイズから必要なサービスだけを契約。1サービスあたり税込月額480円・年額3,800円。",read(paid/"page.inc"))
+    write("premium/index.html",pricing.replace("</head>",'<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/premium/style.css"><script defer src="/premium/page.js"></script></head>'))
+    write("_redirects","/english/premium /premium/?app=english 302\n")
     for file in ("apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png"):
         copy("meicho/" + file)
     write("meicho/manifest.webmanifest", read("meicho/manifest.webmanifest").replace("名著100冊", "名著1000冊"))
@@ -162,25 +177,20 @@ if STUDY:
     for folder in ("english", "korean", "mix"):
         for src in sorted((ROOT / folder).iterdir()):
             dest = src.relative_to(ROOT)
+            if src.name in ("premium.js","premium.html","membership.js"):
+                continue
             if src.suffix == ".html":
                 path = "/" + str(dest).replace("index.html", "").removesuffix(".html")
                 write(dest, app_html(str(dest), path))
             elif src.name == "study.js":
-                text = read(src).replace('<a href="premium.html">プレミアム</a>', '<a href="/#lessons">場面別会話</a>')
-                text = re.sub(r'^  <div class="banner"><span>🔀.*$', '<div class="banner"><span>カフェで「持ち帰り」を英語で言えますか？</span><a class="btn alt" href="/lessons/cafe/?lang=en">会話で練習</a></div>',text,flags=re.M)
+                text = read(src).replace('<a href="premium.html">プレミアム</a>', '<a href="/premium/?app=english">プレミアム</a>')
                 write(dest, text)
-            elif src.name == "premium.js":
-                write(dest, read(src).replace("restore.hidden = subscribed", "restore.hidden = !enabled || subscribed"))
-            elif src.name == "mix.js":
-                text = read(src).replace("韓国語アプリで更新するとまた使えます。", "")
-                write(dest, re.sub(r'月額480円・年額3,800円。登録済みの方は.*?</p>',
-                                   '現在は新規受付を休止しています。韓国語と英語はそれぞれ無料で学習できます。</p>', text))
             elif src.name != "advertising.js" and src.suffix in (".js", ".json", ".png", ".css"):
                 copy(dest)
     # Only expose the language application's API on this project.
     api = read("functions/api/korean/[action].js").replace('self.hostname === "akitosite.com"', 'self.protocol === "https:"')
-    write("_worker.js", api + "\n" + read(HERE / "routes.inc"))
-    write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*"], "exclude": []}))
+    write("_worker.js", api + "\n" + read(paid / "api.js") + "\n" + read(HERE / "routes.inc"))
+    write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*","/api/plans/*"], "exclude": []}))
 else:
     urls = ["/", "/guide/", "/recipes/", "/plans/"]
     write("sales/index.html", page("/sales/", "特定商取引法に基づく表記｜AKT献立 Pro", "月額料金、支払い、解約方法と連絡先", read(HERE / "sales.inc")))
@@ -263,6 +273,10 @@ write("_headers", """/*
 if STUDY:
     headers = read(OUT / "_headers")
     write("_headers", headers + "/move/*" + headers.split("/transfer/*", 1)[1] + """
+/premium/*
+  Cache-Control: private, no-store
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
 /quiz/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
 """)

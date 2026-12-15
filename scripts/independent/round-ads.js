@@ -30,10 +30,10 @@
     enable(true);
   }
   function member(){
-    try{
-      const m=JSON.parse(localStorage.getItem("haru10-prem"));
-      return !!(m?.key && m.active && (!m.until || Date.now()<m.until));
-    }catch{return false;}
+    const service=location.pathname.split("/")[1];
+    if(["quiz","english","korean","meicho"].includes(service))return !!window.AKTAccess?.has(service);
+    const language=document.querySelector('.drilltop [aria-pressed="true"]')?.dataset.lang;
+    return !!window.AKTAccess?.has(language==="en"?"english":"korean");
   }
 
   // No external assets, click tracking, or third-party scripts for house ads.

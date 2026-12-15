@@ -237,3 +237,7 @@ input,textarea{border-radius:10px;border:1px solid #cddcda;padding:11px 13px;bac
 .siteback:hover{text-decoration:underline}
 @media(max-width:1020px){.streak{display:none}}
 @media(max-width:380px){.brand{font-size:17px}.siteback{font-size:12px}}
+
+.quota{flex-wrap:wrap}
+.quota a,#modal a{color:#006e60;text-underline-offset:3px}
+@media(max-width:540px){.quota a{width:100%;text-align:center}}

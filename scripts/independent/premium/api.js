@@ -1,0 +1,159 @@
+// Separate subscriptions on aktlanguages.com. Stripe is the source of truth.
+// The browser keeps a 256-bit proof. Stripe metadata only contains its digest.
+// A checkout session id alone is never sufficient to obtain a subscription key.
+const PRODUCTS = Object.freeze({korean:"韓国語",english:"英語",meicho:"名著クイズ",quiz:"AKTクイズ"});
+const PRICES = Object.freeze({month:480, year:3800});
+const DOMAIN = "https://aktlanguages.com";
+const sendPlan = (value,status=200) => new Response(JSON.stringify(value),{
+  status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"private, no-store"}
+});
+async function digest(value){
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
+}
+const lookup=(app,plan)=>"akt-v1-"+app+"-"+plan+"-"+PRICES[plan];
+function validPrice(p,app,plan,live){
+  return p?.livemode===live && p.currency==="jpy" && p.unit_amount===PRICES[plan] &&
+    p.recurring?.interval===plan && p.recurring.interval_count===1 &&
+    p.recurring.usage_type==="licensed" && p.lookup_key===lookup(app,plan);
+}
+function stripeClient(key){
+  return async (path,form,idempotency)=>{
+    const headers={Authorization:"Bearer "+key,"Stripe-Version":"2026-11-18.endive"};
+    if(idempotency)headers["Idempotency-Key"]=idempotency;
+    const resp=await fetch("https://api.stripe.com/v1/"+path,{
+      method:form?"POST":"GET",headers,body:form?new URLSearchParams(form):undefined,
+      redirect:"error",signal:AbortSignal.timeout(8000)
+    });
+    if(!resp.ok)throw Error(resp.status===404?"missing":"unavailable");
+    return resp.json();
+  };
+}
+async function priceFor(call,app,plan,live){
+  const code=lookup(app,plan);
+  const list=await call("prices?lookup_keys%5B%5D="+code);
+  let price=list.data?.[0];
+  if(!price){
+    price=await call("prices",{
+      lookup_key:code, currency:"jpy",unit_amount:String(PRICES[plan]),
+      "recurring[interval]":plan,"recurring[interval_count]":"1",
+      "product_data[name]":"AKT語学 "+PRODUCTS[app]+" プレミアム（"+(plan==="year"?"年額":"月額")+"）",
+      "metadata[service]":app
+    },"price-"+code);
+  }
+  if(!price.active||!validPrice(price,app,plan,live))throw Error("price mismatch");
+  return price.id;
+}
+async function portalConfig(call,live){
+  const tag="akt-languages-portal-v1";
+  const list=await call("billing_portal/configurations?active=true&limit=100");
+  let config=list.data.find(c=>c.metadata?.app===tag);
+  if(!config){
+    config=await call("billing_portal/configurations",{
+      "metadata[app]":tag,
+      "business_profile[privacy_policy_url]":DOMAIN+"/korean/privacy",
+      "business_profile[terms_of_service_url]":DOMAIN+"/korean/terms",
+      "features[invoice_history][enabled]":"true",
+      "features[payment_method_update][enabled]":"true",
+      "features[subscription_cancel][enabled]":"true",
+      "features[subscription_cancel][mode]":"at_period_end",
+      "features[subscription_update][enabled]":"false"
+    },tag);
+  }
+  const options=config.features;
+  if(!config.active || config.livemode!==live || !options?.subscription_cancel?.enabled ||
+     options.subscription_cancel.mode!=="at_period_end" || options.subscription_update?.enabled ||
+     !options.payment_method_update?.enabled) throw Error("portal unavailable");
+  return config.id;
+}
+async function plansAPI(request,env,action){
+  const base=new URL(request.url);
+  const local=["localhost","127.0.0.1"].includes(base.hostname) && base.protocol==="http:";
+  const live=base.origin===DOMAIN;
+  if((!live&&!local)||request.headers.get("Origin")!==base.origin ||
+     !request.headers.get("Content-Type")?.startsWith("application/json"))return sendPlan({error:"forbidden"},403);
+  const key=live?env.AKT_STRIPE_SECRET_KEY:env.AKT_STRIPE_TEST_KEY;
+  const enabled=live?/^(sk|rk)_live_[a-zA-Z0-9_]+$/.test(key):/^(sk|rk)_test_[a-zA-Z0-9_]+$/.test(key);
+  const bad=()=>sendPlan({error:"invalid"},400);
+  const unavailable=()=>sendPlan({error:"unavailable"},503);
+  const denied=()=>sendPlan({error:"invalid_key"},401);
+  const body=await request.json().catch(()=>null);
+  if(!body||typeof body!=="object")return bad();
+  const {app,plan,proof}=body;
+  const call=stripeClient(key);
+  const sales=enabled && env.AKT_SALES_PAUSED!=="1";
+  try{
+    if(action==="availability"){
+      if(!sales)return sendPlan({available:false});
+      const account=await call("account");
+      return sendPlan({available:account.charges_enabled===true && account.capabilities?.card_payments==="active"});
+    }
+    if(!Object.hasOwn(PRODUCTS,app)||typeof app!=="string")return bad();
+    if(!enabled)return unavailable();
+    const home=base.origin+"/premium/?app="+app;
+    if(action==="checkout"){
+      if(!sales)return unavailable();
+      if(typeof plan!=="string"||!Object.hasOwn(PRICES,plan)||typeof proof!=="string"||!/^[a-f0-9]{64}$/.test(proof))return bad();
+      const account=await call("account");
+      if(!account.charges_enabled||account.capabilities?.card_payments!=="active")return unavailable();
+      const hash=await digest(proof);
+      // Ensure cancellation is available before offering a checkout session.
+      const config=await portalConfig(call,live);
+      const price=await priceFor(call,app,plan,live);
+      const params={
+        mode:"subscription",locale:"ja","payment_method_types[0]":"card",
+        "line_items[0][price]":price,"line_items[0][quantity]":"1",
+        success_url:home+"&session_id={CHECKOUT_SESSION_ID}",cancel_url:home+"&cancelled=1",
+        "custom_text[submit][message]":PRODUCTS[app]+"のみの契約です。初回と更新日に"+(plan==="year"?"年額3,800":"月額480")+"円（税込）が請求されます。解約まで自動更新されます。"
+      };
+      for(const [name,value] of Object.entries({service:app,plan,proof_hash:hash,portal:config})){
+        params["metadata["+name+"]"]=value;
+        params["subscription_data[metadata]["+name+"]"]=value;
+      }
+      const session=await call("checkout/sessions",params,"akt-subscribe-"+app+"-"+hash);
+      if(session.livemode!==live || !session.url || !session.id)return unavailable();
+      return sendPlan({url:session.url,session:session.id});
+    }
+    let subId,secret,session;
+    if(action==="claim"||action==="cancel"){
+      if(!/^cs_(test|live)_[a-zA-Z0-9_]+$/.test(body.session_id)||!/^[a-f0-9]{64}$/.test(proof))return bad();
+      session=await call("checkout/sessions/"+body.session_id);
+      if(session.livemode!==live||session.mode!=="subscription"||session.metadata?.service!==app||
+        session.metadata?.proof_hash!==await digest(proof))return denied();
+      if(action==="cancel"){
+        if(session.status==="open"){
+          const expired=await call("checkout/sessions/"+body.session_id+"/expire",{});
+          if(expired.status!=="expired")return unavailable();
+        }else if(session.status!=="expired")return bad();
+        return sendPlan({cancelled:true});
+      }
+      if(session.status!=="complete" || session.payment_status!=="paid")
+        return sendPlan({error:session.status==="expired"?"expired":"not_paid",url:session.status==="open"?session.url:null},402);
+      subId=session.subscription;secret=proof;
+    }else{
+      const m=/^akt2\.([a-z]+)\.(sub_[a-zA-Z0-9]+)\.([a-f0-9]{64})$/.exec(String(body.key||""));
+      if(!m||m[1]!==app)return denied();
+      [, ,subId,secret]=m;
+    }
+    if(!/^sub_[a-zA-Z0-9]+$/.test(subId))return denied();
+    const sub=await call("subscriptions/"+subId);
+    const meta=sub.metadata||{},item=sub.items?.data?.[0];
+    if(sub.livemode!==live || sub.id!==subId || meta.service!==app || meta.proof_hash!==await digest(secret) ||
+      !Object.hasOwn(PRICES,meta.plan) || sub.items?.data?.length!==1 || item?.quantity!==1 ||
+      !validPrice(item.price,app,meta.plan,live) || (session&&(session.customer!==sub.customer||meta.plan!==session.metadata.plan)))return denied();
+    if(action==="portal"){
+      const config=await portalConfig(call,live);
+      const portal=await call("billing_portal/sessions",{customer:sub.customer,configuration:config,return_url:home,locale:"ja"});
+      return sendPlan({url:portal.url});
+    }
+    const until=(item.current_period_end??sub.current_period_end??0)*1000;
+    const active=sub.status==="active"&&until>Date.now()&&!sub.pause_collection;
+    if(action==="claim"&&!active)return sendPlan({error:"not_paid"},402);
+    return sendPlan({app,active,until,plan:meta.plan,cancelAtEnd:!!sub.cancel_at_period_end,
+      paymentIssue:["past_due","unpaid","incomplete"].includes(sub.status),
+      ...(action==="claim"?{key:"akt2."+app+"."+subId+"."+secret}:{})});
+  }catch(error){
+    if(error.message==="missing"&&["status","claim","portal"].includes(action))return denied();
+    return unavailable();
+  }
+}

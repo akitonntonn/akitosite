@@ -7,6 +7,10 @@ const ib=(key,symbol,label,id='',cls='')=>`<button class="ib ${cls}" data-do="${
 const modal=$('#modal'),main=$('main');
 let db, state={decks:samples,days:{},list:false},current='home',draft,round,toastTimer,locked=false;
 const day=()=>{let now=new Date();return Math.floor((+now-now.getTimezoneOffset()*60000)/86400000);};
+const paid=()=>!!window.AKTAccess?.has('quiz');
+const maxQuestions=()=>paid()?1000:LIMIT;
+const quotaLink=()=>'<a href="/premium/?app=quiz">'+(paid()?'契約管理':'1,000問に増やす')+'</a>';
+window.addEventListener("akt-access",()=>{if(current==='home'&&$('#decks'))home();});
 const used=()=>state.decks.reduce((n,d)=>n+(d.sample?0:d.qs.length),0);
 const deck=id=>state.decks.find(d=>d.id===id);
 const all=()=>state.decks.flatMap(d=>d.qs.map(item=>({d,item})));
@@ -63,7 +67,7 @@ function home(){
  <div class="tools"><label class="search">${icon('Search',19)}<input aria-label="問題集を検索" placeholder="問題集を検索" type="search"></label>
  <div class="switch">${ib('grid','LayoutGrid','グリッド表示','',state.list?'':'on')}${ib('list','List','リスト表示','',state.list?'on':'')}</div></div></div>
  <div id="decks"></div>
- <div class="quota">${icon('Layers',18)} 無料プラン <span>保存済み <b>${used()} / ${LIMIT}</b> 問</span><div class="track"><i style="width:${used()*2}%"></i></div>${ib('limits','CircleHelp','保存上限について')}</div>`);
+ <div class="quota">${icon('Layers',18)} ${paid()?'プレミアム':'無料プラン'} <span>保存済み <b>${used()} / ${maxQuestions()}</b> 問</span><div class="track"><i style="width:${Math.min(100,used()*100/maxQuestions())}%"></i></div>${ib('limits','CircleHelp','保存上限について')}${quotaLink()}</div>`);
  $('.search input').oninput=showDecks;showDecks();
 }
 function showDecks(){
@@ -90,15 +94,15 @@ function stats(){
  <h3>日別の記録</h3>${days.map(([date,s])=>`<div class="row log">${new Date(date*86400000).toLocaleDateString('ja-JP',{timeZone:'UTC'})}<b>${s.total}問中 ${s.ok}問正解</b></div>`).join('')||'<p>クイズを解くと、ここに学習記録が残ります。</p>'}</div></section>`);
 }
 function create(kind){
- if(used()>=LIMIT)return limits();
+ if(used()>=maxQuestions())return limits();
  draft={name:'',sub:'',icon:'GraduationCap',color:['blue','purple','orange'][used()%3],id:crypto.randomUUID(),qs:[],text:'',mode:kind};
  editor();
 }
-function remaining(){return LIMIT-used()+(deck(draft.id)?.qs.length||0);}
+function remaining(){return Math.max(0,maxQuestions()-used())+(deck(draft.id)?.qs.length||0);}
 const field=(name,label,val,ph='')=>`<label>${label}<input id="${name}" value="${esc(val)}" placeholder="${ph}" maxlength="70"></label>`;
 function editor(){
  const d=draft, mode=d.mode;
- page('edit',`<section class="narrow">${back()}<div class="row"><h1>${mode==='photo'?'写真から作る':mode==='text'?'テキストから作る':'問題を確認'}</h1><span class="hint">あと${LIMIT-used()}問</span></div>
+ page('edit',`<section class="narrow">${back()}<div class="row"><h1>${mode==='photo'?'写真から作る':mode==='text'?'テキストから作る':'問題を確認'}</h1><span class="hint">あと${Math.max(0,maxQuestions()-used())}問</span></div>
  <div class="panel"><div class="fields">${field('name','問題集名',d.name,'例　社会心理学')}${field('sub','講義・テーマ（任意）',d.sub,'例　第3回　集団心理')}</div>
  ${mode==='photo'&&!d.photo?`<button class="drop" data-do="upload">${icon('ImagePlus',42)}<b>写真を選ぶ</b>ここにドラッグ、または画像を貼り付け</button><p class="hint">板書やノートを正面から、明るい場所で撮ると読み取りやすくなります。写真は端末内で処理します。</p>`:''}
  ${d.photo&&mode!=='check'?`<div class="tabs">${btn('scan','文字を読み取る','',mode==='photo'?'on':'','ScanText')}${btn('mask','答えを隠す','',mode==='mask'?'on':'','Crop')}</div>
@@ -170,7 +174,7 @@ function maskEditor(){
  area.onpointerup=e=>{
   if(!e.isPrimary)return;
   if(rect&&rect[2]>1&&rect[3]>1){
-   if(boxes.length<remaining())boxes.push(rect);else toast('保存上限は合計50問です。');
+   if(boxes.length<remaining())boxes.push(rect);else toast('保存上限は合計'+maxQuestions()+'問です。');
   }
   first=rect=null;draw();
  };
@@ -197,7 +201,7 @@ function check(qs){
 async function storeDeck(){
  const d=draft;
  if(!d.qs.length)return toast('問題を1問以上追加してください。');
- if(d.qs.length>remaining())return toast('無料版で保存できるのは合計50問です。'+(d.qs.length-remaining())+'問減らしてください。');
+ if(d.qs.length>remaining())return toast('保存できるのは合計'+maxQuestions()+'問です。'+(d.qs.length-remaining())+'問減らしてください。');
  if(!d.name.trim()){$('#name').focus();return toast('問題集名を入力してください。');}
  const empty=d.qs.findIndex(x=>!x.q.trim()||(!x.a?.trim()&&!x.box));
  if(empty>=0){$$('.question')[empty].scrollIntoView({block:'center'});return toast((empty+1)+'問目の問題文と正解を確認してください。');}
@@ -206,7 +210,7 @@ async function storeDeck(){
  state.decks=[{name:name.trim(),sub:sub.trim(),id,icon,color,qs,photo:qs.some(x=>x.box)?photo:null},...old.filter(x=>x.id!==id)];
  if(await save()){home();toast(qs.length+'問を保存しました。');}else state.decks=old;
 }
-function limits(){popup('無料プラン',`<p>自作の問題を合計50問まで、このブラウザに保存できます。サンプルは含みません。</p><p>現在 ${used()}問を保存中です。不要な問題を削除すると、その分を新しく登録できます。</p>`);}
+function limits(){popup(paid()?'プレミアム':'無料プラン',`<p>このブラウザに自作の問題を合計${maxQuestions()}問まで保存できます。サンプルは含みません。</p><p>現在 ${used()}問を保存中です。保存済みの問題は契約が終了しても解けます。</p>${quotaLink()}`);}
 function play(items,title){
  if(!items.length)return;
  round={items:shuffle(items),index:0,title,missed:[],answered:false};
@@ -261,7 +265,7 @@ async function next(){
 function settings(){
  popup('設定と使い方',`<h3>写真からクイズを作る</h3><p>写真を選ぶと文字を読み取ります。誤読を直し、覚えたい用語を【 】で囲んでください。手書きや図は「答えを隠す」で直接出題できます。</p>
  <h3>復習と記録</h3><p>間違えた問題は「復習」に残ります。学習記録と問題集はこのブラウザに保存され、ブラウザのデータを消すと失われます。写真の文字認識は端末内で行います。<br><a href="/korean/privacy">プライバシー</a> ・ <a href="/quiz/licenses.txt">使用ライブラリ</a></p>
- <h3>無料プラン　${used()} / 50問</h3><p>サンプルは上限に含みません。誤答時にスキップ可能な自社広告が表示されます。</p>${btn('restore','削除したサンプルを戻す','','btn','RotateCcw')}`);
+ <h3>${paid()?'プレミアム':'無料プラン'}　${used()} / ${maxQuestions()}問</h3><p>サンプルは上限に含みません。無料版では誤答時にスキップ可能な自社広告が表示されます。<br>${quotaLink()}</p>${btn('restore','削除したサンプルを戻す','','btn','RotateCcw')}`);
 }
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-do]');if(!b||b.disabled||locked)return;

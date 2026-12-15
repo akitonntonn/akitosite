@@ -221,10 +221,11 @@ function pickMode(it, relearn){
    shuffle : 学習済みの言葉すべてをシャッフルして出し続ける（分散・交互練習）
    weak    : 間違えたことのある言葉を中心に出し続ける */
 const ROUND = 10;
-function startSession(kind){
+function startSession(kind,theme){
+  if(kind==="theme" && (!AKTAccess.has("english") || !BANK.some(x=>x.theme===theme)))return;
   dailyUnlock();
-  if(kind!=="endless" && !learnedItems().length){ toast("まだ学習した言葉がありません"); return; }
-  sess = {kind,q:[],idx:0,combo:0,firstTry:{},right:0,wrong:0,xp:0,ups:[],news:0,answered:false,count:0,recent:[],queuedDue:new Set(),soldOutTold:false};
+  if(kind!=="theme" && kind!=="endless" && !learnedItems().length){ toast("まだ学習した言葉がありません"); return; }
+  sess = {kind,theme,q:[],idx:0,combo:0,firstTry:{},right:0,wrong:0,xp:0,ups:[],news:0,answered:false,count:0,recent:[],queuedDue:new Set(),soldOutTold:false};
   refill();
   if(!sess.q.length){ toast("出題できる言葉がありません"); sess=null; return; }
   view="session"; render(); autoAudio();
@@ -245,6 +246,15 @@ function pickLearned(n, pool){
 }
 function refill(){
   const block=[]; const pend=pendingIds();
+  if(sess.kind==="theme"){
+    if(!AKTAccess.has("english"))return;
+    const words=shuffle(BANK.filter(it=>it.theme===sess.theme&&!pend.has(it.id)));
+    for(const it of words.slice(0,5)){
+      if(!S.cards[it.id])sess.q.push({id:it.id,kind:"intro"});
+      sess.q.push({id:it.id,kind:"quiz",fresh:!S.cards[it.id]});
+    }
+    return;
+  }
   if(sess.kind==="endless"){
     // 1) 復習時期が来た言葉（まだこのセッションで出していないもの）
     const due = shuffle(dueItems().filter(it=>!sess.queuedDue.has(it.id) && !pend.has(it.id))).slice(0,6);
@@ -332,7 +342,7 @@ async function answer(ok, opts={}){
   if(!ok && window.AKTRoundAds){
     const round = sess;
     round.showingSpot = true;
-    try { await window.AKTRoundAds.miss(round, true, englishMembership.active(englishMembership.read())); }
+    try { await window.AKTRoundAds.miss(round, true, AKTAccess.has("english")); }
     finally { round.showingSpot = false; }
     if(sess !== round || view !== "session" || round.done) return;
   }
@@ -437,6 +447,7 @@ function homeHTML(){
     ${(S.today && S.today.day===TODAY() && S.today.ans) ? `<button class="btn alt" id="goToday">🌙 今日の結果を見る（${S.today.ans}問・+${S.today.xp}XP）</button>` : ""}
     ${invHTML()}
   </section>
+  ${AKTAccess.has("english")?`<section class="panel" style="display:grid;gap:12px"><label for="study-theme">テーマ別の集中練習</label><select id="study-theme" style="font:inherit;padding:12px;border-radius:10px">${[...new Set(BANK.map(it=>it.theme))].map(t=>"<option>"+esc(t)+"</option>").join("")}</select><button class="btn" id="themeStart">選んだテーマで学ぶ</button></section>`:""}
   <div class="banner"><span>🔀 韓国語アプリの言葉とまぜて復習する「ミックス復習」（プレミアム会員向け）</span><a class="btn alt" href="../mix/" style="text-decoration:none">開く</a></div>
   <section class="panel" style="display:flex;flex-direction:column;gap:12px">
     <div class="eyebrow">デイリークエスト</div>
@@ -455,7 +466,7 @@ function sessionHTML(){
   if(cur.kind==="quiz" && !S.cards[cur.id]){ cur.kind="intro"; cur.mode=undefined; }
   if(cur.kind==="quiz" && !cur.mode) cur.mode = pickMode(it, cur.relearn || cur.fresh);
   const inRound = sess.count % ROUND, pct = Math.round(inRound / ROUND * 100);
-  const label = {endless:"エンドレス",shuffle:"全部シャッフル",weak:"苦手"}[sess.kind];
+  const label = {endless:"エンドレス",shuffle:"全部シャッフル",weak:"苦手",theme:esc(sess.theme||"")}[sess.kind];
   let body="";
   if(cur.kind==="intro") body = introHTML(it);
   else if(cur.mode==="en2ja") body = mcHTML(it, "en2ja");
@@ -710,6 +721,7 @@ function bind(){
   document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say, b.dataset.slow?true:undefined));
   const on=(id,fn)=>{const el=document.getElementById(id); if(el) el.onclick=fn};
   on("go",()=>startSession("endless")); on("goWeak",()=>startSession("weak"));
+  on("themeStart",()=>startSession("theme",$("#study-theme").value));
   on("goShuffle",()=>startSession("shuffle"));
   on("skip",()=>{
     if(sess.answered) return;
@@ -737,7 +749,7 @@ function bind(){
     if(!round?.answered || round.advancing) return;
     round.advancing = true;
     if(round.count % ROUND === 0 && window.AKTRoundAds){
-      await window.AKTRoundAds.finish(round, englishMembership.active(englishMembership.read()));
+      await window.AKTRoundAds.finish(round, AKTAccess.has("english"));
     }
     round.advancing = false;
     if(sess === round && !round.done && view === "session") nextItem();
@@ -862,3 +874,5 @@ loadLocal();
 grantLevels(levelInfo(S.xp).lv, true);
 dailyUnlock();
 render();
+
+window.addEventListener("akt-access",()=>{if(view==="home")render();});
