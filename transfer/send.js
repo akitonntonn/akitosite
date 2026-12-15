@@ -1,7 +1,7 @@
 (() => {
   if (location.origin !== "https://akitosite.com") return;
   const targets = {
-    languages: {origin: "https://akt-languages.pages.dev", keys:["haru10-v1", "ten-a-day-english-v1"]},
+    languages: {origin: "https://aktlanguages.com", keys:["haru10-v1", "ten-a-day-english-v1"]},
     kondate: {origin: "https://akt-kondate.pages.dev", keys:["karada-kondate-v1"]},
   };
   document.querySelectorAll("button[data-site]").forEach(button => {
