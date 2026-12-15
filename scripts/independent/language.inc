@@ -1,20 +1,16 @@
-<section class="hero">
-<p class="tag">AKT LANGUAGE LAB</p>
-<h1>韓国語と英語を、<br>ひとことずつ。</h1>
-<p>発音を聞いて、意味を選んで、忘れたころにもう一度。<br>登録なしで始められます。</p>
-</section>
-<div class="pair">
-<a class="course ko" href="/korean/"><span lang="ko">안녕하세요!</span><h2>韓国語を学ぶ</h2><p>ハングルと音声を手がかりに、あいさつや買い物の表現を練習します。</p><b>하루 열 단어　→</b></a>
-<a class="course en" href="/english/"><span lang="en">Hello!</span><h2>英語を学ぶ</h2><p>聞き取りと並べ替えで、旅行や日常会話に役立つ200の単語と表現を練習します。</p><b>Ten a Day　→</b></a>
-</div>
-<section>
-<h2>カフェで使うひとこと</h2>
-<p>日本語を見て、韓国語か英語で言ってみましょう。開くと両方の答えを確認できます。</p>
-<details><summary>持ち帰りでお願いします。</summary><p lang="ko">포장해 주세요.</p><p lang="en">To go, please.</p><p>韓国語の「포장」は包装のこと。英語では店内なら「For here」、持ち帰りなら「To go」と答えます。</p></details>
-<details><summary>お会計をお願いします。</summary><p lang="ko">계산해 주세요.</p><p lang="en">Could we get the check?</p><p>「계산해」に「주세요」を添えて、会計をお願いする言い方です。英語の「check」はこの場面では伝票を指します。</p></details>
-<details><summary>カードで払えますか？</summary><p lang="ko">카드 돼요?</p><p lang="en">Can I pay by card?</p><p>現金で払いたい場合は、韓国語では「현금」、英語では「cash」に入れ替えて練習できます。</p></details>
-</section>
-<section><h2>復習を続けるには</h2>
-<p>一度学んだ言葉は、各アプリの「単語帳」に並びます。次回も同じ端末の同じブラウザで開いてください。ブラウザのサイトデータを消すと、記録も消えます。</p>
-<p><a href="/mix/">韓国語と英語のミックス復習</a>はプレミアム会員向けです。現在、新規の有料申し込みは休止中です。</p>
-<a href="https://akitosite.com/transfer/">旧サイトで学習していた方へ　→</a></section>
+<div class="opening"><div class="intro">
+    <div class="eyebrow">AKT LANGUAGE LAB</div>
+    <h1>旅先のひとことを、<br><em>韓国語</em>と<em>英語</em>で。</h1>
+    <p>同じ場面を、ふたつの言葉で。会話を聞いて、<wbr>自分ならどう答えるか試してみましょう。</p>
+    <div class="courses"><a href="/korean/">韓国語を学ぶ　→</a><a href="/english/">英語を学ぶ　→</a></div>
+    <p class="note">登録不要・無料で練習できます</p></div>
+    {{QUIZ}}</div>
+    <section id="lessons"><div class="catalog"><div><div class="eyebrow">CONVERSATION</div><h2>場面別会話</h2></div>
+    <label hidden class="search">会話を検索<input type="search" placeholder="例　氷、짐、ticket" maxlength="64"></label></div>
+    <p id="found" role="status" hidden></p>
+    <div class="scenes">{{CARDS}}</div></section>
+    <section class="tips"><h2>覚えた言葉を、もう一度</h2>
+    <details><summary>初めての方へ　会話を使った練習方法</summary><p>場面別会話を一つ開き、まず「日本語だけ」を選びます。お客さんのセリフを声に出してから「韓国語」か「英語」に切り替えて、言い方を比べてみましょう。最後の確認クイズは、間違えた問題だけやり直せます。</p></details>
+    <details><summary>単語帳に記録して復習するには？</summary><p><a href="/korean/">韓国語</a>か<a href="/english/">英語</a>の学習アプリで「エンドレス学習スタート」を押します。学んだ言葉は「単語帳」に並びます。次回は「復習待ち」や「苦手だけ」から練習できます。会話ページのクイズはお試し用で、単語帳や学習ポイントには反映されません。</p>
+    <p><a href="/mix/">ミックス復習</a>はプレミアム会員用です。現在、新規の有料申し込みは休止しています。</p></details>
+    <details><summary>前のサイトで学習した記録を使いたい</summary><p>記録は端末のブラウザに保存されます。以前使っていた端末とブラウザで<a href="/transfer/">引き継ぎページ</a>を開いてください。コピー元の記録は残りますが、コピー先の同じ種類の記録は上書きされます。</p></details></section>

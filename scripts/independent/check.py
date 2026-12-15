@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import json
+from scenes import SCENES
 import xml.etree.ElementTree as ET
 
 
@@ -50,3 +51,24 @@ for site in ("languages", "kondate"):
         assert not (root / "kondate").exists()
         assert 'data-buy="' not in (root / "korean/index.html").read_text()
     print(site, "OK")
+
+study = Path(__file__).parent / "dist/languages"
+home = (study / "index.html").read_text()
+sitemap = (study / "sitemap.xml").read_text()
+assert len({s["slug"] for s in SCENES}) == 6
+assert "{{" not in home
+for scene in SCENES:
+    path = f'/lessons/{scene["slug"]}/'
+    assert path in home and f"https://aktlanguages.com{path}" in sitemap
+    text = (study / path.strip("/") / "index.html").read_text()
+    assert f'rel="canonical" href="https://aktlanguages.com{path}"' in text
+    assert text.count('class="phrase"') == (len(scene["lines"]) + 1) * 2
+    assert len(scene["quiz"]) == 2
+    for prompt, answer, choices, explanation in scene["quiz"]:
+        assert prompt in text and explanation in text
+        assert answer in choices and len(set(choices)) == 3
+        for lang in (2, 3):
+            assert len({scene["lines"][i][lang] for i in choices}) == 3
+assert 'href="/about/"' in home and 'href="mailto:' in (study / 'about/index.html').read_text()
+assert '広告を配信していません' in (study / 'korean/privacy.html').read_text()
+print("Lessons OK")

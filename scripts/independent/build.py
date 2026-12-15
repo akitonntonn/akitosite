@@ -37,9 +37,9 @@ def copy(path, dest=None):
     shutil.copyfile(ROOT / path, target)
 
 
-NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/mix/", "ミックス復習")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
+NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
 FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー")]
-FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("https://akitosite.com/about/", "運営者")]
+FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
 def navigation(path, footer=False):
@@ -79,12 +79,31 @@ def app_html(src, path):
     html = re.sub(r'^<(?:meta name="google-adsense-account"|script async src="https://pagead2\.|script src="advertising.js").*\n', "", html, flags=re.M)
     if STUDY:
         html = html.replace('href="../english/premium"', 'href="/english/premium"')
+        html = html.replace("AKITO SAKAI | Creative Hub", "AKT語学")
+        if src in ("korean/index.html", "english/index.html"):
+            lang = "韓国語" if src.startswith("korean") else "英語"
+            help_text = f'<noscript><p>単語クイズにはJavaScriptが必要です。<a href="/#lessons">場面別会話</a>では{lang}の例文と日本語の解説をそのまま読めます。</p></noscript>'
+            html = html.replace('<!-- /site-frame:header -->','<!-- /site-frame:header -->'+help_text)
+        if src == "english/index.html":
+            html = html.replace('<a href="premium.html">プレミアム</a>', '<a href="/#lessons">場面別会話</a>')
+        if src in ("korean/privacy.html","korean/terms.html","korean/tokushoho.html"):
+            html = html.replace('最終更新日：2026年12月11日','最終更新日：2026年12月16日')
+            html = html.replace('</h1>', '</h1><p>AKT語学の単語クイズと場面別会話は無料です。現在、プレミアムの新規受付は休止しています。</p>',1)
+            html = html.replace('Ten a Day のプレミアムに戻る','英語学習に戻る').replace('href="/english/premium"', 'href="/english/"')
         if src == "korean/index.html":
             html = re.sub(r'let adLoaded = false;.*?\n}\nconst esc =', 'function updateAds() {}\nconst esc =', html, flags=re.S)
             html = re.sub(r'^  .*?id="goPrem(?:Mix)?".*\n', '', html, flags=re.M)
             html = re.sub(r'function premHTML\(\)\{.*?\n\}\nfunction meHTML',
                           'function premHTML(){ return ""; }\nfunction meHTML', html, flags=re.S)
+            html = html.replace('上級の${lockedCount()}件とAIの追加はプレミアムで','学習済みの言葉を復習しましょう')
+            html = html.replace("新しい言葉と学習済みのシャッフル復習が、終えるまで続きます","韓国語の単語とフレーズを練習しよう。")
         if src == "korean/privacy.html":
+            html = html.replace("および両アプリのミックス復習", "、ミックス復習および場面別会話")
+            html = html.replace("本サービスの無料版では、第三者配信の広告サービス「Google AdSense」を利用しています。", "現在、aktlanguages.com では広告を配信していません。今後 Google AdSense を導入する場合の情報の取り扱いは以下のとおりです。")
+            html = html.replace("プレミアム会員には広告を表示しません。","")
+            html = html.replace("<p></p>","")
+            html = html.replace("<li><b>音声入力", "<li><b>音声の再生</b>：場面別会話の読み上げには端末・ブラウザの合成音声を使います。音声の種類によっては、読み上げる例文が音声サービスに送られることがあります。</li>\n<li><b>音声入力")
+            html = html.replace("各事業者に、必要な範囲で情報が送られます。","各事業者に、該当する機能の利用時に必要な範囲で情報が送られる場合があります。")
             html = html.replace('</main>', '<p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
     else:
         html = html.replace("/kondate/", "/")
@@ -98,13 +117,21 @@ copy("assets/favicon.svg")
 frame = read("assets/site-frame.css")
 frame += "\n.sf-top .sf-logo, .sf-end .sf-logo {font-weight:700;font-family:var(--sf-body)} .sf-nav a{font-size:.85rem}\n"
 frame += ":root{--sf-dark:#112d39;--sf-accent:#80e1c7}" if STUDY else ":root{--sf-dark:#123c2a;--sf-accent:#ffdc70}"
+if STUDY:
+    frame += """
+    @media(max-width:420px){
+      .sf-top .sf-in{width:calc(100% - 24px);gap:6px}
+      .sf-top .sf-logo{font-size:.88rem;gap:6px}
+      .sf-top .sf-nav{gap:10px}
+      .sf-top .sf-nav a{font-size:.79rem}
+    }
+    """
 write("assets/site-frame.css", frame if STUDY else frame + "\n" + read(HERE / "promo.css"))
 copy(HERE / "guide.css", "assets/guide.css")
 if STUDY:
     urls = ["/", "/korean/", "/english/"]
-    write("index.html", page("/", "AKT語学｜韓国語と英語をクイズで学ぶ",
-        "韓国語と英語の単語や会話を、音声やクイズで練習。2つの言語を同じブラウザで学習でき、復習のタイミングも記録します。",
-        read(HERE / "language.inc")))
+    from lessons import publish
+    urls += publish(page, write, read, HERE)
     copy("assets/language-study.css")
     for folder in ("english", "korean", "mix"):
         for src in sorted((ROOT / folder).iterdir()):
@@ -112,6 +139,10 @@ if STUDY:
             if src.suffix == ".html":
                 path = "/" + str(dest).replace("index.html", "").removesuffix(".html")
                 write(dest, app_html(str(dest), path))
+            elif src.name == "study.js":
+                text = read(src).replace('<a href="premium.html">プレミアム</a>', '<a href="/#lessons">場面別会話</a>')
+                text = re.sub(r'^  <div class="banner"><span>🔀.*$', '<div class="banner"><span>カフェで「持ち帰り」を英語で言えますか？</span><a class="btn alt" href="/lessons/cafe/?lang=en">会話で練習</a></div>',text,flags=re.M)
+                write(dest, text)
             elif src.name == "premium.js":
                 write(dest, read(src).replace("restore.hidden = subscribed", "restore.hidden = !enabled || subscribed"))
             elif src.name == "mix.js":

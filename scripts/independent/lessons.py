@@ -1,0 +1,78 @@
+from html import escape as esc
+import json
+from scenes import SCENES
+from art import icon
+
+
+def quiz(scenes, home=False):
+    questions = []
+    for scene in scenes:
+        for prompt, answer, choices, hint in scene["quiz"][:1 if home else 2]:
+            assert len(set(choices)) == 3 and answer in choices
+            questions.append(dict(prompt=prompt, options=[scene["lines"][i][1:] for i in choices],
+                                  correct=choices.index(answer), hint=hint, slug=scene["slug"],
+                                  title=scene["title"]))
+    data = esc(json.dumps(questions, ensure_ascii=False))
+    fallback = "".join(f'<details><summary>{q["prompt"]}</summary><p>{q["options"][q["correct"]][1]}<br>{q["options"][q["correct"]][2]}</p><p>{q["hint"]}</p></details>' for q in questions)
+    return f"""<div class="drill" data-questions="{data}" id="practice">
+        <div class="drilltop"><strong>{'ひとことクイズ' if home else '確認クイズ'}</strong>
+        <span class="count"></span><div class="toggle" role="group" aria-label="練習する言語" hidden>
+        <button data-lang="ko" aria-pressed="true">韓国語</button><button data-lang="en" aria-pressed="false">英語</button></div></div>
+        <div class="challenge">{fallback}</div></div>"""
+
+
+def home(template):
+    cards = ""
+    for i,s in enumerate(SCENES,1):
+        search = esc(" ".join(" ".join(line) for line in [*s["lines"], s["extra"]]))
+        cards += f"""<a class="scene" href="/lessons/{s['slug']}/" data-text="{search}">
+            <div class="art" style="background:{s['color']}">{icon(s)}</div>
+            <div><small>LESSON {i:02}</small><h3>{s['title']}</h3><p>{s['summary']}</p>
+            <span class="go">会話を読む　→</span></div></a>"""
+    return template.replace("{{CARDS}}",cards).replace("{{QUIZ}}",quiz(SCENES, True))
+
+
+def phrase(lang, text):
+    return f"""<div class="phrase" data-code="{lang}"><span lang="{lang}">{esc(text)}</span>
+    <button hidden class="listen" aria-label="{esc(text)} を聞く">聞く</button></div>"""
+
+
+def dialogue(row):
+    role,ja,ko,en=row
+    return f'<li><div class="ja"><small>{role}</small>{ja}</div>{phrase("ko",ko)}{phrase("en",en)}</li>'
+
+
+def lesson(i,s):
+    nxt=SCENES[(i+1)%len(SCENES)]
+    return f"""<article class="lesson"><a href="/#lessons" class="back">← 場面別会話の一覧</a>
+    <div class="lessonhead" style="background:{s['color']}"><div><div class="eyebrow">LESSON {i+1:02} / {len(SCENES):02}</div>
+    <h1>{s['title']}</h1></div>{icon(s)}</div>
+    <p>{s['intro']}</p>
+    <div class="tools"><h2>会話を練習する</h2><div hidden class="toggle" role="group" aria-label="会話の表示切り替え">
+    <button data-show="both" aria-pressed="true">両方</button><button data-show="ko" aria-pressed="false">韓国語</button>
+    <button data-show="en" aria-pressed="false">英語</button><button data-show="ja" aria-pressed="false">日本語だけ</button></div></div>
+    <p class="note">「日本語だけ」で答えを隠すと、一文ずつ答え合わせできます。読み上げは端末の対応状況によって異なります。</p>
+    <ol class="dialogue">{''.join(map(dialogue,s['lines']))}</ol>
+    <section class="explain"><h2>{s['focus']}</h2><h3>韓国語</h3><p>{s['ko']}</p><h3>英語</h3><p>{s['en']}</p></section>
+    <section><h2>条件を変えて言ってみよう</h2><p>{s['swap']}</p>
+    <ul class="dialogue">{dialogue(('応用',*s['extra']))}</ul></section>
+    {quiz([s])}
+    <div class="onward"><a href="/#lessons">一覧に戻る</a><a href="/lessons/{nxt['slug']}/">次は「{nxt['title']}」 →</a></div>
+    <p class="note">例文の修正やご意見は<a href="/about/#contact">運営者へ</a>。教材更新日　2026年12月16日</p></article>"""
+
+
+def publish(page,write,read,here):
+    paths=["/about/"]
+    for file in ("talk.css","talk.js"):
+        write("assets/"+file, read(here/file))
+    def render(path,title,desc,body):
+        html=page(path,title,desc,body)
+        html=html.replace("</head>",'<link rel="stylesheet" href="/assets/talk.css"><script src="/assets/talk.js" defer></script></head>')
+        write(path.lstrip("/")+"index.html",html)
+    render("/", "AKT語学｜韓国語と英語の旅行会話・単語クイズ", "旅先の6場面で韓国語と英語の会話を聞き比べ、表現の違いをクイズで練習。日本語の解説と単語帳付き。登録不要。",home(read(here/"language.inc")))
+    for i,s in enumerate(SCENES):
+        path="/lessons/"+s["slug"]+"/"
+        paths.append(path)
+        render(path,s["title"]+"｜韓国語と英語の旅行会話｜AKT語学",s["summary"]+s["intro"],lesson(i,s))
+    render("/about/","AKT語学について｜運営者・お問い合わせ","AKT語学の教材の作り方、使い方と、表現の訂正・不具合の連絡先。",read(here/"about.inc"))
+    return paths
