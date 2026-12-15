@@ -12,7 +12,7 @@ SITE = sys.argv[1]
 assert SITE in (LANG, MEAL)
 STUDY = SITE == LANG
 NAME = "AKT語学" if STUDY else "AKT献立"
-ORIGIN = "https://akt-languages.pages.dev" if STUDY else "https://kondate.akitosite.com"
+ORIGIN = "https://aktlanguages.com" if STUDY else "https://kondate.akitosite.com"
 OUT = HERE / "dist" / SITE
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -20,6 +20,8 @@ OUT.mkdir(parents=True)
 
 
 def write(path, text):
+    if STUDY and str(path).endswith(".html") and path not in ("move/index.html", "transfer/index.html", "404.html"):
+        text = text.replace("</body>", '<script src="/assets/move-link.js" defer></script></body>')
     dest = OUT / path
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(text, encoding="utf-8")
@@ -37,7 +39,7 @@ def copy(path, dest=None):
 
 NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/mix/", "ミックス復習")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/pro/", "Pro")]
 FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー")]
-FOOT = FOOT + [("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("https://akitosite.com/about/", "運営者")]
+FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("https://akitosite.com/about/", "運営者")]
 
 
 def navigation(path, footer=False):
@@ -139,9 +141,26 @@ else:
     write("guide/index.html", page("/guide/", "AKT献立の使い方", "手元の食材と人数から献立を決め、買い物リストを使う手順。", read(HERE / "meal.inc") + read(HERE / "ads.inc")))
     write("privacy/index.html", page("/privacy/", "プライバシーポリシー｜AKT献立", "AKT献立の記録の保存と削除について。", read(HERE / "privacy.inc")))
     write("_redirects", "/kondate/ / 301\n")
+transfer = read(HERE / "receive.inc")
+if STUDY:
+    transfer = transfer.replace('<p><a href="/">', '<p><a href="https://akt-languages.pages.dev/move/">無料URL（pages.dev）で使っていた記録を引き継ぐ</a></p>\n<p><a href="/">')
 write("transfer/index.html", page("/transfer/", "記録の引き継ぎ｜" + NAME, "以前のブラウザの記録を引き継ぎます。",
-      read(HERE / "receive.inc").replace("{{SITE}}", SITE).replace("{{NAME}}", NAME), True))
-copy(HERE / "receive.js", "assets/receive.js")
+      transfer.replace("{{SITE}}", SITE).replace("{{NAME}}", NAME), True))
+if not STUDY:
+    copy(HERE / "receive.js", "assets/receive.js")
+else:
+    receiver = read(HERE / "receive.js")
+    shared = receiver[receiver.index("  function receive(event)"):]
+    write("assets/receive.js", read(HERE / "language-transfer.inc") + shared)
+    copy(HERE / "move.js", "assets/move.js")
+    write("assets/move-link.js", f"""if (location.origin === "https://akt-{SITE}.pages.dev") {{
+      const notice = document.createElement("aside");
+      notice.style.cssText = "background:#fff7d6;color:#202b33;text-align:center;padding:12px;font:600 14px/1.6 sans-serif";
+      notice.innerHTML = '<a style="color:inherit;text-decoration:underline" href="/move/">新しいURL（akt{SITE}.com）に記録を引き継ぐ</a>';
+      document.body.prepend(notice);
+    }}""")
+    write("move/index.html", page("/move/", "無料URLの記録を引き継ぐ｜" + NAME, "このブラウザの記録を新しいURLにコピーします。",
+          read(HERE / "move.inc").replace("{{SITE}}", SITE).replace("{{NAME}}", NAME), True))
 write("404.html", page("/404", "ページが見つかりません｜" + NAME, "", '<h1>ページが見つかりません</h1><a href="/">トップに戻る</a>', True))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{ORIGIN}{url}</loc></url>\n" for url in urls) + "</urlset>\n")
@@ -154,6 +173,9 @@ write("_headers", """/*
   Cache-Control: no-store
   Content-Security-Policy: default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 """)
+if STUDY:
+    headers = read(OUT / "_headers")
+    write("_headers", headers + "/move/*" + headers.split("/transfer/*", 1)[1])
 if not STUDY:
     write("_headers", read(OUT / "_headers") + """
 /pro/*
