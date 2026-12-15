@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <script>if(location.hostname.endsWith('.pages.dev')) location.replace('https://kondate.akitosite.com/pro/');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>AKT献立 Pro｜筋トレ・食事・ストレッチ・冷蔵庫管理</title>
+  <meta name="description" content="身長・体重・目標から、今日の筋トレ、食事、ストレッチ、冷蔵庫の在庫と買い足すものをまとめて提案する無料アプリ。">
+  <meta name="theme-color" content="#15261e">
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root{color-scheme:light;--paper:#f3f1e9;--ink:#172019;--muted:#667068;--card:#fffef9;--line:#d9ddd6;--green:#173f2d;--green2:#2f6a4b;--lime:#d8ef70;--orange:#ff8f5b;--blue:#9ad9d2;--red:#cb4b3e;--soft:#edf2ea;--shadow:0 18px 50px rgba(26,45,35,.10)}
+    *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;line-height:1.55}
+    button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:240px 1fr;min-height:100vh}.side{background:var(--green);color:#fff;padding:28px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:900;letter-spacing:.04em}.mark{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-weight:1000}.brand small{display:block;font-size:10px;font-weight:600;opacity:.65;letter-spacing:.12em}.nav{display:grid;gap:8px;margin-top:38px}.nav button{display:flex;align-items:center;gap:11px;border:0;color:#fff;background:transparent;border-radius:12px;padding:11px 13px;text-align:left;opacity:.7}.nav button.on,.nav button:hover{background:rgba(255,255,255,.12);opacity:1}.nav i{width:22px;font-style:normal;text-align:center}.side-note{margin-top:auto;padding:15px;border:1px solid rgba(255,255,255,.18);border-radius:15px;font-size:12px;color:rgba(255,255,255,.72)}
+    main{padding:32px clamp(20px,4vw,56px) 70px}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--green2);text-transform:uppercase}.topline h1{margin:2px 0 0;font-size:clamp(28px,4vw,46px);line-height:1.1;letter-spacing:-.04em}.date{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13px;color:var(--muted);white-space:nowrap}.notice{display:flex;gap:10px;background:#fff4db;border:1px solid #efd59e;padding:12px 15px;border-radius:13px;font-size:13px;margin-bottom:20px}.notice b{color:#795600}.view{display:none}.view.on{display:block}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin-bottom:18px}.hero-main{background:var(--green);color:white;border-radius:24px;padding:clamp(24px,4vw,40px);position:relative;overflow:clip;min-height:260px}.hero-main:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:var(--lime);right:-75px;top:-75px;opacity:.95}.hero-main:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;border:24px solid rgba(255,255,255,.06);right:110px;bottom:-70px}.hero-label{font-size:12px;opacity:.68;font-weight:800;letter-spacing:.1em}.hero h2{font-size:clamp(28px,4vw,48px);line-height:1.06;margin:10px 0 12px;max-width:620px;letter-spacing:-.04em}.hero p{max-width:570px;margin:0;color:rgba(255,255,255,.76)}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;position:relative;z-index:1}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800}.btn.primary{background:var(--lime);color:var(--green)}.btn.dark{background:var(--green);color:#fff}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.white{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
+    .score-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.score-card h3,.card h3{margin:0;font-size:15px}.ring{width:135px;aspect-ratio:1;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--orange) var(--p),var(--soft) 0);position:relative}.ring:after{content:"";position:absolute;inset:12px;background:var(--card);border-radius:50%}.ring strong{position:relative;z-index:1;font-size:34px;letter-spacing:-.06em}.ring small{font-size:13px;color:var(--muted)}.mini-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:10px}.mini-row b{color:var(--ink)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 2px 0 rgba(20,40,30,.02)}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.card-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.badge{font-size:11px;font-weight:800;border-radius:999px;padding:5px 9px;background:var(--soft);color:var(--green2);white-space:nowrap}.badge.orange{background:#fff0e8;color:#9b4825}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--soft);border-radius:14px;padding:13px}.stat span{font-size:11px;color:var(--muted);display:block}.stat b{font-size:20px}.stat small{font-size:11px;color:var(--muted)}.progress{height:7px;border-radius:99px;background:var(--soft);overflow:hidden}.progress i{display:block;height:100%;width:var(--w);background:var(--c,var(--green2));border-radius:inherit}.nut-row{display:grid;grid-template-columns:95px 1fr 48px;align-items:center;gap:9px;margin:11px 0;font-size:12px}.nut-row b{text-align:right}.meal{display:grid;grid-template-columns:50px 1fr auto;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:center}.meal:first-of-type{border-top:0}.meal-time{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--soft);font-size:17px}.meal h4{margin:0 0 3px;font-size:14px}.meal p{margin:0;color:var(--muted);font-size:12px}.meal strong{font-size:13px;white-space:nowrap}.exercise{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}.exercise .num{width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}.exercise b{font-size:13px}.exercise span{display:block;color:var(--muted);font-size:11px}.exercise em{font-style:normal;font-size:12px;font-weight:800}.checks label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.checks label:first-child{border-top:0}.checks input{width:18px;height:18px;margin:2px 0;accent-color:var(--green2)}.checks input:checked+span{text-decoration:line-through;color:var(--muted)}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:4px 0 18px}.section-title h2{margin:0;font-size:26px;letter-spacing:-.03em}.section-title p{margin:3px 0 0;color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;color:var(--ink);min-height:44px}.field small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.profile-summary{background:var(--green);color:white}.profile-summary .big-number{font-size:52px;font-weight:900;letter-spacing:-.06em;line-height:1;margin:15px 0 5px}.profile-summary p{font-size:12px;color:rgba(255,255,255,.65)}.profile-summary .stat{background:rgba(255,255,255,.09)}.profile-summary .stat span,.profile-summary .stat small{color:rgba(255,255,255,.65)}
+    .inventory-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.inventory-toolbar input,.inventory-toolbar select{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 12px}.inventory-toolbar input{flex:1;min-width:170px}.inventory{width:100%;border-collapse:collapse}.inventory th,.inventory td{text-align:left;border-bottom:1px solid var(--line);padding:12px 8px;font-size:13px}.inventory th{font-size:11px;color:var(--muted)}.qty{display:flex;align-items:center;gap:7px}.qty button{width:27px;height:27px;border:1px solid var(--line);background:#fff;border-radius:8px}.qty b{min-width:46px;text-align:center}.fresh{display:inline-flex;align-items:center;gap:5px;font-size:11px}.fresh:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green2)}.fresh.soon:before{background:var(--orange)}.fresh.low:before{background:var(--red)}.shop-list{display:grid;gap:8px}.shop-item{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:11px 12px;font-size:13px}.shop-item input{accent-color:var(--green2)}.shop-item.checked{opacity:.5}.shop-item.checked span{text-decoration:line-through}.shop-item b{font-size:12px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:14px}.source{font-size:11px;color:var(--muted);margin:18px 0 0}.source a{color:var(--green2)}
+    .daystrip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:18px}.day{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:10px 6px;text-align:center}.day b{display:block;font-size:12px}.day span{font-size:10px;color:var(--muted)}.day.active{background:var(--green);color:#fff;border-color:var(--green)}.day.active span{color:rgba(255,255,255,.65)}
+    .toast{position:fixed;right:24px;bottom:24px;background:var(--green);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;transform:translateY(90px);opacity:0;transition:.25s;z-index:20}.toast.show{transform:none;opacity:1}
+    @media(max-width:1050px){.shell{grid-template-columns:82px 1fr}.side{padding:24px 12px}.brand>div,.nav span,.side-note{display:none}.brand{justify-content:center}.nav button{justify-content:center}.hero{grid-template-columns:1fr}.span4,.span5,.span6,.span7,.span8{grid-column:span 12}}
+    @media(max-width:680px){.shell{display:block}.side{height:auto;position:fixed;z-index:10;inset:auto 0 0;display:block;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}.brand,.side-note{display:none}.nav{margin:0;display:flex;justify-content:space-around}.nav button{display:grid;gap:0;padding:5px 12px;font-size:10px}.nav span{display:block}.nav i{font-size:18px}.nav button.on{background:rgba(255,255,255,.13)}main{padding:22px 15px 110px}.topline{align-items:flex-start}.date{display:none}.hero-main{min-height:auto}.hero-main:after{width:150px;height:150px}.stat-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.daystrip{gap:4px}.day{padding:8px 2px}.day span{font-size:9px}.inventory th:nth-child(3),.inventory td:nth-child(3){display:none}.card{padding:18px}.meal{grid-template-columns:45px 1fr}.meal strong{grid-column:2}.notice{font-size:12px}}
+    [hidden]{display:none!important}.notice b{flex:none}.auth-card{width:min(calc(100% - 32px),440px);margin:12vh auto 32px;box-shadow:var(--shadow);padding:clamp(20px,5vw,34px)}.auth-card h1{margin:12px 0 8px;font-size:28px}.auth-card p{color:var(--muted);font-size:14px}.auth-card form{display:grid;gap:14px}.auth-card .error{color:var(--red);margin:0}.auth-card .error:empty{display:none}
+    .meal-form{margin-top:17px}.meal-form details{margin:14px 0}.meal-form summary{cursor:pointer;font-weight:750}.meal-form details .form-grid{margin-top:10px}.diary-entry,.intake-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.diary-entry p,.intake-row small{margin:0;color:var(--muted);overflow-wrap:anywhere}.diary-entry b,.meal p{overflow-wrap:anywhere}.intake-row small{grid-column:1/-1}.intake-overview{padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:6px;font-size:13px}.intake-overview p{margin:3px 0 0}.account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.account-actions p{margin:0;font-size:13px;color:var(--muted)}.form-actions .danger{color:var(--red)}
+    @media(max-width:680px){.nav button{padding:5px 7px}.meal>button{grid-column:2;justify-self:start}.section-title{flex-wrap:wrap}}
+    .phase-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}.phase-strip p{margin:1px 0 0;font-size:13px;color:var(--muted)}.profile-options{margin:20px 0 0;border-top:1px solid var(--line);padding-top:14px}.profile-options summary{font-weight:750;cursor:pointer;margin-bottom:12px}.phase-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.phase-stats div{background:rgba(255,255,255,.09);border-radius:10px;padding:9px 11px}.phase-stats dt{font-size:12px;color:#d4e3d7}.phase-stats dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}.phase-timeline{margin:14px 0;padding-left:1.4em;font-size:13px}.phase-timeline li{margin:6px 0;padding-left:3px}.profile-summary .phase-alert{color:#fce4a5}.profile-summary .phase-hint{color:#d4e3d7}.profile-summary .energy-separator{border:0;border-top:1px solid #ffffff2b;margin:18px 0}
+  </style>
+</head>
+<body>
+<section id="auth" class="card auth-card" aria-labelledby="authTitle">
+  <a href="/" style="color:inherit">← 無料の献立へ</a><p>運営者限定の試用版です。一般会員の受付・課金はまだ開始していません。</p>
+  <h1 id="authTitle">AKT献立 Pro</h1>
+  <p id="authHint">アカウントを確認しています…</p>
+  <form id="authForm" hidden>
+    <div class="field"><label for="authName">アカウント名</label><input id="authName" required maxlength="40" autocomplete="username"></div>
+    <div class="field"><label for="authPassword">パスワード</label><input id="authPassword" type="password" required minlength="12" maxlength="128" aria-describedby="authPasswordHelp"><small id="authPasswordHelp">12文字以上</small></div>
+    <button class="btn dark" id="authSubmit" type="submit">ログイン</button>
+    <p id="authError" class="error" role="alert"></p>
+  </form>
+  <form id="emailAuthForm" hidden>
+    <div class="field"><label for="authEmail">メールアドレス</label><input id="authEmail" type="email" required maxlength="254" autocapitalize="none" autocomplete="email"></div>
+    <div class="field" id="authCodeField" hidden><label for="authCode">確認コード</label><input id="authCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" disabled></div>
+    <button class="btn dark" id="emailAuthSubmit" type="submit">確認コードを送る</button>
+    <button class="btn ghost" id="editEmail" type="button" hidden>メールアドレスを変更・再送</button>
+    <p id="emailAuthError" class="error" role="alert"></p>
+  </form>
+  <form id="personalAuthForm" hidden>
+    <div class="field"><label for="ownerKey">個人ログインキー</label><input id="ownerKey" type="password" required maxlength="60" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
+    <button class="btn dark" id="ownerLogin" type="submit">ログイン</button>
+    <p id="ownerLoginError" class="error" role="alert"></p>
+  </form>
+</section>
+<div class="shell" id="appShell" hidden>
+  <aside class="side">
+    <div class="brand"><div class="mark">A</div><div>AKT献立 Pro<small>DAILY BODY GUIDE</small></div></div>
+    <nav class="nav" aria-label="メインメニュー">
+      <button class="on" data-view="today"><i>⌂</i><span>今日</span></button>
+      <button data-view="diary"><i>≡</i><span>食事記録</span></button>
+      <button data-view="plan"><i>▦</i><span>週間プラン</span></button>
+      <button data-view="fridge"><i>▤</i><span>冷蔵庫</span></button>
+      <button data-view="profile"><i>◎</i><span>からだ設定</span></button>
+    </nav>
+    <div class="side-note" id="storageHint">データはMacに保存されます。iPhoneからも同じアカウントでアクセスできます。</div>
+  </aside>
+
+  <main>
+    <header class="topline"><div><div class="eyebrow" id="greeting">GOOD MORNING</div><h1 id="pageTitle">今日を、ちょうどよく。</h1></div><div class="date" id="dateLabel"></div></header>
+    <div class="notice"><b>安全のために</b><span>このアプリは健康な18歳以上向けの一般的な目安です。妊娠中、治療中、摂食障害の既往、強い痛みがある場合は自動提案を使わず、医師・管理栄養士・専門家に相談してください。</span></div>
+
+    <section class="view on" id="view-today">
+      <div class="phase-strip">
+        <div><b id="todayPhase"></b><p id="todayPhaseDetail"></p></div>
+        <button type="button" class="btn ghost" data-view="profile">体重プランを調整</button>
+      </div>
+      <div class="hero">
+        <article class="hero-main">
+          <div class="hero-label" id="heroLabel">TODAY'S FOCUS</div>
+          <h2 id="heroTitle">全身を動かして、<br>気持ちよく整える日。</h2>
+          <p id="heroText">フォームを優先。最後の2回が少しきつい重さで、余力を残して終えましょう。</p>
+          <div class="hero-actions"><button class="btn primary" data-log-slot="breakfast">食べたものを記録</button><button class="btn white" data-jump="workout">筋トレを見る</button></div>
+        </article>
+        <article class="score-card">
+          <h3>今日の準備度</h3>
+          <div class="ring" id="readinessRing" style="--p:78%"><strong id="readiness">78<small>点</small></strong></div>
+          <div class="mini-row"><span>睡眠 <b id="sleepMini">7.0h</b></span><span>疲労 <b id="fatigueMini">普通</b></span></div>
+        </article>
+      </div>
+
+      <div class="grid">
+        <article class="card span8" id="workout">
+          <div class="card-head"><div><h3>今日の筋トレ</h3><p id="workoutMeta">全身・約40分</p></div><span class="badge orange" id="levelBadge">初級〜中級</span></div>
+          <div id="exerciseList"></div>
+        </article>
+        <article class="card span4">
+          <div class="card-head"><div><h3>運動後ストレッチ</h3><p>反動をつけず、呼吸を続ける</p></div><span class="badge">約6分</span></div>
+          <div class="checks" id="stretchList"></div>
+        </article>
+
+        <article class="card span7">
+          <div class="card-head"><div><h3>今日の食事</h3><p id="calorieNote">体格と目標から自動調整</p></div><span class="badge" id="calBadge">2,200 kcal</span></div>
+          <div class="intake-overview" aria-live="polite"><b id="intakeHeadline"></b><p id="intakeRemaining"></p></div>
+          <div id="mealList"></div>
+        </article>
+        <article class="card span5">
+          <div class="card-head"><div><h3>記録した栄養素</h3><p>入力された数値を合計しています。</p></div></div>
+          <div id="macroStats"></div>
+        </article>
+
+        <article class="card span6">
+          <div class="card-head"><div><h3>冷蔵庫から使うもの</h3><p>基本の献立に使える在庫</p></div><button class="btn ghost" data-view="fridge">在庫を見る</button></div>
+          <div id="useFromFridge"></div>
+        </article>
+        <article class="card span6">
+          <div class="card-head"><div><h3>買い足すもの</h3><p>基本の3日分の食材 − 現在の在庫</p></div><button class="btn ghost" id="copyShop">コピー</button></div>
+          <div class="shop-list" id="todayShop"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-diary">
+      <div class="section-title"><div><h2>食事記録</h2><p>外食や間食も、食べたものを記録できます。</p></div></div>
+      <div class="grid">
+        <article class="card span7">
+          <h3>食べたもの</h3>
+          <form id="mealForm" class="meal-form">
+            <div class="form-grid">
+              <div class="field"><label for="mealDate">食べた日</label><input id="mealDate" type="date" required></div>
+              <div class="field"><label for="mealSlot">食事の区分</label><select id="mealSlot"><option value="breakfast">朝食</option><option value="lunch">昼食</option><option value="dinner">夕食</option><option value="snack">間食</option></select></div>
+              <div class="field"><label for="mealName">食べたもの</label><input id="mealName" maxlength="100" required placeholder="例　鮭おにぎり"></div>
+              <div class="field"><label for="mealPortion">量（任意）</label><input id="mealPortion" maxlength="80" placeholder="例　1個、120 g"></div>
+              <div class="field"><label for="meal-kcal">エネルギー（kcal・任意）</label><input id="meal-kcal" type="number" min="0" max="10000" step="0.1" inputmode="decimal"><small>食べた量に対応する商品の表示値など</small></div>
+            </div>
+            <details>
+              <summary>たんぱく質・脂質などを入力（任意）</summary>
+              <div class="form-grid">
+                <div class="field"><label for="meal-protein">たんぱく質（g）</label><input id="meal-protein" type="number" min="0" max="2000" step="0.1" inputmode="decimal"></div>
+                <div class="field"><label for="meal-fat">脂質（g）</label><input id="meal-fat" type="number" min="0" max="2000" step="0.1" inputmode="decimal"></div>
+                <div class="field"><label for="meal-carbs">炭水化物（g）</label><input id="meal-carbs" type="number" min="0" max="2000" step="0.1" inputmode="decimal"></div>
+                <div class="field"><label for="meal-fiber">食物繊維（g）</label><input id="meal-fiber" type="number" min="0" max="2000" step="0.1" inputmode="decimal"></div>
+              </div>
+            </details>
+            <div class="form-actions"><button class="btn dark" id="saveMeal" type="submit">記録する</button><button class="btn ghost" id="cancelMeal" type="button" hidden>編集をやめる</button><button class="btn ghost danger" id="removeMeal" type="button" hidden>削除</button></div>
+          </form>
+        </article>
+        <article class="card span5"><h3>選んだ日の記録</h3><div id="loggedMeals"></div></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-plan">
+      <div class="section-title"><div><h2>7日間のからだプラン</h2><p>筋トレは週2〜3日を基本に、回復日をはさみます。</p></div><button class="btn dark" id="regenPlan">今週を組み直す</button></div>
+      <div class="daystrip" id="dayStrip"></div>
+      <div class="grid" id="weekCards"></div>
+      <p class="source">運動量の考え方：<a href="https://kennet.mhlw.go.jp/information/information/exercise/s-00-002" target="_blank" rel="noopener">厚生労働省「身体活動・運動ガイド2023」成人版</a></p>
+    </section>
+
+    <section class="view" id="view-fridge">
+      <div class="section-title"><div><h2>冷蔵庫と買い物</h2><p>数量を入れると、必要な分だけ買い物リストに出します。</p></div><button class="btn dark" id="resetFridge">サンプル在庫に戻す</button></div>
+      <div class="grid">
+        <article class="card span8">
+          <div class="inventory-toolbar"><input id="newFood" placeholder="食材名（例：鶏むね肉）"><input id="newQty" type="number" min="0" step="1" value="1" style="max-width:90px"><select id="newUnit"><option>個</option><option>g</option><option>枚</option><option>パック</option><option>本</option></select><button class="btn dark" id="addFood">追加</button></div>
+          <table class="inventory"><thead><tr><th>食材</th><th>在庫</th><th>目安</th><th></th></tr></thead><tbody id="inventoryBody"></tbody></table>
+        </article>
+        <article class="card span4">
+          <div class="card-head"><div><h3>3日分の買い物</h3><p>チェック状態も保存されます</p></div><button class="btn ghost" id="clearChecks">解除</button></div>
+          <div class="shop-list" id="fullShop"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-profile">
+      <div class="section-title"><div><h2>からだ設定</h2><p>現在の体重と目標を入力すると、増量・減量の期間を計算できます。</p></div></div>
+      <div class="grid">
+        <article class="card span7">
+          <form id="profileForm">
+            <h3 style="margin-bottom:12px">体重の目標</h3>
+            <p id="sampleProfile" class="source" style="margin:0 0 12px">初期値は入力例です。現在の身長・体重・年齢に更新してください。</p>
+            <div class="form-grid">
+              <div class="field"><label for="height">身長（cm）</label><input id="height" type="number" min="130" max="220" step="0.1" inputmode="decimal" required></div>
+              <div class="field"><label for="weight">現在の体重（kg）</label><input id="weight" type="number" min="35" max="250" step="0.1" inputmode="decimal" required></div>
+              <div class="field"><label for="targetWeight">目標体重（kg・任意）</label><input id="targetWeight" type="number" min="35" max="250" step="0.1" inputmode="decimal" aria-describedby="weightHint"><small id="weightHint">入力すると、現在の体重との差から増量・減量を判定します。</small></div>
+              <div class="field"><label for="targetDate">希望の達成日（任意）</label><input id="targetDate" type="date" max="9999-12-31" aria-describedby="dateHint"><small id="dateHint">空欄なら、ペースから日付を見積もります。</small></div>
+              <div class="field" id="goalField"><label for="goal">目標体重を決めていないとき</label><select id="goal"><option value="maintain">体重を維持する</option><option value="gain">増量する（バルク）</option><option value="lose">減量する</option></select></div>
+            </div>
+            <details class="profile-options" open>
+              <summary>年齢・活動量・運動の設定</summary>
+              <div class="form-grid">
+              <div class="field"><label for="sex">性別（計算式用）</label><select id="sex"><option value="male">男性</option><option value="female">女性</option></select></div>
+              <div class="field"><label for="age">年齢</label><input id="age" type="number" min="18" max="80" required></div>
+              <div class="field"><label for="activity">普段の活動量</label><select id="activity"><option value="1.2">ほぼ座って過ごす</option><option value="1.375">軽く動く・週1〜3回運動</option><option value="1.55">週3〜5回運動</option><option value="1.725">かなり活発</option></select></div>
+              <div class="field"><label for="experience">筋トレ経験</label><select id="experience"><option value="beginner">はじめて〜6か月</option><option value="intermediate">6か月〜2年</option><option value="advanced">2年以上</option></select></div>
+              <div class="field"><label for="equipment">使える器具</label><select id="equipment"><option value="body">自重のみ</option><option value="dumbbell">ダンベルあり</option><option value="gym">ジム</option></select></div>
+              <div class="field"><label for="sessions">筋トレ日数</label><select id="sessions"><option value="2">週2日</option><option value="3">週3日</option><option value="4">週4日</option></select><small>厚労省の一般向け推奨は週2〜3日です。</small></div>
+              <div class="field"><label for="sleep">昨夜の睡眠（時間）</label><input id="sleep" type="number" min="0" max="14" step="0.5"></div>
+              <div class="field"><label for="fatigue">今日の疲労感</label><select id="fatigue"><option value="1">軽い</option><option value="2">普通</option><option value="3">強い</option></select></div>
+              <div class="field"><label for="diet">食事スタイル</label><select id="diet"><option value="normal">指定なし</option><option value="fish">魚多め</option><option value="vegetarian">肉・魚なし</option></select></div>
+              </div>
+            </details>
+            <div class="form-actions"><button class="btn dark" type="submit">設定を保存して再計算</button><button class="btn ghost" type="button" id="resetProfile">初期値に戻す</button></div>
+          </form>
+        </article>
+        <article class="card span5 profile-summary">
+          <div aria-live="polite">
+            <h3 id="profilePhase">体重プラン</h3>
+            <dl class="phase-stats" id="phaseStats"></dl>
+            <p class="phase-alert" id="phaseAlert" hidden></p>
+            <ol class="phase-timeline" id="phaseTimeline" hidden></ol>
+            <p class="phase-hint" id="phaseHint"></p>
+          </div>
+          <hr class="energy-separator">
+          <h3>この期間の1日目安</h3><div class="big-number" id="profileCalories"></div><p>kcal / 日</p>
+          <div class="stat-grid" id="profileStats"></div>
+          <p style="margin-top:18px">カロリーは体格・活動量・現在の期間から推定します。体重の推移を見て、現在の体重を更新してください。</p>
+        </article>
+        <article class="card span12">
+          <div class="card-head"><div><h3>アカウント</h3><p id="ownerName"></p></div><button class="btn ghost" id="logout" type="button">ログアウト</button></div>
+          <div class="account-actions"><p id="saveStatus" role="status">Macに保存</p><button class="btn ghost" id="saveRetry" type="button" hidden>保存を再試行</button><button class="btn ghost" id="syncReload" type="button" hidden>最新データを取り込む</button></div>
+          <div class="profile-options">
+            <h3>記録の移行</h3>
+            <p class="small">食事・体重設定・冷蔵庫の記録をファイルに保存できます。</p>
+            <div class="form-actions"><button class="btn ghost" id="exportRecords" type="button">記録を書き出す</button></div>
+            <form id="importRecords" hidden>
+              <div class="field"><label for="recordFile">Mac版で書き出したファイル</label><input id="recordFile" type="file" accept=".json,application/json" required></div>
+              <button class="btn dark" id="importSubmit" type="submit">このアカウントに取り込む</button>
+            </form>
+            <p class="small" id="backupStatus" role="status"></p>
+          </div>
+          <div class="profile-options" id="iphoneSetup">
+            <h3>iPhone連携</h3>
+            <p class="small" id="iphoneSetupHint">MacとiPhoneを同じTailscaleアカウントで接続すると、iPhoneのSafariから同じ記録を開けます。</p>
+            <p class="small" id="iphoneUrlRow" hidden>iPhoneで開くURL　<a id="iphoneUrl" style="overflow-wrap:anywhere"></a></p>
+          </div>
+          <div id="testBilling" hidden>
+            <h3 style="margin-top:16px">月額プラン（テスト）</h3>
+            <p id="billingNote" role="status"></p>
+            <button class="btn dark" id="testCheckout" type="button" hidden>Stripeでテスト契約</button>
+            <button class="btn ghost" id="testPortal" type="button" hidden>テスト契約を管理</button>
+          </div>
+        </article>
+      </div>
+      <p class="source">栄養の基準：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html" target="_blank" rel="noopener">厚生労働省「日本人の食事摂取基準（2025年版）」</a>。食事摂取基準は1食・1日を完全に採点するものではなく、習慣的な摂取の目安です。</p>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="./account.js"></script>
+<script src="./diary.js"></script>
+<script src="./phase.js"></script>
+<script src="./sync.js"></script>
+<script src="./backup.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const nf = new Intl.NumberFormat('ja-JP');
+  const STORE = 'akt-karada-v1';
+  const esc = value => String(value).replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[char]);
+  const defaultProfile = {sex:'male',age:32,height:170,weight:68,goal:'maintain',targetWeight:null,targetDate:'',activity:1.375,experience:'beginner',equipment:'body',sessions:3,sleep:7,fatigue:2,diet:'normal'};
+  const numericProfileFields = new Set(['age','height','weight','activity','sessions','sleep','fatigue','targetWeight']);
+  const weightFormat = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
+  const paceFormat = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 2 });
+  const dateFormat = new Intl.DateTimeFormat('ja-JP', { timeZone: 'UTC', year:'numeric', month:'long', day:'numeric' });
+  const formatDate = date => dateFormat.format(new Date(date + 'T00:00:00Z'));
+  const kg = value => weightFormat.format(value) + ' kg';
+  const weekly = value => (value < 0.01 ? '0.01未満' : paceFormat.format(value)) + ' kg/週';
+  const sampleInventory = [
+    {id:'egg',name:'卵',qty:6,unit:'個',fresh:'あと5日'}, {id:'rice',name:'ごはん・米',qty:900,unit:'g',fresh:'十分'},
+    {id:'chicken',name:'鶏むね肉',qty:300,unit:'g',fresh:'あと2日'}, {id:'tofu',name:'木綿豆腐',qty:1,unit:'パック',fresh:'あと3日'},
+    {id:'natto',name:'納豆',qty:2,unit:'パック',fresh:'あと4日'}, {id:'broccoli',name:'ブロッコリー',qty:150,unit:'g',fresh:'あと3日'},
+    {id:'banana',name:'バナナ',qty:3,unit:'本',fresh:'あと4日'}, {id:'yogurt',name:'ヨーグルト',qty:200,unit:'g',fresh:'あと5日'}
+  ];
+  const requirements = [
+    {id:'egg',name:'卵',qty:6,unit:'個'}, {id:'rice',name:'ごはん・米',qty:1200,unit:'g'}, {id:'chicken',name:'鶏むね肉',qty:600,unit:'g'},
+    {id:'tofu',name:'木綿豆腐',qty:2,unit:'パック'}, {id:'natto',name:'納豆',qty:3,unit:'パック'}, {id:'broccoli',name:'ブロッコリー',qty:300,unit:'g'},
+    {id:'banana',name:'バナナ',qty:3,unit:'本'}, {id:'yogurt',name:'ヨーグルト',qty:450,unit:'g'}, {id:'salmon',name:'鮭',qty:2,unit:'切れ'},
+    {id:'spinach',name:'ほうれん草',qty:1,unit:'袋'}, {id:'tomato',name:'トマト',qty:3,unit:'個'}, {id:'mushroom',name:'きのこ',qty:2,unit:'パック'},
+    {id:'milk',name:'牛乳・豆乳',qty:1,unit:'本'}, {id:'nuts',name:'無塩ナッツ',qty:1,unit:'袋'}, {id:'seaweed',name:'わかめ・海藻',qty:1,unit:'袋'}
+  ];
+  const plans = {
+    body:{
+      full:[['スクワット','10〜15回 × 3','脚・お尻'],['プッシュアップ','6〜12回 × 3','胸・腕'],['ヒップリフト','12〜15回 × 3','お尻・もも裏'],['バックエクステンション','10〜12回 × 2','背中'],['デッドバグ','左右8回 × 3','体幹']],
+      upper:[['膝つきプッシュアップ','8〜12回 × 3','胸・腕'],['パイクプッシュアップ','6〜10回 × 3','肩'],['タオルロー','10秒 × 5','背中'],['リバースプランク','20秒 × 3','背面'],['プランク','30秒 × 3','体幹']],
+      lower:[['スクワット','12〜15回 × 3','脚'],['リバースランジ','左右8回 × 3','脚・お尻'],['片脚ヒップリフト','左右10回 × 3','もも裏'],['カーフレイズ','20回 × 3','ふくらはぎ'],['サイドプランク','左右20秒 × 2','体幹']]
+    },
+    dumbbell:{
+      full:[['ゴブレットスクワット','8〜12回 × 3','脚'],['ダンベルベンチプレス','8〜12回 × 3','胸'],['ワンハンドロー','左右10回 × 3','背中'],['ルーマニアンデッドリフト','8〜12回 × 3','もも裏'],['ショルダープレス','8〜12回 × 2','肩']],
+      upper:[['ダンベルプレス','8〜12回 × 3','胸'],['ワンハンドロー','左右10回 × 3','背中'],['ショルダープレス','8〜12回 × 3','肩'],['サイドレイズ','12〜15回 × 2','肩'],['アームカール','10〜15回 × 2','腕']],
+      lower:[['ゴブレットスクワット','8〜12回 × 4','脚'],['ルーマニアンデッドリフト','8〜12回 × 4','もも裏'],['ブルガリアンスクワット','左右8回 × 3','脚・お尻'],['カーフレイズ','15回 × 3','ふくらはぎ'],['デッドバグ','左右10回 × 3','体幹']]
+    },
+    gym:{
+      full:[['レッグプレス','8〜12回 × 3','脚'],['チェストプレス','8〜12回 × 3','胸'],['ラットプルダウン','8〜12回 × 3','背中'],['ルーマニアンデッドリフト','8〜10回 × 3','もも裏'],['ケーブルロー','10〜12回 × 2','背中']],
+      upper:[['ベンチプレス','6〜10回 × 4','胸'],['ラットプルダウン','8〜12回 × 4','背中'],['シーテッドロー','8〜12回 × 3','背中'],['ショルダープレス','8〜12回 × 3','肩'],['フェイスプル','12〜15回 × 2','肩後部']],
+      lower:[['スクワット','6〜10回 × 4','脚'],['ルーマニアンデッドリフト','8〜10回 × 4','もも裏'],['レッグプレス','10〜12回 × 3','脚'],['レッグカール','10〜15回 × 3','もも裏'],['カーフレイズ','12〜15回 × 3','ふくらはぎ']]
+    }
+  };
+  const stretches = {
+    full:[['胸を開くストレッチ','30秒 × 左右'],['もも前ストレッチ','30秒 × 左右'],['お尻のストレッチ','30秒 × 左右'],['チャイルドポーズ','40秒'],['股関節まわし','ゆっくり10回']],
+    upper:[['胸を開くストレッチ','30秒 × 左右'],['広背筋ストレッチ','30秒 × 左右'],['肩のクロスストレッチ','30秒 × 左右'],['首すじストレッチ','20秒 × 左右']],
+    lower:[['腸腰筋ストレッチ','30秒 × 左右'],['もも前ストレッチ','30秒 × 左右'],['もも裏ストレッチ','30秒 × 左右'],['お尻のストレッチ','30秒 × 左右'],['足首ストレッチ','30秒 × 左右']]
+  };
+  let state;
+  let profileDirty = false;
+  function legacyState() {
+    try { return JSON.parse(localStorage.getItem(STORE) ?? 'null'); }
+    catch { return null; }
+  }
+  function save(){return KaradaAccount.save(state)}
+  function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+  function metrics(profile, phase) {
+    const { weight, height, age, sex, activity } = profile;
+    const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'male' ? 5 : -161);
+    const tdee = bmr * activity;
+    const adjust = phase === 'lose' ? -Math.min(400, tdee * .12)
+      : phase === 'gain' ? Math.min(250, tdee * .1) : 0;
+    const kcal = Math.max(sex === 'male' ? 1500 : 1250, Math.round((tdee + adjust) / 50) * 50);
+    const protein = Math.round(weight * (phase === 'lose' ? 1.8 : 1.6));
+    const fat = Math.round(Math.max(weight * .8, kcal * .23 / 9));
+    const carbs = Math.max(80, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    return { bmr: Math.round(bmr), tdee: Math.round(tdee), kcal, protein, fat, carbs, fiber: sex === 'male' ? 22 : 18 };
+  }
+  function dayType(offset=0){const d=(new Date().getDay()+offset)%7;const sessions=Number(state.profile.sessions);if(state.profile.fatigue>=3&&offset===0)return 'recovery';if(sessions===2)return [2,5].includes(d)?'full':'recovery';if(sessions===4)return ({1:'upper',2:'lower',4:'upper',5:'lower'})[d]||'recovery';return ({1:'full',3:'upper',5:'lower'})[d]||'recovery'}
+  function currentWorkout(){const type=dayType();return type==='recovery'?[]:plans[state.profile.equipment][type]}
+  function mealData() {
+    const veg = state.profile.diet === 'vegetarian';
+    const fish = state.profile.diet === 'fish';
+    return [
+      { id:'breakfast', icon:'☀', name:'朝食', dish:'オートミール、ヨーグルト、バナナ、卵', share:26 },
+      { id:'lunch', icon:'昼', name:'昼食', dish:`ごはん、${veg ? '豆腐ステーキ' : fish ? '鮭の塩焼き' : '鶏むね肉のソテー'}、ブロッコリー、みそ汁`, share:34 },
+      { id:'dinner', icon:'夜', name:'夕食', dish:`ごはん、${veg ? '納豆と豆腐のそぼろ' : '鮭ときのこの蒸し焼き'}、ほうれん草、海藻サラダ`, share:31 },
+      { id:'snack', icon:'＋', name:'間食', dish:'無塩ナッツと牛乳または無調整豆乳', share:9 }
+    ];
+  }
+  function shopping(){return requirements.map(r=>{const have=state.inventory.find(i=>i.id===r.id||i.name===r.name);const same=have&&have.unit===r.unit;return {...r,need:Math.max(0,r.qty-(same?Number(have.qty):0))}}).filter(x=>x.need>0)}
+  function readiness(){let score=82;if(state.profile.sleep<7)score-=Math.round((7-state.profile.sleep)*8);if(state.profile.fatigue===2)score-=5;if(state.profile.fatigue===3)score-=22;return Math.max(35,Math.min(95,score))}
+  function renderToday(){
+    const profile = state.profile;
+    const plan = KaradaPhase.calculate(profile);
+    const phase = KaradaPhase.labels[plan.phase];
+    const m = metrics(profile, plan.phase);
+    let phaseTitle = phase;
+    if (plan.achieved) phaseTitle = '目標達成 · 維持期';
+    if (plan.blockedLoss) phaseTitle = '維持期 · 減量目標を見直す';
+    $('#todayPhase').textContent = state.profileConfirmed ? phaseTitle : '体重プランを設定';
+    const body = `${weightFormat.format(profile.height)} cm · 現在 ${kg(profile.weight)}`;
+    const goal = profile.targetWeight ? ` · 目標 ${kg(profile.targetWeight)}` : '';
+    const estimate = plan.endDate ? ` · 試算 ${formatDate(plan.endDate)}` : '';
+    $('#todayPhaseDetail').textContent = state.profileConfirmed ? body + goal + estimate : '入力例　' + body;
+    const type=dayType(),recovery=type==='recovery',r=readiness();$('#readiness').innerHTML=`${r}<small>点</small>`;$('#readinessRing').style.setProperty('--p',r+'%');$('#sleepMini').textContent=profile.sleep+'h';$('#fatigueMini').textContent=['','軽い','普通','強い'][profile.fatigue];
+    $('#heroLabel').textContent=recovery?'ACTIVE RECOVERY':'TODAY\'S FOCUS';$('#heroTitle').innerHTML=recovery?'今日は回復を、<br>トレーニングにする。':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]}を動かして、<br>気持ちよく強くなる。`;$('#heroText').textContent=recovery?'20〜30分の散歩とやさしいストレッチ。休むことも、次のトレーニングの一部です。':'フォームを優先し、各セットはあと2回できる余力を残して終えましょう。強い痛みが出たら中止してください。';
+    const list=currentWorkout();$('#workoutMeta').textContent=recovery?'回復日・散歩20〜30分':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]}・約${state.profile.experience==='beginner'?35:45}分`;$('#levelBadge').textContent={beginner:'初級',intermediate:'中級',advanced:'経験者'}[state.profile.experience];$('#exerciseList').innerHTML=recovery?'<div class="empty">ゆっくり散歩 20〜30分<br>会話できる程度の楽な強さで</div>':list.map((e,i)=>`<div class="exercise"><div class="num">${String(i+1).padStart(2,'0')}</div><div><b>${e[0]}</b><span>${e[2]}</span></div><em>${e[1]}</em></div>`).join('');
+    const ss=stretches[recovery?'full':type];$('#stretchList').innerHTML=ss.map((s,i)=>`<label><input type="checkbox" data-stretch="${i}" ${state.stretchDone.includes(i)?'checked':''}><span><b>${s[0]}</b><br><small>${s[1]}</small></span></label>`).join('');
+    $('#calBadge').textContent = nf.format(m.kcal) + ' kcal目安';
+    $('#calorieNote').textContent = `推定消費 ${nf.format(m.tdee)} kcal · ${phase}`;
+    KaradaDiary.renderToday(m, mealData());
+    const used=requirements.filter(r=>state.inventory.some(i=>(i.id===r.id||i.name===r.name)&&Number(i.qty)>0)).slice(0,5);$('#useFromFridge').innerHTML=used.length?used.map(x=>{const i=state.inventory.find(y=>y.id===x.id||y.name===x.name);return `<div class="meal"><div class="meal-time">✓</div><div><h4>${x.name}</h4><p>在庫 ${esc(i.qty)}${esc(i.unit)}</p></div><strong>先に使う</strong></div>`}).join(''):'<div class="empty">在庫を登録するとここに表示されます</div>';renderShop('#todayShop',shopping().slice(0,6));
+  }
+  function renderShop(sel,items){const el=$(sel);el.innerHTML=items.length?items.map(x=>`<label class="shop-item ${state.checked.includes(x.id)?'checked':''}"><input type="checkbox" data-shop="${x.id}" ${state.checked.includes(x.id)?'checked':''}><span>${x.name}</span><b>${x.need}${x.unit}</b></label>`).join(''):'<div class="empty">買い足しはありません</div>'}
+  function renderFridge(){const body=$('#inventoryBody');body.innerHTML=state.inventory.length?state.inventory.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td><div class="qty"><button data-dec="${i}">−</button><b>${esc(x.qty)}${esc(x.unit)}</b><button data-inc="${i}">＋</button></div></td><td><span class="fresh ${String(x.fresh).includes('2日')?'soon':''}">${esc(x.fresh||'登録済み')}</span></td><td><button class="btn ghost" data-del="${i}">削除</button></td></tr>`).join(''):'<tr><td colspan="4"><div class="empty">食材を追加してください</div></td></tr>';renderShop('#fullShop',shopping())}
+  function renderWeek(){const names=['日','月','火','水','木','金','土'],today=new Date();$('#dayStrip').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);return `<div class="day ${o===0?'active':''}"><b>${names[d.getDay()]}</b><span>${d.getMonth()+1}/${d.getDate()}</span></div>`}).join('');$('#weekCards').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);const t=dayType(o),rec=t==='recovery',title=rec?'回復・モビリティ':({full:'全身トレーニング',upper:'上半身トレーニング',lower:'下半身トレーニング'})[t];return `<article class="card span${o===0?'12':'4'}"><div class="card-head"><div><h3>${o===0?'今日・':''}${names[d.getDay()]}曜日</h3><p>${rec?'散歩とストレッチ':'筋力トレーニング'}</p></div><span class="badge ${rec?'':'orange'}">${rec?'20〜30分':'35〜45分'}</span></div><h2 style="margin:0 0 8px;font-size:20px">${title}</h2><p style="margin:0;color:var(--muted);font-size:13px">${rec?'疲労を抜き、次の運動に備える日。座りっぱなしを避けます。':'同じ部位を連日追い込まず、フォームと回復を優先します。'}</p></article>`}).join('')}
+  function updateGoalFields() {
+    const hasTarget = $('#targetWeight').value !== '';
+    $('#targetDate').disabled = !hasTarget;
+    $('#goalField').hidden = hasTarget;
+    $('#goal').disabled = hasTarget;
+  }
+
+  function fillForm() {
+    for (const key of Object.keys(defaultProfile)) $('#' + key).value = state.profile[key] ?? '';
+    $('#sampleProfile').hidden = state.profileConfirmed;
+    updateGoalFields();
+  }
+
+  function readProfileForm() {
+    const profile = {};
+    for (const key of Object.keys(defaultProfile)) {
+      const input = $('#' + key);
+      profile[key] = numericProfileFields.has(key) ? Number(input.value) : input.value;
+    }
+    profile.targetWeight ||= null;
+    if (!profile.targetWeight) profile.targetDate = '';
+    if (profile.targetWeight && profile.targetWeight === state.profile.targetWeight) {
+      profile.targetDirection = state.profile.targetDirection ?? KaradaPhase.direction(state.profile);
+      profile.targetReached = state.profile.targetReached === true;
+    } else if (profile.targetWeight) {
+      profile.targetDirection = KaradaPhase.direction(profile);
+    }
+    return profile;
+  }
+
+  function renderProfile(profile = state.profile) {
+    const plan = KaradaPhase.calculate(profile);
+    const { phase, bmi, targetBmi, difference } = plan;
+    const m = metrics(profile, phase);
+    $('#profilePhase').textContent = plan.achieved ? '目標達成 · 維持期' : KaradaPhase.labels[phase];
+    const bodyStats = [
+      ['現在の身長・体重', `${weightFormat.format(profile.height)} cm · ${kg(profile.weight)}`],
+      ['現在のBMI', bmi.toFixed(1)]
+    ];
+    if (profile.targetWeight) {
+      bodyStats.push(['目標体重', kg(profile.targetWeight)], ['目標BMI', targetBmi.toFixed(1)]);
+    }
+    if (plan.endDate) {
+      bodyStats.push(
+        ['目標まで', (difference > 0 ? '+' : '−') + kg(Math.abs(difference))],
+        ['試算のペース', weekly(plan.pace)],
+        ['到達目安', formatDate(plan.endDate)],
+        ['期間の目安', plan.durationDays < 7 ? `約${plan.durationDays}日`
+          : `約${paceFormat.format(plan.durationDays / 7)}週間`]
+      );
+      if (plan.requiredPace !== null) bodyStats.push(['希望日までに必要', weekly(plan.requiredPace)]);
+    }
+    $('#phaseStats').innerHTML = bodyStats.map(([label, value]) =>
+      `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+
+    let alert = '';
+    if (plan.blockedLoss) {
+      alert = `年齢別のBMI参考範囲の下限（${plan.minimumBmi}）を考慮して、維持期の食事目安を表示しています。減量目標を見直してください。`;
+    } else if (plan.deadlineTooSoon) {
+      alert = '希望の達成日には、このアプリのペース目安より速い体重変化が必要です。上の到達目安は、ペースを上げずに試算した日付です。';
+    } else if (plan.deadlinePassed) {
+      alert = '希望の達成日は今日以前です。現在の体重から到達目安を計算し直しました。';
+    }
+    $('#phaseAlert').textContent = alert;
+    $('#phaseAlert').hidden = !alert;
+
+    const milestones = [];
+    if (plan.endDate) {
+      milestones.push(`今日　${KaradaPhase.labels[phase]} · ${kg(profile.weight)}`);
+      if (plan.checkpointDate !== plan.endDate) {
+        milestones.push(`${formatDate(plan.checkpointDate)}　中間の目安 ${kg(plan.checkpointWeight)}`);
+      }
+      milestones.push(`${formatDate(plan.endDate)}　目標 ${kg(profile.targetWeight)} に到達する目安`, '実測で目標に届いたら維持期へ');
+    }
+    $('#phaseTimeline').hidden = !milestones.length;
+    $('#phaseTimeline').innerHTML = milestones.map(label => `<li>${label}</li>`).join('');
+    $('#phaseHint').textContent = plan.endDate
+      ? '日程は一定のペースを仮定した目安です。体重を測り直すと、今日からの計画を更新します。'
+      : plan.achieved ? 'この目標の維持に切り替わりました。次の増量・減量を始める場合は目標体重を更新してください。'
+      : !profile.targetWeight ? '目標体重を入力すると、期間と到達目安が表示されます。' : '';
+    $('#profileCalories').textContent = nf.format(m.kcal);
+    $('#profileStats').innerHTML = [
+      ['基礎代謝',m.bmr,'kcal'],['P',m.protein,'g'],['F',m.fat,'g'],['C',m.carbs,'g']
+    ].map(([label, value, unit]) => `<div class="stat"><span>${label}</span><b>${nf.format(value)}</b><small>${unit}</small></div>`).join('');
+  }
+  function renderAll(persist = true) {
+    renderToday();
+    renderFridge();
+    renderWeek();
+    if (!profileDirty) {
+      fillForm();
+      renderProfile();
+    }
+    if (persist) save();
+  }
+  function switchView(name){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+name));$$('[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===name&&x.closest('.nav')));const titles={today:'今日を、ちょうどよく。',diary:'食べたものを記録。',plan:'今週のリズムをつくる。',fridge:'あるものから、整える。',profile:'あなたに合う目安へ。'};$('#pageTitle').textContent=titles[name];window.scrollTo({top:0,behavior:'smooth'});if(name==='today')renderToday()}
+  $('#view-today').addEventListener('click', event => {
+    const record = event.target.closest('[data-log-slot]');
+    if (!record) return;
+    switchView('diary');
+    KaradaDiary.enter(record.dataset.logSlot);
+  });
+  document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)switchView(v.dataset.view);const j=e.target.closest('[data-jump]');if(j)$('#'+j.dataset.jump).scrollIntoView({behavior:'smooth'});if(e.target.dataset.inc!=null){state.inventory[e.target.dataset.inc].qty=Number(state.inventory[e.target.dataset.inc].qty)+1;renderAll()}if(e.target.dataset.dec!=null){const x=state.inventory[e.target.dataset.dec];x.qty=Math.max(0,Number(x.qty)-1);renderAll()}if(e.target.dataset.del!=null){state.inventory.splice(Number(e.target.dataset.del),1);renderAll()}});
+  document.addEventListener('change',e=>{if(e.target.dataset.stretch!=null){const n=Number(e.target.dataset.stretch);state.stretchDone=e.target.checked?[...new Set([...state.stretchDone,n])]:state.stretchDone.filter(x=>x!==n);save()}if(e.target.dataset.shop){const id=e.target.dataset.shop;state.checked=e.target.checked?[...new Set([...state.checked,id])]:state.checked.filter(x=>x!==id);renderFridge();renderShop('#todayShop',shopping().slice(0,6));save()}});
+  $('#profileForm').addEventListener('input', () => {
+    profileDirty = true;
+    updateGoalFields();
+    if ([...$('#profileForm').elements].every(input => input.validity.valid)) renderProfile(readProfileForm());
+  });
+  $('#profileForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const profile = readProfileForm();
+    if (profile.targetWeight) profile.targetReached = KaradaPhase.calculate(profile).achieved;
+    state.profile = profile;
+    state.profileConfirmed = true;
+    profileDirty = false;
+    renderAll(false);
+    const saved = await save();
+    toast(saved ? '体重プランを保存しました' : '保存状況をアカウント欄で確認してください');
+  });
+  $('#resetProfile').onclick=()=>{state.profile={...defaultProfile};state.profileConfirmed=false;profileDirty=false;renderAll();toast('初期設定に戻しました')};
+  $('#addFood').onclick=()=>{const name=$('#newFood').value.trim();if(!name)return toast('食材名を入力してください');state.inventory.push({id:crypto.randomUUID(),name,qty:Number($('#newQty').value)||1,unit:$('#newUnit').value,fresh:'登録済み'});$('#newFood').value='';renderAll();toast('冷蔵庫に追加しました')};
+  $('#resetFridge').onclick=()=>{state.inventory=structuredClone(sampleInventory);state.checked=[];renderAll();toast('サンプル在庫に戻しました')};$('#clearChecks').onclick=()=>{state.checked=[];renderAll()};$('#regenPlan').onclick=()=>{renderWeek();toast('今週のプランを更新しました')};
+  $('#copyShop').onclick=async()=>{const text=shopping().map(x=>`・${x.name} ${x.need}${x.unit}`).join('\n');try{await navigator.clipboard.writeText(text);toast('買い物リストをコピーしました')}catch{toast('コピーできませんでした')}};
+  function completeState(saved) {
+    return {
+      profile: { ...defaultProfile, ...saved.profile },
+      profileConfirmed: saved.profileConfirmed ?? Boolean(saved.profile),
+      inventory: saved.inventory ?? structuredClone(sampleInventory),
+      checked: saved.checked ?? [],
+      stretchDone: saved.stretchDone ?? [],
+      meals: saved.meals ?? []
+    };
+  }
+  function startApp(data, local) {
+    const legacy = local && !data ? legacyState() : null;
+    state = completeState(data ?? legacy ?? {});
+    KaradaDiary.init(state, async message => {
+      if (!message) {
+        toast('ほかの端末で変更された食事です。編集をやめて、最新の記録を開き直してください。');
+        return;
+      }
+      renderToday();
+      toast(await save() ? message : '保存状況を「からだ設定」で確認してください');
+    });
+    const now = new Date();
+    const hour = now.getHours();
+    $('#greeting').textContent = hour < 11 ? 'GOOD MORNING' : hour < 17 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
+    $('#dateLabel').textContent = new Intl.DateTimeFormat('ja-JP', {
+      timeZone: 'Asia/Tokyo', year:'numeric', month:'long', day:'numeric', weekday:'long'
+    }).format(now);
+    renderAll(false);
+    return { data: state, importLegacy: Boolean(legacy) };
+  }
+  KaradaAccount.init({
+    start: startApp,
+    update(data) {
+      Object.assign(state, completeState(structuredClone(data)));
+      renderToday();
+      renderFridge();
+      renderWeek();
+      KaradaDiary.refresh();
+      if (!profileDirty) {
+        fillForm();
+        renderProfile();
+      }
+    },
+    clean: () => !profileDirty && !KaradaDiary.hasDraft()
+  });
+})();
+</script>
+</body>
+</html>

@@ -21,10 +21,10 @@ class Links(HTMLParser):
 
 for site in ("languages", "kondate"):
     root = Path(__file__).parent / "dist" / site
-    origin = "https://akt-" + site + ".pages.dev"
+    origin = "https://akt-languages.pages.dev" if site=="languages" else "https://kondate.akitosite.com"
     for page in root.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
-        assert "adsbygoogle" not in text and "site-frame:header" not in text, page
+        assert ("adsbygoogle" not in text or (site=="kondate" and page.parent.name in ("guide","recipes"))) and "site-frame:header" not in text, page
         for link in Links(text).urls:
             url = urlsplit(urljoin(origin + "/" + page.relative_to(root).as_posix(), link))
             if url.hostname == urlsplit(origin).hostname:
@@ -35,7 +35,7 @@ for site in ("languages", "kondate"):
     for loc in ET.parse(root / "sitemap.xml").iterfind(".//{*}loc"):
         assert loc.text.startswith(origin + "/")
     assert (root / "transfer/index.html").exists()
-    assert (root / "_worker.js").exists() == (site == "languages")
+    assert (root / "_worker.js").exists()
     if site == "kondate":
         assert json.loads((root / "manifest.webmanifest").read_text())["scope"] == "/"
         assert not (root / "korean").exists()

@@ -12,7 +12,7 @@ SITE = sys.argv[1]
 assert SITE in (LANG, MEAL)
 STUDY = SITE == LANG
 NAME = "AKT語学" if STUDY else "AKT献立"
-ORIGIN = "https://akt-" + SITE + ".pages.dev"
+ORIGIN = "https://akt-languages.pages.dev" if STUDY else "https://kondate.akitosite.com"
 OUT = HERE / "dist" / SITE
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -35,8 +35,8 @@ def copy(path, dest=None):
     shutil.copyfile(ROOT / path, target)
 
 
-NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/mix/", "ミックス復習")] if STUDY else [("/guide/", "使い方"), ("/privacy/", "プライバシー")]
-FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV
+NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/mix/", "ミックス復習")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/pro/", "Pro")]
+FOOT = [("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー")]
 FOOT = FOOT + [("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("https://akitosite.com/about/", "運営者")]
 
 
@@ -73,7 +73,7 @@ def app_html(src, path):
         html, count = re.subn(rf"<!-- site-frame:{block} -->.*?<!-- /site-frame:{block} -->",
                               navigation(path, block == "footer"), html, flags=re.S)
         assert count == 1, src
-    # Keep the new sites ad-free until each has been reviewed separately.
+    # Never load third-party ads on screens with personal inputs.
     html = re.sub(r'^<(?:meta name="google-adsense-account"|script async src="https://pagead2\.|script src="advertising.js").*\n', "", html, flags=re.M)
     if STUDY:
         html = html.replace('href="../english/premium"', 'href="/english/premium"')
@@ -123,13 +123,20 @@ if STUDY:
     write("_worker.js", api + "\n" + read(HERE / "routes.inc"))
     write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*"], "exclude": []}))
 else:
-    urls = ["/", "/guide/"]
-    write("index.html", app_html("kondate/index.html", "/"))
+    urls = ["/", "/guide/", "/recipes/"]
+    copy("ads.txt")
+    for name in ("index.html", "account.js", "diary.js", "phase.js", "sync.js", "backup.js"):
+        copy(HERE / "pro" / name, "pro/" + name)
+    write("_worker.js", read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "pro-api.js"))
+    write("_routes.json", json.dumps({"version":1,"include":["/pro/api/*"],"exclude":[]}))
+    write("recipes/index.html", page("/recipes/", "卵とほうれん草の献立3選｜AKT献立", "雑炊、混ぜごはん、豆腐の卵とじを1人分の材料で作ります。", read(HERE / "recipes.inc") + read(HERE / "ads.inc")))
+    html = app_html("kondate/index.html", "/").replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099"></head>')
+    write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草を使い切る、3通りの献立 →</a></p><p><a href="/pro/">AKT献立 Pro</a>　食事・体重・筋トレをまとめて記録。現在は運営者限定です。</p></section></main>'))
     for f in ("icon-192.png", "icon-512.png", "apple-touch-icon.png", "og.png"):
         copy("kondate/" + f, f)
     write("manifest.webmanifest", read("kondate/manifest.webmanifest").replace("/kondate/", "/"))
     copy(HERE / "offline.js", "sw.js")
-    write("guide/index.html", page("/guide/", "AKT献立の使い方", "手元の食材と人数から献立を決め、買い物リストを使う手順。", read(HERE / "meal.inc")))
+    write("guide/index.html", page("/guide/", "AKT献立の使い方", "手元の食材と人数から献立を決め、買い物リストを使う手順。", read(HERE / "meal.inc") + read(HERE / "ads.inc")))
     write("privacy/index.html", page("/privacy/", "プライバシーポリシー｜AKT献立", "AKT献立の記録の保存と削除について。", read(HERE / "privacy.inc")))
     write("_redirects", "/kondate/ / 301\n")
 write("transfer/index.html", page("/transfer/", "記録の引き継ぎ｜" + NAME, "以前のブラウザの記録を引き継ぎます。",
@@ -146,5 +153,13 @@ write("_headers", """/*
 /transfer/*
   Cache-Control: no-store
   Content-Security-Policy: default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+""")
+if not STUDY:
+    write("_headers", read(OUT / "_headers") + """
+/pro/*
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
 """)
 print(f"{NAME}: {OUT}")

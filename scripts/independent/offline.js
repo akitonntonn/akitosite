@@ -1,4 +1,4 @@
-const CACHE = "akt-kondate-app-1";
+const CACHE = "akt-kondate-app-2";
 const core = ["/", "/guide/", "/privacy/", "/assets/site-frame.css", "/assets/guide.css", "/assets/favicon.svg",
   "/manifest.webmanifest", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png"];
 self.addEventListener("install", event => {
