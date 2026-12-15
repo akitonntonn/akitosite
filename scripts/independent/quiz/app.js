@@ -67,6 +67,7 @@ function home(){
  <div class="tools"><label class="search">${icon('Search',19)}<input aria-label="問題集を検索" placeholder="問題集を検索" type="search"></label>
  <div class="switch">${ib('grid','LayoutGrid','グリッド表示','',state.list?'':'on')}${ib('list','List','リスト表示','',state.list?'on':'')}</div></div></div>
  <div id="decks"></div>
+ <p><a class="mix-link" href="/mix/">ミックス復習でほかの分野と混ぜる →</a></p>
  <div class="quota">${icon('Layers',18)} ${paid()?'プレミアム':'無料プラン'} <span>保存済み <b>${used()} / ${maxQuestions()}</b> 問</span><div class="track"><i style="width:${Math.min(100,used()*100/maxQuestions())}%"></i></div>${ib('limits','CircleHelp','保存上限について')}${quotaLink()}</div>`);
  $('.search input').oninput=showDecks;showDecks();
 }

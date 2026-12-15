@@ -1,6 +1,7 @@
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
+    if(path==="/api/plans/webhook")return billingEvent(request,env);
     const purchase=path.match(/^\/api\/plans\/(availability|checkout|claim|status|portal|cancel)$/);
     if(purchase){
       if(request.method!=="POST")return sendPlan({error:"method"},405);

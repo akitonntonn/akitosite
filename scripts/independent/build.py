@@ -97,10 +97,10 @@ def app_html(src, path):
             html = html.replace('<a href="premium.html">プレミアム</a>', '<a href="/premium/?app=english">プレミアム</a>')
         if src in ("korean/privacy.html","korean/terms.html","korean/tokushoho.html"):
             html = html.replace('最終更新日：2026年12月11日','最終更新日：2026年12月16日')
-            html = html.replace('</h1>', '</h1><p>基本機能は無料です。プレミアムはサービスごとの個別契約です。<a href="/premium/">料金と受付状況</a></p>',1)
+            html = html.replace('</h1>', '</h1><p>基本機能は無料です。有料プランはサービス別の個別契約と全4サービスを含むMAXから選べます。<a href="/premium/">料金と受付状況</a></p>',1)
             html = html.replace('Ten a Day のプレミアムに戻る','料金と契約管理').replace('href="/english/premium"', 'href="/premium/"')
-            html = html.replace("英語学習「Ten a Day」・韓国語学習「하루 열 단어」の共通プレミアム","韓国語・英語・名著クイズ・AKTクイズの各プレミアム（サービスごとの個別契約）")
-            html = html.replace("プレミアム月額プラン","各サービスにつき月額プラン")
+            html = html.replace("英語学習「Ten a Day」・韓国語学習「하루 열 단어」の共通プレミアム","韓国語・英語・名著クイズ・AKTクイズの各プレミアムおよび全4サービスを含むMAX")
+            html = html.replace("プレミアム月額プラン","個別プラン（1サービスにつき）<br>月額プラン").replace("プレミアム年額プラン：3,800円（税込）／年","年額プラン：3,800円（税込）／年<br>MAX（全4サービス）<br>月額1,280円（税込）／月、年額9,800円（税込）／年")
             html = html.replace("英語版の「プレミアム」画面、または韓国語版の「称号・実績」画面のプレミアム欄にある「プランの変更・解約・お支払い方法」","契約したサービスのプレミアム画面にある「支払い方法・解約」")
         if src == "korean/index.html":
             html = re.sub(r'let adLoaded = false;.*?\n}\nconst esc =', 'function updateAds() {}\nconst esc =', html, flags=re.S)
@@ -115,10 +115,11 @@ def app_html(src, path):
             html = html.replace("本サービスの無料版では、第三者配信の広告サービス「Google AdSense」を利用しています。", "無料クイズでは不正解時にスキップできる自社広告を表示します。自社広告に回答の外部送信はありません。現在、Google の広告を配信していません。今後 Google AdSense を導入する場合の情報の取り扱いは以下のとおりです。")
             html = html.replace("プレミアム会員には広告を表示しません。","プレミアム契約中のサービスでは広告を表示しません。")
             html = html.replace("Stripe の顧客IDに署名を付けたもの","サービス名、契約IDおよび本人確認用のランダムな文字列")
+            html = html.replace("確認のときに当方のサーバーへ送信します。","確認のときに当方のサーバーへ送信します。支払い確認には、決済情報から生成した照合用のハッシュを保存します。")
             html = html.replace("<p></p>","")
             html = html.replace("<li><b>音声入力", "<li><b>音声の再生</b>：場面別会話の読み上げには端末・ブラウザの合成音声を使います。音声の種類によっては、読み上げる例文が音声サービスに送られることがあります。</li>\n<li><b>音声入力")
             html = html.replace("各事業者に、必要な範囲で情報が送られます。","各事業者に、該当する機能の利用時に必要な範囲で情報が送られる場合があります。")
-            html = html.replace('</main>', '<h2>名著クイズとAKTクイズ</h2><p>名著クイズの学習記録はブラウザに保存します。AKTクイズの問題集や学習記録もお使いのブラウザに保存します。写真の文字認識は端末内で行い、写真やノートの本文をサーバーに送りません。「答えを隠す」で作った問題では写真も端末内に保存されます。不要な問題集はメニューから削除できます。サイトデータを消すと記録も消えます。</p><p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
+            html = html.replace('</main>', '<h2>名著クイズとAKTクイズ</h2><p>ミックス復習では、選んだ分野の学習記録と次の復習日を各サービスの保存領域に書き込みます。名著クイズの学習記録はブラウザに保存します。AKTクイズの問題集や学習記録もお使いのブラウザに保存します。写真の文字認識は端末内で行い、写真やノートの本文をサーバーに送りません。「答えを隠す」で作った問題では写真も端末内に保存されます。不要な問題集はメニューから削除できます。サイトデータを消すと記録も消えます。</p><p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
     else:
         html = html.replace("/kondate/", "/").replace("家にある・余っている食材（、で区切る）", "家にある食材（読点で区切る）").replace("サンプル値です。自分の値に変えてください","初期値を変更できます")
         html = html.replace('体調と減量に合わせて、今日食べるものを決める', '食材と人数から、今日の献立を決める')
@@ -149,12 +150,12 @@ if STUDY:
 write("assets/site-frame.css", frame if STUDY else frame + "\n" + read(HERE / "promo.css"))
 copy(HERE / "guide.css", "assets/guide.css")
 if STUDY:
-    urls = ["/", "/korean/", "/english/", "/meicho/", "/quiz/", "/premium/"]
+    urls = ["/", "/korean/", "/english/", "/meicho/", "/quiz/", "/premium/", "/mix/"]
     paid = HERE/"premium"
     copy(paid/"access.js","assets/access.js")
     for file in ("page.js","style.css"):
         copy(paid/file, "premium/"+file)
-    pricing=page("/premium/","プレミアムの料金と契約管理｜AKT語学","韓国語、英語、名著クイズ、AKTクイズから必要なサービスだけを契約。1サービスあたり税込月額480円・年額3,800円。",read(paid/"page.inc"))
+    pricing=page("/premium/","プレミアムの料金と契約管理｜AKT語学","全4分野のミックス復習が使えるMAXは月額1,280円・年額9,800円。個別プランは月額480円・年額3,800円（すべて税込）。",read(paid/"page.inc"))
     write("premium/index.html",pricing.replace("</head>",'<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/premium/style.css"><script defer src="/premium/page.js"></script></head>'))
     write("_redirects","/english/premium /premium/?app=english 302\n")
     for file in ("apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png"):
@@ -164,6 +165,14 @@ if STUDY:
     books = books.replace("を、思い出す練習（クイズ）でインストール。正解した名著は間隔をあけて自動で再出題され、忘れる前に復習する「分散学習」で、読まなくても中身が定着します。", "を4択で練習できます。初めての本は要点を読んでからクイズに挑戦。正解した本も日を空けて復習できます。")
     books = books.replace('<section id="home" class="screen on">','<section id="home" class="screen on"><p class="lede">このサイトの記録はブラウザに保存されます。<a href="https://akitosite.com/meicho/" style="color:inherit">旧サイトの記録で続ける</a></p>')
     write("meicho/index.html", books)
+    # Keep the source order: book progress is keyed by the original numeric index.
+    book_data = books.split("var BOOKS=",1)[1].split("\n];",1)[0]
+    assert book_data.count("{t:") == 1000
+    write("mix/books.js", "const MIX_BOOKS="+book_data+"\n];\n")
+    for slug in ("korean","english"):
+        source=read("english/study.js" if slug=="english" else "korean/index.html")
+        state=source.split("const freshState = ",1)[1].split(";",1)[0]
+        write(f"mix/{slug}-state.js",f"const new_{slug} = {state};\n")
     quiz = HERE / "quiz"
     for asset in quiz.rglob("*"):
         if asset.is_file() and asset.suffix in {".js", ".css", ".svg", ".txt", ".gz"}:
@@ -181,7 +190,10 @@ if STUDY:
                 continue
             if src.suffix == ".html":
                 path = "/" + str(dest).replace("index.html", "").removesuffix(".html")
-                write(dest, app_html(str(dest), path))
+                html=app_html(str(dest),path)
+                if folder=="mix":
+                    html=re.sub(r'^.*https://fonts\.(?:googleapis|gstatic)\.com.*\n', '',html,flags=re.M)
+                write(dest,html)
             elif src.name == "study.js":
                 text = read(src).replace('<a href="premium.html">プレミアム</a>', '<a href="/premium/?app=english">プレミアム</a>')
                 write(dest, text)
@@ -189,7 +201,7 @@ if STUDY:
                 copy(dest)
     # Only expose the language application's API on this project.
     api = read("functions/api/korean/[action].js").replace('self.hostname === "akitosite.com"', 'self.protocol === "https:"')
-    write("_worker.js", api + "\n" + read(paid / "api.js") + "\n" + read(HERE / "routes.inc"))
+    write("_worker.js", api + "\n" + read(paid / "api.js") + "\n" + read(paid / "events.js") + "\n" + read(HERE / "routes.inc"))
     write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*","/api/plans/*"], "exclude": []}))
 else:
     urls = ["/", "/guide/", "/recipes/", "/plans/"]
@@ -277,6 +289,8 @@ if STUDY:
   Cache-Control: private, no-store
   Referrer-Policy: no-referrer
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+/mix/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
 /quiz/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
 """)

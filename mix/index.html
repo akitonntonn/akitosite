@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>韓国語×英語ミックス復習｜하루 열 단어・Ten a Day</title>
-<meta name="description" content="韓国語アプリと英語アプリで学んだ言葉を、言語をまぜて出題するプレミアム会員向けの復習モード。間隔反復の記録は各アプリに反映されます。">
-<meta name="robots" content="noindex">
+<title>ミックス復習｜AKT語学</title>
+<meta name="description" content="韓国語、英語、名著、自作問題をひとつのクイズで復習。正解に合わせて次の復習日を調整します。">
+
 <meta name="theme-color" content="#1f7a5a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f7a5a'/%3E%3Ctext x='50' y='64' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3EMIX%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/language-study.css">
@@ -24,6 +24,10 @@
 .mix-links a{color:var(--jade)}
 </style>
 <script src="../english/words.js" defer></script>
+<link rel="stylesheet" href="mix.css">
+<script src="books.js" defer></script>
+<script src="korean-state.js" defer></script>
+<script src="english-state.js" defer></script>
 <script src="mix.js" defer></script>
   <!-- site-frame:head -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,12 +49,12 @@
 <div class="app">
   <header class="bar">
     <div class="bar-row">
-      <h1 class="logo">ミックス復習<small>韓国語 × 英語</small></h1>
-      <div class="chips"><span class="chip" title="両方の復習待ち"><span class="ic">⏰</span><span id="dueChip">0</span></span></div>
+      <h1 class="logo">ミックス復習<small>分野を混ぜて分散学習</small></h1>
+      <div class="chips"><span class="chip" title="選択中の復習待ち"><span class="ic">⏰</span><span id="dueChip">0</span></span></div>
     </div>
   </header>
   <main id="view"><section class="panel"><p class="hint">読み込んでいます…</p></section></main>
-  <footer class="mix-links"><a href="../korean/">韓国語アプリ</a><a href="../english/">英語アプリ</a></footer>
+  <footer class="mix-links"><a href="../korean/">韓国語アプリ</a><a href="../english/">英語アプリ</a><a href="/meicho/">名著クイズ</a><a href="/quiz/">AKTクイズ</a></footer>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
   <!-- site-frame:footer -->

@@ -106,3 +106,11 @@ assert "共通プレミアム" not in (study/"korean/tokushoho.html").read_text(
 assert "AKT_STRIPE_SECRET_KEY" in (study/"_worker.js").read_text()
 assert "AKT_STRIPE_SECRET_KEY" not in (root/"_worker.js").read_text()
 print("Independent premium routes OK")
+
+assert "1,280円" in (study/"korean/tokushoho.html").read_text()
+assert "9,800円" in (study/"korean/terms.html").read_text()
+assert (study/"mix/books.js").read_text().count("{t:") == 1000
+assert "MIX_BOOKS" in (study/"mix/mix.js").read_text()
+assert not (study/"premium/events.js").exists()
+assert not (root/"mix").exists()
+print("MAX, mixed reviews and pricing OK")

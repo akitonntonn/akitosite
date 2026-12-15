@@ -1,11 +1,12 @@
 // Never infer an entitlement from a locally edited flag. Keys are scoped by
 // product and only become active after the API has checked the subscription.
 (() => {
-  const apps=["korean","english","meicho","quiz"];
+  const apps=["korean","english","meicho","quiz","max"];
   const states=new Map(), pending=new Map();
   const storageKey=app=>"akt-sub-v2-"+app;
   function read(app){try{return localStorage.getItem(storageKey(app))||"";}catch{return "";}}
-  function has(app){
+  function has(app){return apps.includes(app)&&(direct(app)||direct("max"));}
+  function direct(app){
     const state=states.get(app);
     return !!(state?.active && state.until>Date.now() && state.checked>Date.now()-3600000 && state.key===read(app));
   }
@@ -34,9 +35,9 @@
     return job;
   }
   const page=location.pathname.split('/')[1];
-  const relevant=apps.includes(page)?[page]:page==="premium"?[]:["korean","english"];
+  const relevant=page==="premium"?[]:page==="mix"?apps:apps.includes(page)?[page,"max"]:["korean","english","max"];
   const refresh=()=>Promise.all(relevant.map(check));
-  window.AKTAccess={has,request,read,save,check,refresh};
+  window.AKTAccess={has,direct,request,read,save,check,refresh};
   window.addEventListener("storage",event=>{
     for(const app of apps)if(!event.key||event.key===storageKey(app)){
       states.delete(app);window.dispatchEvent(new CustomEvent("akt-access",{detail:app}));

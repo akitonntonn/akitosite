@@ -1,12 +1,13 @@
 // Separate subscriptions on aktlanguages.com. Stripe is the source of truth.
 // The browser keeps a 256-bit proof. Stripe metadata only contains its digest.
 // A checkout session id alone is never sufficient to obtain a subscription key.
-const PRODUCTS = Object.freeze({korean:"韓国語",english:"英語",meicho:"名著クイズ",quiz:"AKTクイズ"});
+const PRODUCTS = Object.freeze({korean:"韓国語",english:"英語",meicho:"名著クイズ",quiz:"AKTクイズ",max:"MAX（全4サービス）"});
 const PRICES = Object.freeze({month:480, year:3800});
 // Public account identifier, never an API credential. Block sales on another account.
 const ACCOUNT_ID = "acct_1UiTEoRhoO8huRmL";
 const accountReadyForSales=(account,live)=> (!live || account.id===ACCOUNT_ID) &&
   account.charges_enabled===true && account.capabilities?.card_payments==="active";
+const amount=(app,plan)=>(app==="max"?{month:1280,year:9800}:PRICES)[plan];
 const productId=app=>"akt_languages_"+app+"_v1";
 const DOMAIN = "https://aktlanguages.com";
 const sendPlan = (value,status=200) => new Response(JSON.stringify(value),{
@@ -16,9 +17,9 @@ async function digest(value){
   const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
 }
-const lookup=(app,plan)=>"akt-v1-"+app+"-"+plan+"-"+PRICES[plan];
+const lookup=(app,plan)=>"akt-v1-"+app+"-"+plan+"-"+amount(app,plan);
 function validPrice(p,app,plan,live){
-  return p?.livemode===live && p.product===productId(app) && p.currency==="jpy" && p.unit_amount===PRICES[plan] &&
+  return p?.livemode===live && p.product===productId(app) && p.currency==="jpy" && p.unit_amount===amount(app,plan) &&
     p.recurring?.interval===plan && p.recurring.interval_count===1 &&
     p.recurring.usage_type==="licensed" && p.lookup_key===lookup(app,plan);
 }
@@ -48,7 +49,7 @@ async function priceFor(call,app,plan,live){
     }
     if(product.id!==id||!product.active||product.livemode!==live||product.metadata?.service!==app)throw Error("product mismatch");
     price=await call("prices",{
-      lookup_key:code, currency:"jpy",unit_amount:String(PRICES[plan]),
+      lookup_key:code, currency:"jpy",unit_amount:String(amount(app,plan)),
       "recurring[interval]":plan,"recurring[interval_count]":"1",
       product:id,tax_behavior:"inclusive",
       "metadata[service]":app
@@ -94,7 +95,7 @@ async function plansAPI(request,env,action){
   if(!body||typeof body!=="object")return bad();
   const {app,plan,proof}=body;
   const call=stripeClient(key);
-  const sales=enabled && env.AKT_SALES_PAUSED!=="1";
+  const sales=enabled && env.AKT_SALES_PAUSED!=="1" && (!live||!!env.AKT_BILLING);
   try{
     if(action==="availability"){
       if(!sales)return sendPlan({available:false});
@@ -109,17 +110,18 @@ async function plansAPI(request,env,action){
       if(typeof plan!=="string"||!Object.hasOwn(PRICES,plan)||typeof proof!=="string"||!/^[a-f0-9]{64}$/.test(proof))return bad();
       const account=await call("account");
       if(!accountReadyForSales(account,live))return unavailable();
+      if(live)await prepareBillingEvents(env,call);
       const hash=await digest(proof);
       // Ensure cancellation is available before offering a checkout session.
       const config=await portalConfig(call,live);
       const price=await priceFor(call,app,plan,live);
       const params={
-        mode:"subscription",locale:"ja","payment_method_types[0]":"card",
+        mode:"subscription",locale:"ja",integration_identifier:"akt_languages_checkout_rkawspen",
         "line_items[0][price]":price,"line_items[0][quantity]":"1",
         success_url:home+"&session_id={CHECKOUT_SESSION_ID}",cancel_url:home+"&cancelled=1",
-        "custom_text[submit][message]":PRODUCTS[app]+"のみの契約です。初回と更新日に"+(plan==="year"?"年額3,800":"月額480")+"円（税込）が請求されます。解約まで自動更新されます。"
+        "custom_text[submit][message]":PRODUCTS[app]+"の契約です。初回と更新日に"+(plan==="year"?"年額":"月額")+amount(app,plan).toLocaleString("ja-JP")+"円（税込）が請求されます。解約まで自動更新されます。"
       };
-      for(const [name,value] of Object.entries({service:app,plan,proof_hash:hash,portal:config})){
+      for(const [name,value] of Object.entries({service:app,plan,proof_hash:hash,portal:config,billing:"v2"})){
         params["metadata["+name+"]"]=value;
         params["subscription_data[metadata]["+name+"]"]=value;
       }
@@ -149,6 +151,10 @@ async function plansAPI(request,env,action){
       [, ,subId,secret]=m;
     }
     if(!/^sub_[a-zA-Z0-9]+$/.test(subId))return denied();
+    if(action==="claim"&&live&&session.metadata?.billing==="v2"){
+      const claimKey=await receiptKey(session);
+      if(!await env.AKT_BILLING.get(claimKey))return sendPlan({error:"confirming"},409);
+    }
     const sub=await call("subscriptions/"+subId);
     const meta=sub.metadata||{},item=sub.items?.data?.[0];
     if(sub.livemode!==live || sub.id!==subId || meta.service!==app || meta.proof_hash!==await digest(secret) ||

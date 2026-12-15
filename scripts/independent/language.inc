@@ -11,7 +11,10 @@
       <a href="/quiz/"><img src="/quiz/owl.svg" alt="" width="150" height="112">
         <div><h2>AKTクイズ</h2><p>板書やノートの写真から問題を作って、無料で50問まで保存。</p><b>問題集を作る　→</b></div></a>
     </section>
-    <p class="prem-notice">基本機能は無料です。<a href="/premium/">サービス別のプレミアムプランを見る →</a></p>
+    <section class="max-entry"><div><b>AKT MAX</b><h2>4つの分野を、ひとつのクイズに。</h2>
+      <p>英単語の次に名著、その次は講義ノート。復習日が来た問題を優先したり、自由にシャッフルしたりできます。</p></div>
+      <div><a href="/mix/">ミックス復習を開く →</a><a href="/premium/?app=max">MAXと個別プランの料金</a></div>
+    </section>
     <section id="lessons"><div class="catalog"><div><div class="eyebrow">CONVERSATION</div><h2>場面別会話</h2></div>
     <label hidden class="search">会話を検索<input type="search" placeholder="例　氷、짐、ticket" maxlength="64"></label></div>
     <p id="found" role="status" hidden></p>
@@ -19,5 +22,5 @@
     <section class="tips"><h2>覚えた言葉を、もう一度</h2>
     <details><summary>初めての方へ　会話を使った練習方法</summary><p>場面別会話を一つ開き、まず「日本語だけ」を選びます。お客さんのセリフを声に出してから「韓国語」か「英語」に切り替えて、言い方を比べてみましょう。最後の確認クイズは、間違えた問題だけやり直せます。</p></details>
     <details><summary>単語帳に記録して復習するには？</summary><p><a href="/korean/">韓国語</a>か<a href="/english/">英語</a>の学習アプリで「エンドレス学習スタート」を押します。学んだ言葉は「単語帳」に並びます。次回は「復習待ち」や「苦手だけ」から練習できます。会話ページのクイズはお試し用で、単語帳や学習ポイントには反映されません。</p>
-    <p><a href="/mix/">ミックス復習</a>はプレミアム会員用です。韓国語または英語の<a href="/premium/">プレミアム</a>で利用できます。</p></details>
+    <p><a href="/mix/">ミックス復習</a>はプレミアム会員用です。個別プランは契約した分野同士を、<a href="/premium/?app=max">MAX</a>は全4分野を自由に組み合わせられます。韓国語か英語のどちらかを契約すると英韓ミックスも使えます。</p></details>
     <details><summary>前のサイトで学習した記録を使いたい</summary><p>記録は端末のブラウザに保存されます。以前使っていた端末とブラウザで<a href="/transfer/">引き継ぎページ</a>を開いてください。コピー元の記録は残りますが、コピー先の同じ種類の記録は上書きされます。</p></details></section>

@@ -166,3 +166,12 @@ main .quizlinks{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:3
 
 main .prem-notice{text-align:right;margin:16px 0;font-size:.88rem}
 @media(max-width:500px){main .prem-notice{text-align:left}main .prem-notice a{display:block}}
+
+.max-entry{display:flex;gap:22px;justify-content:space-between;align-items:center;background:#112d39;color:white;padding:clamp(20px,3.3vw,36px);border-radius:20px;margin:20px 0 30px}
+.max-entry b{letter-spacing:.15em;color:#ffda72;font-size:13px}
+.max-entry h2{color:white;font-size:clamp(20px,3vw,26px);margin:7px 0}
+.max-entry p{font-size:14px;line-height:1.8;color:#dceeea;margin:0;max-width:37em}
+.max-entry>div+div{display:grid;gap:10px;text-align:center;flex-shrink:0}
+.max-entry a{color:#b7f6df;font-weight:bold;font-size:14px}
+.max-entry a:first-child{background:#8aebce;color:#10323c;border-radius:12px;padding:12px 19px;text-decoration:none}
+@media(max-width:680px){.max-entry{display:grid;gap:15px}}

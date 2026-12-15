@@ -1,0 +1,30 @@
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field-grid>*{border:1.5px solid var(--line);border-radius:15px;padding:15px 12px;font-size:16px;text-align:left;line-height:1.6;font-weight:800;color:var(--ink);background:var(--surface)}
+.field-grid a,.mix-offer a.btn{text-decoration:none}
+.field-grid small{display:block;font-size:12px;color:var(--ink-2);font-weight:600}
+.field-grid button::before{content:"";float:right;border:1px solid var(--line);border-radius:50%;width:18px;height:18px;text-align:center;font-size:12px}
+.field-grid button[aria-pressed=true]{border-color:var(--jade);background:var(--jade-soft)}
+.field-grid button[aria-pressed=true]::before{content:"✓";color:white;background:var(--jade);border-color:var(--jade)}
+.method,.amount{display:flex;align-items:center;gap:6px}
+.method button,.amount button{flex:1;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;color:var(--ink);padding:11px 4px;font-weight:700;font-size:14px}
+.method button[aria-pressed=true],.amount button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.amount b{font-size:14px;margin-right:8px}
+.mix-offer .btn{text-align:center}
+.mix-offer p,.hero .hint{line-height:1.75;text-align:left}
+.mix-links{flex-wrap:wrap}
+.hero a:not(.btn){color:var(--jade);font-size:14px}
+.specials{overflow-wrap:anywhere;margin-top:12px}
+.specials h2{font-size:clamp(17px,4.5vw,22px);line-height:1.65}
+.specials .choices{grid-template-columns:minmax(0,1fr)}
+.specials .choice{font-size:16px;text-align:left;line-height:1.5}
+.specials .skip{border:0;background:transparent;padding:10px;color:var(--ink-2)}
+.specials .mask{position:relative;line-height:1;margin:auto}
+.mask img{display:block;width:100%;height:auto}
+.mask span{display:grid;place-items:center;position:absolute;background:var(--jade);color:white;overflow:hidden}
+#typed{display:grid;gap:10px}
+#response{font:inherit;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink)}
+@media(max-width:400px){.field-grid>*{padding:10px 8px;font-size:14px}.field-grid small{font-size:11px}.field-grid button::before{width:15px;height:15px;font-size:10px}}
+@media(max-width:490px){.logo small{display:block;margin:6px 0 0;letter-spacing:.02em}.logo{font-size:20px}}
+
+.field-grid small span{display:inline-block;margin-left:7px}
+@media(max-width:445px){.field-grid small span{display:block;margin-left:0}}

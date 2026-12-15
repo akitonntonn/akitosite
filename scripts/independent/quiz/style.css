@@ -241,3 +241,5 @@ input,textarea{border-radius:10px;border:1px solid #cddcda;padding:11px 13px;bac
 .quota{flex-wrap:wrap}
 .quota a,#modal a{color:#006e60;text-underline-offset:3px}
 @media(max-width:540px){.quota a{width:100%;text-align:center}}
+
+.mix-link{font-size:14px;color:#007164;font-weight:700}

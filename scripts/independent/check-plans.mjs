@@ -1,7 +1,17 @@
 import assert from 'node:assert/strict';
 import api from './dist/languages/_worker.js';
 const origin="https://aktlanguages.com";
-const env={AKT_STRIPE_SECRET_KEY:"sk_live_mock"};
+import {createHmac} from "node:crypto";
+const kv=new Map(),env={AKT_STRIPE_SECRET_KEY:"sk_live_mock",AKT_BILLING:{
+ async get(k,t){const v=kv.get(k);return t==="json"&&v?JSON.parse(v):v;},
+ async put(k,v){kv.set(k,v);}
+}};
+async function notify(session,type="checkout.session.completed",bad=false){
+ const t=Math.floor(Date.now()/1000);
+ const body=JSON.stringify({type,livemode:true,data:{object:session}});
+ const sig=createHmac("sha256",bad?"bad":"test-hook").update(t+"."+body).digest("hex");
+ return (await api.fetch(new Request(origin+"/api/plans/webhook",{method:"POST",body,headers:{"Stripe-Signature":"t="+t+",v1="+sig}}),env)).status;
+}
 async function post(action,payload,config=env,base=origin){
  const request=new Request(base+'/api/plans/'+action,{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify(payload)});
  const res=await api.fetch(request,config);
@@ -18,7 +28,10 @@ global.fetch=async(input,opts)=>{
  assert.equal(opts.headers.Authorization,'Bearer sk_live_mock');
  let data;
  if(path==='account')data={id:accountId,charges_enabled:accountReady,capabilities:{card_payments:'active'}};
- else if(path==='billing_portal/configurations'){
+ else if(path.startsWith("webhook_endpoints")){
+   data={id:"we_test",secret:"test-hook",livemode:true,status:"enabled",url:origin+"/api/plans/webhook",
+     enabled_events:["checkout.session.completed","checkout.session.async_payment_succeeded","checkout.session.async_payment_failed"]};
+ }else if(path==='billing_portal/configurations'){
    if(f){
     assert.equal(params['features[subscription_cancel][mode]'],'at_period_end');
     portal={metadata:{app:params['metadata[app]']},active:true,livemode:true,id:'bpc_mock',features:{subscription_cancel:{enabled:true,mode:'at_period_end'},payment_method_update:{enabled:true}}};
@@ -40,13 +53,13 @@ global.fetch=async(input,opts)=>{
  }else if(path==='checkout/sessions'){
    const id='cs_live_'+sessions.size,sub='sub_'+sessions.size;
    const metadata={};
-   for(const k of ['service','plan','proof_hash','portal']){
+   for(const k of ['service','plan','proof_hash','portal','billing']){
      metadata[k]=params['metadata['+k+']'];
      assert.equal(params['subscription_data[metadata]['+k+']'],metadata[k]);
    }
    assert.equal(params.mode,'subscription');
    const customer='cus_'+sessions.size;
-   data={metadata,id,customer,livemode:true,mode:'subscription',status:'open',payment_status:'unpaid',subscription:sub,url:'https://checkout.stripe.com/mock'};
+   data={metadata,id,object:'checkout.session',amount_total:prices.get(params['line_items[0][price]']).unit_amount,currency:'jpy',customer,livemode:true,mode:'subscription',status:'open',payment_status:'unpaid',subscription:sub,url:'https://checkout.stripe.com/mock'};
    sessions.set(id,data);
    subs.set(sub,{metadata,id:sub,livemode:true,customer,status:'active',items:{data:[{quantity:1,current_period_end:Math.floor(Date.now()/1000)+3000,price:prices.get(params['line_items[0][price]'])}]}});
  }else if(path.startsWith('checkout/sessions/')){
@@ -71,20 +84,32 @@ try{
  accountId=intended;
  assert.equal((await post('availability',{})).available,true);
  accountReady=false;assert.equal((await post('availability',{})).available,false);accountReady=true;
- for(const app of ['korean','english','meicho','quiz'])for(const plan of ['month','year']){
+ for(const app of ['korean','english','meicho','quiz','max'])for(const plan of ['month','year']){
    const proof=crypto.randomUUID().replaceAll('-','').repeat(2);
    const o=await post('checkout',{app,plan,proof});
    assert.equal(o.code,200);
    const session=sessions.get(o.session),sub=subs.get(session.subscription);
-   assert.equal(sub.items.data[0].price.unit_amount,plan==='month'?480:3800);
+   assert.equal(sub.items.data[0].price.unit_amount,app==='max'?(plan==='month'?1280:9800):(plan==='month'?480:3800));
    assert.equal(sub.items.data[0].price.recurring.interval,plan);
    const claim={app,proof,session_id:o.session};
    assert.equal((await post('claim',claim)).code,402);
    session.status='complete';session.payment_status='paid';
    assert.equal((await post('claim',{...claim,proof:'a'.repeat(64)})).code,401);
+   assert.equal((await post('claim',claim)).code,409);
+   assert.equal(await notify(session,undefined,true),400);
+   assert.equal(await notify({...session,amount_total:1}),200);
+   assert.equal((await post('claim',claim)).code,409);
+   assert.equal(await notify(session,plan==='year'?'checkout.session.async_payment_succeeded':undefined),200);
+   assert.equal(await notify(session),200);
+   assert.ok(!kv.get("stripe-hook-v1").includes("test-hook"));
    const c=await post('claim',claim);
    assert.equal(c.active,true);assert.equal(c.plan,plan);
    const key=c.key;
+   if(app==='max'){
+     const price=sub.items.data[0].price,original=price.unit_amount;
+     price.unit_amount=480;assert.equal((await post('status',{app,key})).code,401);
+     price.unit_amount=original;
+   }
    const other=app==='english'?'quiz':'english';
    assert.equal((await post('status',{app:other,key})).code,401);
    assert.equal((await post('status',{app:other,key:key.replace(app,other)})).code,401);
@@ -97,11 +122,11 @@ try{
    sub.status='active';sub.items.data[0].current_period_end=1;
    assert.equal((await post('status',{app,key})).active,false);
  }
- assert.equal(prices.size,8);assert.equal(products.size,4);
+ assert.equal(prices.size,10);assert.equal(products.size,5);
  const proof='a'.repeat(64);
  const o=await post('checkout',{app:'quiz',proof,plan:'month'});
  assert.equal((await post('cancel',{app:'quiz',proof,session_id:o.session})).cancelled,true);
  assert.equal(sessions.get(o.session).status,'expired');
  assert.equal((await post('checkout',{app:'quiz',proof,plan:'month'},{...env,AKT_SALES_PAUSED:'1'})).code,503);
- console.log('4 services × monthly/yearly checkout, receipts, portal, cancellations, scope, expiration and closed sales OK (mock Stripe)');
+ console.log('4 services + MAX × monthly/yearly checkout, receipts, portal, cancellations, scope, expiration and closed sales OK (mock Stripe)');
 }finally{global.fetch=original;}
