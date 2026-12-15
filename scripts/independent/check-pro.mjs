@@ -200,6 +200,7 @@ const inbox=[];
 globalThis.fetch=async(url,opts)=>{
   assert.equal(url,'https://api.resend.com/emails');
   const mail=JSON.parse(opts.body);
+  assert.equal(mail.from,'AKT <account@mail.kondate.akitosite.com>');
   assert.deepEqual(mail.to,[email.toLowerCase()]);
   assert.ok(!mail.text.includes(creds.proof));
   const link=new URL(mail.text.split('\n\n')[1]);

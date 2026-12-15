@@ -28,14 +28,18 @@ async function requestRecovery(env,request,user,input,verify,ctx,reply,fail){
     const notice='リンクは15分間有効で、一度だけ使用できます。心当たりがなければリンクを開かず破棄してください。';
     try{
       const response=await fetch('https://api.resend.com/emails',{method:'POST',redirect:'error',
-        headers:{Authorization:'Bearer '+env.KONDATE_RESEND_KEY,'Content-Type':'application/json','Idempotency-Key':'kondate-'+digest},
-        body:JSON.stringify({from:'AKT献立 <account@mail.kondate.akitosite.com>',to:[email],subject:'【AKT献立】'+title,
+        headers:{'User-Agent':'AKT-Kondate/1.0',Authorization:'Bearer '+env.KONDATE_RESEND_KEY,'Content-Type':'application/json','Idempotency-Key':'kondate-'+digest},
+        body:JSON.stringify({from:'AKT <account@mail.kondate.akitosite.com>',to:[email],subject:'【AKT献立】'+title,
           text:[instruction,link,notice].join('\n\n'),html:'<h2>AKT献立 Pro</h2><p>'+instruction+'</p><p><a href="'+link+'">'+title+'</a></p><p>'+notice+'</p>'})});
-      if(!response.ok)throw Error('Resend '+response.status);
+      if(!response.ok){
+        const details=await response.json().catch(()=>null);
+        const reason=/^[a-z_]{1,50}$/.test(details?.name||'')?details.name:'rejected';
+        throw Object.assign(Error('delivery'),{code:response.status+'_'+reason});
+      }
       return true;
-    }catch{
+    }catch(error){
       await db.prepare('DELETE FROM recovery_links WHERE token_hash=?').bind(digest).run();
-      throw Error('delivery');
+      throw Object.assign(Error('delivery'),{code:error.code||'connection'});
     }
   };
   if(!verify){
@@ -45,8 +49,11 @@ async function requestRecovery(env,request,user,input,verify,ctx,reply,fail){
   }
   try{
     if(!await send())return fail(400,'このアカウントに登録したメールアドレスを入力してください。');
-    return reply(200,{message:'確認メールを送りました。ログイン中のブラウザで15分以内にリンクを開いてください。'});
-  }catch{return fail(502,'確認メールを送れませんでした。時間をおいてもう一度お試しください。')}
+    return reply(200,{message:'AKTから確認メールを送りました。15分以内にこのブラウザでリンクを開いてください。'});
+  }catch(error){
+    const code=/^\d{3}_[a-z_]+$/.test(error.code)?error.code:'connection';
+    return reply(424,{error:'確認メールを送れませんでした。時間をおいてもう一度お試しください。',code});
+  }
 }
 async function consumeRecovery(db,user,input,verify,reply,fail){
   const invalid=()=>fail(400,'リンクが無効か期限切れです。メールを再度リクエストしてください。');

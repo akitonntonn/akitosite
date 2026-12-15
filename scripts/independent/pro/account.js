@@ -14,14 +14,20 @@ window.KaradaAccount = (() => {
   let cloudMode = false;
 
   async function request(route, method = 'GET', data) {
-    const response = await fetch('./api/' + route, {
+    const response = await fetch('/pro/api/' + route, {
       method, cache: 'no-store', credentials: 'same-origin',
       ...(data === undefined ? (route==='account'?{headers:{'X-Kondate-Open':'1'}}:{}) : {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       })
     });
-    const result = await response.json();
+    const result = await response.json().catch(()=>null);
+    if(!result || typeof result!=='object'){
+      const message=route==='recovery/send-verification'
+        ?'確認メールの送信結果を確認できませんでした。受信箱を確認し、届いていなければもう一度お試しください。'
+        :'通信に失敗しました。時間をおいてもう一度お試しください。';
+      throw Object.assign(new Error(message),{status:response.status});
+    }
     if (!response.ok) throw Object.assign(new Error(result.error), { status: response.status });
     return result;
   }
@@ -118,7 +124,7 @@ window.KaradaAccount = (() => {
   function configureRecovery(account){
     const available=account.mailReady && account.hasPassword;
     get('verifyPanel').hidden=!available;
-    get('verificationState').textContent=account.verified?'確認済みです。パスワードを忘れたときにメールで再設定できます。':'ログイン用のメールアドレスを入力し、受信したリンクをこのブラウザで開いてください。';
+    get('verificationState').textContent=account.verified?'確認済みです。パスワードを忘れたときにメールで再設定できます。':'登録したアドレスにAKTから確認メールを送ります。リンクはこのブラウザで開いてください。';
     get('verifyForm').hidden=Boolean(account.verified);
     if(available)bindForm('verifyForm','verifyNote',async()=>{
       const result=await request('recovery/send-verification','POST',{email:get('verifyAddress').value});
