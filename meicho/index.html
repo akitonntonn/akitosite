@@ -92,6 +92,13 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .opt.ng .mk{background:#fff;color:var(--ng)}
 .opt.dim{opacity:.48}
 .opt:disabled{cursor:default}
+.learn{display:flex;flex-direction:column;gap:11px;text-align:left}
+.learn .lrow{display:flex;flex-direction:column;gap:5px;border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);box-shadow:3px 3px 0 var(--line)}
+.learn .lk{font:800 12px/1 "Zen Kaku Gothic New",sans-serif;color:var(--a);letter-spacing:.04em}
+.learn .lrow b{font-size:16px;line-height:1.5}
+.learn .lrow .lv{font-size:14.5px;line-height:1.65}
+.learn-next{width:100%;margin-top:4px;background:var(--a);color:#fff;border-color:var(--line)}
+.learn-tip{font:600 12px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--muted,#888);text-align:center;margin:2px 0 0}
 .expl{margin-top:14px;border:2.5px dashed var(--line);border-radius:16px;padding:14px;background:color-mix(in srgb,var(--a) 7%,transparent);display:none}
 .expl.on{display:block;animation:fade .2s}
 .expl .verdict{font:900 15px/1 "Zen Kaku Gothic New";margin-bottom:9px;display:flex;align-items:center;gap:8px}
@@ -1357,7 +1364,7 @@ function renderHome(){
   $("sStreak").textContent=st.dayStreak;
   $("bookCount").textContent=BOOKS.length;
   var sel=counts(true);
-  $("startInfo").textContent="きょうの復習 "+sel.due+" 枚＋はじめての名著 "+sel.fresh+" 冊から出題";
+  $("startInfo").textContent="きょうの復習 "+sel.due+" 枚＋はじめての名著 "+sel.fresh+" 冊（まず内容を見て覚えてから出題）";
 }
 
 /* カテゴリチップ */
@@ -1469,9 +1476,39 @@ function startSession(){
   if(!run.queue.length){toast("分野を1つ以上選んでね");return;}
   renderQ();show("quiz");
 }
+/* 未学習の名著は、出題の前にまず内容（キーワード・考え方・要点）を見て覚えてもらう（韓国語アプリと同じ「先に学ぶ」方式） */
+function renderLearn(idx){
+  var b=BOOKS[idx];run.cur={learn:true,idx:idx,book:b};
+  $("qCount").textContent=(run.i+1)+" / "+run.queue.length;
+  $("qStreak").textContent="🔥 "+run.streak;
+  $("qXp").textContent=run.correct+"問正解";
+  $("progFill").style.width=(run.i/run.queue.length*100)+"%";
+  $("qTag").textContent="📖 はじめての名著 · まず覚えよう";
+  $("qText").textContent="『"+b.t+"』";
+  var qq=$("qQuote");qq.hidden=false;qq.textContent=b.a+" ／ "+catLabel(b.c);
+  var hint=$("rHint");if(hint)hint.style.display="none";
+  var box=$("opts");box.innerHTML="";
+  var card=document.createElement("div");card.className="learn";
+  card.innerHTML='<div class="lrow"><span class="lk">🔑 キーワード</span><b>'+esc(b.key)+'</b></div>'
+    +'<div class="lrow"><span class="lk">💡 どんな考え方？</span><span class="lv">'+esc(b.idea)+'</span></div>'
+    +'<div class="lrow"><span class="lk">📝 ひとことで言うと</span><span class="lv">'+esc(b.one)+'</span></div>'
+    +'<p class="learn-tip">このあと、覚えたかどうかのクイズが出ます</p>';
+  box.appendChild(card);
+  var btn=document.createElement("button");btn.type="button";btn.className="btn big learn-next";btn.textContent="覚えた！次へ";
+  btn.onclick=function(){
+    if(!st.cards[idx])st.cards[idx]={b:0,d:Date.now(),s:0,c:0};
+    run.learned=(run.learned||0)+1;save();
+    var pos=Math.min(run.i+3,run.queue.length);run.queue.splice(pos,0,idx);
+    run.i++;renderQ();
+  };
+  box.appendChild(btn);
+  $("expl").classList.remove("on");$("nextBtn").style.display="none";
+}
 function renderQ(){
   if(run.i>=run.queue.length){finishSession();return;}
-  var q=buildQ(run.queue[run.i]);run.cur=q;
+  var idx0=run.queue[run.i];
+  if(!st.cards[idx0]){renderLearn(idx0);return;}
+  var q=buildQ(idx0);run.cur=q;
   $("qCount").textContent=(run.i+1)+" / "+run.queue.length;
   $("qStreak").textContent="🔥 "+run.streak;
   $("qXp").textContent=run.correct+"問正解";
@@ -1533,7 +1570,7 @@ function finishSession(){
   else{e="🌱";msg="間違えた分も、ここで記憶に残った！";}
   $("rEmoji").textContent=e;$("rMsg").textContent=msg;
   var c=counts(false);
-  $("rSub").textContent="習得 "+c.mast+"/"+BOOKS.length+"冊 ・ 連続"+st.dayStreak+"日 ・ "+nextDueText();
+  $("rSub").textContent=(run.learned?"きょう新しく学んだ "+run.learned+"冊 ・ ":"")+"習得 "+c.mast+"/"+BOOKS.length+"冊 ・ 連続"+st.dayStreak+"日 ・ "+nextDueText();
   var rv=$("review");rv.innerHTML="";
   var byBook={},order=[];
   run.log.forEach(function(l){var t=l.book.t;if(order.indexOf(t)<0){order.push(t);byBook[t]={book:l.book,ok:l.ok};}else if(l.ok){byBook[t].ok=true;}});
