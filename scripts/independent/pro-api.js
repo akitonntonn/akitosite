@@ -2,6 +2,8 @@ const origin = 'https://kondate.akitosite.com';
 const hash = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))), b=>b.toString(16).padStart(2,'0')).join('');
 const eligible = "(plan='owner' OR (plan='pro' AND paid_until>unixepoch()))";
 const session = '__Host-kondate';
+const sessionAge = remember => (remember ? 90 : 7) * 86400;
+const makeToken = remember => (remember ? 'r' : '') + crypto.randomUUID() + crypto.randomUUID();
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -17,7 +19,7 @@ export default {
     try {
       const db = env.DB;
       if(notification)return await webhook(request,env,config,reply,fail);
-      const token = request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-kondate=([a-f0-9-]{72})(?:;|$)/)?.[1];
+      const token = request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-kondate=(r?[a-f0-9-]{72})(?:;|$)/)?.[1];
       const digest = token ? await hash(token) : null;
       if(route === 'POST /pro/api/logout'){
         if(digest) await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(digest).run();
@@ -36,7 +38,9 @@ export default {
       };
       const signup=route==='POST /pro/api/register';
       if(signup || route==='POST /pro/api/personal/login'){
-        const key=(await body(512))?.key;
+        const input=await body(512);
+        const key=input?.key;
+        const keep=input?.remember===true;
         if(typeof key!=='string'||!/^karada_[a-zA-Z0-9_-]{43}$/.test(key))return fail(401,'ログインキーを確認してください。');
         const keyHash=await hash(key);
         let user;
@@ -56,18 +60,36 @@ export default {
           user=await db.prepare('SELECT id FROM members WHERE key_hash=? AND ('+eligible+' OR EXISTS(SELECT 1 FROM subscriptions WHERE member_id=members.id))').bind(keyHash).first();
         }
         if(!user) return fail(401,'ログインキーを確認してください。');
-        const value=crypto.randomUUID()+crypto.randomUUID();
+        const value=makeToken(keep);
         await db.batch([db.prepare('DELETE FROM sessions WHERE expires<=unixepoch()'),
-          db.prepare('INSERT INTO sessions VALUES (?,?,unixepoch()+604800)').bind(await hash(value),user.id)]);
-        cookie(value,604800);
+          db.prepare('INSERT INTO sessions VALUES (?,?,unixepoch()+?)').bind(await hash(value),user.id,sessionAge(keep))]);
+        cookie(value,sessionAge(keep));
         return reply(200,{});
       }
-      const user=digest && await db.prepare('SELECT id,plan,paid_until,'+eligible+' AS eligible FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch()').bind(digest).first();
+      const user=digest && await db.prepare('SELECT id,plan,paid_until,expires-unixepoch() AS remaining,'+eligible+' AS eligible FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch()').bind(digest).first();
+      const remembered=Boolean(user && token.startsWith('r'));
+      if(route==='POST /pro/api/session'){
+        if(!user)return fail(401,'再ログインしてください。');
+        const keep=(await body(128))?.remember;
+        if(typeof keep!=='boolean')return fail(400,'設定を確認してください。');
+        const value=makeToken(keep);
+        const changed=await db.prepare('UPDATE sessions SET token_hash=?,expires=unixepoch()+? WHERE token_hash=? AND expires>unixepoch()')
+          .bind(await hash(value),sessionAge(keep),digest).run();
+        if(!changed.meta.changes)return fail(401,'再ログインしてください。');
+        cookie(value,sessionAge(keep));
+        return reply(200,{remembered:keep});
+      }
+      // Refresh only when opening Pro, never from the public pages or background sync.
+      if(route==='GET /pro/api/account' && remembered && request.headers.get('X-Kondate-Open')==='1' && user.remaining<sessionAge(true)-86400){
+        const changed=await db.prepare('UPDATE sessions SET expires=unixepoch()+? WHERE token_hash=? AND expires>unixepoch()')
+          .bind(sessionAge(true),digest).run();
+        if(changed.meta.changes)cookie(token,sessionAge(true));
+      }
       const contract=user && user.plan!=='owner' && await db.prepare('SELECT mode,state,cancel_pending,customer FROM subscriptions WHERE member_id=?').bind(user.id).first();
       const matched=contract && contract.mode===config?.mode;
       const access=Boolean(user?.eligible && (!contract || matched));
       if(route==='GET /pro/api/account')return reply(200,{
-        mode:'personal',name:access?(user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,
+        mode:'personal',remembered,name:access?(user.plan==='owner'?'オーナー':'Pro会員'):null,local:false,
         billingEnabled:!config?.live && sandboxEnabled(env,user),sales:config?.sales?config.mode:null,
         membership:contract?{active:access,available:Boolean(matched),test:contract.mode==='test',until:user.paid_until,
           customer:Boolean(contract.customer),state:contract.state,cancelPending:Boolean(contract.cancel_pending)}:null

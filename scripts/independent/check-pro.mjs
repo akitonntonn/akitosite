@@ -136,3 +136,28 @@ try{
   assert.equal((await req('GET','state',phone)).status,200);
   console.log('Signup, billing events, expiry and account isolation OK');
 }finally{globalThis.fetch=originalFetch}
+
+// Existing sessions can opt in without resubmitting a key. Only Pro opens renew them.
+const setKeep=(cookie,remember)=>req('POST','session',cookie,{remember});
+const nextCookie=r=>r.headers.get('set-cookie').split(';')[0];
+assert.equal((await setKeep('',true)).status,401);
+const changed=await setKeep(phone,true);
+assert.match(changed.headers.get('set-cookie'),/Secure; HttpOnly; SameSite=Strict; Path=\/; Max-Age=7776000/);
+const trusted=nextCookie(changed);
+assert.equal((await req('GET','state',phone)).status,401);
+assert.equal((await (await req('GET','account',trusted)).json()).remembered,true);
+const openPro=cookie=>worker.fetch(new Request(origin+'/pro/api/account',{headers:{Cookie:cookie,'X-Kondate-Open':'1'}}),env);
+assert.equal((await openPro(trusted)).headers.has('set-cookie'),false);
+db.exec("UPDATE sessions SET expires=unixepoch()+100 WHERE member_id='a'");
+assert.equal((await req('GET','account',trusted)).headers.has('set-cookie'),false);
+assert.match((await openPro(trusted)).headers.get('set-cookie'),/Max-Age=7776000/);
+const reverted=await setKeep(trusted,false);
+assert.match(reverted.headers.get('set-cookie'),/Max-Age=604800/);
+const permanent=await req('POST','personal/login','',{key:'karada_'+'a'.repeat(43),remember:true});
+assert.match(permanent.headers.get('set-cookie'),/Max-Age=7776000/);
+await req('POST','logout',nextCookie(permanent));
+assert.equal((await req('GET','state',nextCookie(permanent))).status,401);
+assert.equal((await req('GET','state',nextCookie(reverted))).status,200);
+db.exec("UPDATE sessions SET expires=unixepoch()-1 WHERE member_id='a'");
+assert.equal((await setKeep(nextCookie(reverted),true)).status,401);
+console.log('Remember, renew, revoke and device isolation OK');

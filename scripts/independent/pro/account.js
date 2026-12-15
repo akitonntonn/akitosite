@@ -16,7 +16,7 @@ window.KaradaAccount = (() => {
   async function request(route, method = 'GET', data) {
     const response = await fetch('./api/' + route, {
       method, cache: 'no-store', credentials: 'same-origin',
-      ...(data === undefined ? {} : {
+      ...(data === undefined ? (route==='account'?{headers:{'X-Kondate-Open':'1'}}:{}) : {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       })
@@ -76,7 +76,7 @@ window.KaradaAccount = (() => {
       button.disabled = true;
       errorBox.textContent = '';
       try {
-        await request('personal/login', 'POST', { key: input.value.trim() });
+        await request('personal/login', 'POST', { key: input.value.trim(), remember:get('rememberLogin').checked });
         form.reset();
         await open(await request('account'));
       } catch (error) {
@@ -161,7 +161,7 @@ window.KaradaAccount = (() => {
       get('savedKey').onchange=()=>get('register').disabled=!get('savedKey').checked;
       get('register').onclick=async()=>{
         get('register').disabled=true;
-        try{await request('register','POST',{key});location.replace('/pro/')}
+        try{await request('register','POST',{key,remember:get('rememberSignup').checked});location.replace('/pro/')}
         catch(e){get('joinNote').textContent=e.message;get('register').disabled=false}
       };
       if(location.hash==='#join')get('join').open=true;
@@ -214,6 +214,22 @@ window.KaradaAccount = (() => {
     const result = await request('state');
     revision = result.revision;
     get('ownerName').textContent = account.name;
+    const pref=get('rememberDevice');
+    pref.checked=Boolean(account.remembered);
+    pref.onchange=async()=>{
+      pref.disabled=true;
+      const wanted=pref.checked;
+      const note=get('deviceStatus');
+      note.textContent='設定を保存しています…';
+      try{
+        const result=await request('session','POST',{remember:wanted});
+        pref.checked=result.remembered;
+        note.textContent=result.remembered?'この端末のログインを維持します。':'7日間のログインに戻しました。';
+      }catch(error){
+        pref.checked=!wanted;
+        note.textContent=error.status?error.message:'接続を確認してもう一度お試しください。';
+      }finally{pref.disabled=false}
+    };
     get('iphoneSetup').hidden = cloudMode;
     if (cloudMode) {
       get('storageHint').textContent = account.mode === 'personal'

@@ -29,6 +29,9 @@
     p,li,small{line-break:strict;text-wrap:pretty}
     .auth-card a,.btn{overflow-wrap:break-word}
     @media(max-width:480px){.card-head{flex-wrap:wrap}.card-head .btn,.account-actions .btn{flex-shrink:0}.auth-card{margin-top:8vh}.auth-card h1{font-size:26px}}
+    .device-pref{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;min-height:44px;font-weight:650}
+    .device-pref input[type=checkbox]{appearance:auto;width:19px;height:19px;min-height:0;flex:none;accent-color:var(--green);margin:0}
+    .device-help{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6}
   </style>
 </head>
 <body>
@@ -42,6 +45,8 @@
     <textarea id="newKey" aria-label="新しいログインキー" readonly rows="3" style="width:100%;overflow-wrap:anywhere;font-size:16px"></textarea>
     <button type="button" id="copyKey" class="btn ghost">キーをコピー</button>
     <p><label><input type="checkbox" style="width:auto" id="savedKey"> キーを安全に保存しました</label></p>
+    <label class="device-pref"><input type="checkbox" id="rememberSignup" aria-describedby="rememberSignupHint">この端末でログインを維持</label>
+    <p class="device-help" id="rememberSignupHint">オンにすると、Proを開いた日から約90日間有効です。自分の端末でのみ選択してください。</p>
     <button type="button" id="register" class="btn dark" disabled>アカウントを作成</button>
     <p id="joinNote" role="status"></p>
   </details>
@@ -74,6 +79,8 @@
   </form>
   <form id="personalAuthForm" hidden>
     <div class="field"><label for="ownerKey">個人ログインキー</label><input id="ownerKey" type="password" required maxlength="60" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
+    <label class="device-pref"><input type="checkbox" id="rememberLogin" aria-describedby="rememberLoginHint">この端末でログインを維持</label>
+    <p class="device-help" id="rememberLoginHint">オンにすると、Proを開いた日から約90日間有効です。自分の端末でのみ選択してください。</p>
     <button class="btn dark" id="ownerLogin" type="submit">ログイン</button>
     <p id="ownerLoginError" class="error" role="alert"></p>
   </form>
@@ -241,6 +248,9 @@
         </article>
         <article class="card span12">
           <div class="card-head"><div><h3>アカウント</h3><p id="ownerName"></p></div><button class="btn ghost" id="logout" type="button">ログアウト</button></div>
+    <label class="device-pref"><input type="checkbox" id="rememberDevice" aria-describedby="rememberDeviceHint">この端末でログインを維持</label>
+    <p class="device-help" id="rememberDeviceHint">オンにすると、Proを開いた日から約90日間有効です。共有端末ではオフにして、使用後にログアウトしてください。</p>
+    <p role="status" class="device-help" id="deviceStatus"></p>
           <div class="account-actions"><p id="saveStatus" role="status">Macに保存</p><button class="btn ghost" id="saveRetry" type="button" hidden>保存を再試行</button><button class="btn ghost" id="syncReload" type="button" hidden>最新データを取り込む</button></div>
           <div class="profile-options">
             <h3>記録の移行</h3>
