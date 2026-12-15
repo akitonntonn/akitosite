@@ -3,6 +3,11 @@
 // A checkout session id alone is never sufficient to obtain a subscription key.
 const PRODUCTS = Object.freeze({korean:"韓国語",english:"英語",meicho:"名著クイズ",quiz:"AKTクイズ"});
 const PRICES = Object.freeze({month:480, year:3800});
+// Public account identifier, never an API credential. Block sales on another account.
+const ACCOUNT_ID = "acct_1UiTEoRhoO8huRmL";
+const accountReadyForSales=(account,live)=> (!live || account.id===ACCOUNT_ID) &&
+  account.charges_enabled===true && account.capabilities?.card_payments==="active";
+const productId=app=>"akt_languages_"+app+"_v1";
 const DOMAIN = "https://aktlanguages.com";
 const sendPlan = (value,status=200) => new Response(JSON.stringify(value),{
   status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"private, no-store"}
@@ -13,7 +18,7 @@ async function digest(value){
 }
 const lookup=(app,plan)=>"akt-v1-"+app+"-"+plan+"-"+PRICES[plan];
 function validPrice(p,app,plan,live){
-  return p?.livemode===live && p.currency==="jpy" && p.unit_amount===PRICES[plan] &&
+  return p?.livemode===live && p.product===productId(app) && p.currency==="jpy" && p.unit_amount===PRICES[plan] &&
     p.recurring?.interval===plan && p.recurring.interval_count===1 &&
     p.recurring.usage_type==="licensed" && p.lookup_key===lookup(app,plan);
 }
@@ -34,10 +39,18 @@ async function priceFor(call,app,plan,live){
   const list=await call("prices?lookup_keys%5B%5D="+code);
   let price=list.data?.[0];
   if(!price){
+    const id=productId(app);
+    let product;
+    try{product=await call("products/"+id);}
+    catch(e){
+      if(e.message!=="missing")throw e;
+      product=await call("products",{id,name:"AKT語学 "+PRODUCTS[app]+" プレミアム","metadata[service]":app},"product-"+id);
+    }
+    if(product.id!==id||!product.active||product.livemode!==live||product.metadata?.service!==app)throw Error("product mismatch");
     price=await call("prices",{
       lookup_key:code, currency:"jpy",unit_amount:String(PRICES[plan]),
       "recurring[interval]":plan,"recurring[interval_count]":"1",
-      "product_data[name]":"AKT語学 "+PRODUCTS[app]+" プレミアム（"+(plan==="year"?"年額":"月額")+"）",
+      product:id,tax_behavior:"inclusive",
       "metadata[service]":app
     },"price-"+code);
   }
@@ -86,16 +99,16 @@ async function plansAPI(request,env,action){
     if(action==="availability"){
       if(!sales)return sendPlan({available:false});
       const account=await call("account");
-      return sendPlan({available:account.charges_enabled===true && account.capabilities?.card_payments==="active"});
+      return sendPlan({available:accountReadyForSales(account,live)});
     }
-    if(!Object.hasOwn(PRODUCTS,app)||typeof app!=="string")return bad();
+    if(typeof app!=="string"||!Object.hasOwn(PRODUCTS,app))return bad();
     if(!enabled)return unavailable();
     const home=base.origin+"/premium/?app="+app;
     if(action==="checkout"){
       if(!sales)return unavailable();
       if(typeof plan!=="string"||!Object.hasOwn(PRICES,plan)||typeof proof!=="string"||!/^[a-f0-9]{64}$/.test(proof))return bad();
       const account=await call("account");
-      if(!account.charges_enabled||account.capabilities?.card_payments!=="active")return unavailable();
+      if(!accountReadyForSales(account,live))return unavailable();
       const hash=await digest(proof);
       // Ensure cancellation is available before offering a checkout session.
       const config=await portalConfig(call,live);
@@ -116,7 +129,7 @@ async function plansAPI(request,env,action){
     }
     let subId,secret,session;
     if(action==="claim"||action==="cancel"){
-      if(!/^cs_(test|live)_[a-zA-Z0-9_]+$/.test(body.session_id)||!/^[a-f0-9]{64}$/.test(proof))return bad();
+      if(typeof body.session_id!=="string"||typeof proof!=="string"||!/^cs_(test|live)_[a-zA-Z0-9_]+$/.test(body.session_id)||!/^[a-f0-9]{64}$/.test(proof))return bad();
       session=await call("checkout/sessions/"+body.session_id);
       if(session.livemode!==live||session.mode!=="subscription"||session.metadata?.service!==app||
         session.metadata?.proof_hash!==await digest(proof))return denied();
