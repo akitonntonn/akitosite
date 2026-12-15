@@ -27,7 +27,7 @@ async function requestRecovery(env,request,user,input,verify,ctx,reply,fail){
     const instruction=verify?'このメールを申請した端末で、ログインしたままリンクを開いて確認してください。':'リンクを開いて新しいパスワードを設定してください。';
     const notice='リンクは15分間有効で、一度だけ使用できます。心当たりがなければリンクを開かず破棄してください。';
     try{
-      const response=await fetch('https://api.resend.com/emails',{method:'POST',redirect:'error',
+      const response=await fetch('https://api.resend.com/emails',{method:'POST',redirect:'manual',
         headers:{'User-Agent':'AKT-Kondate/1.0',Authorization:'Bearer '+env.KONDATE_RESEND_KEY,'Content-Type':'application/json','Idempotency-Key':'kondate-'+digest},
         body:JSON.stringify({from:'AKT <account@mail.kondate.akitosite.com>',to:[email],subject:'【AKT献立】'+title,
           text:[instruction,link,notice].join('\n\n'),html:'<h2>AKT献立 Pro</h2><p>'+instruction+'</p><p><a href="'+link+'">'+title+'</a></p><p>'+notice+'</p>'})});
@@ -39,7 +39,7 @@ async function requestRecovery(env,request,user,input,verify,ctx,reply,fail){
       return true;
     }catch(error){
       await db.prepare('DELETE FROM recovery_links WHERE token_hash=?').bind(digest).run();
-      throw Object.assign(Error('delivery'),{code:error.code||'connection'});
+      throw Object.assign(Error('delivery'),{code:error.code||(error instanceof TypeError?'fetch_type':'fetch_failed')});
     }
   };
   if(!verify){
@@ -51,7 +51,7 @@ async function requestRecovery(env,request,user,input,verify,ctx,reply,fail){
     if(!await send())return fail(400,'このアカウントに登録したメールアドレスを入力してください。');
     return reply(200,{message:'AKTから確認メールを送りました。15分以内にこのブラウザでリンクを開いてください。'});
   }catch(error){
-    const code=/^\d{3}_[a-z_]+$/.test(error.code)?error.code:'connection';
+    const code=/^(?:\d{3}_[a-z_]+|fetch_type|fetch_failed)$/.test(error.code)?error.code:'storage';
     return reply(424,{error:'確認メールを送れませんでした。時間をおいてもう一度お試しください。',code});
   }
 }

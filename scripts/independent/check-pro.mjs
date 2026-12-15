@@ -199,6 +199,7 @@ env.KONDATE_RESEND_KEY='re_'+'z'.repeat(24);
 const inbox=[];
 globalThis.fetch=async(url,opts)=>{
   assert.equal(url,'https://api.resend.com/emails');
+  assert.equal(opts.redirect,'manual');
   const mail=JSON.parse(opts.body);
   assert.equal(mail.from,'AKT <account@mail.kondate.akitosite.com>');
   assert.deepEqual(mail.to,[email.toLowerCase()]);
@@ -214,6 +215,13 @@ try{
   assert.equal(inbox.length,0);
   assert.equal((await recovery('send-verification',{email})).status,401);
   assert.equal((await recovery('send-verification',{email},ownerCookie)).status,200);
+  const deliver=globalThis.fetch;
+  globalThis.fetch=async()=>new Response('<!DOCTYPE html>',{status:502});
+  const failed=await recovery('send-verification',{email},ownerCookie);
+  assert.equal(failed.status,424);
+  assert.equal((await failed.json()).code,'502_rejected');
+  assert.equal(db.prepare("SELECT count(*) AS n FROM recovery_links").get().n,1);
+  globalThis.fetch=deliver;
   const verify={token:inbox[0]};
   assert.equal((await recovery('verify',verify,fresh)).status,403);
   assert.equal((await recovery('verify',verify,ownerCookie)).status,200);
