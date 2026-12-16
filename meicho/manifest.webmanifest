@@ -1,7 +1,7 @@
 {
   "name": "名著クイズ道場",
   "short_name": "名著クイズ",
-  "description": "心理・経営・科学・哲学など名著100冊の要点を4択クイズで学べる無料アプリ",
+  "description": "名著1,000冊の要点を4択クイズで学べます。復習も含め累計50問まで無料です。",
   "id": "/meicho/",
   "start_url": "/meicho/",
   "scope": "/meicho/",

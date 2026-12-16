@@ -189,10 +189,10 @@ if STUDY:
     copy(HERE/"social/meicho.png", "meicho/og.png")
     for file in ("apple-touch-icon.png", "icon-192.png", "icon-512.png"):
         copy("meicho/" + file)
-    write("meicho/manifest.webmanifest", read("meicho/manifest.webmanifest").replace("名著100冊", "名著1000冊"))
+    copy("meicho/manifest.webmanifest")
     books = app_html("meicho/index.html", "/meicho/").replace("← Hub", "← AKT語学")
     books = books.replace("を、思い出す練習（クイズ）でインストール。正解した名著は間隔をあけて自動で再出題され、忘れる前に復習する「分散学習」で、読まなくても中身が定着します。", "を4択で練習できます。初めての本は要点を読んでからクイズに挑戦。正解した本も日を空けて復習できます。")
-    books = books.replace('<section id="home" class="screen on">','<section id="home" class="screen on"><p class="lede">このサイトの記録はブラウザに保存されます。<a href="https://akitosite.com/meicho/" style="color:inherit">旧サイトの記録で続ける</a></p>')
+    books = books.replace('収録内容は名著の要点を学習用に要約したものです。','収録内容は名著の要点を学習用に要約したものです。<br><a href="https://akitosite.com/meicho/" style="color:inherit">旧サイトの学習記録を開く</a>')
     write("meicho/index.html", books)
     # Keep the source order: book progress is keyed by the original numeric index.
     book_data = books.split("var BOOKS=",1)[1].split("\n];",1)[0]

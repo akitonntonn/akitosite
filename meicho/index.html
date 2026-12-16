@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>名著クイズ道場｜古典・名著1000冊の要点を4択クイズで覚える無料アプリ</title>
-<meta name="description" content="古典・文学・心理学・経営・科学・歴史・哲学・東洋思想・自己啓発・お金など“本当に有名な名著”1000冊の「要点」を、4択クイズで覚える無料アプリ。考え方・キーワード・要点の3タイプで出題し、間隔反復（分散学習）で記憶に定着。XP・レベル・連続正解つき。登録不要。">
-<meta property="og:title" content="名著クイズ道場｜名著1000冊の要点を4択で覚える">
-<meta property="og:description" content="古典・ベストセラー・ビジネス書など名著1000冊の要点を、考え方・キーワード・要点の4択クイズでゲーム感覚に学習。間隔反復で記憶に定着。XP・レベル・連続正解つき。登録不要・無料。">
+<title>名著クイズ道場｜名著1,000冊の要点を4択で学ぶ｜50問まで無料</title>
+<meta name="description" content="文学・心理学・経営など1,000冊の名著を4択で学習。復習を含めて累計50問まで無料。名著クイズの個別プランまたはMAXなら回答数の制限はありません。">
+<meta property="og:title" content="名著クイズ道場｜名著1,000冊の要点を4択で学ぶ｜50問まで無料">
+<meta property="og:description" content="名著の考え方やキーワードを4択で復習。復習を含め累計50問まで無料。個別プランかMAXで回答数の制限なく学べます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akitosite.com/meicho/">
 <meta property="og:site_name" content="AKITO SAKAI | Creative Hub">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://akitosite.com/meicho/og.png">
 <link rel="canonical" href="https://akitosite.com/meicho/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"名著クイズ道場","url":"https://akitosite.com/meicho/","description":"古典・文学・心理学・経営・科学・歴史・哲学・東洋思想・お金など名著1000冊の要点を4択クイズで覚える無料アプリ。間隔反復で記憶に定着。","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"名著クイズ道場","url":"https://akitosite.com/meicho/","description":"名著1,000冊の要点を4択で学ぶクイズ。復習を含め累計50問まで無料。","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","name":"無料プラン（累計50回答まで）","price":"0","priceCurrency":"JPY"}}</script>
 <meta name="theme-color" content="#c2410c">
 <link rel="manifest" href="/meicho/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/meicho/apple-touch-icon.png">
@@ -72,6 +72,16 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .btn.full{width:100%}
 .btn:disabled{opacity:.5;cursor:default;box-shadow:none;transform:none}
 .btn:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.wrap [hidden]{display:none!important}
+.book-quota{background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.65}
+.book-quota strong{display:block;font-size:15px;margin-bottom:2px}
+.book-quota nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0}
+.book-quota a{font-weight:800;color:var(--ink);text-underline-offset:3px}
+.book-quota>a{display:inline-block;margin-top:8px;padding-block:4px}
+.book-quota nav a:first-child{background:var(--a);color:white;border-radius:12px;padding:10px 14px;text-decoration:none}
+.book-quota nav a{display:flex;align-items:center;min-height:42px}
+#roundQuota{font-size:13px;text-align:center;margin:-3px 0 12px;font-weight:700}
+#againBtn[hidden]+#homeBtn{grid-column:1/-1}
 .screen{display:none}
 .screen.on{display:block;animation:fade .25s}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
@@ -163,13 +173,16 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
     <div class="card">
       <h2>📚 名著の“中身”を身につける</h2>
       <p class="lede"><b id="bookCount">—</b>冊の名著の<b>考え方・要点</b>を、思い出す練習（クイズ）でインストール。正解した名著は間隔をあけて自動で再出題され、忘れる前に復習する「分散学習」で、読まなくても中身が定着します。</p>
-      <div class="chiprow">
-        <span class="muted" style="font-size:12.5px;font-weight:700">学習する分野</span>
-        <button class="mini" id="toggleAll" type="button">すべて選択</button>
+      <div class="book-quota" id="bookQuota" role="status"></div>
+      <div id="bookControls">
+        <div class="chiprow">
+          <span class="muted" style="font-size:12.5px;font-weight:700">学習する分野</span>
+          <button class="mini" id="toggleAll" type="button">すべて選択</button>
+        </div>
+        <div class="chips" id="cats"></div>
+        <button class="btn main" id="startBtn" type="button" style="margin-top:16px">学習をはじめる 🚀</button>
+        <p id="startInfo" class="muted" style="font-size:12px;font-weight:700;text-align:center;margin:10px 0 0"></p>
       </div>
-      <div class="chips" id="cats"></div>
-      <button class="btn main" id="startBtn" type="button" style="margin-top:16px">学習をはじめる 🚀</button>
-      <p id="startInfo" class="muted" style="font-size:12px;font-weight:700;text-align:center;margin:10px 0 0"></p>
     </div>
 
     <div class="card">
@@ -179,7 +192,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
         <div id="bookHits" style="display:grid;gap:8px;margin:10px 0"></div>
         <button class="btn" id="retryBooks">苦手な本を復習</button>
       </div>
-      <p class="lede" id="bookOffer">書名や著者で検索したり、前回間違えた本だけを復習したりできます。</p>
+      <p class="lede" id="bookOffer">名著クイズの個別プランまたはMAXでは、回答数の制限なく、書名・著者の検索や苦手な本の復習もできます。</p>
       <p><a style="color:var(--a);font-weight:bold" href="/mix/">ミックス復習でほかの分野と混ぜる →</a></p>
       <a style="color:var(--a);font-weight:bold" id="bookPlans" href="/premium/?app=meicho">名著クイズのプレミアムを見る →</a>
     </div>
@@ -192,7 +205,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
         <li><b>精緻化フィードバック</b>：答え合わせで要点とキーワードを示し、意味で結びつけます。</li>
       </ul>
       <p class="muted" style="font-size:12px;margin:10px 0 0">間違えた名著は、その場で少し間をあけてもう一度出題します（再学習）。</p>
-      <p class="footer-note" style="margin-top:12px">学習の進みはこの端末だけに保存されます（登録不要・無料）。収録内容は名著の要点を学習用に要約したものです。</p>
+      <p class="footer-note" style="margin-top:12px">回答数と学習記録はこのブラウザに保存されます。収録内容は名著の要点を学習用に要約したものです。</p>
     </div>
   </section>
 
@@ -204,6 +217,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
       <span class="pill" id="qXp">0 XP</span>
     </div>
     <div class="prog"><div id="progFill"></div></div>
+    <p id="roundQuota" hidden></p>
     <div class="card">
       <span class="qtag" id="qTag">この本の要点は？</span>
       <div class="qtext" id="qText"></div>
@@ -229,6 +243,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
       <div class="result-score"><em id="rScore">0</em> / <em id="rTotal">0</em></div>
       <p class="result-msg" id="rMsg"></p>
       <p class="result-sub" id="rSub"></p>
+      <div class="book-quota" id="resultQuota" role="status"></div>
       <div class="row2" style="margin-top:12px">
         <button class="btn main" id="againBtn" type="button">つづける →</button>
         <button class="btn" id="homeBtn" type="button">ホーム</button>
@@ -1309,6 +1324,9 @@ var BOOKS=[
 
 /* ============ 状態・保存 ============ */
 var LS="meicho_v2";
+const FREE_ANSWERS=50;
+const bookMember=()=>!!window.AKTAccess?.has("meicho");
+const answersLeft=()=>bookMember()?Infinity:Math.max(0,FREE_ANSWERS-st.total);
 var DAY=86400000, MASTER_BOX=5, MAX_BOX=6;
 var BOX_DAYS=[0,1,3,7,16,35,75]; // box0..6: 正解後に次の復習までの日数
 var st={xp:0,total:0,correct:0,best:0,cats:{},cards:{},dayStreak:0,lastDay:null};
@@ -1341,19 +1359,26 @@ function saveCategories(){
 function bookWrite(change){
   const write=()=>{
     syncBooks();
+    // Use the latest total inside the shared book lock. A second tab can
+    // consume the final answer between displaying a question and grading it.
+    if(!answersLeft())return false;
     change();
     try{
       const {cats,...record}=st;
       if(!localStorage.getItem(CAT_KEY))localStorage.setItem(CAT_KEY,JSON.stringify(cats));
       localStorage.setItem(LS,JSON.stringify(record));
     }catch{toast("記録を保存できません。ブラウザの保存設定を確認してください")}
+    return true;
   };
   if(navigator.locks)return navigator.locks.request(LS,write);
-  write();
+  return write();
 }
 function resumeBooks(){
   syncBooks();
-  if($("home").classList.contains("on")){renderCats();renderHome();}
+  if($("quiz").classList.contains("on")){
+    if(!answersLeft()&&!run.cur.answered&&!$("quitBtn").disabled)return stopAtLimit();
+    showRoundQuota();
+  }else{renderCats();renderHome();}
 }
 syncBooks();
 window.addEventListener("storage",e=>{if([LS,CAT_KEY].includes(e.key))resumeBooks()});
@@ -1404,6 +1429,35 @@ function counts(onlySel){
   return {due:due,learn:learn,mast:mast,fresh:fresh};
 }
 
+function renderQuota(){
+  const left=answersLeft(),waiting=window.AKTAccess?.uncertain?.("meicho");
+  let html;
+  if(bookMember()){
+    html="<strong>"+(window.AKTAccess.has("max")?"AKT MAX":"名著クイズ プレミアム")+"</strong>回答数の制限なしで、全1,000冊を学べます。";
+  }else if(waiting){
+    html="<strong>契約の確認待ち</strong>"+(left?"確認前に回答できるのはあと"+left+"問です。":"契約を確認できると、続きから学習できます。");
+  }else if(left){
+    html="<strong>無料であと"+left+"問</strong>このブラウザで累計50問まで無料です。復習や解き直しも1問と数えます。要点を読むだけでは減りません。";
+  }else{
+    html='<strong>無料の50問を解き終えました</strong>学習記録はこのブラウザに残ります。続きは名著クイズの個別プランまたはMAXで、回答数の制限なく学べます。'+
+      '<nav aria-label="名著クイズを続ける"><a href="/premium/?app=meicho">個別プランを見る</a><a href="/premium/?app=max">MAXを見る</a></nav>'+
+      '<a href="/premium/?app=meicho#restore">契約済みの方は会員キーで復元</a>';
+  }
+  $("bookQuota").innerHTML=$("resultQuota").innerHTML=html;
+  $("bookControls").hidden=$("againBtn").hidden=!left;
+  $("startBtn").disabled=$("againBtn").disabled=!left;
+}
+function showRoundQuota(){
+  const left=answersLeft();
+  const waiting=window.AKTAccess?.uncertain?.("meicho");
+  $("roundQuota").hidden=bookMember();
+  if(!bookMember())$("roundQuota").textContent=waiting?"契約の確認待ち":left?"無料であと"+left+"問":"無料の50問を解き終えました";
+  $("nextBtn").textContent=left&&run.i+1<run.queue.length?"次へ →":"結果を見る →";
+}
+function stopAtLimit(){
+  if(run?.answered)return finishSession();
+  renderHome();renderCats();show("home");
+}
 function renderHome(){
   var all=counts(false),r=rankOf(all.mast);
   $("rankLine").innerHTML=r.e+" <em>"+r.n+"</em>";
@@ -1413,9 +1467,10 @@ function renderHome(){
   $("sLearn").textContent=all.learn;
   $("sStreak").textContent=st.dayStreak;
   $("bookCount").textContent=BOOKS.length;
+  renderQuota();
   renderBookPro();
   var sel=counts(true);
-  $("startInfo").textContent="きょうの復習 "+sel.due+" 枚＋はじめての名著 "+sel.fresh+" 冊（まず内容を見て覚えてから出題）";
+  $("startInfo").textContent="きょうの復習 "+sel.due+"冊 ・ 未学習 "+sel.fresh+"冊";
 }
 
 /* カテゴリチップ */
@@ -1457,11 +1512,12 @@ function buildQueue(){
   var now=Date.now(),ids=selIdx(),due=[],fresh=[],future=[];
   ids.forEach(function(i){var c=st.cards[i];if(!c)fresh.push(i);else if(c.d<=now)due.push(i);else future.push([i,c.d]);});
   shuffle(due);shuffle(fresh);
-  var q=due.slice(0,CAP);
-  var room=CAP-q.length;
+  const cap=Math.min(CAP,answersLeft());
+  var q=due.slice(0,cap);
+  var room=cap-q.length;
   if(room>0)q=q.concat(fresh.slice(0,Math.min(room,NEW_MAX)));
-  if(q.length<CAP){future.sort(function(a,b){return a[1]-b[1];});for(var k=0;k<future.length&&q.length<CAP;k++)q.push(future[k][0]);}
-  if(!q.length)q=shuffle(ids.slice()).slice(0,CAP);
+  if(q.length<cap){future.sort(function(a,b){return a[1]-b[1];});for(var k=0;k<future.length&&q.length<cap;k++)q.push(future[k][0]);}
+  if(!q.length)q=shuffle(ids.slice()).slice(0,cap);
   return interleave(q);
 }
 
@@ -1530,10 +1586,12 @@ function missedBooks(){
   return BOOKS.map((_,i)=>i).filter(i=>st.cards[i]?.lastMiss);
 }
 function renderBookPro(){
-  const active=window.AKTAccess?.has("meicho");
+  const active=bookMember();
   $("bookPro").hidden=!active;
   $("bookOffer").hidden=active||!!window.AKTAccess?.uncertain?.("meicho");
-  $("bookPlans").textContent=active?"名著クイズの契約管理 →":"名著クイズのプレミアムを見る →";
+  const max=window.AKTAccess?.has("max");
+  $("bookPlans").href="/premium/?app="+(max?"max":"meicho");
+  $("bookPlans").textContent=max?"MAXの契約管理 →":active?"名著クイズの契約管理 →":"名著クイズのプレミアムを見る →";
   const misses=missedBooks();
   $("retryBooks").textContent="前回間違えた本を復習（"+misses.length+"冊）";
   $("retryBooks").disabled=!misses.length;
@@ -1553,9 +1611,10 @@ $("bookSearch").oninput=function(){
     b.onclick=()=>selectedBooks([i]);list.appendChild(b);
   }
 };
-window.addEventListener("akt-access",renderBookPro);
+window.addEventListener("akt-access",resumeBooks);
 function startSession(ids){
   syncBooks();
+  if(!answersLeft()){renderHome();show("home");return;}
   run={queue:Array.isArray(ids)?ids:buildQueue(),i:0,correct:0,answered:0,streak:0,log:[],requeued:{}};
   run.newBooks=new Set(run.queue.filter(i=>!st.cards[i]));
   run.planned=run.newBooks.size;
@@ -1585,10 +1644,10 @@ function renderLearn(idx){
   var btn=document.createElement("button");btn.type="button";btn.className="btn big learn-next";btn.textContent="覚えた！次へ";
   btn.onclick=async function(){
     btn.disabled=true;$("quitBtn").disabled=true;
-    try{await bookWrite(()=>{
+    try{if(!await bookWrite(()=>{
       touchDay();
       if(!st.cards[idx])st.cards[idx]={b:0,d:Date.now(),s:0,c:0};
-    });}finally{$("quitBtn").disabled=false}
+    }))return stopAtLimit();}finally{$("quitBtn").disabled=false}
     run.newBooks.delete(idx);
     run.learned=(run.learned||0)+1;
     var pos=Math.min(run.i+3,run.queue.length);run.queue.splice(pos,0,idx);
@@ -1598,7 +1657,9 @@ function renderLearn(idx){
   $("expl").classList.remove("on");$("nextBtn").style.display="none";
 }
 function renderQ(){
+  if(!answersLeft())return stopAtLimit();
   if(run.i>=run.queue.length){finishSession();return;}
+  showRoundQuota();
   var idx0=run.queue[run.i];
   if(run.newBooks.has(idx0)){renderLearn(idx0);return;}
   var q=buildQ(idx0);run.cur=q;
@@ -1619,10 +1680,10 @@ function renderQ(){
 async function answer(choice,btn){
   var q=run.cur;if(q.answered)return;q.answered=true;
   var ok=choice===q.correct;
-  $("opts").querySelectorAll(".opt").forEach(function(o){o.disabled=true;var label=o.querySelector("span:last-child").textContent;if(label===q.correct)o.classList.add("ok");else if(o===btn)o.classList.add("ng");else o.classList.add("dim");});
+  $("opts").querySelectorAll(".opt").forEach(o=>o.disabled=true);
   var hint=$("rHint");if(hint)hint.style.display="none";
   $("quitBtn").disabled=true;
-  try{await bookWrite(()=>{
+  try{if(!await bookWrite(()=>{
     touchDay();
     schedule(q.idx,ok);
     st.total++;run.answered++;
@@ -1634,9 +1695,15 @@ async function answer(choice,btn){
     }else{
       run.streak=0;
       var rc=run.requeued[q.idx]||0;
-      if(rc<2){run.requeued[q.idx]=rc+1;var pos=Math.min(run.i+4,run.queue.length);run.queue.splice(pos,0,q.idx);}
+      if(rc<2&&answersLeft()>run.initial-run.seen.size){
+        run.requeued[q.idx]=rc+1;
+        const pos=Math.min(run.i+4,run.queue.length);
+        run.queue.splice(pos,0,q.idx);
+      }
     }
-  });}finally{$("quitBtn").disabled=false}
+  }))return stopAtLimit();}finally{$("quitBtn").disabled=false}
+  $("opts").querySelectorAll(".opt").forEach(function(o){var label=o.querySelector("span:last-child").textContent;if(label===q.correct)o.classList.add("ok");else if(o===btn)o.classList.add("ng");else o.classList.add("dim");});
+  showRoundQuota();
   var v=$("verdict");v.className="verdict "+(ok?"y":"n");v.textContent=ok?"✓ 正解！覚えた！":"✗ おしい！ここで覚えよう";
   $("eBk").textContent="📘 "+q.book.t;
   $("eAu").innerHTML=esc(q.book.a)+" ／ <span class='cat'>"+catLabel(q.book.c)+"</span>";
@@ -1647,7 +1714,7 @@ async function answer(choice,btn){
   $("qXp").textContent=run.correct+"問正解";
   $("nextBtn").style.display="block";$("nextBtn").focus();
 }
-$("nextBtn").onclick=function(){run.i++;if(run.i>=run.queue.length)finishSession();else renderQ();};
+$("nextBtn").onclick=function(){run.i++;if(!answersLeft()||run.i>=run.queue.length)finishSession();else renderQ();};
 $("quitBtn").onclick=function(){renderHome();renderCats();show("home");};
 
 function nextDueText(){
@@ -1668,7 +1735,7 @@ function finishSession(){
   else{e="🌱";msg="間違えた分も、ここで記憶に残った！";}
   $("rEmoji").textContent=e;$("rMsg").textContent=msg;
   var c=counts(false);
-  $("rSub").textContent=(run.learned?"きょう新しく学んだ "+run.learned+"冊 ・ ":"")+"習得 "+c.mast+"/"+BOOKS.length+"冊 ・ 連続"+st.dayStreak+"日 ・ "+nextDueText();
+  $("rSub").textContent=(run.learned?"きょう新しく学んだ "+run.learned+"冊 ・ ":"")+"習得 "+c.mast+"/"+BOOKS.length+"冊 ・ 連続"+st.dayStreak+"日"+(answersLeft()?" ・ "+nextDueText():"");
   var rv=$("review");rv.innerHTML="";
   var byBook={},order=[];
   run.log.forEach(function(l){var t=l.book.t;if(order.indexOf(t)<0){order.push(t);byBook[t]={book:l.book,ok:l.ok};}else if(l.ok){byBook[t].ok=true;}});

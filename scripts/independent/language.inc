@@ -7,7 +7,7 @@
     {{QUIZ}}</div>
     <section class="quizlinks" aria-label="クイズで学ぶ">
       <a href="/meicho/"><img src="/quiz/books.svg" alt="" width="150" height="112">
-        <div><h2>名著クイズ</h2><p>1,000冊の名著から、考え方やキーワードを4択で復習。</p><b>本の分野を選ぶ　→</b></div></a>
+        <div><h2>名著クイズ</h2><p>1,000冊の要点を4択で学ぶ。復習を含めて累計50問まで無料。</p><b>本の分野を選ぶ　→</b></div></a>
       <a href="/quiz/"><img src="/quiz/owl.svg" alt="" width="150" height="112">
         <div><h2>AKTクイズ</h2><p>板書やノートの写真から問題を作って、無料で50問まで保存。</p><b>問題集を作る　→</b></div></a>
     </section>

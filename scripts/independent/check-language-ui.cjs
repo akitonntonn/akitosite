@@ -130,6 +130,69 @@ async function books(b){
  assert.equal((await saved()).total,3);
  await ctx.close();console.log('02,07,17 OK: saved book progress, selection, stable count',total);
 }
+// Use only isolated browser records; even live runs stub out all billing calls.
+async function bookLimit(b){
+ const total=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('meicho_v2')||'{}').total||0);
+ async function seed(ctx,n,review=true){
+  const p=await ctx.newPage();
+  await visit(p,'/meicho/','#bookQuota');
+  await p.evaluate(({n,review})=>{
+   localStorage.setItem('meicho_v2',JSON.stringify({total:n,correct:0,cards:review?{0:{b:0,d:1,s:n,c:0}}:{}}));
+  },{n,review});
+  await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector('#bookQuota');
+  return p;
+ }
+ const ctx=await pages(b),p=await seed(ctx,49,false);
+ await p.setViewportSize({width:320,height:780});
+ assert.match(await p.innerText('#bookQuota'),/あと1問/);
+ await p.click('#startBtn');await p.click('.learn-next');await p.waitForSelector('.opt');
+ assert.equal(await total(p),49);
+ await p.click('#quitBtn');await p.click('#startBtn');await p.waitForSelector('.opt');
+ // A review counts, even when incorrect. Show its explanation before the paywall.
+ await p.evaluate(()=>[...document.querySelectorAll('.opt')].find(b=>b.lastChild.textContent!==run.cur.correct).click());
+ await p.waitForSelector('#expl.on');assert.equal(await total(p),50);
+ assert.match(await p.innerText('#nextBtn'),/結果/);
+ await p.click('#nextBtn');await p.waitForSelector('#result.on');
+ assert.match(await p.innerText('#resultQuota'),/無料の50問/);
+ assert.ok(!await p.isVisible('#againBtn'));
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.click('#homeBtn');assert.ok(!await p.isVisible('#startBtn'));
+ await p.reload();await p.waitForSelector('#bookQuota nav');
+ assert.ok(!await p.isVisible('#startBtn'));
+ assert.equal(await p.locator('#bookQuota [href="/premium/?app=max"]').count(),1);
+ await p.click('#bookQuota [href="/premium/?app=meicho"]');
+ await p.waitForSelector('#rates button:enabled');
+ assert.match(await p.innerText('#comparison'),/累計50問.*復習/s);
+ await ctx.close();
+ const pair=await pages(b),a=await seed(pair,49),z=await pair.newPage();
+ await visit(z,'/meicho/','#startBtn');
+ await Promise.all([a,z].map(async tab=>{await tab.click('#startBtn');await tab.waitForSelector('.opt')}));
+ await Promise.all([a,z].map(tab=>tab.evaluate(()=>document.querySelector('.opt').click())));
+ await Promise.all([a,z].map(tab=>tab.waitForSelector('#expl.on, #home.on #bookQuota nav')));
+ assert.equal(await total(a),50);
+ assert.equal((await Promise.all([a,z].map(tab=>tab.isVisible('#expl.on')))).filter(Boolean).length,1);
+ await pair.close();
+ for(const app of ['meicho','max','english','quiz','korean']){
+  const opts={app},ct=await pages(b,opts),tab=await seed(ct,50);
+  await tab.waitForFunction(()=>!document.querySelector('#akt-check'));
+  if(app==='meicho'||app==='max'){
+   await tab.waitForSelector('#bookSearch');
+   await tab.click('#startBtn');await tab.waitForSelector('#quiz.on');
+   while(await tab.locator('.learn-next').count()){
+    const prev=await tab.innerText('#qCount');await tab.click('.learn-next');
+    await tab.waitForFunction(s=>document.querySelector('#qCount').textContent!==s,prev);
+   }
+   await tab.locator('.opt').first().click();await tab.waitForSelector('#expl.on');
+   assert.equal(await total(tab),51);
+   opts.ended=true;await tab.reload();await tab.waitForSelector('#bookQuota nav');
+   assert.equal(await total(tab),51);
+  }
+  assert.ok(!await tab.isVisible('#startBtn'));
+  assert.ok(!await tab.isVisible('#bookSearch'));
+  await ct.close();
+ }
+ console.log('Meicho OK: reading, last review, explanation, reload, competing tabs, 5 plans, expiry');
+}
 async function photos(b){
  const ctx=await pages(b),p=await ctx.newPage();
  for(const words of [['학교：学校','도서관：図書館','대학교：大学','친구：友達'],['意味記憶：言葉の意味や一般的な知識','手続き記憶：技能や動作に関する記憶','分散学習：時間を空けて練習する方法'],['apple：りんご','library：図書館','university：大学','friend：友達']]){
@@ -241,7 +304,7 @@ async function publicPages(b){
  const server=live?null:await serve();
  try{
   console.log(engine,live?'live assets':'local build');
-  const checks=[notebooks,books,membership,mix,publicPages,photos];
+  const checks=process.argv.includes('meicho')?[books,bookLimit]:[notebooks,books,bookLimit,membership,mix,publicPages,photos];
   for(const test of checks){
    try{await test(b)}catch(e){console.error(test.name,e.message.slice(0,550),e.stack.split('\n').find(x=>x.includes('check-language-ui.')));process.exitCode=1}
   }
