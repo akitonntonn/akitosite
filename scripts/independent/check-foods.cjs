@@ -84,3 +84,15 @@ for(const [title,rows] of categories){
   }
 }
 console.log(categories.size,'catalog categories OK');
+
+const quick=KondateFoods.quickGroups.flatMap(([,entries])=>entries);
+assert.equal(quick.length,100);
+assert.equal(new Set(quick.map(([id])=>id)).size,100);
+const captions=quick.map(([id,label])=>{
+  const food=items.get(id);
+  assert(food,id);
+  assert(Number.isFinite(calculate(food,food.amount).kcal));
+  return label||food.name;
+});
+assert.equal(new Set(captions).size,100);
+console.log('100 unique shortcuts OK');

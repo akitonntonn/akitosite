@@ -436,27 +436,35 @@ window.KaradaDiary = (() => {
   function setupQuickFoods(){
     const root=get('quickFoods');
     root.replaceChildren();
+    if(!foods?.quickGroups)return;
     const more=document.createElement('details'),summary=document.createElement('summary');
-    summary.textContent='定番の食品をもっと見る';
+    const total=foods.quickGroups.reduce((n,[,choices])=>n+choices.length,0);
+    summary.textContent='定番の食品をもっと見る（全'+total+'品）';
     more.append(summary);
-    const choices=[
-      ['06016','ゆで枝豆'],['12005','ゆで卵'],['04046','納豆'],['01088','白ごはん'],
-      ['P:savas-rich-1','ザバス プロテイン'],['P:in-baked-1','inバー チョコ'],
-      ['06017','冷凍枝豆'],['06015','生枝豆'],['04033','絹ごし豆腐'],['04032','木綿豆腐'],
-      ['11288','鶏むね肉・焼き'],['R:サラダチキン（鶏むね・塩）','サラダチキン'],['10136','焼き鮭'],
-      ['10164','サバ缶'],['10260','ツナ水煮'],['06264','ゆでブロッコリー'],['06183','ミニトマト'],
-      ['02008','焼き芋'],['01004','オートミール'],['01085','玄米ごはん'],['01026','食パン'],
-      ['07107','バナナ'],['13025','無糖ヨーグルト'],['13003','牛乳'],['04052','無調整豆乳']
-    ];
-    choices.forEach(([id,label],i)=>{
-      const food=foods?.items.get(id);
-      if(!food)return;
-      const button=document.createElement('button');
-      button.type='button';button.textContent=label;
-      button.onclick=()=>{chooseMeal(foods.calculate(food,food.amount),false);more.open=false};
-      (i<6?root:more).append(button);
-    });
-    if(root.childElementCount)root.append(more);
+    for(const [title,choices] of foods.quickGroups){
+      const section=title?document.createElement('section'):root;
+      if(title){
+        const heading=document.createElement('h4');
+        heading.textContent=title;
+        section.append(heading);
+        more.append(section);
+      }
+      for(const [id,label] of choices){
+        const food=foods.items.get(id);
+        if(!food)continue;
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=label||food.name;
+        button.onclick=()=>{
+          if(chooseMeal(foods.calculate(food,food.amount),false)){
+            more.open=false;
+            get('foodScale').scrollIntoView({block:'nearest'});
+          }
+        };
+        section.append(button);
+      }
+    }
+    root.append(more);
   }
   function setupCatalog(){
     if(!foods?.catalog)return;
