@@ -1,6 +1,116 @@
 {
- "updated": "2026-12-15T16:16:03.601Z",
+ "updated": "2026-12-16T10:01:51.995Z",
  "items": [
+  {
+   "id": "doi:10.2147/nss.s632326",
+   "title": "Subjective Sleep Experience and Night-to-Night Sleep Variability Associated with Clinically Meaningful Insomnia Improvement: A Post Hoc Observational Analysis of 12-Week Home-Based Monitoring in Korean Adults",
+   "authors": [
+    "Oh SW",
+    "Jeong H",
+    "Ahn SH",
+    "Chung S",
+    "Lim JM",
+    "Lee SK"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-10",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Nature and science of sleep",
+   "peer_reviewed": true,
+   "abstract": "Purpose To examine whether clinically meaningful improvement in insomnia severity was associated with longitudinal differences in subjective sleep experience, mean-level sensor parameters and night-to-night variability during home-based monitoring. Methods In this post hoc observational analysis, 70 Korean adults with insomnia symptoms and baseline Insomnia Severity Index (ISI) scores of 15 or higher completed 12 weeks of monitoring in which nightly under-mattress sensor records were paired with twice-daily ecological momentary self-reports. Participants were classified post hoc by ISI change from baseline to week 12 as responders (≥8-point reduction; n = 30) or non-responders (n = 40). Groups were compared in the Early (weeks 1-2) and Late (weeks 11-12) periods using nonparametric tests and across six biweekly intervals using linear mixed-effects models of group-by-time interaction, with false discovery rate correction. Results Groups did not differ significantly in baseline characteristics or in the Early period. In the Late period, responders reported more favorable ratings on all nine self-report items (rank-biserial r = 0.32 to 0.46; all q Conclusion ISI-defined improvement was associated with late-emerging differences in subjective sleep experience and exploratory reductions in selected night-to-night variability, whereas mean-level sensor parameters showed limited separation. Although hypothesis-generating rather than causal or predictive, these findings suggest that daily self-reports and night-to-night variability may complement mean-level sensor parameters in characterizing insomnia improvement.",
+   "url": "https://doi.org/10.2147/nss.s632326",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "doi:10.1002/jclp.70254",
+   "title": "Sleep Quality and Different Dimensions of Mindfulness Among Neonatal ICU Nurses: Changes Associated With a Brief Mindfulness-Based Intervention",
+   "authors": [
+    "Al-Hammouri MM",
+    "Rababah JA",
+    "Al-Jdeetawey NA"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Journal of clinical psychology",
+   "peer_reviewed": true,
+   "abstract": "Background NICU nurses face extreme emotional and workload demands, which are exacerbated by the high-stress environment associated with neonatal care. These stressors often lead to poor sleep quality and diminished mindfulness, impacting nurse well-being and patient care. Aim This study examined changes in sleep quality and various dimensions of mindfulness associated with a brief mindfulness-based intervention among NICU nurses. Design and methods A quasi-experimental, pretest-posttest design with hospital-level allocation was used. The sample comprised 183 NICU nurses from four hospitals in Jordan (two hospitals per condition), with 89 nurses in the intervention group and 94 in the control group. The intervention consisted of six 45-min mindfulness sessions delivered on-site during working hours. The primary analysis was the Group × Time interaction in a repeated-measures MANOVA/ANOVA, supplemented by baseline-adjusted (ANCOVA) sensitivity analyses and independent-samples t-tests. Because condition was assigned at the hospital level (only two hospitals per arm). The individual-level p values do not account for this clustering; they are therefore reported descriptively, and the findings are described as observed between-group differences rather than as confirmatory statistical tests of an intervention effect. Results Relative to the control group, the intervention group showed significantly greater pre-to-post change (Group × Time interaction) in sleep quality (F(1, 181) = 162.55), observing (F(1, 181) = 241.24), describing (F(1, 181) = 264.64), acting with awareness (F(1, 181) = 215.17), and non-reactivity (F(1, 181) = 233.74) (all p Conclusion Over the study period, nurses in the intervention group showed greater improvement in sleep quality and in four of the five mindfulness facets (observing, describing, acting with awareness, and non-reactivity) than nurses in the control group; non-judging did not improve. Because condition was assigned at the hospital level with only four hospitals, these are observed between-group differences and should not be interpreted as establishing a causal intervention effect. Mindfulness-based programs may nonetheless offer a practical approach to support the well-being of healthcare professionals in high-stress settings. Clinical relevance This study describes changes in both psychological and physiological well-being observed among NICU nurses following a brief mindfulness-based program-a group highly vulnerable to sleep disturbances and stress-related challenges. Such programs can be integrated into professional development initiatives; because the present design does not support causal inference, future controlled research should examine whether improvements in nurses' sleep quality and mindfulness are associated with downstream outcomes such as patient care quality and medical error rates. Trial registration ClinicalTrials.gov, NCT06400381. The trial was registered retrospectively in May 2024; recruitment of the first participant began on November 1, 2023. Because registration followed the start of recruitment, no claim of prospective registration is made. The study is reported as a quasi-experimental study with assignment at the hospital level.",
+   "url": "https://doi.org/10.1002/jclp.70254",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "doi:10.1136/medhum-2026-013820",
+   "title": "Well-being, power and identity: an exploration of Black women's experiences of working in the NHS",
+   "authors": [
+    "Gillies C"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-14",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Medical humanities",
+   "peer_reviewed": true,
+   "abstract": "Employee well-being is a key priority for Britain's National Health Service (NHS), which currently faces an acute staffing crisis. Improving well-being is particularly salient for minoritised staff, who face unique challenges and barriers like discrimination, pay disparities and poor representation at senior levels. Most previous studies, however, employ quantitative methods to determine the drivers and determinants of poor well-being among NHS staff. How participants actually understand their well-being is largely taken for granted, despite a growing awareness that traditional, universal definitions of well-being are insufficient in capturing the influence of context, identity and culture. Moreover, despite evidence that systemic injustices impact the well-being of both Black and female employees, there is a dearth of evidence on the experiences of Black women in the NHS and how understandings of well-being are shaped at this particular intersection.This study takes an inductive qualitative approach to address this gap in the literature. It thematically analyses data from six focus group sessions of 20 Black women working in the NHS. The results indicate that identity and power play a significant and complex role in how participants understand their well-being, from their position within the NHS as an organisation, to navigating social relationships at work, to managing their well-being alone.",
+   "url": "https://doi.org/10.1136/medhum-2026-013820",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "doi:10.1177/10398562261514714",
+   "title": "Viewpoint: Conversation starter: A dialogue across oceans",
+   "authors": [
+    "Hunter E",
+    "Ryan B"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-13",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Australasian psychiatry",
+   "peer_reviewed": true,
+   "abstract": "Small Island Developing States (SIDS) share common vulnerabilities for which local and unique solutions must be found. This paper describes a process to develop a mental health dialogue involving island nations of the Indian and Western Pacific Oceans. Ongoing informally for more than 3 years, and formally over the 6 months to May 2026, the mental health dialogue anticipates a space for advocates and health leaders to make sense of the challenges, to advance knowledge and understanding, and to apply it in policy and practice to improve mental health in Small Island Developing States. Located as the hyphen in the Indo-Pacific, Australia, with its clinical, research, and training capabilities, is in a privileged position to support this initiative.",
+   "url": "https://doi.org/10.1177/10398562261514714",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "doi:10.1186/s40359-026-05456-8",
+   "title": "Digital detox and mental health among university students: a randomized controlled trial of screen-time reduction",
+   "authors": [
+    "Al-Dawoody Abdulaal MA",
+    "Saber NA",
+    "Alotaibi MQ",
+    "Abuslema NF"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-14",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "BMC psychology",
+   "peer_reviewed": true,
+   "abstract": "Digital devices have become inseparable from everyday life. However, contemporary studies indicate that excessive screen use can adversely affect mental health. This study examined the psychological impact of a structured Digital Detox intervention among undergraduate students at Prince Sattam bin Abdulaziz University (PSAU) in Saudi Arabia, using a randomized controlled trial design. A total of 80 students were randomly assigned to either an experimental or a control group. The participants in the experimental group reduced their non-academic screen time by 50% for two weeks. The students in the control group, however, maintained their daily digital routine. Levels of stress, affect, and attention were assessed before and after the intervention using the Perceived Stress Scale (PSS-10), the Positive and Negative Affect Schedule (PANAS), and the Attention Network Test (ANT). The results showed that participants in the experimental group, unlike those in the control group, experienced significant reductions in perceived stress and negative affect, as well as covariate-adjusted improvements in positive affect and attentional performance. The results also indicated that a purposeful and temporary reduction of non-academic screen time can improve psychological well-being. Mediation analysis further revealed that improvements in attentional functioning partially mediated the relationship between screen-time reduction and perceived stress, providing empirical support for an attentional resource-restoration account of the intervention's effects. The study concluded that structured Digital Detox programs can support the mental health of university students in digitally intensive academic environments such as those found in Arab higher education contexts (Trial registration: ISRCTN, ISRCTN73824458, registered 28 April 2026. Retrospectively registered).",
+   "url": "https://doi.org/10.1186/s40359-026-05456-8",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "doi:10.2196/99665",
+   "title": "The Impact of Extended Reality Physical Activity Intensity on the Physical and Mental Health of Adolescents and Young Adults: Systematic Review",
+   "authors": [
+    "Zhang T",
+    "Mao J",
+    "Liu S",
+    "Tu H"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-11",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "JMIR serious games",
+   "peer_reviewed": true,
+   "abstract": "Background Physical inactivity is a widespread global public health concern, and the proportion of people failing to meet weekly moderate-intensity exercise recommendations continues to rise. Extended reality (XR) physical activity has become a popular exercise mode among adolescents and young adults, yet existing research has not systematically examined the differentiated physical, psychological, and cognitive effects of different XR exercise intensities. Objective This systematic review synthesizes randomized controlled trial (RCT) evidence on the effects of XR physical activity of varying intensities on 5 specific outcome domains: physiological outcomes (eg, body composition and VO ₂ max), mental health and mood outcomes (eg, stress and anxiety), cognitive outcomes (eg, working memory), behavioral and motivational outcomes (eg, adherence), and safety outcomes among individuals aged 10 to 24 years and aims to clarify domain-specific intensity-effect patterns. Methods We searched PubMed, Web of Science Core Collection, Scopus, Cochrane Library, and EBSCOhost (CINAHL Complete, APA PsycArticles, APA PsycInfo, and Psychology and Behavioral Sciences Collection) for RCTs published from January 2005 to December 2025. Eligibility required participants aged 10 to 24 years; quantifiable XR exercise intensity and at least 1 physiological, mental, cognitive, or behavioral health marker; and peer-reviewed English original RCTs. Exclusions included observational studies, reviews, non-English papers, trials lacking intensity indicators, and participants with severe chronic clinical illnesses. Substantial heterogeneity precluded meta-analysis; narrative synthesis therefore followed SWiM (Synthesis Without Meta-analysis) standards. Risk of bias was assessed with Cochrane RoB-2 (Revised Cochrane Risk of Bias Tool for Randomized Trials); certainty was assessed with GRADE (Grading of Recommendations, Assessment, Development, and Evaluations). The protocol was registered in PROSPERO. Results Twenty qualified RCTs with 1178 enrolled participants, of whom 1131 completed, were synthesized. Moderate- to high-intensity XR physical activity produced tentative improvements in body composition, cardiorespiratory fitness, and selective executive functions, including working memory and inhibitory control. In contrast, low to moderate intensity paired with high immersion generated more steady short-term mood relief, while high-intensity exercise failed to produce consistent extra mood benefits. Although nearly all programs boosted real-time enjoyment, existing evidence cannot support definite conclusions about sustained long-term adherence. Most evidence was rated low or very low certainty. Two separate constraints weakened reliability: widespread methodological flaws in primary trials (GRADE downgraded via RoB-2) and overrepresentation of statistically significant positive findings (an unmeasurable publication bias risk, as funnel plots were not possible). Conclusions The synthesized evidence suggests domain-specific intensity-effect patterns: moderate to high intensity XR physical activity improved physical fitness and cognition, whereas low to moderate, high-immersion schemes produced short-term mood regulation. The evidence pool is heavily dominated by young adults, with limited adolescent trial data and weak overall certainty. Future rigorous long-term randomized trials with unified intensity measures are required to build standardized dose-response references for youth XR physical activity design.",
+   "url": "https://doi.org/10.2196/99665",
+   "added": "2026-12-16"
+  },
   {
    "id": "doi:10.1080/07420528.2026.2768331",
    "title": "Trait anxiety and insomnia severity in college students: A moderated mediation model of sleep reactivity and chronotype",
