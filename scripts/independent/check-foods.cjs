@@ -86,13 +86,22 @@ for(const [title,rows] of categories){
 console.log(categories.size,'catalog categories OK');
 
 const quick=KondateFoods.quickGroups.flatMap(([,entries])=>entries);
-assert.equal(quick.length,500);
-assert.equal(new Set(quick.map(([id])=>id)).size,500);
+assert.equal(quick.length,1000);
+assert.equal(new Set(quick.map(([id])=>id)).size,1000);
 const captions=quick.map(([id,label])=>{
   const food=items.get(id);
   assert(food,id);
   assert(Number.isFinite(calculate(food,food.amount).kcal));
   return label||food.name;
 });
-assert.equal(new Set(captions).size,500);
-console.log('500 unique shortcuts OK');
+assert.equal(new Set(captions).size,1000);
+console.log('1000 unique shortcuts OK');
+
+const groupNames=KondateFoods.quickGroups.slice(1).map(([name])=>name);
+assert.deepEqual(KondateFoods.quickSections.flatMap(([,names])=>names).sort(),groupNames.sort());
+assert.equal(new Set(groupNames).size,groupNames.length);
+for(const [id] of quick.slice(500)){
+  assert.match(id,/^\d{5}$/);
+  assert(KondateFoods.table[id]);
+  assert.equal(calculate(items.get(id),100).kcal,KondateFoods.table[id][1][0]);
+}

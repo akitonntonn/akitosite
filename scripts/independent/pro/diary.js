@@ -397,7 +397,12 @@ window.KaradaDiary = (() => {
     const homeRow=f=>({food:f,amount:inputAmount});
     // Show the best matches from both lists before the rest of a large category.
     const top=home.splice(0,4).map(homeRow);
-    const listStart=found.length && (!top.length || (rank(found[0])>0 && top[0].food.priority===1))?1:0;
+    // A dish name takes precedence over a match only in a product's variant.
+    const best=top[0]?.food;
+    const variantOnly=best && words.length===1 && best.name.includes('・') &&
+      !foods.fold(best.name.split('・')[0]).includes(foods.fold(term)) &&
+      foods.fold(best.name.split('・').slice(1).join('')).includes(foods.fold(term));
+    const listStart=found.length && (!best || (rank(found[0])>0 && (best.priority===1||variantOnly)))?1:0;
     found.splice(listStart,0,...top);
     found.splice(18,0,...home.slice(0,12).map(homeRow));
     found.push(...home.slice(12).map(homeRow));
@@ -439,11 +444,12 @@ window.KaradaDiary = (() => {
     if(!foods?.quickGroups)return;
     const more=document.createElement('details'),summary=document.createElement('summary');
     const total=foods.quickGroups.reduce((n,[,choices])=>n+choices.length,0);
-    summary.textContent='定番の食品をもっと見る（全'+total+'品）';
+    const count=total.toLocaleString('ja-JP');
+    summary.textContent='定番の食品をもっと見る（全'+count+'品）';
     const filter=document.createElement('input'),group=document.createElement('select');
     const status=document.createElement('small'),sections=[];
     filter.type='search';
-    filter.placeholder='定番500品を検索（例　枝豆）';
+    filter.placeholder='定番'+count+'品を検索（例　枝豆）';
     filter.setAttribute('aria-label','定番食品を検索');
     filter.autocomplete='off';
     filter.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
@@ -474,12 +480,18 @@ window.KaradaDiary = (() => {
       status.textContent=words.length?(matches?matches+'品が見つかりました':'定番にありません。上の検索欄で全食品を検索できます。'):'';
     }
     filter.oninput=group.onchange=update;
+    const sizes=new Map(foods.quickGroups.map(([title,choices])=>[title,choices.length]));
+    for(const [label,titles] of foods.quickSections){
+      const options=document.createElement('optgroup');
+      options.label=label;
+      for(const title of titles)options.append(new Option(title+'（'+sizes.get(title)+'品）',title));
+      group.append(options);
+    }
     for(const [title,choices] of foods.quickGroups){
       const section=title?document.createElement('section'):root;
       const buttons=[];
       sections.push({section,title,buttons});
       if(title){
-        group.add(new Option(title+'（'+choices.length+'品）',title));
         const heading=document.createElement('h4');
         heading.textContent=title;
         section.append(heading);
