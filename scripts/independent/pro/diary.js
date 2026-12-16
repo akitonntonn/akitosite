@@ -440,10 +440,46 @@ window.KaradaDiary = (() => {
     const more=document.createElement('details'),summary=document.createElement('summary');
     const total=foods.quickGroups.reduce((n,[,choices])=>n+choices.length,0);
     summary.textContent='定番の食品をもっと見る（全'+total+'品）';
-    more.append(summary);
+    const filter=document.createElement('input'),group=document.createElement('select');
+    const status=document.createElement('small'),sections=[];
+    filter.type='search';
+    filter.placeholder='定番500品を検索（例　枝豆）';
+    filter.setAttribute('aria-label','定番食品を検索');
+    filter.autocomplete='off';
+    filter.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+    group.setAttribute('aria-label','定番食品の分類');
+    status.setAttribute('role','status');
+    more.append(summary,filter,group,status);
+    function update(){
+      const words=filter.value.trim().split(/\s+/).map(foods.fold).filter(Boolean);
+      const searching=words.length>0;
+      if(group.hidden!==searching){
+        // Keep matches below the search box, including the six pinned choices.
+        const pinned=sections[0].buttons.map(([button])=>button);
+        if(searching)status.after(...pinned);
+        else root.prepend(...pinned);
+      }
+      group.hidden=searching;
+      let matches=0;
+      for(const {section,title,buttons} of sections){
+        const show=!words.length && (!title||title===group.value);
+        let count=0;
+        for(const [button,terms] of buttons){
+          button.hidden=!(show || (words.length && words.every(word=>terms.some(t=>t.includes(word)))));
+          if(!button.hidden)count++;
+        }
+        if(title)section.hidden=!count;
+        matches+=count;
+      }
+      status.textContent=words.length?(matches?matches+'品が見つかりました':'定番にありません。上の検索欄で全食品を検索できます。'):'';
+    }
+    filter.oninput=group.onchange=update;
     for(const [title,choices] of foods.quickGroups){
       const section=title?document.createElement('section'):root;
+      const buttons=[];
+      sections.push({section,title,buttons});
       if(title){
+        group.add(new Option(title+'（'+choices.length+'品）',title));
         const heading=document.createElement('h4');
         heading.textContent=title;
         section.append(heading);
@@ -455,6 +491,7 @@ window.KaradaDiary = (() => {
         const button=document.createElement('button');
         button.type='button';
         button.textContent=label||food.name;
+        buttons.push([button,[foods.fold(button.textContent),food.search,...food.aliases]]);
         button.onclick=()=>{
           if(chooseMeal(foods.calculate(food,food.amount),false)){
             more.open=false;
@@ -464,7 +501,14 @@ window.KaradaDiary = (() => {
         section.append(button);
       }
     }
+    function reset(){
+      filter.value='';
+      update();
+    }
+    more.ontoggle=()=>{if(!more.open)reset();else update()};
+    get('mealForm').onreset=()=>queueMicrotask(reset);
     root.append(more);
+    reset();
   }
   function setupCatalog(){
     if(!foods?.catalog)return;
