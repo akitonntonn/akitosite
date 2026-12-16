@@ -206,7 +206,7 @@ if STUDY:
 else:
     urls = ["/", "/guide/", "/recipes/", "/plans/"]
     write("sales/index.html", page("/sales/", "特定商取引法に基づく表記｜AKT献立 Pro", "月額料金、支払い、解約方法と連絡先", read(HERE / "sales.inc")))
-    write("plans/index.html", page("/plans/", "AKT献立 Pro｜無料版との違い・料金と機能", "食べたものの記録、増量・減量の計画、在庫の差し引き、端末間同期を紹介。買い足し量の計算を試せます。", read(HERE / "plans.inc")))
+    write("plans/index.html", page("/plans/", "AKT献立 Pro｜無料版との違い・料金と機能", "月額480円（税込）で、食事・体重・筋トレ・冷蔵庫の在庫をまとめて管理。MacとiPhoneで記録を同期できます。無料版との違いを確認して申し込めます。", read(HERE / "plans.inc")))
 
     def promotion(label, anchor=""):
         return f'<a class="kp-link" href="/plans/{anchor}"><span>{label}</span></a>'
@@ -224,24 +224,14 @@ else:
     html = app_html("kondate/index.html", "/").replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099"></head>')
     html = insert_after(html, "<main>", """
     <div class="wrap kp-intro">
-    <a class="kp-banner" href="/plans/#stock"><span><strong>食事と筋トレをまとめて記録</strong>
-    <small class="kp-price"><span>AKT献立 Pro</span><span>月額480円予定</span><span>準備中</span></small></span><b>Proの在庫計算を試す →</b></a></div>""")
+    <a class="kp-banner" href="/plans/"><span><strong>食事と筋トレをまとめて記録</strong>
+    <small class="kp-price"><span>AKT献立 Pro</span><span>月額480円（税込）</span><span>毎月自動更新</span></small></span><b>Proの詳細・申込み →</b></a></div>""")
     html = insert_after(html, '<p class="locked" id="lockNote" hidden></p>',
                         promotion("食べた量を目標と比べる"))
     html = insert_after(html, '<div class="shop" id="shop"></div>',
                         promotion("買い足す量を計算する", "#stock"))
     html = insert_after(html, '<div class="hist" id="hist"></div>',
                         promotion("MacとiPhoneで記録を同期", "#compare"))
-    html = html.replace("</body>", """<script>
-    fetch('/pro/api/account',{cache:'no-store'}).then(r=>r.json()).then(a=>{
-      if(a.sales!=='live')return;
-      const info=document.querySelector('.kp-price');
-      info.children[1].textContent='月額480円（税込）';
-      info.children[2].textContent='受付中';
-      const banner=document.querySelector('.kp-banner');
-      banner.href='/plans/';banner.querySelector('b').textContent='Proの詳細・申込み →';
-    }).catch(()=>{});
-    </script></body>""")
     write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草の献立3選 →</a></p></section></main>'))
     for f in ("icon-192.png", "icon-512.png", "apple-touch-icon.png", "og.png"):
         copy("kondate/" + f, f)

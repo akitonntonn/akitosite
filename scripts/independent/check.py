@@ -42,10 +42,13 @@ for site in ("languages", "kondate"):
         assert json.loads((root / "manifest.webmanifest").read_text())["scope"] == "/"
         assert not (root / "korean").exists()
         plans = (root / "plans/index.html").read_text()
-        assert all(marker in plans for marker in ('id="compare"', 'id="stock"', 'id="notice"', 'mailto:', 'href="/pro/"'))
+        assert all(marker in plans for marker in ('id="compare"', 'id="stock"', 'id="notice"', 'href="/pro/#join"', '月額480円（税込）', 'href="/sales/"', 'href="/pro/"'))
         for path in ("index.html", "guide/index.html", "recipes/index.html"):
             content = (root / path).read_text()
             assert 'href="/plans/' in content and 'href="/pro/"' not in content
+        for path in ("index.html", "plans/index.html", "pro/index.html"):
+            content = (root / path).read_text()
+            assert not any(stale in content for stale in ("公開準備中", "月額480円予定", "運営者限定", "公開案内を希望")), path
         assert 'kp-banner' in (root / "index.html").read_text()
     else:
         assert not (root / "kondate").exists()
