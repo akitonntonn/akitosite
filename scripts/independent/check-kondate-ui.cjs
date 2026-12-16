@@ -85,6 +85,23 @@ async function check(browser){
   assert.equal(await p.isChecked('#stretchList label:first-child input'),false);
   await view('diary');
   assert.equal(await p.inputValue('#mealDate'),'2026-12-17');
+  assert.equal(await p.locator('#mealBrand option').count(),17);
+  for(const brand of await p.locator('#mealBrand option').allTextContents().then(v=>v.slice(1))){
+    await p.selectOption('#mealBrand',brand);
+    assert((await p.locator('#mealChoices section').count())>0,brand);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),brand);
+  }
+  await p.selectOption('#mealBrand','すき家');
+  await p.getByRole('button',{name:'すき家 牛丼 並盛 695 kcal',exact:true}).click();
+  assert.equal(await p.inputValue('#meal-protein'),'21.7');
+  assert.match(await p.getAttribute('#mealSourceLink','href'),/zensho/);
+  await p.selectOption('#mealBrand','');
+  await p.fill('#mealName','マック ビッグマック');
+  await p.getByRole('button',{name:'マクドナルド ビッグマック 単品 525 kcal',exact:true}).click();
+  assert.equal(await p.inputValue('#meal-fat'),'28.1');
+  await p.fill('#mealName','モスバーガー');
+  await p.getByRole('button',{name:'モスバーガー モスバーガー 単品 372 kcal',exact:true}).click();
+  assert.equal(await p.inputValue('#meal-fiber'),'3.4');
   await p.fill('#mealName','びっくりドンキー');
   assert.equal(await p.locator('#mealChoices button').count(),36);
   await p.fill('#mealName','びくどん ちーずばーぐ Ｍ');
@@ -99,9 +116,20 @@ async function check(browser){
   assert.equal(await p.inputValue('#meal-kcal'),'723');
   await p.click('#saveMeal');
   await p.waitForSelector('#loggedMeals [data-edit-meal]');
+  const stats=await p.innerText('#diaryStats');
+  assert.match(stats,/あと [0-9.]+ g/);
+  assert.match(stats,/残り不明/);
+  assert.match(stats,/取り入れて/);
+  assert.doesNotMatch(stats,/鶏むね肉/);
+  assert.equal(await p.textContent('#diaryStats .food-tip'),await p.textContent('#macroStats .food-tip'));
   await p.fill('#mealName','レギュラー');
   await p.locator('#mealChoices section').filter({hasText:'履歴'}).locator('button').click();
   assert.equal(await p.inputValue('#meal-kcal'),'723');
+  await p.fill('#mealName','おにぎり');
+  await p.fill('#meal-kcal','3000');
+  await p.click('#saveMeal');
+  assert.match(await p.innerText('#diaryStats'),/目安に達し/);
+  assert.doesNotMatch(await p.innerText('#diaryStats'),/取り入れて/);
   await p.fill('#mealName','おにぎり');
   await p.fill('#mealDate','2026-12-16');
   await p.locator('#mealDate').blur();

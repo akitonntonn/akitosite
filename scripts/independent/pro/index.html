@@ -25,7 +25,10 @@
     .meal-search{grid-column:1/-1;min-width:0}.meal-search [hidden]{display:none}.meal-search small{font-size:12px;line-height:1.6}
     #mealChoices{max-height: min(34vh,310px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;margin-top:6px;padding:0 9px;background:white}
     #mealChoices section{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
-    #mealChoices section div{display:flex;gap:6px;margin-top:6px}
+    #mealBrand{margin-bottom:12px}#mealChoices>button{width:100%;margin:8px 0}
+    #diaryStats{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}#diaryStats>p{font-size:14px}
+    .food-tip{margin-top:16px;padding:14px;border-radius:12px;background:#eef5ee;font-size:14px;line-height:1.65}.food-tip p{margin:4px 0}.food-tip small{color:var(--muted)}
+    #mealChoices section div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr));gap:6px;margin-top:6px}
     #mealChoices button{background:#eef5ee;color:#154932;border:1px solid #cedfd2;border-radius:10px;min-height:46px;min-width:0;flex:1;padding:4px;font-size:13px;touch-action:manipulation;overflow-wrap:anywhere}
     #mealChoices button strong{display:block;font-size:15px}#mealChoices button:hover,#mealChoices button:focus-visible{background:#d9eddb}
     .meal-form{margin-top:17px}.meal-form details{margin:14px 0}.meal-form summary{cursor:pointer;font-weight:750}.meal-form details .form-grid{margin-top:10px}.diary-entry,.intake-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.diary-entry p,.intake-row small{margin:0;color:var(--muted);overflow-wrap:anywhere}.diary-entry b,.meal p{overflow-wrap:anywhere}.intake-row small{grid-column:1/-1}.intake-overview{padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:6px;font-size:13px}.intake-overview p{margin:3px 0 0}.account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.account-actions p{margin:0;font-size:13px;color:var(--muted)}.form-actions .danger{color:var(--red)}
@@ -238,11 +241,13 @@
               <div class="field"><label for="mealDate">食べた日</label><input id="mealDate" type="date" required></div>
               <div class="field"><label for="mealSlot">食事の区分</label><select id="mealSlot"><option value="breakfast">朝食</option><option value="lunch">昼食</option><option value="dinner">夕食</option><option value="snack">間食</option></select></div>
               <div class="field meal-search">
+                <label for="mealBrand">チェーン店で絞り込む（任意）</label>
+                <select id="mealBrand"><option value="">すべての店舗</option></select>
                 <label for="mealName">食べたもの（店名・料理名で検索）</label>
-                <input id="mealName" maxlength="100" required autocomplete="off" placeholder="例　びっくりドンキー、チーズバーグ">
+                <input id="mealName" maxlength="100" required autocomplete="off" placeholder="例　マック、すき家 牛丼 並盛">
                 <div id="mealChoices" hidden></div>
                 <small id="mealHint" role="status"></small>
-                <small id="mealSource" hidden>店内・通常盛りの概算です。一部店舗や持ち帰りは異なります。<a href="https://www.bikkuri-donkey.com/control-panel/uploads/2026/12/2026_1202_nutrition.pdf#page=2" target="_blank" rel="noopener noreferrer">公式栄養表（2026年12月・PDF）</a></small>
+                <small id="mealSource" hidden><span id="mealSourceNote"></span> <a id="mealSourceLink" target="_blank" rel="noopener noreferrer">公式の栄養情報 ↗</a></small>
               </div>
               <div class="field"><label for="mealPortion">量（任意）</label><input id="mealPortion" maxlength="80" placeholder="例　1個、120 g"></div>
               <div class="field"><label for="meal-kcal">エネルギー（kcal・任意）</label><input id="meal-kcal" type="number" min="0" max="10000" step="0.1" inputmode="decimal"><small>食べた量に対応する商品の表示値など</small></div>
@@ -259,7 +264,7 @@
             <div class="form-actions"><button class="btn dark" id="saveMeal" type="submit">記録する</button><button class="btn ghost" id="cancelMeal" type="button" hidden>編集をやめる</button><button class="btn ghost danger" id="removeMeal" type="button" hidden>削除</button></div>
           </form>
         </article>
-        <article class="card span5"><h3>選んだ日の記録</h3><div id="loggedMeals"></div></article>
+        <article class="card span5"><h3>選んだ日の記録</h3><div id="loggedMeals"></div><div id="diaryStats" aria-live="polite"></div></article>
       </div>
     </section>
 
@@ -390,6 +395,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="./account.js"></script>
+<script src="./chains.js"></script>
 <script src="./dishes.js"></script>
 <script src="./diary.js"></script>
 <script src="./phase.js"></script>
