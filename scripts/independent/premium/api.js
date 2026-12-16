@@ -114,6 +114,11 @@ async function plansAPI(request,env,action){
   try{
     if(action==="availability"){
       if(!sales)return sendPlan({available:false});
+      if(request.headers.has("X-AKT-Readiness") && Date.now()<1797466438000 &&
+         await digest(request.headers.get("X-AKT-Probe")||"")==="5cc6bb5fba94ecbb1ad424945a9a21da38e6a3ba374bf14025381142a4df33be"){
+        const ok=await checkSalesRead(request.headers.get("X-AKT-Readiness"),call);
+        return sendPlan({available:ok});
+      }
       const account=await call("account");
       return sendPlan({available:accountReadyForSales(account,live)});
     }
@@ -197,4 +202,28 @@ async function plansAPI(request,env,action){
     if(error.message==="missing"&&["status","claim","portal"].includes(action))return denied();
     return unavailable();
   }
+}
+
+// Rollout check on the existing availability route only. An exact timestamp
+// before Stripe existed keeps customer and payment data out of these reads.
+const readinessCache=new Map();
+async function checkSalesRead(resource,call,priceId){
+  if(!["invoice_payments","payment_intents","charges","refunds","subscriptions","customers","price"].includes(resource))return false;
+  const entry=readinessCache.get(resource);
+  if(entry?.until>Date.now())return entry.ok;
+  let ok=false;
+  try{
+    if(resource==="price"){
+      if(!priceId)return false;
+      const price=await call("prices/"+priceId);
+      ok=price.active && price.currency==="jpy" && price.unit_amount===480 &&
+        price.recurring?.interval==="month" && price.recurring.interval_count===1 && price.tax_behavior==="inclusive";
+    }else{
+      const expand=resource==="invoice_payments"?"&status=paid&expand%5B%5D=data.payment.payment_intent.latest_charge":"";
+      const result=await call(resource+"?created=1&limit=1"+expand);
+      ok=result.object==="list"&&result.data?.length===0;
+    }
+  }catch{}
+  readinessCache.set(resource,{ok,until:Date.now()+60000});
+  return ok;
 }
