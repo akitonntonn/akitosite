@@ -7,9 +7,10 @@
 <p id="bundle"></p>
 <p id="overlap" hidden></p>
 <p id="notice" role="status">申込状況を確認しています…</p>
+<button class="alt" id="recheck" hidden>再確認する</button>
 <div id="rates">
 <button data-interval="month" disabled><span>月額プラン</span><b><span id="monthly">480</span><small>円 / 月</small></b><span class="action">月額を選ぶ</span></button>
-<button data-interval="year" disabled><span>年額プラン　<em id="discount">年1,960円お得</em></span><b><span id="yearly">3,800</span><small>円 / 年</small></b><span class="action">年額を選ぶ</span></button>
+<button data-interval="year" disabled><span>年額プラン <em id="discount">月払いより年1,960円お得</em></span><b><span id="yearly">3,800</span><small>円 / 年</small></b><span class="action">年額を選ぶ</span></button>
 </div>
 <div id="terms">
 <p>表示は選択したプランの税込料金です。年額の割引額は月額を12か月続けた場合との比較です。</p>

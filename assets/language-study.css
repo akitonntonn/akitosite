@@ -262,7 +262,11 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .save-note[data-st="error"]{color:var(--bad);cursor:pointer;text-decoration:underline}
 .save-note[data-st="saved"]{color:var(--jade)}
 .chip.sync[data-st="saved"]{color:var(--jade)} .chip.sync[data-st="error"]{color:var(--bad)} .chip.sync[data-st="local"],.chip.sync[data-st="connecting"],.chip.sync[data-st="saving"]{color:var(--ink-3)}
-@media (max-width:380px){.chip.sync span:last-child{display:none}}
+@media (max-width:420px){
+  .bar-row{flex-wrap:wrap;gap:6px 8px}
+  .chips{flex-wrap:wrap;max-width:100%;gap:4px}
+  .chips .chip{padding-inline:7px}
+}
 .diag{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:13px}
 .diag div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .diag span{color:var(--ink-2);font-weight:700}

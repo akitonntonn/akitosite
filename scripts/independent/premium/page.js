@@ -14,7 +14,7 @@
  const store="akt-order-v2-"+app;
  const sid=query.get("session_id");
  const order=()=>JSON.parse(localStorage.getItem(store)||"null");
- let busy=false,plan,enabled=false,pendingURL,polls=0,orderTimer;
+ let busy=false,plan,enabled=false,pendingURL,polls=0,orderTimer,lastMember;
  const max=app==="max";
  const label=max?"AKT MAX":name+" プレミアム";
  const prices=max?{month:"月額1,280円",year:"年額9,800円"}:{month:"月額480円",year:"年額3,800円"};
@@ -37,7 +37,16 @@
   catch{note("手続きを確認できません。通信状態とブラウザの保存設定を確認し、再読み込みしてください。");}
   finally{busy=false;buttons();}
  }
+ function unavailable(message="申し込み状況を取得できませんでした。通信状態を確認して再度お試しください。"){
+  enabled=false;
+  get("confirmBox").hidden=true;
+  get("recheck").hidden=false;
+  for(const el of document.querySelectorAll(".action"))el.textContent="確認できません";
+  note(message);
+ }
  function show(member){
+  lastMember=member;
+  get("recheck").hidden=true;
   const active=access.direct(app);
   get("confirmBox").hidden=true;
   get("pending").hidden=true;
@@ -46,12 +55,16 @@
   get("restore").hidden=active;
   get("terms").hidden=active;
   if(member?.ok){
-   get("saved").value=access.read(app);
+   const ended=!active&&!member.paymentIssue;
+   get("portal").textContent=ended?"過去の請求書を見る":"支払い方法・解約";
+   get("account").querySelector("details").hidden=ended;
+   get("saved").value=ended?"":access.read(app);
    get("saved").type="password";
    get("reveal").textContent="表示する";
    const end=new Date(member.until).toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo"});
    if(active)return note(label+" 契約中　"+prices[member.plan]+"（税込）　"+(member.cancelAtEnd?"終了日 ":"次回更新日 ")+end+"。会員キーを控えてください。");
    if(member.paymentIssue)return note("お支払いを確認できません。「支払い方法・解約」でご確認ください。");
+   return note("以前の契約は終了しています。"+(enabled?"再開するには期間を選んでください。":"新規申し込みの準備中です。"));
   }
   note(enabled?"契約する期間を選んでください。":"新規申し込みの準備中です。今は無料版をご利用いただけます。");
  }
@@ -59,9 +72,9 @@
  get("selected").textContent=label;
  if(max){
    get("monthly").textContent="1,280";get("yearly").textContent="9,800";
-   get("discount").textContent="年5,560円お得";
+   get("discount").textContent="月払いより年5,560円お得";
  }
- get("bundle").innerHTML=max?'4つの個別契約と比べて、月額で<b>640円</b>、年額で<b>5,400円</b>お得です。':'契約中の分野を組み合わせてミックス復習できます。<a href="?app=max">4分野をまとめるMAXを見る →</a>';
+ get("bundle").innerHTML=max?'4分野の個別プランの合計と比べて、MAXなら月払いで<b>月640円</b>、年払いで<b>年5,400円</b>お得です。':'契約中の分野を組み合わせてミックス復習できます。<a href="?app=max">4分野をまとめるMAXを見る →</a>';
  if(location.hash==="#restore")get("restore").open=true;
  if(!max)get("restore").insertAdjacentHTML("beforeend",'<p><a href="?app=max#restore">MAXの会員キーをお持ちの方はこちら</a></p>');
  get("planTitle").textContent=title;
@@ -93,7 +106,7 @@
  }
  get("resume").onclick=()=>route(pendingURL,"checkout");
  get("retry").onclick=()=>lock(checkOrder);
- get("back").onclick=()=>show();
+ get("back").onclick=()=>show(lastMember);
  for(const b of document.querySelectorAll("[data-interval]"))b.onclick=()=>{
    if(busy||!enabled||access.has(app))return;
    plan=b.dataset.interval;
@@ -109,6 +122,10 @@
      const open=JSON.parse(localStorage.getItem("akt-order-v2-"+k)||"null")?.session;
      if(!open&&!access.read(k))continue;
      const state=open?null:await access.check(k);
+     if(!open&&!state?.ok&&state?.code!==401){
+       unavailable(services[k][0]+"の契約を確認できません。通信状態を確認して再度お試しください。");
+       return true;
+     }
      if(open||!state?.ok||state.active||state.paymentIssue){
        enabled=false;get("rates").hidden=true;get("confirmBox").hidden=true;
        const box=get("overlap");box.hidden=false;
@@ -125,7 +142,8 @@
    if(await overlap())return;
    if(access.read(app)){
     const m=await access.check(app);
-    if(!m?.ok||m.active||m.paymentIssue){note("契約状況を再確認してください。");return;}
+    if(!m?.ok){unavailable("契約状況を再確認してください。");return;}
+    if(m.active||m.paymentIssue)return show(m);
    }
    const proof=(order()?.plan===plan&&order()?.proof)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
    localStorage.setItem(store,JSON.stringify({proof,plan}));
@@ -155,7 +173,10 @@
  get("copy").onclick=()=>lock(async()=>{await navigator.clipboard.writeText(get("saved").value);note("会員キーをコピーしました。安全な場所に保管してください。");});
  window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
  window.addEventListener("storage",e=>{if([app,...others].some(k=>e.key==="akt-order-v2-"+k||e.key==="akt-sub-v2-"+k))location.reload();});
- await lock(async()=>{
+ async function loadPage(){
+  get("recheck").hidden=get("overlap").hidden=get("confirmBox").hidden=true;
+  enabled=false;
+  note("申込状況を確認しています…");
   const o=order();
   if(sid&&o?.session!==sid){get("rates").hidden=true;return note("決済を始めたブラウザで契約を確認してください。");}
   if(o?.session&&query.has("cancelled")){
@@ -164,12 +185,19 @@
   }
   if(o?.session)return checkOrder();
   const [config,m]=await Promise.all([access.request("availability",{}).catch(()=>({ok:false})),access.check(app)]);
-  const canOrder=!!(config.ok&&config.available&&(!access.read(app)||m?.ok));
-  enabled=false;
-  if(!m?.active&&!m?.paymentIssue&&await overlap())return;
-  enabled=canOrder;
-  for(const b of document.querySelectorAll("[data-interval]"))if(!enabled)b.querySelector(".action").textContent="受付準備中";
+  if(m?.active||m?.paymentIssue)return show(m);
+  if(access.read(app)&&!m?.ok){
+   get("restore").open=m?.code===401;
+   return unavailable(m?.code===401?"会員キーを確認できません。契約中のサービスを選び、会員キーで復元してください。":"保存中の契約を確認できません。通信状態を確認して再度お試しください。");
+  }
+  if(await overlap())return;
+  enabled=config.ok&&config.available===true;
+  for(const b of document.querySelectorAll("[data-interval]")){
+   b.querySelector(".action").textContent=enabled?(b.dataset.interval==="month"?"月額":"年額")+"を選ぶ":"受付準備中";
+  }
   show(m);
-  if(access.read(app)&&!m?.ok)note("保存中の契約を確認できません。再読み込みするか、会員キーで復元してください。");
- });
+  if(!config.ok||typeof config.available!=="boolean")unavailable();
+ }
+ get("recheck").onclick=()=>lock(loadPage);
+ await lock(loadPage);
 })();

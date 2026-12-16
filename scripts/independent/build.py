@@ -19,8 +19,34 @@ if OUT.exists():
 OUT.mkdir(parents=True)
 
 
+def share_card(path, text):
+    cards = {"index.html":"languages", "premium/index.html":"premium", "quiz/index.html":"quiz",
+             "meicho/index.html":"meicho", "mix/index.html":"mix"}
+    if path not in cards:
+        return text
+    image = f"{ORIGIN}/assets/share/{cards[path]}.png"
+    url = ORIGIN + "/" + path.removesuffix("index.html")
+    title = re.search(r"<title>(.*?)</title>", text)[1]
+    desc = re.search(r'<meta name="description" content="([^"]+)"', text)[1]
+    tags = []
+    if 'rel="canonical"' not in text:
+        tags.append(f'<link rel="canonical" href="{url}">')
+    for key, value in {"og:site_name":NAME, "og:title":title, "og:description":desc, "og:type":"website",
+                       "og:url":url, "og:image":image, "og:image:width":"1200", "og:image:height":"630",
+                       "twitter:card":"summary_large_image", "twitter:image":image}.items():
+        field = "property" if key.startswith("og:") else "name"
+        prefix = f'<meta {field}="{key}"'
+        if prefix in text:
+            if key not in ("og:image", "og:site_name", "twitter:image"):
+                continue
+            text = re.sub(prefix + r"[^>]*>", "", text)
+        tags.append(f'{prefix} content="{value}">')
+    return text.replace("</head>", "\n".join(tags) + "\n</head>")
+
+
 def write(path, text):
     if STUDY and str(path).endswith(".html"):
+        text = share_card(str(path), text)
         if str(path) in ("korean/index.html","english/index.html","meicho/index.html","quiz/index.html","mix/index.html","premium/index.html") or 'class="drill"' in text:
             text=text.replace("<head>",'<head><script src="/assets/access.js"></script>',1)
         # No Google tag or requests until H5 approval and consent configuration.
@@ -62,7 +88,7 @@ def navigation(path, footer=False):
 
 
 def page(path, title, description, content, noindex=False):
-    image = "/korean/og.png" if STUDY else "/og.png"
+    image = "/assets/share/languages.png" if STUDY else "/og.png"
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     return f'''<!doctype html>
 <html lang="ja"><head>
@@ -119,7 +145,7 @@ def app_html(src, path):
             html = html.replace("<p></p>","")
             html = html.replace("<li><b>音声入力", "<li><b>音声の再生</b>：場面別会話の読み上げには端末・ブラウザの合成音声を使います。音声の種類によっては、読み上げる例文が音声サービスに送られることがあります。</li>\n<li><b>音声入力")
             html = html.replace("各事業者に、必要な範囲で情報が送られます。","各事業者に、該当する機能の利用時に必要な範囲で情報が送られる場合があります。")
-            html = html.replace('</main>', '<h2>名著クイズとAKTクイズ</h2><p>ミックス復習では、選んだ分野の学習記録と次の復習日を各サービスの保存領域に書き込みます。名著クイズの学習記録はブラウザに保存します。AKTクイズの問題集や学習記録もお使いのブラウザに保存します。写真の文字認識は端末内で行い、写真やノートの本文をサーバーに送りません。「答えを隠す」で作った問題では写真も端末内に保存されます。不要な問題集はメニューから削除できます。サイトデータを消すと記録も消えます。</p><p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
+            html = html.replace('</main>', '<h2>名著クイズとAKTクイズ</h2><p>ミックス復習では、選んだ分野の学習記録と次の復習日を各サービスの保存領域に書き込みます。名著クイズの学習記録はブラウザに保存します。AKTクイズの問題集や学習記録もお使いのブラウザに保存します。写真の文字認識は端末内で行い、写真やノートの本文をサーバーに送りません。編集中の写真や入力内容はこのブラウザに下書きとして保存し、AKTクイズのホームから削除できます。「答えを隠す」で作った問題では保存後も写真を端末内に残します。不要な問題集はメニューから削除できます。サイトデータを消すと記録も消えます。</p><p>旧サイトからの引き継ぎは本人の操作時だけ、同じブラウザのタブ間で学習記録と設定をコピーします。会員キーは対象外です。引き継ぎデータはサーバーに送りません。</p></main>')
     else:
         html = html.replace("/kondate/", "/").replace("家にある・余っている食材（、で区切る）", "家にある食材（読点で区切る）").replace("サンプル値です。自分の値に変えてください","初期値を変更できます")
         html = html.replace('体調と減量に合わせて、今日食べるものを決める', '食材と人数から、今日の献立を決める')
@@ -158,7 +184,10 @@ if STUDY:
     pricing=page("/premium/","プレミアムの料金と契約管理｜AKT語学","全4分野のミックス復習が使えるMAXは月額1,280円・年額9,800円。個別プランは月額480円・年額3,800円（すべて税込）。",read(paid/"page.inc"))
     write("premium/index.html",pricing.replace("</head>",'<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/premium/style.css"><script defer src="/premium/page.js"></script></head>'))
     write("_redirects","/english/premium /premium/?app=english 302\n")
-    for file in ("apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png"):
+    for asset in (HERE/"social").glob("*.png"):
+        copy(asset, "assets/share/" + asset.name)
+    copy(HERE/"social/meicho.png", "meicho/og.png")
+    for file in ("apple-touch-icon.png", "icon-192.png", "icon-512.png"):
         copy("meicho/" + file)
     write("meicho/manifest.webmanifest", read("meicho/manifest.webmanifest").replace("名著100冊", "名著1000冊"))
     books = app_html("meicho/index.html", "/meicho/").replace("← Hub", "← AKT語学")

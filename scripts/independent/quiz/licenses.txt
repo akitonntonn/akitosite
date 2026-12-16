@@ -1,3 +1,6 @@
+Korean OCR data: Tesseract tessdata_fast / kor.traineddata (Apache License 2.0)
+https://github.com/tesseract-ocr/tessdata_fast/blob/main/kor.traineddata
+Git blob 60986d44497689f3abace0b148199476d93292e1, distributed compressed with gzip.
 Lucide 1.8.0, Tesseract.js 6.0.1, Tesseract.js Core 6.0.0, @tesseract.js-data jpn and eng 1.0.0 (Apache License 2.0)
 
 ISC License

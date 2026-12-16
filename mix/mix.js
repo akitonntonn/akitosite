@@ -37,7 +37,7 @@ const cardOf = it => it.lang==="note"?it.item:STATES[it.lang]?.cards?.[it.id];
 /* ---------- 言葉のデータ ---------- */
 const ITEMS = {ko:new Map(),en:new Map(),book:new Map(),note:new Map()};
 MIX_BOOKS.forEach((book,id)=>ITEMS.book.set(String(id),{lang:"book",id,key:"book|"+id,book}));
-function addItem(lang, id, text, ja, t, theme){ ITEMS[lang].set(id, {key: lang + "|" + id, lang, id, text, ja, t, theme}); }
+function addItem(lang, id, text, ja, t, theme, pro=false){ ITEMS[lang].set(id, {key: lang + "|" + id, lang, id, text, ja, t, theme, pro}); }
 WORD_GROUPS.forEach(([group, theme, words]) => words.forEach(([en, ja]) => addItem("en", `${group}:${en}`, en, ja, /^[a-z]+$/i.test(en) ? "w" : "p", theme)));
 async function loadKorean(){
   // 基本の200件は韓国語アプリのページ内にあるので、そこから読み取る（IDは b0〜 の通し番号）
@@ -50,7 +50,7 @@ async function loadKorean(){
   try {
     const j = await (await fetch("../korean/words.json", {cache: "force-cache"})).json();
     const basic=new Set([...ITEMS.ko.values()].map(x=>x.text.replace(/[\s?!.,~]/g,"")));
-    j.items.forEach(a => { if(!basic.has(a[1].replace(/[\s?!.,~]/g,""))&&!ITEMS.ko.has(a[0])) addItem("ko", a[0], a[1], a[2], a[3], j.themes[a[4]]); });
+    j.items.forEach(a => { if(!basic.has(a[1].replace(/[\s?!.,~]/g,""))&&!ITEMS.ko.has(a[0])) addItem("ko", a[0], a[1], a[2], a[3], j.themes[a[4]], a[5]===1); });
   } catch {}
   (STATES.ko?.custom || []).forEach(x => { if(x && x.id && x.ko) addItem("ko", x.id, x.ko, x.ja, x.t || "w", x.theme || "追加"); });
 }
@@ -94,6 +94,7 @@ function noteGrade(it,ok){
     const d=data?.decks.find(d=>d.id===it.deck.id),x=d?.qs[it.i];
     if(!x||x.q!==it.item.q||x.a!==it.item.a||JSON.stringify(x.box)!==JSON.stringify(it.item.box)||
        (x.box && d.photo!==it.deck.photo))return false;
+    d.activity=crypto.randomUUID();
     x.done=true;x.wrong=!ok;
     if(!ok){x.lv=0;x.due=TODAY();}
     else if(!x.due||x.due<=TODAY()){
@@ -134,7 +135,10 @@ function daysLeft(it){
 }
 const isDue=it=>known(it)&&daysLeft(it)<=0;
 const weak=it=>{const c=cardOf(it);return !!(c?.wrong||c?.lastMiss||c?.l&&c?.i===0);};
-const allOf=k=>[...ITEMS[k].values()];
+const allOf=k=>{
+  const withPro=k!=="ko"||allowed("ko");
+  return [...ITEMS[k].values()].filter(it=>withPro||!it.pro);
+};
 const eligible=(k,mode)=>allOf(k).filter(it=>mode==="shuffle"||known(it)||k==="note");
 const choices=readJSON(prefsKey)||{};
 let selected=new Set(Array.isArray(choices.selected)?choices.selected:kinds);
@@ -214,7 +218,7 @@ function distinct(a, b){
 }
 function distractors(it, n){
   // 同じ言語の学習済みと基本の言葉から、同じ種類・同じテーマを優先して選ぶ
-  const pool = it.lang === "en" ? [...ITEMS.en.values()] : [...ITEMS.ko.values()].filter(x => x.id.startsWith("b") || cardOf(x));
+  const pool = it.lang === "en" ? allOf("en") : allOf("ko").filter(x => x.id.startsWith("b") || cardOf(x));
   const ranked = pool.filter(x => x !== it && distinct(it, x))
     .map(x => ({x, s: (x.t === it.t ? 5 : 0) + (x.theme === it.theme ? 3 : 0) + (cardOf(x) ? 1 : 0) + Math.random()}))
     .sort((a, b) => b.s - a.s);
@@ -242,7 +246,9 @@ async function answer(ok){
   if(it.lang==="book"||it.lang==="note"){
     const active=sess;
     sess.saving=true;
-    try{if(it.lang==="book")bookGrade(it,ok);else await noteGrade(it,ok);}
+    try{if(it.lang==="book" && navigator.locks)await navigator.locks.request("meicho_v2",()=>bookGrade(it,ok));
+    else if(it.lang==="book")bookGrade(it,ok);
+    else await noteGrade(it,ok);}
     catch{active.failed++;toast("保存できません。元の問題や保存設定を確認してください。","bad");}
     active.saving=false;
     if(sess!==active||view!=="session")return;
@@ -297,13 +303,17 @@ function checkScope(){
 function start(legacy=false){
   const fields=legacy?["ko","en"]:selection();
   if(legacy&&!bilingual()||!fields.length)return;
-  const q=makeQueue(fields,legacy?"due":mode);
+  // An empty language should not silently turn a bilingual round into a single-language one.
+  const useNew=legacy && mode==="due" && fields.some(k=>!eligible(k,"due").length);
+  const q=makeQueue(fields,useNew?"shuffle":mode);
   if(!q.length){toast("先に各サービスで学習するか、シャッフルを選んでください。");return;}
+  if(useNew)toast("復習できる言葉がないため、初めての言葉も混ぜます。");
   sess={q,fields,legacy,idx:0,count:0,combo:0,right:0,wrong:0,failed:0,bookStreak:0,
     by:{ko:0,en:0,book:0,note:0},xp:{ko:0,en:0,book:0},ups:[],firstTry:{},answered:false};
   view="session";render();autoAudio();window.scrollTo(0,0);
 }
 function lockHTML(){
+  if(Object.values(subjects).some(k=>AKTAccess.uncertain(k)))return '<section class="panel hero"><h2>ミックス復習</h2><p>契約を確認できると、学習を始められます。</p></section>';
   return `<section class="panel hero mix-offer">
     <div class="eyebrow">AKT MAX</div>
     <h2>4つの分野を、ひとつのクイズに。</h2>
@@ -330,7 +340,7 @@ function homeHTML(){
   ${fields.filter(k=>!eligible(k,mode).length).map(k=>`<a class="missing" href="/${subjects[k]}/">${k==="note"?(notesError?"保存領域を確認する":"自作問題を追加する"):(names[k]+"で学習する")} →</a>`).join("")}
   <div class="amount"><b>問題数</b>${[5,10,20].map(n=>`<button data-size="${n}" aria-pressed="${size===n}">${n}問</button>`).join("")}</div>
   <button class="btn big" id="go" ${count?"":"disabled"}>${count?Math.min(size,count)+"問でスタート":fields.length?"対象の問題がありません":"分野を選んでください"}</button>
-  ${bilingual()?'<button class="btn alt" id="legacy">英韓ミックスで復習する</button>':""}
+  ${bilingual()?'<button class="btn alt" id="legacy">英韓ミックスを始める</button>':""}
   ${AKTAccess.has("max")?"":'<a href="/premium/?app=max">MAXで全4分野を自由に混ぜる →</a>'}
   <p class="hint">間違えた問題は追加でもう一度。結果はこのブラウザの各サービスに保存します。</p></section>`;
 }

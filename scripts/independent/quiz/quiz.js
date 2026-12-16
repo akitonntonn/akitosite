@@ -32,6 +32,17 @@ function shuffle(arr){
 }
 function makeQuestions(text){
  const result=[],seen=new Set();
+ function add(q,a,note,answerAt){
+  a=a.trim();q=q.trim();
+  if(!a||q.replaceAll('（　　）','').trim().length<2)return;
+  if(q.includes(a)&&a.length>1)q=q.replaceAll(a,'（　　）');
+  const key=JSON.stringify([q,a]);
+  if(seen.has(key))return;
+  seen.add(key);
+  const x={q,a,note,autoNote:true};
+  if(answerAt>=0)x.noteParts=[note.slice(0,answerAt),note.slice(answerAt+a.length)];
+  result.push(x);
+ }
  for(let line of text.split(/[\n。]+/)){
   line=line.trim().replace(/^[\s●・◯■◆✓★*#-]+/,'').replace(/^[0-9０-９]+[.．、)）]\s*/,'').trim();
   line=line.replace(/^第[0-9０-９一二三四五六七八九十]+回[ 　]+/,'');
@@ -39,13 +50,23 @@ function makeQuestions(text){
   // Colons on photographed notes are often recognized as a middle dot.
   if(!/[:：]/.test(line))line=line.replace(/^([^・、。]{2,16})・([^・]{5,})$/,'$1：$2');
   let a,q;
-  const marked=line.match(/【(.+?)】|\[([^\]]+)\]/);
+  const marks=/【([^】]+)】|\[([^\]]+)\]/g;
+  const marked=[...line.matchAll(marks)];
+  if(marked.length){
+   const terms=marked.map(m=>(m[1]||m[2]).trim());
+   const full=line.replace(marks,(_,jp,en)=>(jp||en).trim());
+   for(const answer of new Set(terms)){
+    const blank=line.replace(marks,(_,jp,en)=>(jp||en).trim()===answer?'（　　）':(jp||en).trim());
+    const index=blank.indexOf('（　　）');
+    add(blank,answer,full,index===blank.lastIndexOf('（　　）')?index:-1);
+   }
+   continue;
+  }
   const pair=line.match(/^(.{1,60}?)(?:\s*[:：⇒→＝=\t]\s*|\s+[-–—]\s+)(.+)$/);
   const end=line.match(/^(.{5,}?)(?:を|が)([^、。はを]{2,25})と(?:いう|呼ぶ|いいます)$/);
   const joined=line.match(/^([一-龠々ぁ-んァ-ヴ]{1,10}?(?:記憶|学習|効果|理論|現象|原則|原理|法則|作用|細胞|価格|費用))([一-龠々ァ-ヴ].{5,})$/);
   const def=line.match(/^([^、。]{1,24}?)(とは|は|では|には|が)(.{4,})$/);
-  if(marked){a=marked[1]||marked[2];q=line.replace(marked[0],'（　　）');}
-  else if(pair){
+  if(pair){
     if(/[?？]$/.test(pair[1])){q=pair[1];a=pair[2];}
     else {a=pair[1];q='次の説明に当てはまる用語は？\n'+pair[2];}
   }else if(end){a=end[2];q=end[1]+'を何と呼ぶ？';}
@@ -57,26 +78,46 @@ function makeQuestions(text){
    if(!a)continue;
    q=line.replaceAll(a,'（　　）');
   }
-  a=a.trim();q=q.trim();
-  if(!a||q.replaceAll('（　　）','').trim().length<2||seen.has(q))continue;
-  if(q.includes(a)&&a.length>1)q=q.replaceAll(a,'（　　）');
-  seen.add(q);result.push({q,a,note:line});
-  if(result.length===100)break;
+  const atEnd=pair?/[?？]$/.test(pair[1]):!!end;
+  const at=atEnd?line.lastIndexOf(a.trim()):line.indexOf(a.trim());
+  add(q,a,line,at);
  }
  return result;
 }
 async function readPhoto(photo,status){
  const base=location.origin+"/quiz/ocr/";
  const workerPath=base+"worker.min.js";
- let worker, timer;
+ let worker, timer, stopped=false;
  const job=async()=>{
-    worker=await Tesseract.createWorker("jpn+eng",1,{workerPath,langPath:base,corePath:base+'tesseract-core-lstm.wasm.js',workerBlobURL:false,cachePath:'akt-ocr-v1',
+    worker=await Tesseract.createWorker("kor+jpn+eng",1,{workerPath,langPath:base,corePath:base+'tesseract-core-lstm.wasm.js',workerBlobURL:false,cachePath:'akt-ocr-v1',
      errorHandler:()=>{}, logger:m=>{if(m.status==='recognizing text')status('文字を読み取り中… '+Math.round(m.progress*100)+'%');}});
 
+    if(stopped){worker.terminate();return;}
     await worker.setParameters({tessedit_pageseg_mode:'6'});
-    const {data:out}=await worker.recognize(photo);
-    return out.text.replace(/([^a-zA-Z0-9\s]) +(?=[^a-zA-Z0-9\s])/g,'$1').trim();
+    let {data:out}=await worker.recognize(photo);
+    // Notes generally form a single block. Retry uncertain, more complex layouts
+    // with automatic page segmentation, keeping the more confident result.
+    const retry=out.confidence<65||!out.text.trim();
+    if(retry&&!stopped){
+      status('文字を読み取り中… 写真内の文字の位置を再確認しています。');
+      await worker.setParameters({tessedit_pageseg_mode:'3'});
+      let second=await worker.recognize(photo).catch(()=>null);
+      if(!second?.data.text.trim()&&!stopped){
+        // Try a smaller overview if page segmentation returned no blocks at all.
+        const img=new Image();img.src=photo;await img.decode();
+        const scale=1024/Math.max(img.width,img.height);
+        if(scale<1&&!stopped){
+          const c=document.createElement('canvas');c.width=img.width*scale;c.height=img.height*scale;
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          second=await worker.recognize(c).catch(()=>null);
+        }
+      }
+      if(second?.data.text.trim()&&(!out.text.trim()||second.data.confidence>out.confidence))out=second.data;
+    }
+    const text=out.text.replace(/([^a-zA-Z0-9가-힣\s]) +(?=[^a-zA-Z0-9가-힣\s])/g,'$1')
+      .replace(/ *[:：](?: *[:：])+ */g,'：').trim();
+    return {text,retry};
  };
  try{return await Promise.race([job(),new Promise((_,reject)=>{timer=setTimeout(reject,60000);})]);}
- finally{clearTimeout(timer);worker?.terminate();}
+ finally{stopped=true;clearTimeout(timer);worker?.terminate();}
 }

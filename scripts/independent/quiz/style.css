@@ -243,3 +243,6 @@ input,textarea{border-radius:10px;border:1px solid #cddcda;padding:11px 13px;bac
 @media(max-width:540px){.quota a{width:100%;text-align:center}}
 
 .mix-link{font-size:14px;color:#007164;font-weight:700}
+.draft-row{display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px;background:#fff6db;border-radius:14px}
+.draft-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.draft-row button{flex:none}

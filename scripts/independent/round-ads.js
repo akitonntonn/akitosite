@@ -12,7 +12,7 @@
   // Call only from the site consent manager, after the H5 application
   // for this origin has been approved. Never initialized by the local build.
   function configure({origin,client,approved,consent,premium=member()}){
-    if(!approved || !consent || premium || location.origin!==origin ||
+    if(!approved || !consent || premium || member() || location.origin!==origin ||
        location.protocol!=="https:" || !/^ca-pub-\d{16}$/.test(client)){
       enable(false);
       return;
@@ -31,9 +31,9 @@
   }
   function member(){
     const service=location.pathname.split("/")[1];
-    if(["quiz","english","korean","meicho"].includes(service))return !!window.AKTAccess?.has(service);
     const language=document.querySelector('.drilltop [aria-pressed="true"]')?.dataset.lang;
-    return !!window.AKTAccess?.has(language==="en"?"english":"korean");
+    const app=["quiz","english","korean","meicho"].includes(service)?service:language==="en"?"english":"korean";
+    return !!(window.AKTAccess?.has(app)||window.AKTAccess?.uncertain?.(app));
   }
 
   // No external assets, click tracking, or third-party scripts for house ads.
@@ -106,14 +106,14 @@
   // A mistake is consumed once: house spot now, or a single eligible H5
   // opportunity at the end of the round, never both.
   function miss(round,eligible=true,premium=member()){
-    if(premium)return;
+    if(premium||member())return;
     if(round.deferAd || (ready && eligible)){round.deferAd=true;return;}
     return run(false);
   }
   function finish(round,premium=member()){
     if(!round.deferAd)return;
     round.deferAd=false;
-    if(!premium)return run(true);
+    if(!premium&&!member())return run(true);
   }
   window.AKTRoundAds={configure,enable,miss,finish};
 })();

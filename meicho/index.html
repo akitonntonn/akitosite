@@ -64,6 +64,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .chip[aria-pressed="false"]{opacity:.62}
 .chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
 .chiprow{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;gap:10px}
+.mini:disabled{color:var(--mute);text-decoration:none;cursor:default}
 .mini{border:none;background:none;color:var(--a);font:700 12.5px/1 "Zen Kaku Gothic New",sans-serif;cursor:pointer;text-decoration:underline;padding:4px}
 .btn{border:2.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:900 15px/1 "Zen Kaku Gothic New",sans-serif;padding:15px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s;white-space:nowrap}
 .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
@@ -1319,7 +1320,44 @@ if(!st.cards||typeof st.cards!=="object"){
 if(!st.cats||typeof st.cats!=="object")st.cats={};
 Object.keys(CATS).forEach(function(k){if(typeof st.cats[k]!=="boolean")st.cats[k]=true;});
 if(typeof st.dayStreak!=="number")st.dayStreak=0;
-function save(){try{localStorage.setItem(LS,JSON.stringify(st));}catch(e){}}
+// Category preferences never write the learning record. Mix takes this same
+// lock before updating a book, so answers from concurrent tabs accumulate.
+const CAT_KEY=LS+"_categories";
+function syncBooks(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(LS));
+    if(saved?.cards) Object.assign(st,saved,{cats:st.cats});
+    const chosen=JSON.parse(localStorage.getItem(CAT_KEY));
+    if(chosen&&Object.keys(CATS).some(k=>chosen[k]===true)){
+      for(const k of Object.keys(CATS))st.cats[k]=chosen[k]===true;
+    }
+  }catch{}
+}
+function saveCategories(){
+  try{localStorage.setItem(CAT_KEY,JSON.stringify(st.cats))}
+  catch{toast("このブラウザで分野の設定を保存できませんでした")}
+  renderCats();renderHome();
+}
+function bookWrite(change){
+  const write=()=>{
+    syncBooks();
+    change();
+    try{
+      const {cats,...record}=st;
+      if(!localStorage.getItem(CAT_KEY))localStorage.setItem(CAT_KEY,JSON.stringify(cats));
+      localStorage.setItem(LS,JSON.stringify(record));
+    }catch{toast("記録を保存できません。ブラウザの保存設定を確認してください")}
+  };
+  if(navigator.locks)return navigator.locks.request(LS,write);
+  write();
+}
+function resumeBooks(){
+  syncBooks();
+  if($("home").classList.contains("on")){renderCats();renderHome();}
+}
+syncBooks();
+window.addEventListener("storage",e=>{if([LS,CAT_KEY].includes(e.key))resumeBooks()});
+window.addEventListener("pageshow",e=>{if(e.persisted)resumeBooks()});
 
 /* ---- ユーティリティ ---- */
 var $=function(id){return document.getElementById(id);};
@@ -1335,7 +1373,7 @@ function touchDay(){
   var today=dayKey();
   if(st.lastDay===today)return;
   st.dayStreak=(st.lastDay===dayKey(Date.now()-DAY))?(st.dayStreak+1):1;
-  st.lastDay=today;save();
+  st.lastDay=today;
 }
 function schedule(i,ok){
   var now=Date.now();var c=st.cards[i]||{b:-1,d:0,s:0,c:0};
@@ -1382,6 +1420,9 @@ function renderHome(){
 
 /* カテゴリチップ */
 function renderCats(){
+  const all=Object.keys(CATS).every(k=>st.cats[k]);
+  $("toggleAll").disabled=all;
+  $("toggleAll").textContent=all?"すべて選択中":"すべて選択";
   var box=$("cats");box.innerHTML="";
   Object.keys(CATS).forEach(function(k){
     var b=document.createElement("button");
@@ -1392,16 +1433,14 @@ function renderCats(){
       var on=b.getAttribute("aria-pressed")==="true";
       var cnt=Object.keys(st.cats).filter(function(x){return st.cats[x];}).length;
       if(on&&cnt<=1){toast("最低1つは選んでね");return;}
-      st.cats[k]=!on;b.setAttribute("aria-pressed",st.cats[k]?"true":"false");save();renderHome();
+      st.cats[k]=!on;saveCategories();
     };
     box.appendChild(b);
   });
 }
 $("toggleAll").onclick=function(){
-  var allOn=Object.keys(st.cats).every(function(k){return st.cats[k];});
-  Object.keys(st.cats).forEach(function(k){st.cats[k]=!allOn;});
-  if(allOn){var first=Object.keys(CATS)[0];st.cats[first]=true;}
-  save();renderCats();renderHome();
+  for(const k of Object.keys(CATS))st.cats[k]=true;
+  saveCategories();
 };
 
 /* ---- セッション構築（分散＋新規＋インターリーブ） ---- */
@@ -1493,7 +1532,7 @@ function missedBooks(){
 function renderBookPro(){
   const active=window.AKTAccess?.has("meicho");
   $("bookPro").hidden=!active;
-  $("bookOffer").hidden=active;
+  $("bookOffer").hidden=active||!!window.AKTAccess?.uncertain?.("meicho");
   $("bookPlans").textContent=active?"名著クイズの契約管理 →":"名著クイズのプレミアムを見る →";
   const misses=missedBooks();
   $("retryBooks").textContent="前回間違えた本を復習（"+misses.length+"冊）";
@@ -1516,18 +1555,22 @@ $("bookSearch").oninput=function(){
 };
 window.addEventListener("akt-access",renderBookPro);
 function startSession(ids){
-  touchDay();
+  syncBooks();
   run={queue:Array.isArray(ids)?ids:buildQueue(),i:0,correct:0,answered:0,streak:0,log:[],requeued:{}};
+  run.newBooks=new Set(run.queue.filter(i=>!st.cards[i]));
+  run.planned=run.newBooks.size;
+  run.initial=run.queue.length;
+  run.seen=new Set();
   if(!run.queue.length){toast("分野を1つ以上選んでね");return;}
   renderQ();show("quiz");
 }
 /* 未学習の名著は、出題の前にまず内容（キーワード・考え方・要点）を見て覚えてもらう（韓国語アプリと同じ「先に学ぶ」方式） */
 function renderLearn(idx){
   var b=BOOKS[idx];run.cur={learn:true,idx:idx,book:b};
-  $("qCount").textContent=(run.i+1)+" / "+run.queue.length;
+  $("qCount").textContent="覚える "+((run.learned||0)+1)+"/"+run.planned+"冊";
   $("qStreak").textContent="🔥 "+run.streak;
   $("qXp").textContent=run.correct+"問正解";
-  $("progFill").style.width=(run.i/run.queue.length*100)+"%";
+  $("progFill").style.width=(run.i/(run.queue.length+run.newBooks.size)*100)+"%";
   $("qTag").textContent="📖 はじめての名著 · まず覚えよう";
   $("qText").textContent="『"+b.t+"』";
   var qq=$("qQuote");qq.hidden=false;qq.textContent=b.a+" ／ "+catLabel(b.c);
@@ -1540,9 +1583,14 @@ function renderLearn(idx){
     +'<p class="learn-tip">このあと、覚えたかどうかのクイズが出ます</p>';
   box.appendChild(card);
   var btn=document.createElement("button");btn.type="button";btn.className="btn big learn-next";btn.textContent="覚えた！次へ";
-  btn.onclick=function(){
-    if(!st.cards[idx])st.cards[idx]={b:0,d:Date.now(),s:0,c:0};
-    run.learned=(run.learned||0)+1;save();
+  btn.onclick=async function(){
+    btn.disabled=true;$("quitBtn").disabled=true;
+    try{await bookWrite(()=>{
+      touchDay();
+      if(!st.cards[idx])st.cards[idx]={b:0,d:Date.now(),s:0,c:0};
+    });}finally{$("quitBtn").disabled=false}
+    run.newBooks.delete(idx);
+    run.learned=(run.learned||0)+1;
     var pos=Math.min(run.i+3,run.queue.length);run.queue.splice(pos,0,idx);
     run.i++;renderQ();
   };
@@ -1552,12 +1600,14 @@ function renderLearn(idx){
 function renderQ(){
   if(run.i>=run.queue.length){finishSession();return;}
   var idx0=run.queue[run.i];
-  if(!st.cards[idx0]){renderLearn(idx0);return;}
+  if(run.newBooks.has(idx0)){renderLearn(idx0);return;}
   var q=buildQ(idx0);run.cur=q;
-  $("qCount").textContent=(run.i+1)+" / "+run.queue.length;
+  const retry=run.seen.has(idx0);
+  if(!retry)run.seen.add(idx0);
+  $("qCount").textContent=retry?"追加の復習":"確認 "+run.seen.size+"/"+run.initial+"問";
   $("qStreak").textContent="🔥 "+run.streak;
   $("qXp").textContent=run.correct+"問正解";
-  $("progFill").style.width=(run.i/run.queue.length*100)+"%";
+  $("progFill").style.width=(run.i/(run.queue.length+run.newBooks.size)*100)+"%";
   $("qTag").textContent=q.tag;
   $("qText").textContent=q.text;
   var qq=$("qQuote");if(q.quote){qq.hidden=false;qq.textContent=q.quote;}else{qq.hidden=true;}
@@ -1566,24 +1616,27 @@ function renderQ(){
   q.choices.forEach(function(ch,idx){var b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML='<span class="mk">'+marks[idx]+'</span><span>'+esc(ch)+'</span>';b.onclick=function(){answer(ch,b);};box.appendChild(b);});
   $("expl").classList.remove("on");$("nextBtn").style.display="none";
 }
-function answer(choice,btn){
+async function answer(choice,btn){
   var q=run.cur;if(q.answered)return;q.answered=true;
   var ok=choice===q.correct;
   $("opts").querySelectorAll(".opt").forEach(function(o){o.disabled=true;var label=o.querySelector("span:last-child").textContent;if(label===q.correct)o.classList.add("ok");else if(o===btn)o.classList.add("ng");else o.classList.add("dim");});
   var hint=$("rHint");if(hint)hint.style.display="none";
-  schedule(q.idx,ok);
-  st.total++;run.answered++;
-  run.log.push({book:q.book,ok:ok});
-  if(ok){
-    run.correct++;st.correct++;run.streak++;if(run.streak>st.best)st.best=run.streak;
-    var bonus=run.streak>=2?Math.min((run.streak-1)*2,20):0;st.xp+=10+bonus;
-    if(run.streak>=3)toast("🔥 "+run.streak+"連続正解！");
-  }else{
-    run.streak=0;
-    var rc=run.requeued[q.idx]||0;
-    if(rc<2){run.requeued[q.idx]=rc+1;var pos=Math.min(run.i+4,run.queue.length);run.queue.splice(pos,0,q.idx);}
-  }
-  save();
+  $("quitBtn").disabled=true;
+  try{await bookWrite(()=>{
+    touchDay();
+    schedule(q.idx,ok);
+    st.total++;run.answered++;
+    run.log.push({book:q.book,ok:ok});
+    if(ok){
+      run.correct++;st.correct++;run.streak++;if(run.streak>st.best)st.best=run.streak;
+      var bonus=run.streak>=2?Math.min((run.streak-1)*2,20):0;st.xp+=10+bonus;
+      if(run.streak>=3)toast("🔥 "+run.streak+"連続正解！");
+    }else{
+      run.streak=0;
+      var rc=run.requeued[q.idx]||0;
+      if(rc<2){run.requeued[q.idx]=rc+1;var pos=Math.min(run.i+4,run.queue.length);run.queue.splice(pos,0,q.idx);}
+    }
+  });}finally{$("quitBtn").disabled=false}
   var v=$("verdict");v.className="verdict "+(ok?"y":"n");v.textContent=ok?"✓ 正解！覚えた！":"✗ おしい！ここで覚えよう";
   $("eBk").textContent="📘 "+q.book.t;
   $("eAu").innerHTML=esc(q.book.a)+" ／ <span class='cat'>"+catLabel(q.book.c)+"</span>";

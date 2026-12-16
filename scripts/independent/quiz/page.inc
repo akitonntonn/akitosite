@@ -14,6 +14,7 @@
 <script src="/assets/round-ads.js" defer></script>
 <script src="/quiz/ocr/tesseract.min.js" defer></script>
 <script src="/quiz/quiz.js" defer></script>
+<script src="/quiz/storage.js" defer></script>
 <script src="/quiz/app.js" defer></script>
 </head><body>
 {{SYMBOLS}}

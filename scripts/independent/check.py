@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import json
+import struct
 from scenes import SCENES
 import xml.etree.ElementTree as ET
 
@@ -95,6 +96,13 @@ assert "renderLearn(" in (study / "meicho/index.html").read_text()
 assert "https://akitosite.com/meicho/" in (study / "meicho/index.html").read_text()
 assert (study / "quiz/ocr/jpn.traineddata.gz").is_file()
 assert (study / "quiz/ocr/eng.traineddata.gz").is_file()
+assert (study / "quiz/ocr/kor.traineddata.gz").is_file()
+for slug in ("", "premium", "quiz", "meicho", "mix"):
+    card = "assets/share/" + (slug or "languages") + ".png"
+    html = (study / slug / "index.html").read_text()
+    assert html.count('property="og:image"') == html.count('name="twitter:image"') == 1
+    assert html.count('content="https://aktlanguages.com/' + card + '"') == 2
+    assert struct.unpack(">II", (study/card).read_bytes()[16:24]) == (1200, 630)
 assert (study / "quiz/ocr/tesseract-core-lstm.wasm.js").is_file()
 assert "connect-src 'self'" in (study / "_headers").read_text().split("/quiz/*")[1]
 assert not (root / "quiz").exists()

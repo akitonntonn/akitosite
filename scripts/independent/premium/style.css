@@ -20,7 +20,7 @@ body main h1{font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;margin:2
 #rates button:disabled{opacity:1;cursor:default}
 #rates b{font-size:2rem}
 #rates small{font-size:.92rem;margin-left:5px}
-#rates em{font-size:.78rem;font-style:normal;color:#86521a;padding:4px 9px;background:#ffefc8;border-radius:8px}
+#rates em{display:inline-block;font-size:.78rem;font-style:normal;color:#86521a;padding:4px 9px;background:#ffefc8;border-radius:8px}
 #rates .action{font-size:.85rem;color:#007565}
 #rates button:disabled .action{color:#52646a}
 #terms,.fine,.legal{color:#4f636a;font-size:.86rem}
@@ -45,7 +45,7 @@ body main h1{font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;margin:2
  #rates:not([hidden]){grid-template-columns:1fr;gap:6px}
  #rates button{padding:10px 14px;gap:0;position:relative;font-size:.9rem}
  #rates b{font-size:1.48rem}
- #rates .action{position:absolute;bottom:15px;right:12px;font-size:.75rem}
+ #rates .action{align-self:flex-end;font-size:.8rem}
 }
 @media(max-width:380px){.introPlan img{display:none}}
 
