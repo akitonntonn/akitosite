@@ -33,7 +33,7 @@ globalThis.KaradaSync = (() => {
 
     const state = { ...remote };
     for (const key of Object.keys(local)) {
-      if (key === 'inventory' || key === 'meals') state[key] = mergeRecords(base[key], local[key], remote[key]);
+      if (key === 'inventory' || key === 'meals' || key === 'customFoods') state[key] = mergeRecords(base[key], local[key], remote[key]);
       else if (key === 'checked' || key === 'stretchDone') state[key] = mergeChecks(base[key], local[key], remote[key]);
       else state[key] = choose(base[key], local[key], remote[key]);
     }

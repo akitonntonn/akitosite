@@ -225,10 +225,19 @@ window.KondateFoods = (() => {
   }
   const groups=window.KondateDetails;
   const count=groups.reduce((n,g)=>n+g.labels.length,labels.length);
+  // Custom nutrient IDs follow the pinned composition edition and supplement order.
+  const offsets=new Map();
+  let offset=labels.length;
+  for(const group of groups){offsets.set(group,offset);offset+=group.labels.length}
   function components(food,amount,group){
     if(!food)return [];
     const {labels:columns,rows}=group||{labels};
 
+    if(food.basis){
+      const {base,values}=food.basis;
+      const start=offsets.get(group)||0;
+      return columns.map((_,i)=>values[start+i]==null?null:Number((values[start+i]*amount/base).toFixed(6)));
+    }
     const weights=food.parts||{[food.id]:1};
     return columns.map((_,i)=>{
       let sum=0,trace=false;
@@ -244,7 +253,7 @@ window.KondateFoods = (() => {
   }
   function calculate(food,amount){
     const values=components(food,amount);
-    const result={name:food.name,portion:amount+(food.parts?'人前':'g'),foodId:food.id,amount,values};
+    const result={name:food.name,basis:food.basis,portion:amount+(food.basis?.unit||(food.parts?'人前':'g')),foodId:food.id,amount,values};
     keys.forEach((k,i)=>result[k]=values[i]==null?null:values[i]==='Tr'?0:Math.round(values[i]*10)/10);
     return result;
   }

@@ -13,6 +13,13 @@ globalThis.KaradaBackup = (() => {
     return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === value;
   };
 
+  function validBasis(b){
+    return isObject(b) && ['g','ml','人前','個','食','袋','本','杯','枚'].includes(b.unit) &&
+      inRange(b.base,0.01,2000) && isObject(b.values) && Object.keys(b.values).length>0 &&
+      Object.entries(b.values).every(([k,v])=>/^(0|[1-9]\d{0,2})$/.test(k) && +k<171 &&
+        inRange(v,0,+k===0?10000:+k<5?2000:100000000));
+  }
+
   function validProfile(p) {
     return isObject(p) && ['male','female'].includes(p.sex) &&
       inRange(p.height, 130, 220) && inRange(p.weight, 35, 250) && inRange(p.age, 18, 80) &&
@@ -45,9 +52,12 @@ globalThis.KaradaBackup = (() => {
     if (backup?.format !== version || !isObject(data) || !validProfile(data.profile) ||
         !uniqueRows(data.inventory, row => row.name && isText(row.name, 500) &&
           inRange(row.qty, 0, 1_000_000) && isText(row.unit, 16) && (row.fresh == null || isText(row.fresh, 40))) ||
+        (data.customFoods!==undefined && !uniqueRows(data.customFoods, row=>row.id.startsWith('C:') &&
+          isText(row.name,100) && row.name.trim() && validBasis(row.basis))) ||
         !uniqueRows(data.meals, row => isDay(row.date) && mealSlots.has(row.slot) &&
           row.name && isText(row.name, 100) && isText(row.portion, 80) &&
           (row.nutrition == null || (isObject(row.nutrition) && isText(row.nutrition.id,120) &&
+            (row.nutrition.id.startsWith('C:') ? validBasis(row.nutrition.basis) : row.nutrition.basis===undefined) &&
             inRange(row.nutrition.amount,0.01,2000) && Array.isArray(row.nutrition.values) &&
             row.nutrition.values.length===52 && row.nutrition.values.every(v=>v===null || v==='Tr' || inRange(v,0,100000000)))) &&
           ['kcal','protein','fat','carbs','fiber'].every(key => row[key] === null || inRange(row[key], 0, key === 'kcal' ? 10000 : 2000))) ||
@@ -57,7 +67,7 @@ globalThis.KaradaBackup = (() => {
       throw new Error('AKTからだから書き出した記録ファイルを選んでください。');
     }
     return {
-      profile: data.profile, inventory: data.inventory, meals: data.meals,
+      customFoods: data.customFoods??[], profile: data.profile, inventory: data.inventory, meals: data.meals,
       checked: data.checked, stretchDone: data.stretchDone, profileConfirmed: data.profileConfirmed
     };
   }

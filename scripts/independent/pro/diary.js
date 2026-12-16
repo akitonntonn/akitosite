@@ -46,8 +46,129 @@ window.KaradaDiary = (() => {
   const precise=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:3});
   const readable=v=>v==='Tr'?'微量':v>0&&v<0.001?'0.001未満':precise.format(v);
   const sourceTitle='文部科学省「日本食品標準成分表（八訂）増補2023年」から引用・加工';
+  // A meal carries a copy of its original basis so editing a template never rewrites history.
+  function foodFor(snapshot){
+    return snapshot?.basis ? snapshot : foods?.items.get(snapshot?.id);
+  }
+  function setupCustom(){
+    const dialog=get('customDialog'),form=get('customForm'),rows=get('customRows');
+    const name=get('customName'),base=get('customBase'),unit=get('customUnit');
+    const error=get('customError'),container=get('customNutrients');
+    let original=null;
+    const inputs=[];
+    function fieldsFor(group,start,end,title){
+      const section=document.createElement(title?'details':'div');
+      if(title){
+        const summary=document.createElement('summary');
+        summary.textContent=title;
+        section.append(summary);
+      }
+      const grid=document.createElement('div');
+      grid.className='form-grid';
+      for(let j=start;j<end;j++){
+        const i=inputs.length;
+        const field=document.createElement('div'),label=document.createElement('label'),input=document.createElement('input');
+        field.className='field';
+        input.type='number';input.inputMode='decimal';input.min=0;input.max=i===0?10000:i<5?2000:100000000;
+        input.step='any';input.id='customValue'+i;
+        label.htmlFor=input.id;
+        label.textContent=group.labels[j]+'（'+group.units[j]+'）';
+        inputs.push(input);
+        field.append(label,input);grid.append(field);
+      }
+      section.append(grid);container.append(section);
+    }
+    function openEditor(item){
+      if(!inputs.length){
+        fieldsFor(foods,0,6);
+        fieldsFor(foods,6,21,'水分・コレステロール・ミネラル');
+        fieldsFor(foods,21,35,'ビタミン');
+        fieldsFor(foods,35,52,'その他の成分・換算値');
+        for(const group of foods.groups)fieldsFor(group,0,group.labels.length,group.title);
+      }
+      original=item;
+      form.reset();
+      error.textContent='';
+      name.value=item?.name??get('mealName').value.trim();
+      const basis=item?.basis;
+      base.value=basis?.base??selected?.amount??100;
+      unit.value=basis?.unit??selected?.basis?.unit??(selected&&foods.items.get(selected.id)?.parts?'人前':'g');
+      inputs.forEach((input,i)=>{
+        input.value=basis?(basis.values[i]??''):(i<5?get('meal-'+nutrients[i]).value:'');
+      });
+      container.querySelectorAll('details').forEach(el=>el.open=false);
+      get('customDelete').hidden=!item;
+      get('customTitle').textContent=item?'マイ食品を編集':'自分の食品を登録';
+      get('customSave').textContent=item?'変更を保存':'登録して食事に使う';
+      rows.hidden=true;form.hidden=false;
+      if(!dialog.open)dialog.showModal();
+      dialog.scrollTop=0;
+      name.focus();
+    }
+    function use(item){
+      dialog.close();
+      get('mealBrand').value='';
+      chooseMeal(foods.calculate(item,item.basis.base),false);
+    }
+    function openList(){
+      hideChoices();
+      get('customTitle').textContent='マイ食品';
+      form.hidden=true;rows.hidden=false;
+      rows.textContent=data.customFoods.length?'食品名を押すと食事に使えます。':'まだ登録がありません。';
+      for(const item of data.customFoods){
+        const row=document.createElement('section'),pick=document.createElement('button'),edit=document.createElement('button');
+        pick.textContent=item.name+'　'+item.basis.base+item.basis.unit;
+        pick.onclick=()=>use(item);
+        edit.textContent='編集';edit.className='btn ghost';edit.onclick=()=>openEditor(item);
+        row.append(pick,edit);rows.append(row);
+      }
+      const add=document.createElement('button');
+      add.className='btn ghost';add.textContent='＋ 自分の食品を登録';add.onclick=()=>openEditor(null);
+      rows.append(add);
+      if(!dialog.open)dialog.showModal();
+      dialog.scrollTop=0;
+    }
+    function stale(){
+      if(!original||JSON.stringify(original)===JSON.stringify(data.customFoods.find(x=>x.id===original.id)))return false;
+      error.textContent='ほかの端末で変更されました。マイ食品から開き直してください。';
+      return true;
+    }
+    unit.onchange=()=>{
+      if(!original&&base.value==='100'&&!['g','ml'].includes(unit.value))base.value='1';
+    };
+    get('customAdd').onclick=()=>{hideChoices();openEditor(null)};
+    get('customList').onclick=openList;
+    get('customClose').onclick=()=>dialog.close();
+    get('customDelete').onclick=()=>{
+      if(!original||stale()||!confirm('マイ食品から削除しますか？ 記録済みの食事は残ります。'))return;
+      data.customFoods=data.customFoods.filter(x=>x.id!==original.id);
+      openList();onChange('マイ食品から削除しました');
+    };
+    form.oninput=()=>{error.textContent=''};
+    form.addEventListener('invalid',e=>{
+      const section=e.target.closest('details');
+      if(section)section.open=true;
+    },true);
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if(stale())return;
+      if(!name.value.trim()){name.focus();return}
+      const values={};
+      inputs.forEach((input,i)=>{if(input.value!=='')values[i]=input.valueAsNumber});
+      if(!Object.keys(values).length){error.textContent='栄養値を1項目以上入力してください。';return}
+      const item={id:original?.id??'C:'+crypto.randomUUID(),name:name.value.trim(),basis:{base:base.valueAsNumber,unit:unit.value,values}};
+      if(original){
+        data.customFoods=data.customFoods.map(x=>x.id===item.id?item:x);
+        openList();
+      }else{
+        data.customFoods.unshift(item);
+        use(item);
+      }
+      onChange('マイ食品を保存しました');
+    };
+  }
   function nutrientTable(records,group) {
-    const rows=records.map(r=>group?foods.components(foods.items.get(r.nutrition?.id),r.nutrition?.amount,group):
+    const rows=records.map(r=>group?foods.components(foodFor(r.nutrition),r.nutrition?.amount,group):
       r.nutrition?.values||foods.keys.map(k=>r[k]));
     const {labels,units}=group||foods;
     return '<dl>'+labels.map((label,i)=>{
@@ -84,6 +205,7 @@ window.KaradaDiary = (() => {
   }
   function clearScale(){
     selected=null;
+    get('foodValues').replaceChildren();
     get('foodScale').hidden=get('foodQty').disabled=get('foodFacts').hidden=true;
     get('foodFacts').open=get('foodBreakdown').open=false;
     get('portionField').hidden=false;
@@ -94,21 +216,23 @@ window.KaradaDiary = (() => {
     const known=values.filter(v=>v!=null).length;
     get('foodFacts').querySelector('summary').textContent='成分の内訳（基本 '+known+' / '+values.length+' 項目に値あり）';
     const facts=get('foodFacts');
-    const refresh=()=>{if(facts.open)get('foodValues').innerHTML=nutrientRows([{nutrition:selected}])};
+    if(!facts.open)get('foodValues').replaceChildren();
+    const refresh=()=>{if(facts.open&&selected)get('foodValues').innerHTML=nutrientRows([{nutrition:selected}])};
     facts.ontoggle=refresh;
     refresh();
     get('foodFacts').hidden=false;
   }
   function showScale(item,food,amount,values){
-    selected={id:food.id,amount,values:values.slice()};
-    const qty=get('foodQty'),unit=food.parts?'人前':'g';
+    selected={id:food.id,basis:food.basis,amount,values:values.slice()};
+    const qty=get('foodQty'),unit=food.basis?.unit||(food.parts?'人前':'g');
     get('foodUnit').textContent=unit;
     get('foodScale').hidden=qty.disabled=false;
     get('portionField').hidden=true;
     qty.value=amount;
     qty.max=food.parts?10:2000;
     get('foodPresets').replaceChildren();
-    for(const n of food.parts?[0.5,1,1.5]:[50,100,150]){
+    const b=food.basis?.base;
+    for(const n of b?[b/2,b,b*2].filter(x=>x<=2000&&Number(x.toFixed(2))===x):food.parts?[0.5,1,1.5]:[50,100,150]){
       const b=document.createElement('button');
       b.type='button';
       b.textContent=n+unit;
@@ -116,6 +240,13 @@ window.KaradaDiary = (() => {
       get('foodPresets').append(b);
     }
     get('foodBreakdown').hidden=!food.parts;
+    if(food.basis){
+      get('foodExplain').textContent='マイ食品 ｜ 登録時の'+b+unit+'あたりの値から計算します。';
+      get('mealSource').hidden=true;
+      get('mealHint').textContent='量を変えると登録した栄養値を再計算します。';
+      updateFacts();
+      return;
+    }
     if(food.parts){
       get('foodExplain').textContent='1人前の材料からの推定です。加熱による変化、残した汁や調味料は反映しません。';
       get('foodParts').textContent='1人前 ｜ '+Object.entries(food.parts).map(([id,g])=>foods.table[id][0]+' '+g+'g').join('、');
@@ -141,7 +272,7 @@ window.KaradaDiary = (() => {
     qty.oninput=()=>{
       if(!selected)return;
       qty.setCustomValidity('');
-      const food=foods.items.get(selected.id);
+      const food=foodFor(selected);
       if(!qty.validity.valid){
         get('foodFacts').hidden=true;
         get('mealHint').textContent='食べた量を入力してください。';
@@ -150,8 +281,8 @@ window.KaradaDiary = (() => {
       }
       const item=foods.calculate(food,qty.valueAsNumber);
       fillValues(item);
-      selected={id:food.id,amount:item.amount,values:item.values};
-      get('mealHint').textContent=item.portion+' ・ '+item.kcal+' kcal　全項目を再計算しました。';
+      selected={id:food.id,basis:food.basis,amount:item.amount,values:item.values};
+      get('mealHint').textContent=item.portion+(item.kcal==null?'':' ・ '+item.kcal+' kcal')+'　全項目を再計算しました。';
       updateFacts();
     };
     get('foodManual').onclick=()=>{
@@ -162,12 +293,12 @@ window.KaradaDiary = (() => {
     };
   }
   function homeChoice(food,weight){
-    const amount=weight||food.amount;
+    const amount=weight||food.basis?.base||food.amount;
     const item=foods.calculate(food,amount);
     const section=document.createElement('section'),button=document.createElement('button');
     button.type='button';
     button.className='home-choice';
-    button.innerHTML='<span><small>'+(food.parts?'料理・材料から推定':'食品成分表')+'</small><strong>'+escape(food.name)+'</strong></span><span>'+item.portion+'<br>'+item.kcal+' kcal</span>';
+    button.innerHTML='<span><small>'+(food.basis?'マイ食品':food.parts?'料理・材料から推定':'食品成分表')+'</small><strong>'+escape(food.name)+'</strong></span><span>'+escape(item.portion)+(item.kcal==null?'':'<br>'+item.kcal+' kcal')+'</span>';
     button.onclick=()=>chooseMeal(item,false);
     section.append(button);
     return section;
@@ -202,7 +333,7 @@ window.KaradaDiary = (() => {
     get('mealHint').textContent = official
       ? item.portion+'・'+item.kcal+' kcal ｜ たんぱく質 '+item.protein+'g・脂質 '+item.fat+'g・炭水化物 '+item.carbs+'g'
       : '過去の記録から量と栄養値を入力しました。';
-    const food=foods?.items.get(item.foodId||item.nutrition?.id);
+    const food=item.foodId?foodFor({...item,id:item.foodId}):foodFor(item.nutrition);
     if(food)showScale(item,food,item.amount??item.nutrition.amount,item.values||item.nutrition.values);
     get('mealForm').querySelector(':scope > details').open = true;
     get('mealName').scrollIntoView({block:'nearest'});
@@ -210,7 +341,11 @@ window.KaradaDiary = (() => {
   function searchMeals() {
     const list=get('mealChoices');
     const query=get('mealName').value.normalize('NFKC').trim();
-    const amountMatch=query.match(/(\d+(?:\.\d+)?)\s*(g|グラム|人前)$/i);
+    // Only parse counters like 1本 when the name actually matches a saved food.
+    const counter=query.match(/(\d+(?:\.\d+)?)\s*(ml|個|食|袋|本|杯|枚)$/i);
+    const hasCounter=counter && !get('mealBrand').value && data.customFoods.some(f=>
+      f.basis.unit===counter[2].toLowerCase() && normalize(f.name).includes(normalize(query.slice(0,counter.index).trim())));
+    const amountMatch=hasCounter?counter:query.match(/(\d+(?:\.\d+)?)\s*(g|グラム|人前)$/i);
     const term=amountMatch?query.slice(0,amountMatch.index).trim():query;
     const words=normalize(term).split(/\s+/);
     const matches=s=>words.every(w=>normalize(s).replace(/\s/g,'').includes(w));
@@ -245,7 +380,7 @@ window.KaradaDiary = (() => {
     found.sort((a,b)=>rank(b)-rank(a));
     const inputAmount=Number(amountMatch?.[1]);
     const onlyRecipes=amountMatch?.[2]==='人前';
-    const home=brand||!foods?[]:foods.search(term).filter(f=>!amountMatch||(Boolean(f.parts)===onlyRecipes && inputAmount>=0.01 && inputAmount<=(onlyRecipes?10:2000) && Number(inputAmount.toFixed(2))===inputAmount));
+    const home=brand||hasCounter||!foods?[]:foods.search(term).filter(f=>!amountMatch||(Boolean(f.parts)===onlyRecipes && inputAmount>=0.01 && inputAmount<=(onlyRecipes?10:2000) && Number(inputAmount.toFixed(2))===inputAmount));
     const homeRow=f=>({food:f,amount:inputAmount});
     // Show the best matches from both lists before the rest of a large category.
     const top=home.splice(0,4).map(homeRow);
@@ -253,6 +388,12 @@ window.KaradaDiary = (() => {
     found.splice(listStart,0,...top);
     found.splice(18,0,...home.slice(0,12).map(homeRow));
     found.push(...home.slice(12).map(homeRow));
+    if(!brand && words[0]){
+      const custom=data.customFoods.filter(f=>matches(f.name) && (!amountMatch ||
+        (inputAmount>=0.01 && inputAmount<=2000 && +inputAmount.toFixed(2)===inputAmount &&
+          f.basis.unit===(hasCounter?counter[2].toLowerCase():onlyRecipes?'人前':'g'))));
+      found.unshift(...custom.map(homeRow));
+    }
     const draw=(start=0)=>{
       for(const m of found.slice(start,start+15)){
         if(m.food)list.append(homeChoice(m.food,m.amount));
@@ -281,6 +422,7 @@ window.KaradaDiary = (() => {
   }
   function setupSearch(){
     setupScale();
+    setupCustom();
     const input=get('mealName');
     const select=get('mealBrand');
     select.length=1;
@@ -400,7 +542,7 @@ window.KaradaDiary = (() => {
     list.innerHTML = items.length ? items.map(item => {
       const calories = item.kcal == null ? 'カロリー未入力' : nf.format(item.kcal) + ' kcal';
       const portion = item.portion ? ' · ' + escape(item.portion) : '';
-      const info=item.nutrition && foods?'<details class="food-facts"><summary>'+ (item.nutrition.id.startsWith('R:')?'推定値':'食品成分表')+'・成分の内訳</summary></details>':'';
+      const info=item.nutrition && foods?'<details class="food-facts"><summary>'+ (item.nutrition.basis?'マイ食品':item.nutrition.id.startsWith('R:')?'推定値':'食品成分表')+'・成分の内訳</summary></details>':'';
       return `<div class="diary-entry"><div><b>${escape(item.name)}</b><p>${slots[item.slot]}${portion} · ${calories}</p>${info}</div>
         <button class="btn ghost" type="button" data-edit-meal="${escape(item.id)}">編集</button></div>`;
     }).join('') : '<p class="empty">この日の食事記録はありません</p>';
@@ -482,7 +624,7 @@ window.KaradaDiary = (() => {
       get('mealName').value = item.name;
       get('mealPortion').value = item.portion;
       for (const key of Object.keys(fields)) get('meal-' + key).value = item[key] ?? '';
-      const food=foods?.items.get(item.nutrition?.id);
+      const food=foodFor(item.nutrition);
       if(food){
         fillValues(item);
         showScale(item,food,item.nutrition.amount,item.nutrition.values);
@@ -508,7 +650,7 @@ window.KaradaDiary = (() => {
   }
 
   function hasDraft() {
-    return editing !== null || ['mealName', 'mealPortion', ...Object.keys(fields).map(key => 'meal-' + key)]
+    return get('customDialog').open || editing !== null || ['mealName', 'mealPortion', ...Object.keys(fields).map(key => 'meal-' + key)]
       .some(id => get(id).value !== '');
   }
 
