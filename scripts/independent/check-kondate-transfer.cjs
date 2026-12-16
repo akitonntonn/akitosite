@@ -1,8 +1,8 @@
 // Run against a migration build. Intercept all traffic, including the popup.
 const assert = require('node:assert/strict');
 const pw = require(process.env.PLAYWRIGHT_PATH || 'playwright');
-const old = 'https://kondate.akitosite.com';
-const target = process.env.KONDATE_ORIGIN;
+const old = process.env.FREE_HOST || 'https://kondate.akitosite.com';
+const target = process.env.KONDATE_ORIGIN || 'https://aktkondate.com';
 assert(target && target !== old);
 async function check(engine){
   const browser = await pw[engine].launch();

@@ -5,7 +5,7 @@
 </aside>
 <script>
 (async()=>{
-  if(location.origin!=='https://kondate.akitosite.com'||location.search||location.hash)return;
+  if(location.origin!=='https://aktkondate.com'||location.search||location.hash)return;
   const response=await fetch('/pro/api/account',{cache:'no-store'});
   if(!response.ok||(await response.json()).name)return;
   const box=document.getElementById('ad-choice'), key='akt-ad-consent-v1';

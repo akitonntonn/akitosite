@@ -1,7 +1,12 @@
 (() => {
   const site = document.currentScript.dataset.site;
-  const pages = site === "kondate" ? "{{OLD_KONDATE}}" : "https://akt-" + site + ".pages.dev";
-  const target = site === "kondate" ? "https://kondate.akitosite.com" : "https://akt" + site + ".com";
+  const freeHost = site === "kondate" && location.origin === "https://akt-kondate.pages.dev";
+  const pages = site === "kondate" && !freeHost ? "https://kondate.akitosite.com" : "https://akt-" + site + ".pages.dev";
+  const target = site === "kondate" ? "https://aktkondate.com" : "https://akt" + site + ".com";
+  if (freeHost) {
+    document.querySelector("#previous-host").textContent = location.hostname;
+    document.querySelector("#previous-home").href = pages + "/";
+  }
   const status = document.querySelector("#status");
   const button = document.querySelector("#move");
   if (location.origin !== pages) {
@@ -27,7 +32,7 @@
       status.textContent = "ブラウザの保存設定を確認してください。";
       return;
     }
-    popup = window.open(target + "/transfer/#pages", "_blank");
+    popup = window.open(target + (freeHost ? "/transfer/#free" : "/transfer/#pages"), "_blank");
     status.textContent = popup ? "新しいタブに接続しています。" : "ポップアップを許可して、もう一度お試しください。";
     if (popup) timer = setTimeout(() => {
       popup = null;

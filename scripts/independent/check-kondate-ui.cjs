@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {chromium,webkit} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
-const host = process.env.KONDATE_ORIGIN || 'https://kondate.akitosite.com';
+const host = process.env.KONDATE_ORIGIN || 'https://aktkondate.com';
 
 async function check(browser){
   const p = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,

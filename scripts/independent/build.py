@@ -1,7 +1,6 @@
 """Build two independent Cloudflare Pages bundles. Run from scripts/independent."""
 from pathlib import Path
 import json
-import os
 import re
 import shutil
 import sys
@@ -13,11 +12,7 @@ SITE = sys.argv[1]
 assert SITE in (LANG, MEAL)
 STUDY = SITE == LANG
 NAME = "AKT語学" if STUDY else "AKT献立"
-CURRENT = "https://kondate.akitosite.com"
-ORIGIN = "https://aktlanguages.com" if STUDY else os.environ.get("KONDATE_ORIGIN", CURRENT)
-if not STUDY and ORIGIN not in {CURRENT, "https://aktkondate.com", "https://akt-kondate.com", "https://aktkondate.app"}:
-    raise ValueError("Unsupported KONDATE_ORIGIN")
-MIGRATE = not STUDY and ORIGIN != CURRENT
+ORIGIN = "https://aktlanguages.com" if STUDY else "https://aktkondate.com"
 OUT = HERE / "dist" / SITE
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -50,8 +45,6 @@ def share_card(path, text):
 
 
 def write(path, text):
-    if not STUDY:
-        text = text.replace(CURRENT, ORIGIN).replace("{{OLD_KONDATE}}", CURRENT).replace("{{OLD_HOST}}", CURRENT.split("//")[1])
     if STUDY and str(path).endswith(".html"):
         text = share_card(str(path), text)
         if str(path) in ("korean/index.html","english/index.html","meicho/index.html","quiz/index.html","mix/index.html","premium/index.html") or 'class="drill"' in text:
@@ -80,7 +73,7 @@ def copy(path, dest=None):
 
 NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ"), ("/premium/", "料金")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
 FOOT = [("/premium/", "プレミアム"), ("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー"), ("/sales/", "特商法表記")]
-FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://akitosite.com/transfer/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
+FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://kondate.akitosite.com/move/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
 def navigation(path, footer=False):
@@ -269,8 +262,9 @@ else:
                         promotion("買い足す量を計算する", "#stock"))
     html = insert_after(html, '<div class="hist" id="hist"></div>',
                         promotion("MacとiPhoneで記録を同期", "#compare"))
-    if MIGRATE:
-        html = insert_after(html, "<main>", '<aside class="wrap"><a href="{{OLD_KONDATE}}/move/">旧URLの無料版の記録を引き継ぐ</a> · <a href="' + ORIGIN + '/">新URLで開く</a></aside>')
+    html = insert_after(html, "<main>", """<aside class="wrap" id="domain-move" hidden>
+    <a href="/move/">無料版の記録を新サイトへコピー</a> · <a href="https://aktkondate.com/">新サイトを開く</a></aside>
+    <script>if(["https://kondate.akitosite.com","https://akt-kondate.pages.dev"].includes(location.origin))document.getElementById("domain-move").hidden=false;</script>""")
     write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草の献立3選 →</a></p></section></main>'))
     for f in ("icon-192.png", "icon-512.png", "apple-touch-icon.png", "og.png"):
         copy("kondate/" + f, f)
@@ -280,19 +274,18 @@ else:
     write("privacy/index.html", page("/privacy/", "プライバシーポリシー｜AKT献立", "AKT献立の記録の保存と削除について。", read(HERE / "privacy.inc")))
     write("_redirects", "/kondate/ / 301\n")
 transfer = read(HERE / "receive.inc")
-if MIGRATE:
-    transfer = transfer.replace('id="back" href="https://akitosite.com/transfer/', 'id="back" href="{{OLD_KONDATE}}/move/')
+if not STUDY:
+    transfer = transfer.replace('id="back" href="https://akitosite.com/transfer/', 'id="back" href="https://kondate.akitosite.com/move/')
 if STUDY:
     transfer = transfer.replace('<p><a href="/">', '<p><a href="https://akt-languages.pages.dev/move/">無料URL（pages.dev）で使っていた記録を引き継ぐ</a></p>\n<p><a href="/">')
 write("transfer/index.html", page("/transfer/", "記録の引き継ぎ｜" + NAME, "以前のブラウザの記録を引き継ぎます。",
       transfer.replace("{{SITE}}", SITE).replace("{{NAME}}", NAME), True))
-if MIGRATE:
+if not STUDY:
     move = read(HERE / "move.inc").replace("{{NAME}}", NAME).replace("{{SITE}}", SITE)
-    move = move.replace("akt-kondate.pages.dev", "{{OLD_HOST}}").replace("aktkondate.com", ORIGIN.split("//")[1]).replace("無料URL", "旧URL")
+    move = move.replace("akt-kondate.pages.dev", "kondate.akitosite.com").replace("無料URL", "旧URL")
+    move = move.replace("これまで kondate.akitosite.com", 'これまで <span id="previous-host">kondate.akitosite.com</span>').replace('<a href="https://kondate.akitosite.com/', '<a id="previous-home" href="https://kondate.akitosite.com/')
     write("move/index.html", page("/move/", "無料版の記録を引き継ぐ｜" + NAME, "元の記録を残して新しいURLへコピーします。", move, True))
     write("assets/move.js", read(HERE / "move.js"))
-    write("assets/receive.js", read(HERE / "receive.js"))
-elif not STUDY:
     write("assets/receive.js", read(HERE / "receive.js"))
 else:
     receiver = read(HERE / "receive.js")

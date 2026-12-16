@@ -1,14 +1,17 @@
 (() => {
   const site = document.currentScript.dataset.site;
-  const migrating = location.origin !== "{{OLD_KONDATE}}" && location.origin === "https://kondate.akitosite.com" && location.hash === "#pages";
-  const from = migrating ? "{{OLD_KONDATE}}" : "https://akitosite.com";
+  const pages = "https://akt-kondate.pages.dev";
+  const from = location.hash === "#pages" ? "https://kondate.akitosite.com"
+    : location.hash === "#free" ? pages : "https://akitosite.com";
+  const legacyTab = location.origin === pages && from === "https://akitosite.com";
+  document.querySelector("#back").href = from + (from === "https://akitosite.com" ? "/transfer/" : "/move/");
   const source = window.opener;
   const state = document.querySelector("#status");
   const accept = document.querySelector("#accept");
   const keys = site === "languages"
     ? { "haru10-v1": "韓国語", "ten-a-day-english-v1": "英語" }
     : { "karada-kondate-v1": "献立・体調記録と設定" };
-  if (!source || (!migrating && location.origin !== "https://akt-" + site + ".pages.dev")) return;
+  if (!source || (!legacyTab && location.origin !== "https://aktkondate.com")) return;
   function receive(event) {
     if (event.source !== source || event.origin !== from || event.data?.type !== "akt-records-v1" || event.data.site !== site) return;
     window.removeEventListener("message", receive);

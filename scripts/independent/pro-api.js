@@ -1,4 +1,4 @@
-const primaryOrigin = 'https://kondate.akitosite.com';
+const primaryOrigin = 'https://aktkondate.com';
 const hash = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))), b=>b.toString(16).padStart(2,'0')).join('');
 const eligible = "(plan='owner' OR (plan='pro' AND paid_until>unixepoch()))";
 const session = '__Host-kondate';
@@ -7,7 +7,7 @@ const makeToken = remember => (remember ? 'r' : '') + crypto.randomUUID() + cryp
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const origin = url.origin === '{{OLD_KONDATE}}' ? url.origin : primaryOrigin;
+    const origin = url.origin === 'https://kondate.akitosite.com' ? url.origin : primaryOrigin;
     const headers = new Headers({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});
     const reply = (status, data) => Response.json(data,{status,headers});
     const fail = (status,error) => reply(status,{error});

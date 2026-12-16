@@ -8,7 +8,7 @@ db.exec(readFileSync('subscriptions.sql','utf8'));
 db.exec(readFileSync('credentials.sql','utf8'));
 db.exec(readFileSync('recovery.sql','utf8'));
 const env={DB:{prepare(sql){const s=db.prepare(sql);let params=[];return {bind(...p){params=p;return this},run(){return {meta:s.run(...params)}},first(){return s.get(...params)}}},batch:queries=>queries.map(q=>q.run())}};
-const origin=process.env.KONDATE_ORIGIN || 'https://kondate.akitosite.com';
+const origin=process.env.KONDATE_ORIGIN || 'https://aktkondate.com';
 const req=(method,path,cookie='',data)=>worker.fetch(new Request(origin+'/pro/api/'+path,{method,headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),env);
 async function login(id) {
  const key='karada_'+id.repeat(43);
