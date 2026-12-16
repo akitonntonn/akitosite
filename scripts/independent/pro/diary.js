@@ -5,10 +5,7 @@ window.KaradaDiary = (() => {
   const nf = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
   const slots = { breakfast:'朝食', lunch:'昼食', dinner:'夕食', snack:'間食' };
   const fields = { kcal:'エネルギー', protein:'たんぱく質', fat:'脂質', carbs:'炭水化物', fiber:'食物繊維' };
-  const formatter = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit'
-  });
-  const today = () => formatter.format(new Date());
+  const today = () => KaradaPhase.today();
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[ch]);
@@ -60,7 +57,7 @@ window.KaradaDiary = (() => {
         const actual = summary(items, key);
         const value = items.length > actual.unknown ? nf.format(actual.amount) + ' g' : '—';
         const coverage = actual.unknown ? ` · 不明 ${actual.unknown}件` : '';
-        return `<div class="intake-row"><span>${label}</span><b>${value}</b><small>目安 ${nf.format(target[key])} g${coverage}</small></div>`;
+        return `<div class="intake-row"><span>${label}</span><b>${value}</b><small>${target[key]==null?'目標設定を見直してください':'目安 '+nf.format(target[key])+' g'}${coverage}</small></div>`;
       }).join('');
   }
 
@@ -101,7 +98,13 @@ window.KaradaDiary = (() => {
     resetForm();
     renderEntries();
     get('mealDate').onfocus = () => { get('mealDate').max = today(); };
-    get('mealDate').onchange = () => { resetForm(); renderEntries(); };
+    get('mealDate').onchange = () => {
+      if(editing){
+        const original=JSON.parse(editingOriginal);
+        if(get('mealDate').value!==original.date&&!confirm('編集中の食事の記録日を変更しますか？'))get('mealDate').value=original.date;
+      }
+      renderEntries();
+    };
     get('mealForm').onsubmit = event => {
       event.preventDefault();
       const name = get('mealName').value.trim();
@@ -129,6 +132,7 @@ window.KaradaDiary = (() => {
     get('loggedMeals').onclick = event => {
       const button = event.target.closest('[data-edit-meal]');
       if (!button) return;
+      if(hasDraft()&&!confirm('入力中の内容を破棄して編集しますか？'))return;
       const item = data.meals.find(row => row.id === button.dataset.editMeal);
       if (!item) return;
       editing = item.id;
@@ -162,5 +166,10 @@ window.KaradaDiary = (() => {
       .some(id => get(id).value !== '');
   }
 
-  return { init, renderToday, enter, today, hasDraft, refresh: renderEntries };
+  function rollDay(previous){
+    const date=get('mealDate');
+    date.max=today();
+    if(date.value===previous&&!hasDraft()){date.value=today();renderEntries()}
+  }
+  return { init, renderToday, enter, today, hasDraft, rollDay, refresh: renderEntries };
 })();

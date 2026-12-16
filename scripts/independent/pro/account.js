@@ -124,6 +124,12 @@ window.KaradaAccount = (() => {
   function configureRecovery(account){
     const available=account.mailReady && account.hasPassword;
     get('verifyPanel').hidden=!available;
+    const shortcut=get('verifyShortcut');
+    shortcut.hidden=!available||account.verified;
+    shortcut.onclick=()=>{
+      get('login-settings').open=true;
+      get('verifyAddress').focus();
+    };
     get('verificationState').textContent=account.verified?'確認済みです。パスワードを忘れたときにメールで再設定できます。':'登録したアドレスにAKTから確認メールを送ります。リンクはこのブラウザで開いてください。';
     get('verifyForm').hidden=Boolean(account.verified);
     if(available)bindForm('verifyForm','verifyNote',async()=>{
@@ -139,7 +145,15 @@ window.KaradaAccount = (() => {
       get('passwordLabel').textContent=exists?'パスワード・メールアドレスを変更':'メールアドレスとパスワードを登録';
     };
     update(account.hasPassword);
-    if(account.membership && !account.name)get('membership').append(panel);
+    if(account.membership && !account.name)get('membership').append(get('verifyShortcut'),panel);
+    if(account.name && account.mailReady && account.hasPassword && !account.verified){
+      const link=document.createElement('button');
+      link.className='btn ghost';
+      link.textContent='再設定用メールを確認する';
+      link.style.marginBottom='12px';
+      link.onclick=()=>{document.querySelector('.nav [data-view="profile"]').click();get('verifyShortcut').click()};
+      get('view-today').prepend(link);
+    }
     bindForm('savePassword','passwordNote',async()=>{
       const fields=await passwordFields('set');
       if(get('oldPass').value)fields.previous=await deriveProof(fields.email,get('oldPass').value);
@@ -278,6 +292,11 @@ window.KaradaAccount = (() => {
       ['none','new'].includes(m.state)?'現在、有効な契約はありません。':'お支払い状況をご確認ください。';
     get('offer').hidden=!account.sales || !m.available || !['none','new'].includes(m.state);
     get('manage').hidden=get('recheck').hidden=!m.customer || !m.available;
+    if(account.awaitingBilling){
+      get('offer').hidden=true;
+      get('recheck').hidden=false;
+      get('memberStatus').textContent='決済結果を確認中です。再度申し込まず、「契約状況を更新」を押してください。';
+    }
     get('memberLogout').hidden=m.active;
     get('memberLogout').onclick=()=>get('logout').click();
     async function visit(action,button){
@@ -285,7 +304,13 @@ window.KaradaAccount = (() => {
       try{
         if(m.active && !await flush())return;
         const result=await request('membership/'+action,'POST');
-        if(action==='refresh'){location.replace('/pro/');return}
+        if(action==='refresh'){
+          if(account.awaitingBilling && !(await request('account')).membership?.active){
+            get('memberStatus').textContent='契約の反映を待っています。時間をおいて再度更新してください。';
+            return;
+          }
+          location.replace('/pro/');return
+        }
         const target=new URL(result.url);
         if(target.origin!==(action==='checkout'?'https://checkout.stripe.com':'https://billing.stripe.com'))throw Error('決済先を確認できません。');
         location.assign(target.href);
@@ -300,8 +325,13 @@ window.KaradaAccount = (() => {
   async function open(account) {
     const returning=new URLSearchParams(location.search).has('billing');
     if(account.membership && returning){
-      history.replaceState(null,'',location.pathname);
-      try{await request('membership/refresh','POST');account=await request('account')}catch{}
+      const success=new URLSearchParams(location.search).get('billing')==='success';
+      try{
+        await request('membership/refresh','POST');
+        account=await request('account');
+        account.awaitingBilling=success&&!account.membership?.active;
+      }catch{account.awaitingBilling=true}
+      if(!account.awaitingBilling)history.replaceState(null,'',location.pathname);
     }
     get('forgot').hidden=Boolean(account.name||account.membership);
     get('forgotForm').hidden=!account.mailReady;
@@ -445,11 +475,21 @@ window.KaradaAccount = (() => {
           baseState = data;
           if (pending === data) pending = null;
         } catch (error) {
+          let differences=[];
           if (error.status === 409 && retries < 3) {
             retries += 1;
             try {
               const latest = await request('state');
               const merged = KaradaSync.merge(baseState, pending, latest.data);
+              if(!merged){
+                for(const item of pending.inventory){
+                  const before=baseState.inventory.find(x=>x.id===item.id);
+                  const other=latest.data.inventory.find(x=>x.id===item.id);
+                  if(before&&item.qty!==before.qty&&other?.qty!==before.qty&&item.qty!==other?.qty){
+                    differences.push(item.name+'　入力 '+item.qty+item.unit+' ／ 保存済み '+(other?other.qty+other.unit:'削除済み'));
+                  }
+                }
+              }
               if (merged) {
                 revision = latest.revision;
                 baseState = latest.data;
@@ -467,12 +507,17 @@ window.KaradaAccount = (() => {
             : error.status === 409
               ? 'ほかの端末で同じ項目が更新されました。入力を控え、最新データを取り込んでから再入力してください。'
               : error.status ? error.message : '保存できませんでした。接続を確認して再試行してください。';
+          get('syncReason').textContent=['未保存 · '+get('saveStatus').textContent,...differences].join('\n');
+          get('syncAction').textContent=conflict?'最新データを取り込む':'保存を再試行';
+          get('syncAction').onclick=()=>conflict?get('syncReload').click():flush();
+          get('syncWarning').hidden=false;
           get('saveRetry').hidden = conflict;
           get('syncReload').hidden = !conflict;
           return false;
         }
       }
       get('saveStatus').textContent = cloudMode ? 'アカウントに保存済み' : 'Macに保存済み';
+      get('syncWarning').hidden=true;
       get('saveRetry').hidden = true;
       return true;
     })().finally(() => { writing = null; });

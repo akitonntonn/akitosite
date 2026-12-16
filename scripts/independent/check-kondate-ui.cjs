@@ -1,0 +1,105 @@
+// Run after build.py kondate. Network, membership, clipboard and storage are isolated.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {chromium,webkit} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const host = 'https://kondate.akitosite.com';
+
+async function check(browser){
+  const p = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,
+    serviceWorkers:'block',timezoneId:'Asia/Tokyo',reducedMotion:'reduce'});
+  const errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  p.setDefaultTimeout(5000);
+  await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}}));
+  let failed=false,returning=false,saved={revision:0,data:null};
+  await p.route('**/*',route=>{
+    const req=route.request(), url=new URL(req.url());
+    if(url.origin!==host)return route.abort();
+    const reply=json=>route.fulfill({json});
+    if(url.pathname==='/pro/api/account')return reply({
+      name:returning?null:'Pro会員',mode:'personal',sales:'live',mailReady:true,hasPassword:true,
+      membership:{active:!returning,available:true,customer:true,state:returning?'none':'active',until:1900000000}
+    });
+    if(url.pathname==='/pro/api/membership/refresh')return route.fulfill({status:424,json:{error:'通信失敗'}});
+    if(url.pathname==='/pro/api/state'){
+      if(req.method()==='PUT'){
+        if(failed)return route.abort();
+        saved=req.postDataJSON();saved.revision++;
+      }
+      return reply(saved);
+    }
+    const path='dist/kondate'+url.pathname+(url.pathname.endsWith('/')?'index.html':'');
+    return fs.existsSync(path)?route.fulfill({path}):route.abort();
+  });
+  const view=async id=>p.click('.nav [data-view="'+id+'"]');
+  const add=async()=>{
+    await p.fill('#newFood','鶏むね肉');
+    await p.fill('#newQty','300');
+    await p.selectOption('#newUnit','g');
+    await p.click('#addFood');
+  };
+  await p.goto(host+'/');
+  await p.click('#prefBox summary');
+  await p.fill('#ng','乳、ごはん');
+  await p.fill('#home','ヨーグルト');
+  await p.click('#gen');
+  await p.waitForSelector('#dayList .meal');
+  for(const selector of ['#dayList','#shop'])assert.doesNotMatch(await p.innerText(selector),/ヨーグルト|ごはん/);
+  assert.doesNotMatch((await p.locator('#warn .warn').allInnerTexts()).join(' '),/ヨーグルト|ごはん/);
+  await p.fill('#wt','-5');
+  await p.reload();
+  assert.notEqual(await p.inputValue('#wt'),'-5');
+  await p.clock.setFixedTime(new Date('2026-12-16T23:59:00+09:00'));
+  await p.goto(host+'/pro/');
+  await p.check('#stretchList label:first-child input');
+  await view('fridge');
+  assert.equal(await p.locator('[data-qty]').count(),0);
+  await add();await add();
+  const chicken='#fullShop [data-shop=chicken]';
+  assert.equal(await p.locator(chicken).count(),0);
+  p.once('dialog',d=>d.accept());
+  await p.click('[data-del="1"]');
+  await p.check(chicken);
+  await p.click('#undoFood');
+  await p.fill('[data-qty="1"]','0');
+  await p.press('[data-qty="1"]','Enter');
+  assert.equal(await p.isChecked(chicken),false);
+  await p.check(chicken);
+  await view('today');
+  await p.click('#copyShop');
+  assert.doesNotMatch(await p.evaluate(()=>window.copied),/鶏むね肉/);
+  await p.click('#copyAll');
+  assert.match(await p.evaluate(()=>window.copied),/鶏むね肉 300g/);
+  await view('profile');
+  await p.selectOption('#diet','vegetarian');
+  await p.click('#profileForm [type=submit]');
+  await view('fridge');
+  assert.doesNotMatch(await p.innerText('#fullShop'),/鶏むね肉|鮭/);
+  failed=true;
+  await add();await p.waitForSelector('#syncWarning');
+  failed=false;
+  await p.click('#syncAction');await p.waitForSelector('#syncWarning',{state:'hidden'});
+  assert.equal(saved.data.inventory.length,3);
+  await p.clock.setFixedTime(new Date('2026-12-17T00:05:00+09:00'));
+  await view('today');
+  assert.equal(await p.isChecked('#stretchList label:first-child input'),false);
+  await view('diary');
+  assert.equal(await p.inputValue('#mealDate'),'2026-12-17');
+  await p.fill('#mealName','おにぎり');
+  await p.fill('#mealDate','2026-12-16');
+  await p.locator('#mealDate').blur();
+  assert.equal(await p.inputValue('#mealName'),'おにぎり');
+  returning=true;
+  await p.goto(host+'/pro/?billing=success');
+  await p.waitForSelector('#recheck');
+  assert.equal(await p.isVisible('#subscribe'),false);
+  assert.match(await p.innerText('#memberStatus'),/確認中/);
+  assert.deepEqual(errors,[]);
+}
+(async()=>{
+  for(const engine of [chromium,webkit]){
+    const browser=await engine.launch();
+    try{await check(browser);console.log(engine.name(),'Kondate UI OK')}
+    finally{await browser.close()}
+  }
+})().catch(e=>{console.error(e);process.exitCode=1});

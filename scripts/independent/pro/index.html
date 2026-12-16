@@ -63,6 +63,14 @@
       .inventory [data-del]{font-size:13px;padding:8px 12px}
       .qty{width:100%}.qty input{flex:1;width:0}
     }
+    .toast{pointer-events:none;max-width:calc(100vw - 40px)}
+    @media(max-width:680px){.toast{bottom:calc(88px + env(safe-area-inset-bottom));right:16px}}
+    @media(min-width:681px) and (max-width:1050px){.nav span{display:block;font-size:11px;white-space:nowrap}.nav button{padding:10px 0;flex-direction:column;gap:4px}}
+    #syncWarning{position:sticky;top:4px;z-index:9;background:#fff4d9;border:1px solid #e4ba64;padding:12px;border-radius:14px;font-size:14px;max-height:38vh;overflow:auto}
+    #syncWarning p{white-space:pre-line;margin:0 0 8px}
+    #verifyShortcut{margin-bottom:14px;white-space:normal}
+    #view-fridge .section-title,#view-plan .section-title{flex-wrap:wrap}
+    #regenPlan,#resetFridge{white-space:nowrap}
   </style>
 </head>
 <body>
@@ -149,16 +157,17 @@
   <aside class="side">
     <div class="brand"><div class="mark">A</div><div>AKT献立 Pro<small>DAILY BODY GUIDE</small></div></div>
     <nav class="nav" aria-label="メインメニュー">
-      <button class="on" data-view="today"><i>⌂</i><span>今日</span></button>
-      <button data-view="diary"><i>≡</i><span>食事記録</span></button>
-      <button data-view="plan"><i>▦</i><span>週間プラン</span></button>
-      <button data-view="fridge"><i>▤</i><span>冷蔵庫</span></button>
-      <button data-view="profile"><i>◎</i><span>からだ設定</span></button>
+      <button class="on" aria-label="今日" data-view="today"><i aria-hidden="true">⌂</i><span>今日</span></button>
+      <button aria-label="食事記録" data-view="diary"><i aria-hidden="true">≡</i><span>食事記録</span></button>
+      <button aria-label="週間プラン" data-view="plan"><i aria-hidden="true">▦</i><span>週間プラン</span></button>
+      <button aria-label="冷蔵庫" data-view="fridge"><i aria-hidden="true">▤</i><span>冷蔵庫</span></button>
+      <button aria-label="からだ設定" data-view="profile"><i aria-hidden="true">◎</i><span>からだ設定</span></button>
     </nav>
     <div class="side-note" id="storageHint">データはMacに保存されます。iPhoneからも同じアカウントでアクセスできます。</div>
   </aside>
 
   <main>
+    <div id="syncWarning" role="alert" hidden><p id="syncReason"></p><button class="btn ghost" id="syncAction">保存を再試行</button></div>
     <header class="topline"><div><div class="eyebrow" id="greeting">GOOD MORNING</div><h1 id="pageTitle">今日を、ちょうどよく。</h1></div><div class="date" id="dateLabel"></div></header>
     <div class="notice"><b>安全のために</b><span>このアプリは健康な18歳以上向けの一般的な目安です。妊娠中、治療中、摂食障害の既往、強い痛みがある場合は自動提案を使わず、医師・管理栄養士・専門家に相談してください。</span></div>
 
@@ -206,7 +215,8 @@
           <div id="useFromFridge"></div>
         </article>
         <article class="card span6">
-          <div class="card-head"><div><h3>買い足すもの</h3><p>基本の3日分の食材 − 現在の在庫</p></div><button class="btn ghost" id="copyShop">コピー</button></div>
+          <div class="card-head"><div><h3>買い足すもの</h3><p>基本の3日分の食材 − 現在の在庫</p></div><span id="shopCount" class="small"></span></div>
+          <div class="form-actions"><button class="btn ghost" id="copyShop">未購入だけコピー</button><button class="btn ghost" id="copyAll">全件コピー</button></div>
           <div class="shop-list" id="todayShop"></div>
         </article>
       </div>
@@ -242,21 +252,22 @@
     </section>
 
     <section class="view" id="view-plan">
-      <div class="section-title"><div><h2>7日間のからだプラン</h2><p>筋トレは週2〜3日を基本に、回復日をはさみます。</p></div><button class="btn dark" id="regenPlan">今週を組み直す</button></div>
+      <div class="section-title"><div><h2>7日間のからだプラン</h2><p><span id="weekInfo"></span></p></div><button class="btn dark" id="regenPlan">設定から再計算</button></div>
       <div class="daystrip" id="dayStrip"></div>
       <div class="grid" id="weekCards"></div>
       <p class="source">運動量の考え方：<a href="https://kennet.mhlw.go.jp/information/information/exercise/s-00-002" target="_blank" rel="noopener">厚生労働省「身体活動・運動ガイド2023」成人版</a></p>
     </section>
 
     <section class="view" id="view-fridge">
-      <div class="section-title"><div><h2>冷蔵庫と買い物</h2><p>数字をタップして在庫を入力すると、買い足す量がわかります。</p></div><button class="btn dark" id="resetFridge">サンプル在庫に戻す</button></div>
+      <div class="section-title"><div><h2>冷蔵庫と買い物</h2><p>数字をタップして在庫を入力すると、買い足す量がわかります。</p></div><button class="btn dark" id="resetFridge">サンプル在庫を使う</button></div>
       <div class="grid">
         <article class="card span8">
-          <div class="inventory-toolbar"><input id="newFood" placeholder="食材名（例：鶏むね肉）"><input id="newQty" aria-label="追加する数量" inputmode="decimal" value="1"><select id="newUnit" aria-label="単位"><option>個</option><option>g</option><option>枚</option><option>パック</option><option>本</option><option>袋</option><option>切れ</option><option>ml</option></select><button class="btn dark" id="addFood">追加</button></div>
+          <div class="inventory-toolbar"><input id="newFood" maxlength="500" placeholder="食材名（例：鶏むね肉）"><input id="newQty" aria-label="追加する数量" inputmode="decimal" value="1"><select id="newUnit" aria-label="単位"><option>個</option><option>g</option><option>枚</option><option>パック</option><option>本</option><option>袋</option><option>切れ</option><option>ml</option></select><button class="btn dark" id="addFood">追加</button></div>
+          <button class="btn ghost" id="undoFood" hidden>直前の削除を取り消す</button>
           <table class="inventory"><thead><tr><th>食材</th><th>在庫</th><th>目安</th><th></th></tr></thead><tbody id="inventoryBody"></tbody></table>
         </article>
         <article class="card span4">
-          <div class="card-head"><div><h3>3日分の買い物</h3><p>チェック状態も保存されます</p></div><button class="btn ghost" id="clearChecks">解除</button></div>
+          <div class="card-head"><div><h3>3日分の買い物</h3><p>基本の献立をもとにした目安です。同じ食材名と単位の在庫を合算します。</p></div><button class="btn ghost" id="clearChecks">解除</button></div>
           <div class="shop-list" id="fullShop"></div>
         </article>
       </div>
@@ -308,6 +319,7 @@
         </article>
         <article class="card span12">
           <div class="card-head"><div><h3>アカウント</h3><p id="ownerName"></p></div><button class="btn ghost" id="logout" type="button">ログアウト</button></div>
+    <button type="button" class="btn ghost" id="verifyShortcut" hidden>メール未確認 · 再設定用のメールを確認する</button>
     <details class="profile-options" id="login-settings">
       <summary id="passwordLabel">メールアドレスとパスワードを登録</summary>
       <section id="verifyPanel" class="profile-options" hidden>
@@ -428,7 +440,9 @@
     try { return JSON.parse(localStorage.getItem(STORE) ?? 'null'); }
     catch { return null; }
   }
-  function save(){return KaradaAccount.save(state)}
+  function save(){
+    return KaradaAccount.save(state);
+  }
   function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
   function metrics(profile, phase) {
     const { weight, height, age, sex, activity } = profile;
@@ -439,10 +453,11 @@
     const kcal = Math.max(sex === 'male' ? 1500 : 1250, Math.round((tdee + adjust) / 50) * 50);
     const protein = Math.round(weight * (phase === 'lose' ? 1.8 : 1.6));
     const fat = Math.round(Math.max(weight * .8, kcal * .23 / 9));
-    const carbs = Math.max(80, Math.round((kcal - protein * 4 - fat * 9) / 4));
+    const carbs = Math.round((kcal - protein * 4 - fat * 9) / 4);
+    if(carbs<80)return {bmr:Math.round(bmr),tdee:Math.round(tdee),kcal,protein:null,fat:null,carbs:null,fiber:sex==='male'?22:18};
     return { bmr: Math.round(bmr), tdee: Math.round(tdee), kcal, protein, fat, carbs, fiber: sex === 'male' ? 22 : 18 };
   }
-  function dayType(offset=0){const d=(new Date().getDay()+offset)%7;const sessions=Number(state.profile.sessions);if(state.profile.fatigue>=3&&offset===0)return 'recovery';if(sessions===2)return [2,5].includes(d)?'full':'recovery';if(sessions===4)return ({1:'upper',2:'lower',4:'upper',5:'lower'})[d]||'recovery';return ({1:'full',3:'upper',5:'lower'})[d]||'recovery'}
+  function dayType(offset=0){const d=(new Date(KaradaPhase.today()).getUTCDay()+offset)%7;const sessions=Number(state.profile.sessions);if(state.profile.fatigue>=3&&offset===0)return 'recovery';if(sessions===2)return [2,5].includes(d)?'full':'recovery';if(sessions===4)return ({1:'upper',2:'lower',4:'upper',5:'lower'})[d]||'recovery';return ({1:'full',3:'upper',5:'lower'})[d]||'recovery'}
   function currentWorkout(){const type=dayType();return type==='recovery'?[]:plans[state.profile.equipment][type]}
   function mealData() {
     const veg = state.profile.diet === 'vegetarian';
@@ -454,7 +469,26 @@
       { id:'snack', icon:'＋', name:'間食', dish:'無塩ナッツと牛乳または無調整豆乳', share:9 }
     ];
   }
-  function shopping(){return requirements.map(r=>{const have=state.inventory.find(i=>i.id===r.id||i.name===r.name);const same=have&&have.unit===r.unit;return {...r,need:Math.max(0,Math.round((r.qty-(same?Number(have.qty):0))*100)/100)}}).filter(x=>x.need>0)}
+  // 3日分の昼食の鶏肉を、選択した食事スタイルに応じて1日1パックまたは1切れに置換。
+  function neededFoods(){
+    const diet=state.profile.diet;
+    return requirements.filter(r=>!(diet==='vegetarian'&&['chicken','salmon'].includes(r.id))&&!(diet==='fish'&&r.id==='chicken'))
+      .map(r=>diet==='vegetarian'&&r.id==='tofu'?{...r,qty:5}:diet==='fish'&&r.id==='salmon'?{...r,qty:5}:r);
+  }
+  function inStock(r){
+    return state.inventory.reduce((n,x)=>n+((x.id===r.id||String(x.name).normalize('NFKC').trim()===r.name)&&x.unit===r.unit?Number(x.qty):0),0);
+  }
+  function shopping(){
+    return neededFoods().map(r=>({...r,need:Math.max(0,Math.round((r.qty-inStock(r))*100)/100)})).filter(r=>r.need>0);
+  }
+  function showShopping(){
+    const items=shopping();
+    const needed=new Set(items.map(r=>r.id));
+    state.checked=state.checked.filter(id=>needed.has(id));
+    renderShop('#todayShop',items.slice(0,6));
+    $('#shopCount').textContent='全'+items.length+'品中'+Math.min(items.length,6)+'品を表示';
+    renderShop('#fullShop',items);
+  }
   function readiness(){let score=82;if(state.profile.sleep<7)score-=Math.round((7-state.profile.sleep)*8);if(state.profile.fatigue===2)score-=5;if(state.profile.fatigue===3)score-=22;return Math.max(35,Math.min(95,score))}
   function renderToday(){
     const profile = state.profile;
@@ -472,18 +506,22 @@
     const type=dayType(),recovery=type==='recovery',r=readiness();$('#readiness').innerHTML=`${r}<small>点</small>`;$('#readinessRing').style.setProperty('--p',r+'%');$('#sleepMini').textContent=profile.sleep+'h';$('#fatigueMini').textContent=['','軽い','普通','強い'][profile.fatigue];
     $('#heroLabel').textContent=recovery?'ACTIVE RECOVERY':'TODAY\'S FOCUS';$('#heroTitle').innerHTML=recovery?'今日は回復を、<br>トレーニングにする。':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]}を動かして、<br>気持ちよく強くなる。`;$('#heroText').textContent=recovery?'20〜30分の散歩とやさしいストレッチ。休むことも、次のトレーニングの一部です。':'フォームを優先し、各セットはあと2回できる余力を残して終えましょう。強い痛みが出たら中止してください。';
     const list=currentWorkout();$('#workoutMeta').textContent=recovery?'回復日・散歩20〜30分':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]}・約${state.profile.experience==='beginner'?35:45}分`;$('#levelBadge').textContent={beginner:'初級',intermediate:'中級',advanced:'経験者'}[state.profile.experience];$('#exerciseList').innerHTML=recovery?'<div class="empty">ゆっくり散歩 20〜30分<br>会話できる程度の楽な強さで</div>':list.map((e,i)=>`<div class="exercise"><div class="num">${String(i+1).padStart(2,'0')}</div><div><b>${e[0]}</b><span>${e[2]}</span></div><em>${e[1]}</em></div>`).join('');
-    const ss=stretches[recovery?'full':type];$('#stretchList').innerHTML=ss.map((s,i)=>`<label><input type="checkbox" data-stretch="${i}" ${state.stretchDone.includes(i)?'checked':''}><span><b>${s[0]}</b><br><small>${s[1]}</small></span></label>`).join('');
+    const ss=stretches[recovery?'full':type];$('#stretchList').innerHTML=ss.map((s,i)=>`<label><input type="checkbox" data-stretch="${KaradaPhase.today()}|${s[0]}" ${state.stretchDone.includes(KaradaPhase.today()+'|'+s[0])?'checked':''}><span><b>${s[0]}</b><br><small>${s[1]}</small></span></label>`).join('');
     $('#calBadge').textContent = nf.format(m.kcal) + ' kcal目安';
     $('#calorieNote').textContent = `推定消費 ${nf.format(m.tdee)} kcal · ${phase}`;
     KaradaDiary.renderToday(m, mealData());
-    const used=requirements.filter(r=>state.inventory.some(i=>(i.id===r.id||i.name===r.name)&&Number(i.qty)>0)).slice(0,5);$('#useFromFridge').innerHTML=used.length?used.map(x=>{const i=state.inventory.find(y=>y.id===x.id||y.name===x.name);return `<div class="meal"><div class="meal-time">✓</div><div><h4>${x.name}</h4><p>在庫 ${esc(i.qty)}${esc(i.unit)}</p></div><strong>先に使う</strong></div>`}).join(''):'<div class="empty">在庫を登録するとここに表示されます</div>';renderShop('#todayShop',shopping().slice(0,6));
+    const used=neededFoods().filter(r=>inStock(r)>0).slice(0,5);
+    $('#useFromFridge').innerHTML=used.length?used.map(x=>`<div class="meal"><div class="meal-time">✓</div><div><h4>${x.name}</h4><p>在庫 ${Number(inStock(x).toFixed(2))}${x.unit}</p></div><strong>先に使う</strong></div>`).join(''):'<div class="empty">基本の献立に使える在庫はありません</div>';
+    showShopping();
   }
   function renderShop(sel,items){const el=$(sel);el.innerHTML=items.length?items.map(x=>`<label class="shop-item ${state.checked.includes(x.id)?'checked':''}"><input type="checkbox" data-shop="${x.id}" ${state.checked.includes(x.id)?'checked':''}><span>${x.name}</span><b>${x.need}${x.unit}</b></label>`).join(''):'<div class="empty">買い足しはありません</div>'}
   function renderFridge(){const body=$('#inventoryBody');body.innerHTML=state.inventory.length?state.inventory.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td><div class="qty"><button type="button" data-dec="${i}" aria-label="${esc(x.name)}を減らす">−</button>
       <input data-qty="${i}" aria-label="${esc(x.name)}の在庫（${esc(x.unit)}）" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(x.qty)}">
       <span>${esc(x.unit)}</span>
       <button type="button" data-inc="${i}" aria-label="${esc(x.name)}を増やす">＋</button></div></td><td><span class="fresh ${String(x.fresh).includes('2日')?'soon':''}">${esc(x.fresh||'登録済み')}</span></td><td><button class="btn ghost" data-del="${i}">削除</button></td></tr>`).join(''):'<tr><td colspan="4"><div class="empty">食材を追加してください</div></td></tr>';renderShop('#fullShop',shopping())}
-  function renderWeek(){const names=['日','月','火','水','木','金','土'],today=new Date();$('#dayStrip').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);return `<div class="day ${o===0?'active':''}"><b>${names[d.getDay()]}</b><span>${d.getMonth()+1}/${d.getDate()}</span></div>`}).join('');$('#weekCards').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);const t=dayType(o),rec=t==='recovery',title=rec?'回復・モビリティ':({full:'全身トレーニング',upper:'上半身トレーニング',lower:'下半身トレーニング'})[t];return `<article class="card span${o===0?'12':'4'}"><div class="card-head"><div><h3>${o===0?'今日・':''}${names[d.getDay()]}曜日</h3><p>${rec?'散歩とストレッチ':'筋力トレーニング'}</p></div><span class="badge ${rec?'':'orange'}">${rec?'20〜30分':'35〜45分'}</span></div><h2 style="margin:0 0 8px;font-size:20px">${title}</h2><p style="margin:0;color:var(--muted);font-size:13px">${rec?'疲労を抜き、次の運動に備える日。座りっぱなしを避けます。':'同じ部位を連日追い込まず、フォームと回復を優先します。'}</p></article>`}).join('')}
+  function renderWeek(){
+    $('#weekInfo').textContent='週'+state.profile.sessions+'日設定 · 今日から7日間の予定。日数や疲労感は「からだ設定」で変更できます。';
+    const names=['日','月','火','水','木','金','土'],today=new Date(KaradaPhase.today()+'T12:00:00');$('#dayStrip').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);return `<div class="day ${o===0?'active':''}"><b>${names[d.getDay()]}</b><span>${d.getMonth()+1}/${d.getDate()}</span></div>`}).join('');$('#weekCards').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);const t=dayType(o),rec=t==='recovery',title=rec?'回復・モビリティ':({full:'全身トレーニング',upper:'上半身トレーニング',lower:'下半身トレーニング'})[t];return `<article class="card span${o===0?'12':'4'}"><div class="card-head"><div><h3>${o===0?'今日・':''}${names[d.getDay()]}曜日</h3><p>${rec?'散歩とストレッチ':'筋力トレーニング'}</p></div><span class="badge ${rec?'':'orange'}">${rec?'20〜30分':'35〜45分'}</span></div><h2 style="margin:0 0 8px;font-size:20px">${title}</h2><p style="margin:0;color:var(--muted);font-size:13px">${rec?'疲労を抜き、次の運動に備える日。座りっぱなしを避けます。':'同じ部位を連日追い込まず、フォームと回復を優先します。'}</p></article>`}).join('')}
   function updateGoalFields() {
     const hasTarget = $('#targetWeight').value !== '';
     $('#targetDate').disabled = !hasTarget;
@@ -547,6 +585,7 @@
     } else if (plan.deadlinePassed) {
       alert = '希望の達成日は今日以前です。現在の体重から到達目安を計算し直しました。';
     }
+    if(m.carbs===null)alert+=' 目標カロリーと栄養素の配分が両立しません。体格・目標設定を見直してください。';
     $('#phaseAlert').textContent = alert;
     $('#phaseAlert').hidden = !alert;
 
@@ -567,7 +606,7 @@
     $('#profileCalories').textContent = nf.format(m.kcal);
     $('#profileStats').innerHTML = [
       ['基礎代謝',m.bmr,'kcal'],['P',m.protein,'g'],['F',m.fat,'g'],['C',m.carbs,'g']
-    ].map(([label, value, unit]) => `<div class="stat"><span>${label}</span><b>${nf.format(value)}</b><small>${unit}</small></div>`).join('');
+    ].map(([label, value, unit]) => `<div class="stat"><span>${label}</span><b>${value==null?'—':nf.format(value)}</b><small>${value==null?'':unit}</small></div>`).join('');
   }
   function renderAll(persist = true) {
     renderToday();
@@ -579,10 +618,11 @@
     }
     if (persist) save();
   }
-  function switchView(name){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+name));$$('[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===name&&x.closest('.nav')));const titles={today:'今日を、ちょうどよく。',diary:'食べたものを記録。',plan:'今週のリズムをつくる。',fridge:'あるものから、整える。',profile:'あなたに合う目安へ。'};$('#pageTitle').textContent=titles[name];window.scrollTo({top:0,behavior:'smooth'});if(name==='today')renderToday()}
+  function switchView(name){rollDay();$$('.view').forEach(x=>x.classList.toggle('on',x.id==='view-'+name));$$('[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===name&&x.closest('.nav')));const titles={today:'今日を、ちょうどよく。',diary:'食べたものを記録。',plan:'今週のリズムをつくる。',fridge:'あるものから、整える。',profile:'あなたに合う目安へ。'};$('#pageTitle').textContent=titles[name];window.scrollTo({top:0,behavior:'smooth'});if(name==='today')renderToday()}
   $('#view-today').addEventListener('click', event => {
     const record = event.target.closest('[data-log-slot]');
     if (!record) return;
+    if(KaradaDiary.hasDraft()&&!confirm('入力中の食事を破棄して、新しい記録を始めますか？'))return;
     switchView('diary');
     KaradaDiary.enter(record.dataset.logSlot);
   });
@@ -601,7 +641,6 @@
     input.value=value ?? item.qty;
     if(value===null || item.qty===value)return;
     item.qty=value;
-    renderShop('#fullShop',shopping());
     renderToday();
     save();
   }
@@ -626,8 +665,21 @@
     const next=Math.round((current+(button.hasAttribute('data-inc')?1:-1))*100)/100;
     updateQty(input,Math.min(maxQty,Math.max(0,next)));
   });
-  document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)switchView(v.dataset.view);const j=e.target.closest('[data-jump]');if(j)$('#'+j.dataset.jump).scrollIntoView({behavior:'smooth'});if(e.target.dataset.del!=null){state.inventory.splice(Number(e.target.dataset.del),1);renderAll()}});
-  document.addEventListener('change',e=>{if(e.target.dataset.stretch!=null){const n=Number(e.target.dataset.stretch);state.stretchDone=e.target.checked?[...new Set([...state.stretchDone,n])]:state.stretchDone.filter(x=>x!==n);save()}if(e.target.dataset.shop){const id=e.target.dataset.shop;state.checked=e.target.checked?[...new Set([...state.checked,id])]:state.checked.filter(x=>x!==id);renderFridge();renderShop('#todayShop',shopping().slice(0,6));save()}});
+  document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)switchView(v.dataset.view);const j=e.target.closest('[data-jump]');if(j)$('#'+j.dataset.jump).scrollIntoView({behavior:'smooth'});if(e.target.dataset.del!=null){
+    const i=Number(e.target.dataset.del), item=state.inventory[i];
+    if(!confirm(item.name+'を冷蔵庫から削除しますか？'))return;
+    state.inventory.splice(i,1);
+    const undo=$('#undoFood');
+    undo.hidden=false;
+    undo.onclick=()=>{
+      undo.hidden=true;
+      if(state.inventory.some(x=>x.id===item.id))return;
+      state.inventory.splice(i,0,item);
+      renderAll();
+    };
+    renderAll();
+  }});
+  document.addEventListener('change',e=>{if(e.target.dataset.stretch!=null){const n=e.target.dataset.stretch;state.stretchDone=state.stretchDone.filter(k=>String(k).startsWith(KaradaPhase.today()+'|'));state.stretchDone=e.target.checked?[...new Set([...state.stretchDone,n])]:state.stretchDone.filter(x=>x!==n);save()}if(e.target.dataset.shop){const id=e.target.dataset.shop;state.checked=e.target.checked?[...new Set([...state.checked,id])]:state.checked.filter(x=>x!==id);renderFridge();renderShop('#todayShop',shopping().slice(0,6));save()}});
   $('#profileForm').addEventListener('input', () => {
     profileDirty = true;
     updateGoalFields();
@@ -644,20 +696,41 @@
     const saved = await save();
     toast(saved ? '体重プランを保存しました' : '保存状況をアカウント欄で確認してください');
   });
-  $('#resetProfile').onclick=()=>{state.profile={...defaultProfile};state.profileConfirmed=false;profileDirty=false;renderAll();toast('初期設定に戻しました')};
-  $('#addFood').onclick=()=>{const name=$('#newFood').value.trim();if(!name)return toast('食材名を入力してください');const qty=parseQty($('#newQty'));if(qty===null)return;state.inventory.push({id:crypto.randomUUID(),name,qty,unit:$('#newUnit').value,fresh:'登録済み'});$('#newFood').value='';renderAll();toast('冷蔵庫に追加しました')};
-  $('#resetFridge').onclick=()=>{state.inventory=structuredClone(sampleInventory);state.checked=[];renderAll();toast('サンプル在庫に戻しました')};$('#clearChecks').onclick=()=>{state.checked=[];renderAll()};$('#regenPlan').onclick=()=>{renderWeek();toast('今週のプランを更新しました')};
-  $('#copyShop').onclick=async()=>{const text=shopping().map(x=>`・${x.name} ${x.need}${x.unit}`).join('\n');try{await navigator.clipboard.writeText(text);toast('買い物リストをコピーしました')}catch{toast('コピーできませんでした')}};
+  $('#resetProfile').onclick=async()=>{if(!confirm('体重・目標・運動・食事設定を初期値に戻しますか？'))return;state.profile={...defaultProfile};state.profileConfirmed=false;profileDirty=false;renderAll(false);if(await save())toast('初期設定に戻しました')};
+  $('#newQty').onfocus=e=>e.target.select();
+  $('#newQty').onkeydown=$('#newFood').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#addFood').click()}};
+  $('#addFood').onclick=()=>{const name=$('#newFood').value.trim();if(!name)return toast('食材名を入力してください');const qty=parseQty($('#newQty'));if(qty===null)return;state.inventory.push({id:crypto.randomUUID(),name,qty,unit:$('#newUnit').value,fresh:'登録済み'});$('#newFood').value='';$('#newQty').value='1';renderAll(false);save().then(ok=>{if(ok)toast('冷蔵庫に追加しました')})};
+  $('#resetFridge').onclick=async()=>{if(!confirm('現在の在庫'+state.inventory.length+'件をサンプル8件に入れ替え、買い物チェックを解除しますか？'))return;$('#undoFood').hidden=true;state.inventory=structuredClone(sampleInventory);state.checked=[];renderAll(false);if(await save())toast('サンプル在庫を読み込みました')};$('#clearChecks').onclick=()=>{state.checked=[];renderAll()};$('#regenPlan').onclick=()=>{const old=$('#weekCards').textContent;renderWeek();toast(old===$('#weekCards').textContent?'現在の設定では予定に変更はありません':'予定を更新しました')};
+  $('#copyShop').onclick=()=>copyShopping(false);
+  $('#copyAll').onclick=()=>copyShopping(true);
+  async function copyShopping(all){const text=shopping().filter(x=>all||!state.checked.includes(x.id)).map(x=>`・${x.name} ${x.need}${x.unit}`).join('\n');if(!text)return toast('コピーする食材がありません');try{await navigator.clipboard.writeText(text);toast('買い物リストをコピーしました')}catch{toast('コピーできませんでした')}};
   function completeState(saved) {
     return {
       profile: { ...defaultProfile, ...saved.profile },
       profileConfirmed: saved.profileConfirmed ?? Boolean(saved.profile),
-      inventory: saved.inventory ?? structuredClone(sampleInventory),
+      inventory: saved.inventory ?? [],
       checked: saved.checked ?? [],
-      stretchDone: saved.stretchDone ?? [],
+      stretchDone: (saved.stretchDone??[]).filter(k=>String(k).startsWith(KaradaPhase.today()+'|')),
       meals: saved.meals ?? []
     };
   }
+  let dayKey;
+  function updateDate(){
+    dayKey=KaradaPhase.today();
+    const now=new Date();
+    const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit'}).format(now));
+    $('#greeting').textContent=hour<11?'GOOD MORNING':hour<17?'GOOD AFTERNOON':'GOOD EVENING';
+    $('#dateLabel').textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now);
+  }
+  function rollDay(){
+    if(!dayKey||dayKey===KaradaPhase.today())return;
+    KaradaDiary.rollDay(dayKey);
+    updateDate();renderToday();renderWeek();if(!profileDirty)renderProfile();
+  }
+  window.addEventListener('focus',rollDay);
+  document.addEventListener('visibilitychange',rollDay);
+  document.addEventListener('focusin',rollDay);
+  setInterval(rollDay,30000);
   function startApp(data, local) {
     const legacy = local && !data ? legacyState() : null;
     state = completeState(data ?? legacy ?? {});
@@ -669,12 +742,7 @@
       renderToday();
       toast(await save() ? message : '保存状況を「からだ設定」で確認してください');
     });
-    const now = new Date();
-    const hour = now.getHours();
-    $('#greeting').textContent = hour < 11 ? 'GOOD MORNING' : hour < 17 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
-    $('#dateLabel').textContent = new Intl.DateTimeFormat('ja-JP', {
-      timeZone: 'Asia/Tokyo', year:'numeric', month:'long', day:'numeric', weekday:'long'
-    }).format(now);
+    updateDate();
     renderAll(false);
     return { data: state, importLegacy: Boolean(legacy) };
   }

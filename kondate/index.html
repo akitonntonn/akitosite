@@ -201,7 +201,7 @@ footer p{margin:0 0 6px;max-width:70ch}
       <label>日付<input type="date" id="date"></label>
       <label>今朝の体重 (kg)<input type="number" id="wt" step="0.1" min="20" max="300" inputmode="decimal"></label>
     </div>
-    <p class="lab">気になる症状（いくつでも）</p>
+    <p id="weightError" role="alert" hidden></p><p class="lab">気になる症状（いくつでも）</p>
     <div class="chips" id="chips"></div>
     <label>家にある・余っている食材（、で区切る）<input id="home" placeholder="例：キャベツ、卵、豆腐、鶏むね肉"></label>
     <div class="chips hchips" id="hchips"></div>
@@ -214,7 +214,7 @@ footer p{margin:0 0 6px;max-width:70ch}
         <label>主食<select id="staple"><option value="white">白米</option><option value="mochi">もち麦ごはん</option><option value="brown">玄米</option></select></label>
         <label>間食<select id="snack"><option value="1">入れる</option><option value="0">入れない</option></select></label>
       </div>
-      <label>苦手な食材・アレルギー（、で区切る）<input id="ng" placeholder="例：レバー、えび、乳"></label>
+      <label>避けたい食材（、で区切る）<input id="ng" placeholder="例：レバー、えび、乳"></label><p class="small">食材名による絞り込みです。加工品の原材料や混入までは判定できません。食物アレルギーの安全確認には使えません。</p>
     </details>
 
     <details class="box" id="storeBox"><summary>よく行くスーパー <span class="tag" id="unCount"></span></summary>
@@ -369,6 +369,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
 if(!S||!S.prof){S={prof:{sex:'f',age:32,h:160,w:62,goal:56,act:'1.375',pace:'0.5'},pref:{staple:'white',snack:'1',ng:''},logs:{},checked:{},sample:true,ts:0};S.logs[today()]={w:62,sym:['acne'],memo:''}}
 S.pref={staple:'white',snack:'1',ng:'',meals:'3',days:'1',people:1,store:'',un:[],budget:'normal',dishes:'normal',home:'',...S.pref};
+for(const row of Object.values(S.logs))if(row.w!=null&&!(row.w>=20&&row.w<=300))row.w=null;
 let cur=today();
 let dbCol=null,pushT=null,SAMPLE=null,pushing=false,pushAgain=false;const sent={};
 const log=()=>S.logs[cur]||(S.logs[cur]={w:null,sym:[],memo:''});
@@ -413,7 +414,7 @@ function targets(){
   const p=S.prof,w=curW(),m=p.sex==='m';
   const bmr=Math.round(10*w+6.25*p.h-5*p.age+(m?5:-161));
   const tdee=Math.round(bmr*+p.act);
-  const def=Math.round(+p.pace*7200/7);
+  const def=w>p.goal?Math.round(+p.pace*7200/7):0;
   const floor=Math.max(bmr,m?1500:1200);
   const raw=tdee-def,k=Math.round(Math.max(raw,floor)/10)*10;
   const pr=Math.round(Math.min(w*1.6,k*.3/4));
@@ -454,7 +455,42 @@ function leftHints(){
     for(const day of D)for(const m of day.meals)for(const x of m.dishes)for(const [n,,c] of x.ing||[]){const k=core(n);if(c!=='S'&&PACK.has(k)&&!have.has(k)&&!homeRe().some(h=>h.re.test(k)))out.set(k,(out.get(k)||0)+1)}}
   return [...out.keys()];
 }
-function banF(){const ng=S.pref.ng.split(/[、,，\s]+/).filter(Boolean),un=new Set(S.pref.un||[]);return d=>d.ing.some(i=>un.has(i[0]))||ng.some(t=>d.n.includes(t)||d.ing.some(i=>i[0].includes(t)))}
+const foodGroups=[
+ ['乳','乳製品','牛乳','ミルク','チーズ','バター','ヨーグルト','クリーム'],
+ ['米','白米','ご飯','ごはん','ライス','玄米','もち麦ごはん'],
+ ['卵','たまご','玉子','マヨネーズ'],['小麦','パン','うどん','麺','パスタ','しょうゆ','醤油'],
+ ['大豆','豆腐','納豆','豆乳','油揚げ','みそ','味噌','しょうゆ','醤油'],
+ ['えび','エビ','海老'],['かに','カニ','蟹'],['ごま','ゴマ','胡麻'],
+ ['魚','鮭','さけ','ツナ','さば','サバ','たら','しらす','かつお'],
+ ['肉','牛肉','豚肉','鶏肉','鶏','豚','牛ひき','ハム','ベーコン','ささみ'],
+ ['ナッツ','くるみ','アーモンド','ピーナッツ','落花生']
+];
+const normFood=v=>v.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const aliases=foodGroups.map(group=>group.map(normFood));
+function banF(){
+ const un=new Set(S.pref.un||[]);
+ const terms=normFood(S.pref.ng).split(/[、,\s]+/).filter(Boolean)
+   .flatMap(t=>{
+     const group=aliases.find(g=>g[0]===t);
+     if(group)return group;
+     if(['乳製品','牛乳'].includes(t))return aliases[0];
+     if(['たまご','玉子'].includes(t))return aliases[2];
+     if(['ご飯','ごはん','白米','らいす'].includes(t))return aliases[1];
+     if(t==='鶏肉')return ['鶏','ささみ','ちきん'];
+     if(t==='豚肉'||t==='牛肉')return [t[0]];
+     return [t];
+   });
+ return d=>{
+   const names=d.ing.map(i=>i[0]);
+   if(names.some(x=>un.has(x)))return true;
+   const text=normFood([d.n,...names,...(d.st||[])].join(' '));
+   return terms.some(t=>text.includes(t));
+ };
+}
+function conflicts(plan){
+ const ban=banF();
+ return daysOf(plan).some(day=>day.meals.some(m=>m.dishes.some(ban)));
+}
 function riceDish(st,g){return{n:`${st.n} ${g}g`,y:Math.round(st.y*g),k:Math.round(st.k*g/100),p:+(st.p*g/100).toFixed(1),f:+(st.f*g/100).toFixed(1),c:+(st.c*g/100).toFixed(1),fb:+(st.fb*g/100).toFixed(1),ing:[[st.n,g+'g','G']],st:[],rice:true}}
 const daysOf=plan=>plan?(plan.days||(plan.meals?[{meals:plan.meals}]:[])):[];
 const sumD=meals=>meals.flatMap(m=>m.dishes).reduce((a,d)=>{for(const k of['k','p','f','c','fb'])a[k]+=+d[k]||0;return a},{k:0,p:0,f:0,c:0,fb:0});
@@ -473,13 +509,14 @@ function attempt(rnd,T,W,A,ban,nDays){
   const nC=minM?(batch?2:1):batch?3:ld.length,combos=[];
   const big=d=>d&&(ld.length===1||(few&&slots.length===2))?{...d,n:d.n+'（1.5人前）',mult:1.5,y:Math.round((d.y||0)*1.5),k:Math.round(d.k*1.5),p:d.p*1.5,f:d.f*1.5,c:d.c*1.5,fb:d.fb*1.5,ing:d.ing.map(i=>[i[0],scaleQ(i[1],1.5),i[2]])}:d;
   for(let i=0;i<nC;i++){const ds=[big(pick('m'))];for(let j=0;j<sidesPer;j++)ds.push(pick('s'));combos.push(ds.filter(Boolean))}
-  const st=STAPLE[S.pref.staple]||STAPLE.white,days=[];let ci=0;
+  const st=STAPLE[S.pref.staple]||STAPLE.white,days=[];
+  const allowRice=!ban(riceDish(st,100));let ci=0;
   for(let dd=0;dd<nDays;dd++){
     const meals=slots.map(sl=>{if(sl==='朝食'){const b=pick('b');return{slot:sl,dishes:b?[b]:[]}}return{slot:sl,dishes:[...combos[ci++%nC]]}});
     let sum=sumD(meals).k;
     if(S.pref.snack==='1'){const k=pick('k');if(k&&T.k-sum-k.k>=ld.length*80*st.k/100){meals.push({slot:'間食',dishes:[k]});sum+=k.k}}
     const g=Math.min(250,Math.max(60,Math.round((T.k-sum)/ld.length/(st.k/100)/10)*10));
-    meals.forEach(m=>{if(ld.includes(m.slot))m.dishes.push(riceDish(st,g))});
+    meals.forEach(m=>{if(allowRice&&ld.includes(m.slot))m.dishes.push(riceDish(st,g))});
     days.push({meals});
   }
   return{days};
@@ -562,7 +599,7 @@ function judge(r,v){
   if(r.ty==='max'){const q=v/r.t;return{mk:q<=1?'o':q<=1.2?'t':'x',w:Math.min(q,1),note:q<=1?'':'とりすぎ。汁物は1日1杯にして、しょうゆは量って使う'}}
   const q=v/r.t;
   if(r.ul&&v>r.ul)return{mk:'t',w:1,note:'とりすぎ。レバーは週1回までに'};
-  return{mk:q>=.9?'o':q>=.6?'t':'x',w:Math.min(q,1),note:q>=.9?'':`${SRC[r.k]||''}でとれる`};
+  return{mk:q>=.9?'o':q>=.6?'t':'x',w:Math.min(q,1),note:q>=.9||S.pref.ng.trim()?'':`${SRC[r.k]||''}でとれる`};
 }
 const MKS={o:'○',t:'△',x:'×'};
 function sval(s,k){if(k==='p'||k==='fb'||k==='k')return +s[k]||0;const i=MK.indexOf(k),m=mOf(s);return i>=0&&m?+m[i]||0:0}
@@ -643,7 +680,7 @@ function renderTargets(){
     const over=v!=null&&k!=='fb'&&k!=='p'&&r>1.08;
     return `<div class="m${over?' over':''}"><span>${n}</span><b>${v!=null?`${v} / `:''}${tv.toLocaleString()} ${u}</b><i style="--w:${Math.min(r,1)*100}%;--c:${c}"></i></div>`}).join('')+(t?(daysOf(plan).length>1?`<p class="small">献立の値は${daysOf(plan).length}日間の1日平均です。</p>`:''):'<p class="small">「献立をつくる」を押すと、献立の合計とくらべて表示します。</p>');
   const p=S.prof,left=+(T.w-p.goal).toFixed(1);
-  $('#prog').innerHTML=left>0&&+p.pace>0?`今 <b>${T.w}kg</b> → 目標 <b>${esc(p.goal)}kg</b>。あと${left}kg、このペースで<b>約${Math.ceil(left/+p.pace)}週間</b>`:left>0?`今 <b>${T.w}kg</b>。目標まであと${left}kg（今は維持のペース）`:`今 <b>${T.w}kg</b>。目標体重に届いています。ペースを「維持」にするのがおすすめです`;
+  $('#prog').innerHTML=left<0?`現在 ${T.w}kgから目標${p.goal}kgまであと${-left}kg増。無料版は維持の目安を表示しています。<a href="/plans/">Proで増量期間を計算</a>`:left>0&&+p.pace>0?`今 <b>${T.w}kg</b> → 目標 <b>${esc(p.goal)}kg</b>。あと${left}kg、このペースで<b>約${Math.ceil(left/+p.pace)}週間</b>`:left>0?`今 <b>${T.w}kg</b>。目標まであと${left}kg（今は維持のペース）`:`今 <b>${T.w}kg</b>。目標体重に届いています。ペースを「維持」にするのがおすすめです`;
   drawW();
 }
 const wsvg=$('#wsvg');
@@ -670,6 +707,14 @@ function renderPlan(){
   $('#again').hidden=!plan||!!plan.locked;$('#lock').hidden=!plan||!!plan.locked;$('#unlock').hidden=!plan?.locked;$('#lockNote').hidden=!plan?.locked;
   if(plan?.locked){const t=new Date(plan.lockedAt||Date.now());$('#lockNote').textContent=`この献立に決めています（${t.getMonth()+1}/${t.getDate()} ${t.getHours()}:${pad(t.getMinutes())}に決定）。${multi?`${D.length}日間`:'少なくとも24時間'}はアプリを閉じてもこの献立が出ます。作り直すときは「決定を取り消す」を押してください。`}
   {const c=costOf(plan);$('#costLine').textContent=plan&&c.total?`食材費の目安：1人1日 約${yen(c.avg)}円`+(c.days>1||c.P>1?`・合計 約${yen(c.total)}円（${c.days}日・${c.P}人分）`:'')+'。調味料はのぞいています。':''}
+  const blocked=plan&&conflicts(plan);
+  $('#copy').disabled=Boolean(blocked);
+  if(blocked){
+    for(const id of ['adv','prep','warn','nutri','shop','shopInfo','costLine'])$('#'+id).textContent='';
+    $('#lock').hidden=true;
+    $('#dayList').textContent='保存済みの献立に除外対象があります。決定済みの場合は決定を取り消し、献立を作り直してください。';
+    return;
+  }
   if(!plan){$('#adv').innerHTML='';$('#prep').innerHTML='';$('#dayList').innerHTML='<p class="small">体調を選んで「献立をつくる」を押してください。</p>';$('#warn').innerHTML='';$('#nutri').innerHTML='';renderShop();return}
   const {W,A}=wants();
   let adv=l.sym.map(id=>SYMM[id]).filter(Boolean).map(s=>`<div><h3>${esc(s.n)}</h3><p>${esc(s.tip)}</p></div>`).join('');
@@ -679,7 +724,7 @@ function renderPlan(){
   const avoidL=plan.src==='ai'?(plan.avoid||[]):[...A].map(x=>AVN[x]);
   const avoidP=avoidL.filter(Boolean).map(n=>`<span class="pill no">${esc(n)}は控える</span>`).join('');
   if(wantP||avoidP)adv+=`<div><h3>今日の方針</h3><p>${wantP}${avoidP}</p></div>`;
-  $('#adv').innerHTML=adv;
+  $('#adv').innerHTML=S.pref.ng.trim()?'':adv;
   const U=usage(plan);
   if(multi){
     const rows=[...U.values()].filter(e=>e.slot!=='朝食'&&e.slot!=='間食');
@@ -713,6 +758,16 @@ function renderPlan(){
   if(t.k<T.k*.9)w.push(`目標より${Math.round(T.k-t.k)} kcal少なめです。買えない食材や苦手な食材の設定で、選べる料理が少なくなっているかもしれません。`);
   if(A.has('hgi')&&S.pref.staple==='white')w.push('ニキビが気になる日は、主食を白米からもち麦ごはんか玄米にすると血糖値が上がりにくくなります（食事の好みで変えられます）。');
   if(A.has('dairy')&&plan.src!=='ai'&&D.some(day=>day.meals.some(m=>m.dishes.some(d=>/ヨーグルト|バター/.test(d.n+(d.ing||[]).map(i=>i[0]).join())))))w.push('乳製品が少し入っています。気になる場合は「苦手な食材」に「ヨーグルト、バター」と入れてください。');
+  if(S.pref.ng.trim()){
+    w.length=0;
+    if(banF()(riceDish(STAPLE[S.pref.staple]||STAPLE.white,100)))w.push('指定した主食は除外条件に含まれるため、献立から外しました。');
+
+    w.push('食材名で絞り込んでいます。アレルギー対応を保証するものではありません。');
+  }
+  if(D.some(day=>day.meals.some(m=>!m.dishes.some(d=>!d.rice)))){
+    w.unshift('条件に合う料理が足りない食事があります。食材や食事回数の設定を確認してください。');
+    $('#lock').hidden=true;
+  }
   let hb='';
   {const rc=recentIds(pd),rep=[...new Set(D.flatMap(day=>day.meals.flatMap(m=>m.dishes)).filter(d=>!d.rice&&rc.get(d.id||d.n)===1).map(d=>d.n))];
    if(rc.size)hb+=`<p class="homebox">${rep.length?`${esc(rep.join('・'))} は昨日と同じです（条件に合う料理が少ないため）。ほかは`:''}昨日・おとといと同じ料理は避けています。</p>`}
@@ -735,6 +790,7 @@ function shopItems(){
 }
 function shopHead(){const plan=curPlan();if(!plan)return'';const c=costOf(plan);return `${c.days}日分・${c.P}人分${S.pref.store?`・${S.pref.store}で買う物`:''}${c.total?`・食材費の目安 約${yen(c.total)}円`:''}。`}
 function renderShop(){
+  if(curPlan()&&conflicts(curPlan()))return;
   const items=shopItems(),box=$('#shop');$('#shopInfo').textContent=shopHead();
   if(!items){box.innerHTML='<p class="small">献立をつくると、必要な食材がここにまとまります。</p>';return}
   const ck=S.checked[planDate()]||{},H=homeRe(),hm=items.filter(i=>isHomeItem(i,H));
@@ -749,19 +805,23 @@ function renderHist(){
 function renderAll(){renderInputs();renderTargets();renderPlan();renderHist()}
 
 /* ---------- events ---------- */
-$('#date').addEventListener('change',e=>{if(e.target.value){cur=e.target.value;renderAll()}});
-$('#wt').addEventListener('input',e=>{log().w=e.target.value?+e.target.value:null;save();renderTargets();renderHist()});
+$('#date').addEventListener('change',e=>{if(e.target.value){$('#weightError').hidden=true;cur=e.target.value;renderAll()}});
+$('#wt').addEventListener('input',e=>{const invalid=!e.target.validity.valid;
+  $('#weightError').hidden=!invalid;
+  $('#weightError').textContent=invalid?'体重は20〜300kgの範囲で小数第1位まで入力してください。':'';
+  if(invalid)return;
+  log().w=e.target.value?+e.target.value:null;save();renderTargets();renderHist()});
 $('#memo').addEventListener('change',e=>{log().memo=e.target.value;save()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const l=log(),id=b.dataset.id;l.sym=l.sym.includes(id)?l.sym.filter(x=>x!==id):[...l.sym,id];b.setAttribute('aria-pressed',l.sym.includes(id));save();renderHist()});
-for(const k of['sex','age','h','goal','act','pace'])$('#'+k).addEventListener('change',e=>{const v=e.target.value;if(v==='')return;S.prof[k]=['age','h','goal'].includes(k)?+v:v;S.sample=false;$('#sampleTag').hidden=true;save();renderTargets()});
-for(const k of['staple','snack','ng','meals','days','people','store','budget','dishes','home'])$('#'+k).addEventListener('change',e=>{S.pref[k]=k==='people'?+e.target.value:e.target.value;save();if(k==='store')renderShop()});
-$('#leftHint').addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-hall]');if(!b)return;const add=b.dataset.hall?leftHints():[b.dataset.h];S.pref.home=[...homeToks(),...add].join('、');$('#home').value=S.pref.home;renderHChips();save()});
-$('#hchips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;let t=homeToks();const n=b.dataset.h;t=t.includes(n)?t.filter(x=>x!==n):[...t,n];S.pref.home=t.join('、');$('#home').value=S.pref.home;renderHChips();save()});
+for(const k of['sex','age','h','goal','act','pace'])$('#'+k).addEventListener('change',e=>{const v=e.target.value;if(v===''||!e.target.reportValidity())return;S.prof[k]=['age','h','goal'].includes(k)?+v:v;S.sample=false;$('#sampleTag').hidden=true;save();renderTargets()});
+for(const k of['staple','snack','ng','meals','days','people','store','budget','dishes','home'])$('#'+k).addEventListener('change',e=>{S.pref[k]=k==='people'?+e.target.value:e.target.value;save();if(k==='ng')renderPlan();else if(k==='store'||k==='home')renderShop()});
+$('#leftHint').addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-hall]');if(!b)return;const add=b.dataset.hall?leftHints():[b.dataset.h];S.pref.home=[...homeToks(),...add].join('、');$('#home').value=S.pref.home;renderHChips();save();renderShop()});
+$('#hchips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;let t=homeToks();const n=b.dataset.h;t=t.includes(n)?t.filter(x=>x!==n):[...t,n];S.pref.home=t.join('、');$('#home').value=S.pref.home;renderHChips();save();renderShop()});
 $('#home').addEventListener('input',renderHChips);
-$('#ingChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const un=new Set(S.pref.un||[]),n=b.dataset.ing;un.has(n)?un.delete(n):un.add(n);S.pref.un=[...un];b.setAttribute('aria-pressed',un.has(n));$('#unCount').textContent=`買えない食材 ${un.size}品`;$('#unCount').hidden=!un.size;save()});
-$('#stAll').addEventListener('click',()=>{S.pref.un=[];renderStore();save()});
-$('#stSmall').addEventListener('click',()=>{S.pref.un=[...SMALL];renderStore();save()});
-const make=()=>{if(curPlan()?.locked){$('#aiStat').textContent='決定した献立があります。作り直すときは、献立の「決定を取り消す」を押してください。';$('#planSec').scrollIntoView({behavior:'smooth'});return}const l=log();l.plan=gen((l.plan?.seed||0)+1+Math.floor(Math.random()*1000));save();renderTargets();renderPlan();renderHist();$('#planSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('#ingChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const un=new Set(S.pref.un||[]),n=b.dataset.ing;un.has(n)?un.delete(n):un.add(n);S.pref.un=[...un];renderPlan();b.setAttribute('aria-pressed',un.has(n));$('#unCount').textContent=`買えない食材 ${un.size}品`;$('#unCount').hidden=!un.size;save()});
+$('#stAll').addEventListener('click',()=>{S.pref.un=[];renderStore();save();renderPlan()});
+$('#stSmall').addEventListener('click',()=>{S.pref.un=[...SMALL];renderStore();save();renderPlan()});
+const make=()=>{if(!$('#wt').reportValidity())return;if(curPlan()?.locked){$('#aiStat').textContent='決定した献立があります。作り直すときは、献立の「決定を取り消す」を押してください。';$('#planSec').scrollIntoView({behavior:'smooth'});return}const l=log();l.plan=gen((l.plan?.seed||0)+1+Math.floor(Math.random()*1000));save();renderTargets();renderPlan();renderHist();$('#planSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('#gen').addEventListener('click',make);
 $('#lock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.locked=true;pl.lockedAt=Date.now();$('#aiStat').textContent='';save(true);renderPlan();renderHist()});
 $('#unlock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.locked=false;delete pl.lockedAt;save(true);renderTargets();renderPlan();renderHist()});
@@ -776,7 +836,7 @@ $('#copy').addEventListener('click',async()=>{
 });
 
 $('#nutri').addEventListener('click',e=>{
-  const b=e.target.closest('[data-add]');if(!b)return;const plan=curPlan(),s=SNK.find(x=>x.id===b.dataset.add);if(!plan||!s)return;
+  const b=e.target.closest('[data-add]');if(!b)return;const plan=curPlan(),s=SNK.find(x=>x.id===b.dataset.add);if(!plan||!s||banF()(s))return;
   if(!plan.days){plan.days=daysOf(plan);delete plan.meals}
   const sg=(s._g||[]).slice(0,3).map(g=>g.r.n).join('・');
   for(const day of plan.days){let m=day.meals.find(x=>x.slot==='追加の間食');if(!m){m={slot:'追加の間食',dishes:[]};day.meals.push(m)}

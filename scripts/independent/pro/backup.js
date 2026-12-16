@@ -49,7 +49,7 @@ globalThis.KaradaBackup = (() => {
           row.name && isText(row.name, 100) && isText(row.portion, 80) &&
           ['kcal','protein','fat','carbs','fiber'].every(key => row[key] === null || inRange(row[key], 0, key === 'kcal' ? 10000 : 2000))) ||
         !Array.isArray(data.checked) || !data.checked.every(id => isText(id, 100)) ||
-        !Array.isArray(data.stretchDone) || !data.stretchDone.every(index => Number.isInteger(index) && inRange(index, 0, 10)) ||
+        !Array.isArray(data.stretchDone) || !data.stretchDone.every(index => (Number.isInteger(index) && inRange(index, 0, 10)) || (isText(index,100) && isDay(index.split('|')[0]) && index.includes('|'))) ||
         (data.profileConfirmed != null && typeof data.profileConfirmed !== 'boolean')) {
       throw new Error('AKTからだから書き出した記録ファイルを選んでください。');
     }
