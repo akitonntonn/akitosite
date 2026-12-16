@@ -134,7 +134,7 @@ def app_html(src, path):
             html = re.sub(r'function premHTML\(\)\{.*?\n\}\nfunction meHTML',
                           'function premHTML(){ return ""; }\nfunction meHTML', html, flags=re.S)
             html = html.replace('上級の${lockedCount()}件とAIの追加はプレミアムで','学習済みの言葉を復習しましょう')
-            html = html.replace("新しい言葉と学習済みのシャッフル復習が、終えるまで続きます","韓国語の単語とフレーズを練習しよう。")
+            html = html.replace("新しい言葉と学習済みのシャッフル復習が、終えるまで続きます","韓国語の単語と<span class='phrase'>フレーズを練習しよう。</span>")
         if src == "korean/privacy.html":
             html = re.sub(r'<li><b>AIによる単語追加</b>.*?</li>', '', html).replace('AI（Anthropic）、','')
             html = html.replace("および両アプリのミックス復習", "、ミックス復習、場面別会話、名著クイズ道場およびAKTクイズ")

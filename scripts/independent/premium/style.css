@@ -51,6 +51,8 @@ body main h1{font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;margin:2
 
 #bundle,#overlap{margin:14px 0;padding:12px 15px;background:#fff6db;color:#574119;border-radius:12px;font-size:.92rem;line-height:1.75}
 #bundle a,#overlap a{color:#07584c;font-weight:700}
+#bundle b{white-space:nowrap}
+#rates button{text-align:left}
 #chooser a:first-child{letter-spacing:.09em;font-weight:850}
 #chooser a:first-child[aria-current]{color:#ffdf82;background:#102f3a}
 @media(min-width:581px){#chooser{grid-template-columns:repeat(5,minmax(0,1fr))}}

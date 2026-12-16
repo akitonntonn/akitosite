@@ -217,6 +217,7 @@ async function publicPages(b){
  assert.match(await p.innerText('#discount'),/月払いより年5,560円/);assert.match(await p.innerText('#bundle'),/個別.*年5,400円/);
  for(const [url,selector] of [['/premium/','#rates'],['/korean/','#go'],['/quiz/','.quota'],['/meicho/','#startBtn']]){
   await visit(p,url,selector);
+  if(url==='/korean/')await p.waitForFunction(()=>extraState==='ok'&&EXTRA.length>0);
   for(const width of [320,350,360,390,430,768,1280]){
    await p.setViewportSize({width,height:800});
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),url+' overflow '+width);
@@ -227,7 +228,7 @@ async function publicPages(b){
   }
  }
  for(const slug of ['','premium','meicho','quiz','mix']){
-  await visit(p,'/'+(slug?slug+'/':''),'body');
+  await visit(p,'/'+(slug?slug+'/':''),slug==='mix'?'.mix-offer':'body');
   const card=await p.getAttribute('[property="og:image"]','content');
   assert.equal(card,origin+'/assets/share/'+(slug||'languages')+'.png');
   assert.equal(await p.getAttribute('[name="twitter:image"]','content'),card);

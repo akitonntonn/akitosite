@@ -266,6 +266,10 @@ h1,h2,h3{margin:0;text-wrap:balance}
   .bar-row{flex-wrap:wrap;gap:6px 8px}
   .chips{flex-wrap:wrap;max-width:100%;gap:4px}
   .chips .chip{padding-inline:7px}
+  .tabs button[data-v="me"]{flex:0 0 auto;min-width:24%}
+  .btn.big#go{font-size:clamp(14px,4.3vw,17px);padding-inline:8px}
+  .hero h2{font-weight:700;text-wrap:balance}
+  .hero h2 .phrase{display:inline-block}
 }
 .diag{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:13px}
 .diag div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
