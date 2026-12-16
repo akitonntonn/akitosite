@@ -22,6 +22,19 @@
     @media(max-width:1050px){.shell{grid-template-columns:82px 1fr}.side{padding:24px 12px}.brand>div,.nav span,.side-note{display:none}.brand{justify-content:center}.nav button{justify-content:center}.hero{grid-template-columns:1fr}.span4,.span5,.span6,.span7,.span8{grid-column:span 12}}
     @media(max-width:680px){.shell{display:block}.side{height:auto;position:fixed;z-index:10;inset:auto 0 0;display:block;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}.brand,.side-note{display:none}.nav{margin:0;display:flex;justify-content:space-around}.nav button{display:grid;gap:0;padding:5px 12px;font-size:10px}.nav span{display:block}.nav i{font-size:18px}.nav button.on{background:rgba(255,255,255,.13)}main{padding:22px 15px 110px}.topline{align-items:flex-start}.date{display:none}.hero-main{min-height:auto}.hero-main:after{width:150px;height:150px}.stat-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.daystrip{gap:4px}.day{padding:8px 2px}.day span{font-size:9px}.inventory th:nth-child(3),.inventory td:nth-child(3){display:none}.card{padding:18px}.meal{grid-template-columns:45px 1fr}.meal strong{grid-column:2}.notice{font-size:12px}}
     [hidden]{display:none!important}.notice b{flex:none}.auth-card{width:min(calc(100% - 32px),440px);margin:12vh auto 32px;box-shadow:var(--shadow);padding:clamp(20px,5vw,34px)}.auth-card h1{margin:12px 0 8px;font-size:28px}.auth-card p{color:var(--muted);font-size:14px}.auth-card form{display:grid;gap:14px}.auth-card .error{color:var(--red);margin:0}.auth-card .error:empty{display:none}
+    #mealForm input,#mealForm select{font-size:16px;min-width:0}
+    .food-amount{grid-column:1/-1;background:#f1f6ee;padding:12px;border-radius:14px;min-width:0}
+    .scale-line,#foodPresets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    #mealForm #foodQty{width:96px;flex:1;min-width:70px}
+    #foodPresets button{background:white;color:#164531;border:1px solid #b9d4c2;padding:8px;min-height:44px;border-radius:9px;font:inherit;font-size:13px;touch-action:manipulation}
+    #foodScale small,#foodParts,.food-facts{font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+    .food-facts{margin:12px 0}.food-facts summary{color:#185039;font-weight:700;cursor:pointer;padding:8px 0}
+    .food-facts dl{margin:4px 0;max-height:340px;overflow:auto;padding-right:4px}
+    .food-facts dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+    .food-facts dd{margin:0;font-weight:700;text-align:right}.food-facts small{color:var(--muted)}
+    #mealChoices .home-choice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:8px 10px;line-height:1.45}
+    #mealChoices .home-choice span:last-child{white-space:nowrap;font-weight:700;text-align:right}
+    #mealChoices .home-choice small{font-size:11px;margin:0}
     .meal-search{grid-column:1/-1;min-width:0}.meal-search [hidden]{display:none}.meal-search small{font-size:12px;line-height:1.6}
     #mealChoices{max-height: min(34vh,310px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;margin-top:6px;padding:0 9px;background:white}
     #mealChoices section{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
@@ -243,13 +256,23 @@
               <div class="field meal-search">
                 <label for="mealBrand">チェーン店で絞り込む（任意）</label>
                 <select id="mealBrand"><option value="">すべての店舗</option></select>
-                <label for="mealName">食べたもの（店名・料理名で検索）</label>
-                <input id="mealName" maxlength="100" required autocomplete="off" placeholder="例　マック、すき家 牛丼 並盛">
+                <label for="mealName">食べたもの（食材・料理・店名で検索）</label>
+                <input id="mealName" maxlength="100" required autocomplete="off" placeholder="例　白米 150g、鶏むね肉、親子丼、マック">
                 <div id="mealChoices" hidden></div>
                 <small id="mealHint" role="status"></small>
                 <small id="mealSource" hidden><span id="mealSourceNote"></span> <a id="mealSourceLink" target="_blank" rel="noopener noreferrer">公式の栄養情報 ↗</a></small>
               </div>
-              <div class="field"><label for="mealPortion">量（任意）</label><input id="mealPortion" maxlength="80" placeholder="例　1個、120 g"></div>
+              <div class="field food-amount" id="foodScale" hidden>
+                <label for="foodQty">食べた量（<span id="foodUnit"></span>）</label>
+                <div class="scale-line">
+                  <input type="number" step="0.01" min="0.01" inputmode="decimal" id="foodQty" disabled required>
+                  <div id="foodPresets"></div>
+                </div>
+                <small id="foodExplain"></small>
+                <details id="foodBreakdown"><summary>計算に使った材料</summary><div id="foodParts"></div></details>
+                <button type="button" id="foodManual" class="btn ghost">手入力に切り替える</button>
+              </div>
+              <div class="field" id="portionField"><label for="mealPortion">量（任意）</label><input id="mealPortion" maxlength="80" placeholder="例　1個、120 g"></div>
               <div class="field"><label for="meal-kcal">エネルギー（kcal・任意）</label><input id="meal-kcal" type="number" min="0" max="10000" step="0.1" inputmode="decimal"><small>食べた量に対応する商品の表示値など</small></div>
             </div>
             <details>
@@ -261,6 +284,7 @@
                 <div class="field"><label for="meal-fiber">食物繊維（g）</label><input id="meal-fiber" type="number" min="0" max="2000" step="0.1" inputmode="decimal"></div>
               </div>
             </details>
+            <details id="foodFacts" class="food-facts" hidden><summary>成分の内訳</summary><div id="foodValues"></div></details>
             <div class="form-actions"><button class="btn dark" id="saveMeal" type="submit">記録する</button><button class="btn ghost" id="cancelMeal" type="button" hidden>編集をやめる</button><button class="btn ghost danger" id="removeMeal" type="button" hidden>削除</button></div>
           </form>
         </article>
@@ -397,6 +421,8 @@
 <script src="./account.js"></script>
 <script src="./chains.js"></script>
 <script src="./dishes.js"></script>
+<script src="./composition.js"></script>
+<script src="./foods.js"></script>
 <script src="./diary.js"></script>
 <script src="./phase.js"></script>
 <script src="./sync.js"></script>

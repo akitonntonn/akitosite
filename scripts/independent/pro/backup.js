@@ -47,6 +47,9 @@ globalThis.KaradaBackup = (() => {
           inRange(row.qty, 0, 1_000_000) && isText(row.unit, 16) && (row.fresh == null || isText(row.fresh, 40))) ||
         !uniqueRows(data.meals, row => isDay(row.date) && mealSlots.has(row.slot) &&
           row.name && isText(row.name, 100) && isText(row.portion, 80) &&
+          (row.nutrition == null || (isObject(row.nutrition) && isText(row.nutrition.id,120) &&
+            inRange(row.nutrition.amount,0.01,2000) && Array.isArray(row.nutrition.values) &&
+            row.nutrition.values.length===52 && row.nutrition.values.every(v=>v===null || v==='Tr' || inRange(v,0,100000000)))) &&
           ['kcal','protein','fat','carbs','fiber'].every(key => row[key] === null || inRange(row[key], 0, key === 'kcal' ? 10000 : 2000))) ||
         !Array.isArray(data.checked) || !data.checked.every(id => isText(id, 100)) ||
         !Array.isArray(data.stretchDone) || !data.stretchDone.every(index => (Number.isInteger(index) && inRange(index, 0, 10)) || (isText(index,100) && isDay(index.split('|')[0]) && index.includes('|'))) ||
