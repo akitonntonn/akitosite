@@ -68,3 +68,19 @@ assert.deepEqual(KaradaSync.merge({},data,{customFoods:[other]}).customFoods,[ot
 custom.basis.base=0;
 assert.throws(roundTrip);
 console.log('Custom nutrient scaling, backup, merge OK');
+
+const {catalog,categories}=KondateFoods;
+const grouped=[...categories.values()].flat();
+assert.equal(catalog.length,items.size);
+assert.equal(grouped.length,items.size);
+assert.equal(new Set(catalog).size,items.size);
+assert.equal(new Set(grouped).size,items.size);
+assert.equal(categories.get('野菜')[0].id,'06016');
+for(const [title,rows] of categories){
+  assert(title && rows.length);
+  for(const food of rows){
+    assert.equal(food.category,title);
+    assert.equal(food,items.get(food.id));
+  }
+}
+console.log(categories.size,'catalog categories OK');

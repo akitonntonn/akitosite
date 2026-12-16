@@ -218,6 +218,7 @@ window.KondateFoods = (() => {
         const aliases=[main+side+style,main+style,side+style,style.includes('パスタ')?'スパゲッティ':'',
           main.startsWith('豚')?'豚肉':main.startsWith('鶏')?'鶏肉':main.startsWith('牛')?'牛肉':''];
         register('R:'+name,name,1,aliases.join(' '),parts);
+        items.get('R:'+name).style=style;
       }
     }
   }
@@ -241,7 +242,21 @@ window.KondateFoods = (() => {
   recipe('卵とじ丼',japanese,'トマト かぼちゃ じゃがいも ズッキーニ',{...bowl,12004:50,17029:55},75,60);
   recipe('雑炊',japanese,'ピーマン 赤ピーマン ズッキーニ',{ '01088':120,17021:180,17007:6},50,55);
   recipe('チーズ焼き',western,noPasta,{13040:30,14001:4},85,100);
+  // The shared catalog is read-only and does not consume personal backup space.
+  const foodGroups=['穀類・パン・麺','いも・でん粉','砂糖・甘味料','豆類','種実類','野菜','果物','きのこ','海藻',
+    '魚介類','肉類','卵','乳製品','油脂','お菓子','飲み物','調味料・香辛料','調理済み食品'];
+  const categories=new Map(foodGroups.map((title,i)=>[title,[]]));
   const list=Array.from(items.values());
+  for(const food of list){
+    food.category=food.label?'市販商品':food.parts?(food.style||'定番料理'):foodGroups[Number(food.id.slice(0,2))-1];
+    if(!categories.has(food.category))categories.set(food.category,[]);
+    categories.get(food.category).push(food);
+  }
+  const starters=['06016','12005','04046','01088','11288','P:savas-rich-1','P:in-baked-1'];
+  const library=[...list].sort((a,b)=>b.priority-a.priority);
+  const featured=new Set(starters.map(id=>items.get(id)));
+  const catalog=[...featured,...library.filter(item=>!featured.has(item))];
+  for(const rows of categories.values())rows.sort((a,b)=>Number(featured.has(b))-Number(featured.has(a))||b.priority-a.priority);
   function search(query){
     const words=fold(query.trim().replace(/\s+/g,'|')).split('|').filter(Boolean);
     if(!words.length)return [];
@@ -289,5 +304,5 @@ window.KondateFoods = (() => {
     keys.forEach((k,i)=>result[k]=values[i]==null?null:values[i]==='Tr'?0:Math.round(values[i]*10)/10);
     return result;
   }
-  return {groups,count,components,labels,units,source,keys,items,search,calculate,table};
+  return {categories,catalog,groups,count,components,labels,units,source,keys,items,search,calculate,table};
 })();

@@ -349,6 +349,7 @@ window.KaradaDiary = (() => {
     if(food)showScale(item,food,item.amount??item.nutrition.amount,item.values||item.nutrition.values);
     get('mealForm').querySelector(':scope > details').open = true;
     get('mealName').scrollIntoView({block:'nearest'});
+    return true;
   }
   function searchMeals() {
     const list=get('mealChoices');
@@ -457,7 +458,64 @@ window.KaradaDiary = (() => {
     });
     if(root.childElementCount)root.append(more);
   }
+  function setupCatalog(){
+    if(!foods?.catalog)return;
+    const dialog=get('foodCatalog'),open=get('openCatalog'),group=get('catalogGroup'),query=get('catalogQuery');
+    const rows=get('catalogRows'),prev=get('catalogPrev'),next=get('catalogNext');
+    const fmt=n=>n.toLocaleString('ja-JP');
+    const total=fmt(foods.catalog.length);
+    open.hidden=false;
+    open.textContent='登録済みの食品・料理から選ぶ（'+total+'品）';
+    group.replaceChildren(new Option('すべての食品・料理',''));
+    for(const [title,items] of foods.categories){
+      group.add(new Option(title+'（'+fmt(items.length)+'品）',title));
+    }
+    const size=30;
+    let start=0,results=[];
+    function draw(){
+      rows.replaceChildren();
+      const end=Math.min(start+size,results.length);
+      prev.disabled=start===0;
+      next.disabled=end===results.length;
+      get('catalogCount').textContent=end?fmt(start+1)+'〜'+fmt(end)+' / '+fmt(results.length)+'品':'0品';
+      if(!end)rows.textContent='該当する食品がありません。分類や検索語を変えてください。';
+      for(const food of results.slice(start,end)){
+        const meal=foods.calculate(food,food.amount);
+        const button=document.createElement('button');
+        button.type='button';
+        const kind=food.parts?'材料から推定':food.label?'メーカー表示':'食品成分表';
+        button.innerHTML='<span><small>'+kind+'</small><strong>'+escape(food.name)+'</strong></span><span>'+
+          escape(meal.portion)+'<br>'+meal.kcal+' kcal</span>';
+        button.onclick=()=>{
+          if(!chooseMeal(meal,false))return;
+          get('mealBrand').value='';
+          dialog.close();
+          get('foodScale').scrollIntoView({block:'nearest'});
+        };
+        rows.append(button);
+      }
+      rows.scrollTop=0;
+    }
+    function filter(){
+      const term=query.value.trim();
+      results=term?foods.search(term).filter(f=>!group.value||f.category===group.value):
+        foods.categories.get(group.value)||foods.catalog;
+      start=0;
+      draw();
+    }
+    group.onchange=query.oninput=filter;
+    prev.onclick=()=>{start=Math.max(0,start-size);draw()};
+    next.onclick=()=>{if(start+size<results.length){start+=size;draw()}};
+    open.onclick=()=>{
+      hideChoices();
+      group.value=query.value='';
+      filter();
+      dialog.showModal();
+    };
+    get('catalogClose').onclick=()=>dialog.close();
+  }
   function setupSearch(){
+    setupCatalog();
     setupQuickFoods();
     setupScale();
     setupCustom();
@@ -690,7 +748,7 @@ window.KaradaDiary = (() => {
   }
 
   function hasDraft() {
-    return get('customDialog').open || editing !== null || ['mealName', 'mealPortion', ...Object.keys(fields).map(key => 'meal-' + key)]
+    return get('foodCatalog').open || get('customDialog').open || editing !== null || ['mealName', 'mealPortion', ...Object.keys(fields).map(key => 'meal-' + key)]
       .some(id => get(id).value !== '');
   }
 

@@ -41,6 +41,21 @@
     .food-facts dl{margin:4px 0;max-height:340px;overflow:auto;padding-right:4px}
     .food-facts dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
     .food-facts dd{margin:0;font-weight:700;text-align:right}.food-facts small{color:var(--muted)}
+    #openCatalog{background:#edf6ee;color:#174d38;border-color:#cce1d0;width:100%;margin:5px 0}
+    #foodCatalog{width:min(540px,95vw);max-height:88dvh;border:0;border-radius:18px;background:#fffef9;color:inherit;padding:0 16px 10px}
+    #foodCatalog[open]{display:flex;flex-direction:column;gap:10px}
+    #foodCatalog::backdrop{background:#10291c77}
+    #foodCatalog input,#foodCatalog select{font-size:16px;width:100%;min-width:0}
+    #foodCatalog .field{min-width:0}
+    .catalog-nav{display:flex;gap:6px;align-items:center;justify-content:space-between;text-align:center}
+    .catalog-nav button{padding:8px 12px;min-height:44px;flex-shrink:0}
+    .catalog-nav button:disabled{opacity:.4}
+    #catalogRows{overflow:auto;overscroll-behavior:contain;min-height:48px;min-width:0}
+    #catalogRows button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 2px;border:none;border-top:1px solid var(--line);background:transparent;color:inherit;text-align:left;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
+    #catalogRows button:hover{background:#eef5ee}
+    #catalogRows strong,#catalogRows small{display:block;overflow-wrap:anywhere}
+    #catalogRows small{color:#53705d}
+    #catalogRows span:last-child{text-align:right;white-space:nowrap;font-weight:650;font-size:14px}
     #quickFoods{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
     #quickFoods button{font:inherit;font-size:14px;font-weight:650;min-height:44px;touch-action:manipulation;border:1px solid #cedfd2;color:#185039;background:#eef5ee;padding:6px 12px;border-radius:24px;cursor:pointer}
     #quickFoods details{width:100%;margin:0}
@@ -273,6 +288,7 @@
                 <label for="mealName">食べたもの（食材・料理・店名で検索）</label>
                 <input id="mealName" maxlength="100" required autocomplete="off" placeholder="例　白米 150g、鶏むね肉、親子丼、マック">
                 <div class="form-actions"><button class="btn ghost" type="button" id="customAdd">＋ 自分の食品を登録</button><button class="btn ghost" type="button" id="customList">マイ食品</button></div>
+                <button class="btn ghost" type="button" id="openCatalog" aria-haspopup="dialog" hidden>登録済み食品から選ぶ</button>
                 <div id="quickFoods" role="group" aria-label="定番の食品"></div>
                 <div id="mealChoices" hidden></div>
                 <small id="mealHint" role="status"></small>
@@ -431,6 +447,19 @@
       <p class="source">栄養の基準：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html" target="_blank" rel="noopener">厚生労働省「日本人の食事摂取基準（2025年版）」</a>。食事摂取基準は1食・1日を完全に採点するものではなく、習慣的な摂取の目安です。</p>
     </section>
   </main>
+  <dialog id="foodCatalog" aria-labelledby="catalogTitle">
+    <div class="custom-bar"><h3 id="catalogTitle">登録済み食品</h3><button class="btn ghost" id="catalogClose" type="button">閉じる</button></div>
+    <div class="field">
+      <select id="catalogGroup" aria-label="食品の分類"></select>
+      <input id="catalogQuery" type="search" autocomplete="off" aria-label="一覧を検索" placeholder="例　枝豆、鶏むね キャベツ">
+    </div>
+    <div class="catalog-nav">
+      <button class="btn ghost" id="catalogPrev" type="button">前へ</button>
+      <small id="catalogCount" role="status"></small>
+      <button class="btn ghost" id="catalogNext" type="button">次へ</button>
+    </div>
+    <div id="catalogRows"></div>
+  </dialog>
   <dialog id="customDialog" aria-labelledby="customTitle">
     <div class="custom-bar"><h3 id="customTitle">マイ食品</h3><button class="btn ghost" id="customClose" type="button">閉じる</button></div>
     <div id="customRows"></div>
