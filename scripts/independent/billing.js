@@ -3,7 +3,7 @@ function sandboxEnabled(env, user) {
   return user?.plan === 'owner' && /^(sk|rk)_test_[a-zA-Z0-9_]+$/.test(env.KONDATE_STRIPE_TEST_KEY ?? '');
 }
 
-async function sandboxBilling(env, user, route, reply, fail) {
+async function sandboxBilling(origin,env, user, route, reply, fail) {
   if (!sandboxEnabled(env, user)) return fail(404, '決済テストは利用できません。');
   const yen = 480;
   const label = 'kondate-pro-v1';

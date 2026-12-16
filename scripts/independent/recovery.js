@@ -1,6 +1,6 @@
 const mailReady=env=>/^re_[A-Za-z0-9_-]{15,}$/.test(env.KONDATE_RESEND_KEY??'');
 const recoveryNotice='確認済みの登録アドレスに該当する場合は、再設定リンクを送信します。15分以内に開いてください。';
-async function requestRecovery(env,request,user,input,verify,ctx,reply,fail){
+async function requestRecovery(origin,env,request,user,input,verify,ctx,reply,fail){
   if(!mailReady(env))return fail(503,'メール送信の準備中です。ログインキーも利用できます。');
   if(verify&&!user)return fail(401,'ログインしてください。');
   const email=typeof input?.email==='string'?input.email.trim().toLowerCase():'';

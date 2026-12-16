@@ -84,7 +84,7 @@ async function webhook(request,env,config,reply,fail){
   }
   return reply(200,{received:true});
 }
-async function memberBilling(env,config,user,action,reply,fail){
+async function memberBilling(origin,env,config,user,action,reply,fail){
   const db=env.DB;
   const row=await db.prepare('SELECT * FROM subscriptions WHERE member_id=? AND mode=?').bind(user.id,config.mode).first();
   if(!row)return fail(403,'このアカウントは対象外です。');

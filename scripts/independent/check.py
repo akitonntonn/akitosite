@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import json
 import struct
+import os
 from scenes import SCENES
 import xml.etree.ElementTree as ET
 
@@ -23,8 +24,8 @@ class Links(HTMLParser):
 
 for site in ("languages", "kondate"):
     root = Path(__file__).parent / "dist" / site
-    origin = "https://aktlanguages.com" if site=="languages" else "https://kondate.akitosite.com"
-    assert (root / "move/index.html").exists() == (site == "languages")
+    origin = "https://aktlanguages.com" if site=="languages" else os.environ.get("KONDATE_ORIGIN", "https://kondate.akitosite.com")
+    assert (root / "move/index.html").exists() == (origin != "https://kondate.akitosite.com")
     for page in root.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
         assert ("adsbygoogle" not in text or (site=="kondate" and page.parent.name in ("guide","recipes"))) and "site-frame:header" not in text, page

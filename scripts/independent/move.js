@@ -1,13 +1,13 @@
 (() => {
   const site = document.currentScript.dataset.site;
-  const pages = "https://akt-" + site + ".pages.dev";
-  const target = "https://akt" + site + ".com";
+  const pages = site === "kondate" ? "{{OLD_KONDATE}}" : "https://akt-" + site + ".pages.dev";
+  const target = site === "kondate" ? "https://kondate.akitosite.com" : "https://akt" + site + ".com";
   const status = document.querySelector("#status");
   const button = document.querySelector("#move");
   if (location.origin !== pages) {
     const link = document.createElement("a");
     link.href = pages + "/move/";
-    link.textContent = "無料URLで引き継ぎを始める";
+    link.textContent = "旧URLで引き継ぎを始める";
     status.append(link);
     return;
   }

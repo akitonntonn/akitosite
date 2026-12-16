@@ -1,4 +1,4 @@
-const origin = 'https://kondate.akitosite.com';
+const primaryOrigin = 'https://kondate.akitosite.com';
 const hash = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))), b=>b.toString(16).padStart(2,'0')).join('');
 const eligible = "(plan='owner' OR (plan='pro' AND paid_until>unixepoch()))";
 const session = '__Host-kondate';
@@ -7,6 +7,7 @@ const makeToken = remember => (remember ? 'r' : '') + crypto.randomUUID() + cryp
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const origin = url.origin === '{{OLD_KONDATE}}' ? url.origin : primaryOrigin;
     const headers = new Headers({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'});
     const reply = (status, data) => Response.json(data,{status,headers});
     const fail = (status,error) => reply(status,{error});
@@ -14,7 +15,7 @@ export default {
     const config=paymentConfig(env);
     const notification=request.method==='POST' && url.pathname==='/pro/api/stripe/webhook';
     if(url.origin !== origin || (!notification && request.method !== 'GET' && request.headers.get('Origin') !== origin))
-      return fail(403,'kondate.akitosite.com から操作してください。');
+      return fail(403,new URL(origin).hostname+' から操作してください。');
     const route = request.method+' '+url.pathname;
     try {
       const db = env.DB;
@@ -81,7 +82,7 @@ export default {
       }
       const user=digest && await db.prepare('SELECT id,plan,paid_until,EXISTS(SELECT 1 FROM login_credentials WHERE member_id=members.id) AS has_password,expires-unixepoch() AS remaining,'+eligible+' AS eligible FROM sessions JOIN members ON members.id=sessions.member_id WHERE token_hash=? AND expires>unixepoch()').bind(digest).first();
       if(route==='POST /pro/api/recovery/send-verification'||route==='POST /pro/api/recovery/request')
-        return await requestRecovery(env,request,user,await body(2048),route.endsWith('/send-verification'),ctx,reply,fail);
+        return await requestRecovery(origin,env,request,user,await body(2048),route.endsWith('/send-verification'),ctx,reply,fail);
       if(route==='POST /pro/api/recovery/verify'||route==='POST /pro/api/recovery/reset')
         return await consumeRecovery(db,user,await body(2048),route.endsWith('/verify'),reply,fail);
       const remembered=Boolean(user && token.startsWith('r'));
@@ -135,7 +136,7 @@ export default {
       });
       if(contract && route.startsWith('POST /pro/api/membership/')){
         if(!matched)return fail(503,'契約の接続設定を確認してください。');
-        try{return await memberBilling(env,config,user,url.pathname.split('/').pop(),reply,fail)}
+        try{return await memberBilling(origin,env,config,user,url.pathname.split('/').pop(),reply,fail)}
         catch(error){
           const code=error.stripeStatus?error.stripeStatus+'_'+error.reason:'connection';
           return reply(424,{error:'Stripeの処理を確認できませんでした。少し待ってから契約状況を更新してください。',code});
@@ -144,7 +145,7 @@ export default {
       if(!access) return fail(401,'ログインしてください。');
       if(['GET /pro/api/billing','POST /pro/api/billing/checkout','POST /pro/api/billing/portal'].includes(route)){
         if(config?.live)return fail(404,'テストは無効です。');
-        try { return await sandboxBilling(env,user,route,reply,fail); }
+        try { return await sandboxBilling(origin,env,user,route,reply,fail); }
         catch { return fail(424,'Stripeのテスト設定と接続をご確認ください。'); }
       }
       if(route==='GET /pro/api/state'){
