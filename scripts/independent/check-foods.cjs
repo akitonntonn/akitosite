@@ -23,7 +23,14 @@ for(const item of items.values()){
   }
 }
 assert(items.size>10000);
-assert.equal(names.size-recipes.size,2538);
+assert.equal(names.size-recipes.size,2540);
+for(const q of ['枝豆','えだまめ','エダマメ','ゆで枝豆','茹で枝豆'])assert.equal(search(q)[0].id,'06016',q);
+assert.equal(search('冷凍枝豆')[0].id,'06017');
+assert.equal(search('生枝豆')[0].id,'06015');
+assert.equal(calculate(search('枝豆')[0],50).kcal,59);
+assert.equal(calculate(search('プロテイン')[0],14).kcal,54);
+assert.equal(calculate(search('プロテインバー')[0],42).kcal,199);
+assert.equal(calculate(search('プロテインバー')[0],42).fiber,null);
 const rice=search('白米')[0];
 assert.equal(rice.id,'01088');
 const r=calculate(rice,150);

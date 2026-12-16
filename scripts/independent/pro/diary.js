@@ -231,7 +231,7 @@ window.KaradaDiary = (() => {
     qty.value=amount;
     qty.max=food.parts?10:2000;
     get('foodPresets').replaceChildren();
-    const b=food.basis?.base;
+    const b=food.basis?.base??food.label?.base;
     for(const n of b?[b/2,b,b*2].filter(x=>x<=2000&&Number(x.toFixed(2))===x):food.parts?[0.5,1,1.5]:[50,100,150]){
       const b=document.createElement('button');
       b.type='button';
@@ -247,10 +247,21 @@ window.KaradaDiary = (() => {
       updateFacts();
       return;
     }
+    if(food.label){
+      get('foodExplain').textContent='メーカー表示の'+b+'gあたりの値から計算。範囲表示の成分は不明としています。';
+      get('mealSource').hidden=false;
+      get('mealSourceNote').textContent='お手元の商品の表示もご確認ください。';
+      get('mealSourceLink').textContent='メーカーの栄養表示 ↗';
+      get('mealSourceLink').href=food.label.url;
+      get('mealHint').textContent=item.portion+' ・ '+item.kcal+' kcal';
+      updateFacts();
+      return;
+    }
     if(food.parts){
       get('foodExplain').textContent='1人前の材料からの推定です。加熱による変化、残した汁や調味料は反映しません。';
       get('foodParts').textContent='1人前 ｜ '+Object.entries(food.parts).map(([id,g])=>foods.table[id][0]+' '+g+'g').join('、');
-    }else get('foodExplain').textContent='可食部の重さを入力してください。成分表の食品番号 '+food.id+' ｜ '+foods.table[food.id][0];
+    }else get('foodExplain').textContent=(['06015','06016','06017'].includes(food.id)?
+      'さやを除いた豆だけの重さを入力してください。':'可食部の重さを入力してください。')+'成分表の食品番号 '+food.id+' ｜ '+foods.table[food.id][0];
     get('mealSource').hidden=false;
     get('mealSourceNote').textContent=food.parts?'材料の成分値を合算した推定。':'可食部100gあたりの値から計算。';
     get('mealSourceLink').textContent=sourceTitle+' ↗';
@@ -298,13 +309,14 @@ window.KaradaDiary = (() => {
     const section=document.createElement('section'),button=document.createElement('button');
     button.type='button';
     button.className='home-choice';
-    button.innerHTML='<span><small>'+(food.basis?'マイ食品':food.parts?'料理・材料から推定':'食品成分表')+'</small><strong>'+escape(food.name)+'</strong></span><span>'+escape(item.portion)+(item.kcal==null?'':'<br>'+item.kcal+' kcal')+'</span>';
+    button.innerHTML='<span><small>'+(food.basis?'マイ食品':food.label?'メーカー表示':food.parts?'料理・材料から推定':'食品成分表')+'</small><strong>'+escape(food.name)+'</strong></span><span>'+escape(item.portion)+(item.kcal==null?'':'<br>'+item.kcal+' kcal')+'</span>';
     button.onclick=()=>chooseMeal(item,false);
     section.append(button);
     return section;
   }
 
   function hideChoices() {
+    get('quickFoods').hidden=Boolean(get('mealName').value||get('mealBrand').value);
     get('mealChoices').hidden = true;
     get('mealChoices').replaceChildren();
   }
@@ -420,7 +432,33 @@ window.KaradaDiary = (() => {
     get('mealHint').textContent=found.length?found.length+'品。量を選んで栄養値を入力し、「記録する」で保存。'
       : seen.size?'履歴から同じ量と栄養値を使えます。':words[0]?'候補がありません。そのまま手入力できます。':'店名や料理名を入力してください。';
   }
+  function setupQuickFoods(){
+    const root=get('quickFoods');
+    root.replaceChildren();
+    const more=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent='定番の食品をもっと見る';
+    more.append(summary);
+    const choices=[
+      ['06016','ゆで枝豆'],['12005','ゆで卵'],['04046','納豆'],['01088','白ごはん'],
+      ['P:savas-rich-1','ザバス プロテイン'],['P:in-baked-1','inバー チョコ'],
+      ['06017','冷凍枝豆'],['06015','生枝豆'],['04033','絹ごし豆腐'],['04032','木綿豆腐'],
+      ['11288','鶏むね肉・焼き'],['R:サラダチキン（鶏むね・塩）','サラダチキン'],['10136','焼き鮭'],
+      ['10164','サバ缶'],['10260','ツナ水煮'],['06264','ゆでブロッコリー'],['06183','ミニトマト'],
+      ['02008','焼き芋'],['01004','オートミール'],['01085','玄米ごはん'],['01026','食パン'],
+      ['07107','バナナ'],['13025','無糖ヨーグルト'],['13003','牛乳'],['04052','無調整豆乳']
+    ];
+    choices.forEach(([id,label],i)=>{
+      const food=foods?.items.get(id);
+      if(!food)return;
+      const button=document.createElement('button');
+      button.type='button';button.textContent=label;
+      button.onclick=()=>{chooseMeal(foods.calculate(food,food.amount),false);more.open=false};
+      (i<6?root:more).append(button);
+    });
+    if(root.childElementCount)root.append(more);
+  }
   function setupSearch(){
+    setupQuickFoods();
     setupScale();
     setupCustom();
     const input=get('mealName');
@@ -542,7 +580,7 @@ window.KaradaDiary = (() => {
     list.innerHTML = items.length ? items.map(item => {
       const calories = item.kcal == null ? 'カロリー未入力' : nf.format(item.kcal) + ' kcal';
       const portion = item.portion ? ' · ' + escape(item.portion) : '';
-      const info=item.nutrition && foods?'<details class="food-facts"><summary>'+ (item.nutrition.basis?'マイ食品':item.nutrition.id.startsWith('R:')?'推定値':'食品成分表')+'・成分の内訳</summary></details>':'';
+      const info=item.nutrition && foods?'<details class="food-facts"><summary>'+ (item.nutrition.basis?'マイ食品':item.nutrition.id.startsWith('P:')?'メーカー表示':item.nutrition.id.startsWith('R:')?'推定値':'食品成分表')+'・成分の内訳</summary></details>':'';
       return `<div class="diary-entry"><div><b>${escape(item.name)}</b><p>${slots[item.slot]}${portion} · ${calories}</p>${info}</div>
         <button class="btn ghost" type="button" data-edit-meal="${escape(item.id)}">編集</button></div>`;
     }).join('') : '<p class="empty">この日の食事記録はありません</p>';
@@ -553,6 +591,7 @@ window.KaradaDiary = (() => {
     const date = get('mealDate').value || today();
     resetChoices();
     get('mealForm').reset();
+    get('quickFoods').hidden=false;
     get('mealForm').querySelector(':scope > details').open=false;
     get('mealDate').max = today();
     get('mealDate').value = date;
@@ -622,6 +661,7 @@ window.KaradaDiary = (() => {
       editingOriginal = JSON.stringify(item);
       get('mealSlot').value = item.slot;
       get('mealName').value = item.name;
+      get('quickFoods').hidden=true;
       get('mealPortion').value = item.portion;
       for (const key of Object.keys(fields)) get('meal-' + key).value = item[key] ?? '';
       const food=foodFor(item.nutrition);

@@ -19,12 +19,29 @@ window.KondateFoods = (() => {
     .replace(/[・()\[\]<>\s]/g,'').replace(/鶏肉|とり肉|鶏|にわとり/g,'とり').replace(/胸/g,'むね')
     .replace(/豚/g,'ぶた').replace(/牛肉/g,'うし').replace(/挽き|挽/g,'ひき').replace(/ご飯/g,'ごはん')
     .replace(/玉子|たまご/g,'卵').replace(/味噌/g,'みそ').replace(/醤油/g,'しょうゆ').replace(/豆腐/g,'とうふ')
+    .replace(/枝豆/g,'えだまめ').replace(/焼き芋|焼芋/g,'やきいも').replace(/納豆/g,'なっとう')
+    .replace(/空豆|蚕豆/g,'そらまめ').replace(/薩摩芋/g,'さつまいも').replace(/南瓜/g,'かぼちゃ')
     .replace(/人参/g,'にんじん').replace(/玉ねぎ|玉葱/g,'たまねぎ').replace(/大根/g,'だいこん').replace(/白菜/g,'はくさい')
-    .replace(/茄子/g,'なす').replace(/椎茸/g,'しいたけ').replace(/南瓜/g,'かぼちゃ').replace(/胡瓜/g,'きゅうり')
+    .replace(/茄子/g,'なす').replace(/椎茸/g,'しいたけ').replace(/胡瓜/g,'きゅうり')
     .replace(/海老/g,'えび').replace(/鮭/g,'さけ').replace(/鯖/g,'さば').replace(/炒め/g,'いため')
     .replace(/ほうれん草/g,'ほうれんそう').replace(/小松菜/g,'こまつな').replace(/茹で/g,'ゆで').replace(/揚げ/g,'あげ');
   // Grams per suggested portion, always editable. Raw/cooked and skin explicitly distinguished.
   const popular={
+    '06016':['枝豆（ゆで・さやなし）',50,'枝豆 ゆで枝豆 枝豆ゆで 枝豆ボイル'],
+    '06017':['枝豆（冷凍・さやなし）',50,'冷凍枝豆 枝豆冷凍'],
+    '06015':['枝豆（生・さやなし）',50,'生枝豆 枝豆生'],
+    '06125':['そら豆（ゆで）',50,'そらまめ'],
+    '02008':['焼き芋（皮なし）',150,'やきいも 焼きいも さつまいも焼き'],
+    '02018':['じゃがいも（皮なし・蒸し）',100,'じゃがいも ジャガ芋'],
+    '06049':['かぼちゃ（西洋・ゆで）',80,'かぼちゃ'],
+    '06176':['とうもろこし（ゆで）',100,'とうもろこし コーン'],
+    '06183':['ミニトマト（生）',50,'プチトマト'],
+    '06065':['きゅうり（生）',100,'きゅうり'],
+    '06134':['大根（皮なし・生）',80,'だいこん'],
+    '06153':['玉ねぎ（生）',100,'たまねぎ'],
+    '06214':['にんじん（皮なし・生）',50,'にんじん'],
+    '06292':['緑豆もやし（ゆで）',100,'もやし'],
+    '13034':['カマンベールチーズ',20,'カマンベール'],
     '18045':['チキンシチュー',250], '18011':['ビーフシチュー',250],
     '10253':['まぐろ（天然・赤身・生）',80,'鮪 刺身 まぐろの刺身 マグロ刺身'],
     '12019':['だし巻き卵',60,'卵焼き たまごやき 出汁巻き'],
@@ -39,12 +56,12 @@ window.KondateFoods = (() => {
     '11230':['鶏ひき肉（生）',100], '11163':['豚ひき肉（生）',100], '11089':['牛ひき肉（生）',100],
     '11123':['豚ロース（脂身つき・生）',100,'豚肉'], '11129':['豚バラ肉（生）',100,'豚肉'],
     '11075':['牛もも肉（輸入・脂身つき・生）',100,'牛肉'], '12004':['卵（全卵・生）',50,'たまご 生卵 鶏卵'],
-    '12005':['ゆで卵',50,'ゆでたまご 茹で卵'], '12021':['目玉焼き',50], '04046':['納豆（糸引き）',45],
-    '04032':['木綿豆腐',150,'もめん豆腐'], '04033':['絹ごし豆腐',150,'きぬごし'], '04039':['厚揚げ',100,'生揚げ'],
+    '12005':['ゆで卵',50,'ゆでたまご 茹で卵'], '12021':['目玉焼き',50], '04046':['納豆（糸引き）',45,'納豆'],
+    '04032':['木綿豆腐',150,'もめん豆腐'], '04033':['絹ごし豆腐',150,'きぬごし 豆腐'], '04039':['厚揚げ',100,'生揚げ'],
     '04052':['豆乳（無調整）',200,'無調整豆乳'], '13003':['牛乳',200,'ミルク ぎゅうにゅう'],
     '13025':['プレーンヨーグルト（全脂無糖）',100,'ヨーグルト'], '07107':['バナナ（可食部）',90],
     '07148':['りんご（皮なし）',140,'林檎'], '07006':['アボカド',70], '07012':['いちご',80,'苺'],
-    '06264':['ブロッコリー（ゆで）',80], '06263':['ブロッコリー（生）',100], '06182':['トマト（生）',150],
+    '06264':['ブロッコリー（ゆで）',80,'ブロッコリー'], '06263':['ブロッコリー（生）',100], '06182':['トマト（生）',150],
     '06061':['キャベツ（生）',80], '06268':['ほうれん草（ゆで）',70], '02007':['さつまいも（皮なし・蒸し）',150],
     '10134':['白鮭（生）',80,'鮭 サケ しゃけ'], '10136':['焼き鮭（白鮭）',80,'焼鮭 焼き魚 シャケ'],
     '10156':['焼きサバ（マサバ）',80,'焼き鯖 焼き魚'], '10164':['サバ缶（水煮）',100], '10438':['アトランティックサーモン（皮なし・生）',80,'サーモン 刺身 サーモンの刺身 サーモン刺身'],
@@ -65,7 +82,21 @@ window.KondateFoods = (() => {
   for(const [id,[original]] of Object.entries(table)){
     const [name,amount,extra]=popular[id]||[original,100,''];
     register(id,name,amount,(extra||'')+' '+original, null,popular[id]?2:1);
+    if(extra)items.get(id).preferred=extra.split(' ').map(fold);
   }
+  // Label editions are immutable for saved meals. Omit ranges and unlisted nutrients.
+  function product(id,name,amount,aliases,url,values){
+    register(id,name,amount,aliases,null,2);
+    items.get(id).label={base:amount,url,values};
+  }
+  product('P:savas-rich-1','ザバス ホエイプロテイン100 リッチショコラ味',28,
+    'プロテイン ホエイプロテイン SAVAS ざばす 明治',
+    'https://www.meiji.co.jp/sports/savas/products/muscle_sports/whey100/chocolate/',
+    {0:108,1:19.5,2:2,3:3.7,4:1.4,22:12.1,25:0.67,26:0.76,29:0.56,34:43});
+  product('P:in-baked-1','森永 inバープロテイン ベイクドチョコ（1本42g）',42,
+    'プロテインバー インバー inバー いんばーぷろていん',
+    'https://www.morinaga.co.jp/products/detail.php?id=PRD2009-09-0164',
+    {0:199,1:15.8,2:9.8,3:12.5,32:2.87});
   // Ingredient numbers and edible weights in grams. One recipe = one serving.
   function dish(name,parts,alias=''){register('R:'+name,name,1,alias,parts,3)}
   // Pure water added to recipes. Mineral content varies by water source.
@@ -218,7 +249,8 @@ window.KondateFoods = (() => {
     for(const item of list){
       if(!words.every(w=>item.search.includes(w)||item.aliases.some(t=>t.includes(w))))continue;
       const exact=words.length===1 && (item.search===words[0]||item.aliases.includes(words[0]));
-      const score=(exact?100:0)+item.priority*8+(item.search.startsWith(words[0])?3:0)-item.name.length/100;
+      const preferred=exact&&item.preferred?.includes(words[0]);
+      const score=(preferred?105:exact?100:0)+item.priority*8+(item.search.startsWith(words[0])?3:0)-item.name.length/100;
       hits.push({item,score});
     }
     return hits.sort((a,b)=>b.score-a.score).map(h=>h.item);
@@ -233,8 +265,8 @@ window.KondateFoods = (() => {
     if(!food)return [];
     const {labels:columns,rows}=group||{labels};
 
-    if(food.basis){
-      const {base,values}=food.basis;
+    if(food.basis||food.label){
+      const {base,values}=food.basis||food.label;
       const start=offsets.get(group)||0;
       return columns.map((_,i)=>values[start+i]==null?null:Number((values[start+i]*amount/base).toFixed(6)));
     }

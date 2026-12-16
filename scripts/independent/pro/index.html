@@ -41,6 +41,11 @@
     .food-facts dl{margin:4px 0;max-height:340px;overflow:auto;padding-right:4px}
     .food-facts dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
     .food-facts dd{margin:0;font-weight:700;text-align:right}.food-facts small{color:var(--muted)}
+    #quickFoods{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
+    #quickFoods button{font:inherit;font-size:14px;font-weight:650;min-height:44px;touch-action:manipulation;border:1px solid #cedfd2;color:#185039;background:#eef5ee;padding:6px 12px;border-radius:24px;cursor:pointer}
+    #quickFoods details{width:100%;margin:0}
+    #quickFoods summary{padding:9px 0;font-size:14px}
+    #quickFoods details button{margin:0 5px 5px 0}
     #mealChoices .home-choice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:8px 10px;line-height:1.45}
     #mealChoices .home-choice span:last-child{white-space:nowrap;font-weight:700;text-align:right}
     #mealChoices .home-choice small{font-size:11px;margin:0}
@@ -268,6 +273,7 @@
                 <label for="mealName">食べたもの（食材・料理・店名で検索）</label>
                 <input id="mealName" maxlength="100" required autocomplete="off" placeholder="例　白米 150g、鶏むね肉、親子丼、マック">
                 <div class="form-actions"><button class="btn ghost" type="button" id="customAdd">＋ 自分の食品を登録</button><button class="btn ghost" type="button" id="customList">マイ食品</button></div>
+                <div id="quickFoods" role="group" aria-label="定番の食品"></div>
                 <div id="mealChoices" hidden></div>
                 <small id="mealHint" role="status"></small>
                 <small id="mealSource" hidden><span id="mealSourceNote"></span> <a id="mealSourceLink" target="_blank" rel="noopener noreferrer">公式の栄養情報 ↗</a></small>
