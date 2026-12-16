@@ -22,6 +22,12 @@
     @media(max-width:1050px){.shell{grid-template-columns:82px 1fr}.side{padding:24px 12px}.brand>div,.nav span,.side-note{display:none}.brand{justify-content:center}.nav button{justify-content:center}.hero{grid-template-columns:1fr}.span4,.span5,.span6,.span7,.span8{grid-column:span 12}}
     @media(max-width:680px){.shell{display:block}.side{height:auto;position:fixed;z-index:10;inset:auto 0 0;display:block;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}.brand,.side-note{display:none}.nav{margin:0;display:flex;justify-content:space-around}.nav button{display:grid;gap:0;padding:5px 12px;font-size:10px}.nav span{display:block}.nav i{font-size:18px}.nav button.on{background:rgba(255,255,255,.13)}main{padding:22px 15px 110px}.topline{align-items:flex-start}.date{display:none}.hero-main{min-height:auto}.hero-main:after{width:150px;height:150px}.stat-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.daystrip{gap:4px}.day{padding:8px 2px}.day span{font-size:9px}.inventory th:nth-child(3),.inventory td:nth-child(3){display:none}.card{padding:18px}.meal{grid-template-columns:45px 1fr}.meal strong{grid-column:2}.notice{font-size:12px}}
     [hidden]{display:none!important}.notice b{flex:none}.auth-card{width:min(calc(100% - 32px),440px);margin:12vh auto 32px;box-shadow:var(--shadow);padding:clamp(20px,5vw,34px)}.auth-card h1{margin:12px 0 8px;font-size:28px}.auth-card p{color:var(--muted);font-size:14px}.auth-card form{display:grid;gap:14px}.auth-card .error{color:var(--red);margin:0}.auth-card .error:empty{display:none}
+    .meal-search{grid-column:1/-1;min-width:0}.meal-search [hidden]{display:none}.meal-search small{font-size:12px;line-height:1.6}
+    #mealChoices{max-height: min(34vh,310px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;margin-top:6px;padding:0 9px;background:white}
+    #mealChoices section{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+    #mealChoices section div{display:flex;gap:6px;margin-top:6px}
+    #mealChoices button{background:#eef5ee;color:#154932;border:1px solid #cedfd2;border-radius:10px;min-height:46px;min-width:0;flex:1;padding:4px;font-size:13px;touch-action:manipulation;overflow-wrap:anywhere}
+    #mealChoices button strong{display:block;font-size:15px}#mealChoices button:hover,#mealChoices button:focus-visible{background:#d9eddb}
     .meal-form{margin-top:17px}.meal-form details{margin:14px 0}.meal-form summary{cursor:pointer;font-weight:750}.meal-form details .form-grid{margin-top:10px}.diary-entry,.intake-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.diary-entry p,.intake-row small{margin:0;color:var(--muted);overflow-wrap:anywhere}.diary-entry b,.meal p{overflow-wrap:anywhere}.intake-row small{grid-column:1/-1}.intake-overview{padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:6px;font-size:13px}.intake-overview p{margin:3px 0 0}.account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.account-actions p{margin:0;font-size:13px;color:var(--muted)}.form-actions .danger{color:var(--red)}
     @media(max-width:680px){.nav button{padding:5px 7px}.meal>button{grid-column:2;justify-self:start}.section-title{flex-wrap:wrap}}
     .phase-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}.phase-strip p{margin:1px 0 0;font-size:13px;color:var(--muted)}.profile-options{margin:20px 0 0;border-top:1px solid var(--line);padding-top:14px}.profile-options summary{font-weight:750;cursor:pointer;margin-bottom:12px}.phase-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.phase-stats div{background:rgba(255,255,255,.09);border-radius:10px;padding:9px 11px}.phase-stats dt{font-size:12px;color:#d4e3d7}.phase-stats dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}.phase-timeline{margin:14px 0;padding-left:1.4em;font-size:13px}.phase-timeline li{margin:6px 0;padding-left:3px}.profile-summary .phase-alert{color:#fce4a5}.profile-summary .phase-hint{color:#d4e3d7}.profile-summary .energy-separator{border:0;border-top:1px solid #ffffff2b;margin:18px 0}
@@ -231,7 +237,13 @@
             <div class="form-grid">
               <div class="field"><label for="mealDate">食べた日</label><input id="mealDate" type="date" required></div>
               <div class="field"><label for="mealSlot">食事の区分</label><select id="mealSlot"><option value="breakfast">朝食</option><option value="lunch">昼食</option><option value="dinner">夕食</option><option value="snack">間食</option></select></div>
-              <div class="field"><label for="mealName">食べたもの</label><input id="mealName" maxlength="100" required placeholder="例　鮭おにぎり"></div>
+              <div class="field meal-search">
+                <label for="mealName">食べたもの（店名・料理名で検索）</label>
+                <input id="mealName" maxlength="100" required autocomplete="off" placeholder="例　びっくりドンキー、チーズバーグ">
+                <div id="mealChoices" hidden></div>
+                <small id="mealHint" role="status"></small>
+                <small id="mealSource" hidden>店内・通常盛りの概算です。一部店舗や持ち帰りは異なります。<a href="https://www.bikkuri-donkey.com/control-panel/uploads/2026/12/2026_1202_nutrition.pdf#page=2" target="_blank" rel="noopener noreferrer">公式栄養表（2026年12月・PDF）</a></small>
+              </div>
               <div class="field"><label for="mealPortion">量（任意）</label><input id="mealPortion" maxlength="80" placeholder="例　1個、120 g"></div>
               <div class="field"><label for="meal-kcal">エネルギー（kcal・任意）</label><input id="meal-kcal" type="number" min="0" max="10000" step="0.1" inputmode="decimal"><small>食べた量に対応する商品の表示値など</small></div>
             </div>
@@ -378,6 +390,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="./account.js"></script>
+<script src="./dishes.js"></script>
 <script src="./diary.js"></script>
 <script src="./phase.js"></script>
 <script src="./sync.js"></script>

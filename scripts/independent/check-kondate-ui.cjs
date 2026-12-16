@@ -85,6 +85,23 @@ async function check(browser){
   assert.equal(await p.isChecked('#stretchList label:first-child input'),false);
   await view('diary');
   assert.equal(await p.inputValue('#mealDate'),'2026-12-17');
+  await p.fill('#mealName','びっくりドンキー');
+  assert.equal(await p.locator('#mealChoices button').count(),36);
+  await p.fill('#mealName','びくどん ちーずばーぐ Ｍ');
+  await p.getByRole('button',{name:'びっくりドンキー チーズバーグディッシュ Mサイズ 955 kcal',exact:true}).click();
+  for(const [k,v] of Object.entries({kcal:'955',protein:'41.6',fat:'43.7',carbs:'95.7',fiber:''}))
+    assert.equal(await p.inputValue('#meal-'+k),v);
+  assert.equal(await p.inputValue('#mealPortion'),'Mサイズ');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.fill('#mealName','レギュラー');
+  assert.equal(await p.inputValue('#meal-kcal'),'');
+  await p.click('#mealChoices button:first-child');
+  assert.equal(await p.inputValue('#meal-kcal'),'723');
+  await p.click('#saveMeal');
+  await p.waitForSelector('#loggedMeals [data-edit-meal]');
+  await p.fill('#mealName','レギュラー');
+  await p.locator('#mealChoices section').filter({hasText:'履歴'}).locator('button').click();
+  assert.equal(await p.inputValue('#meal-kcal'),'723');
   await p.fill('#mealName','おにぎり');
   await p.fill('#mealDate','2026-12-16');
   await p.locator('#mealDate').blur();

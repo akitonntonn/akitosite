@@ -13,6 +13,103 @@ window.KaradaDiary = (() => {
   let editing = null;
   let editingOriginal = null;
   let onChange;
+  const brand = 'びっくりドンキー';
+  const normalize = s => s.normalize('NFKC').toLowerCase()
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0)-96))
+    .replace(/びくどん/g,'どんきー').replace(/かれー/g,'かりー').replace(/はんばーぐ/g,'ばーぐ');
+  const nutrients = Object.keys(fields);
+  let filled = null;
+  function hideChoices() {
+    get('mealChoices').hidden = true;
+    get('mealChoices').replaceChildren();
+  }
+  function resetChoices() {
+    filled = null;
+    hideChoices();
+    get('mealHint').textContent = '候補から選ぶか、そのまま手入力できます。';
+    get('mealSource').hidden = true;
+  }
+  function chooseMeal(item, official) {
+    const keys = ['mealPortion', ...nutrients.map(k=>'meal-'+k)];
+    const values = [item.portion,...nutrients.map(k=>item[k] ?? '')];
+    if(keys.some((id,i)=>get(id).value && get(id).value!==String(values[i]) && get(id).value!==filled?.[id])
+      && !confirm('入力済みの量と栄養値を選んだ食事の内容に置き換えますか？'))return;
+    get('mealName').value = item.name;
+    filled = {};
+    keys.forEach((id,i)=>{get(id).value=values[i];filled[id]=get(id).value});
+    hideChoices();
+    get('mealSource').hidden = !official;
+    get('mealHint').textContent = official
+      ? item.portion+'・'+item.kcal+' kcal ｜ たんぱく質 '+item.protein+'g・脂質 '+item.fat+'g・炭水化物 '+item.carbs+'g'
+      : '過去の記録から量と栄養値を入力しました。';
+    get('mealForm').querySelector('details').open = true;
+  }
+  function searchMeals() {
+    const list=get('mealChoices');
+    const words=normalize(get('mealName').value.trim()).split(/\s+/);
+    const matches=s=>words.every(w=>normalize(s).replace(/\s/g,'').includes(w));
+    hideChoices();
+    const seen=new Set();
+    function row(title,options,official){
+      const section=document.createElement('section');
+      section.textContent=title;
+      const buttons=document.createElement('div');
+      for(const item of options){
+        const button=document.createElement('button');
+        button.type='button';
+        button.setAttribute('aria-label',title+' '+item.portion+' '+(item.kcal==null?'':item.kcal+' kcal'));
+        const tag=document.createElement('strong');
+        tag.textContent=item.portion||'記録を使う';
+        button.append(tag,item.kcal==null?'':item.kcal+' kcal');
+        button.onclick=()=>chooseMeal(item,official);
+        buttons.append(button);
+      }
+      section.append(buttons);
+      list.append(section);
+    }
+    let official=false;
+    if(words[0])for(const [dish,sizes] of Object.entries(window.KondateDishes||{})){
+      const name=brand+' '+dish;
+      const options=sizes.map(([kcal,protein,fat,carbs],i)=>({name,portion:'SML'[i]+'サイズ',kcal,protein,fat,carbs}))
+        .filter(o=>matches(name+o.portion));
+      if(options.length){row(name,options,true);official=true}
+    }
+    for(let i=data.meals.length-1;i>=0 && seen.size<5;i--){
+      const item=data.meals[i],key=item.name+' '+item.portion;
+      if(seen.has(key)||!matches(key)||item.id===editing)continue;
+      seen.add(key);
+      row('履歴 ｜ '+item.name,[item],false);
+    }
+    list.hidden=!list.childElementCount;
+    list.scrollTop=0;
+    get('mealSource').hidden=!official;
+    get('mealHint').textContent=official?'サイズを選ぶとカロリーと栄養値が入ります。'
+      : seen.size?'履歴から同じ量と栄養値を使えます。':words[0]?'候補がありません。そのまま手入力できます。':'店名や料理名を入力してください。';
+  }
+  function setupSearch(){
+    const input=get('mealName');
+    input.oninput=()=>{
+      if(filled)for(const [id,value] of Object.entries(filled))if(get(id).value===value)get(id).value='';
+      resetChoices();
+      searchMeals();
+    };
+    input.onfocus=()=>{if(!filled&&!editing)searchMeals()};
+    get('mealForm').onkeydown=e=>{
+      if(e.key==='Escape')hideChoices();
+      if(e.target===input && !e.isComposing && !get('mealChoices').hidden && ['ArrowDown','Enter'].includes(e.key)){
+        e.preventDefault();get('mealChoices').querySelector('button').focus();
+      }
+    };
+    for(const id of ['mealPortion',...nutrients.map(k=>'meal-'+k)]){
+      get(id).onfocus=hideChoices;
+      get(id).oninput=()=>{
+        if(!filled)return;
+        delete filled[id];
+        get('mealHint').textContent='量の変更は栄養値に自動反映されません。実際に食べた分に調整してください。';
+      };
+    }
+  }
+
 
   function entries(date) {
     return data.meals.filter(item => item.date === date);
@@ -74,6 +171,7 @@ window.KaradaDiary = (() => {
 
   function resetForm(slot = 'breakfast') {
     const date = get('mealDate').value || today();
+    resetChoices();
     get('mealForm').reset();
     get('mealDate').max = today();
     get('mealDate').value = date;
@@ -95,6 +193,7 @@ window.KaradaDiary = (() => {
   function init(state, changed) {
     data = state;
     onChange = changed;
+    setupSearch();
     resetForm();
     renderEntries();
     get('mealDate').onfocus = () => { get('mealDate').max = today(); };
@@ -135,6 +234,7 @@ window.KaradaDiary = (() => {
       if(hasDraft()&&!confirm('入力中の内容を破棄して編集しますか？'))return;
       const item = data.meals.find(row => row.id === button.dataset.editMeal);
       if (!item) return;
+      resetChoices();
       editing = item.id;
       editingOriginal = JSON.stringify(item);
       get('mealSlot').value = item.slot;
