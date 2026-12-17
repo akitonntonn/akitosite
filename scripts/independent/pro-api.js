@@ -19,7 +19,7 @@ export default {
     const route = request.method+' '+url.pathname;
     try {
       const db = env.DB;
-      if(route==="GET /pro/api/account"&&config?.sales&&request.headers.has("X-AKT-Readiness") && Date.now()<1797466438000 &&
+      if(route==="GET /pro/api/account"&&config?.sales&&request.headers.has("X-AKT-Readiness") && Date.now()<1797570760000 &&
          await hash(request.headers.get("X-AKT-Probe")||"")==="5cc6bb5fba94ecbb1ad424945a9a21da38e6a3ba374bf14025381142a4df33be"){
         const call=path=>stripeCall(config,path);
         const ok=await checkSalesRead(request.headers.get("X-AKT-Readiness"),call,config.price);
