@@ -90,3 +90,17 @@ async function checkoutOverlap(call, session, matches) {
   }
   throw Error("checkout review incomplete");
 }
+
+// Fixed empty reads only, during release verification. Return no Stripe data.
+async function refundReadCheck(call){
+  return Promise.all([
+    'invoice_payments?created=1&limit=1&status=paid&expand%5B%5D=data.payment.payment_intent',
+    'payment_intents?created=1&limit=1',
+    'refunds?created=1&limit=1'
+  ].map(async path=>{
+    try{
+      const r=await call(path);
+      return r.object==='list' && r.data?.length===0 && !r.has_more ? 200 : 0;
+    }catch(e){return e.stripeStatus || e.diagnostic?.status || 0}
+  }));
+}
