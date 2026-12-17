@@ -73,6 +73,8 @@ def publish(page,write,read,here):
     for i,s in enumerate(SCENES):
         path="/lessons/"+s["slug"]+"/"
         paths.append(path)
-        render(path,s["title"]+"｜韓国語と英語の旅行会話｜AKT語学",s["summary"]+s["intro"],lesson(i,s))
+        title = s.get("search_title", s["title"]+"｜韓国語と英語の旅行会話")
+        desc = s["summary"]+"韓国語と英語の例文を聞き比べ、日本語だけを見てクイズで復習できます。登録不要・無料。音声は対応端末で利用できます。"
+        render(path,title+"｜AKT語学",desc,lesson(i,s))
     render("/about/","AKT語学について｜運営者・お問い合わせ","AKT語学の教材の作り方、使い方と、表現の訂正・不具合の連絡先。",read(here/"about.inc"))
     return paths

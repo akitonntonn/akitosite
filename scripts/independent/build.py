@@ -149,6 +149,15 @@ def app_html(src, path):
     else:
         html = html.replace("/kondate/", "/").replace("家にある・余っている食材（、で区切る）", "家にある食材（読点で区切る）").replace("サンプル値です。自分の値に変えてください","初期値を変更できます")
         html = html.replace('体調と減量に合わせて、今日食べるものを決める', '食材と人数から、今日の献立を決める')
+        # Keep search, social previews and the WebApplication description in sync.
+        title = "食材と人数から3日分の献立と買い物リストを自動作成｜AKT献立"
+        desc = "冷蔵庫にある食材と人数を入力して、3日分の献立と買い物リストを無料で作成。レシピや食材費、1人分の栄養の目安も確認できます。登録不要です。"
+        original = re.search(r'<meta name="description" content="([^"]+)"', html)[1]
+        html = html.replace(original, desc)
+        html = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', html, count=1)
+        for key, value in (("title", title), ("description", desc), ("site_name", NAME)):
+            html = re.sub(fr'<meta property="og:{key}" content="[^"]*">',
+                          f'<meta property="og:{key}" content="{value}">', html, count=1)
         html = html.replace('</head>', '<style>.top.band{padding-bottom:24px}.kp-intro{padding:clamp(12px,2vw,20px) max(5vw,16px)}.kp-intro .kp-banner{margin:0}.kp-intro + .grid2{margin-top:0}@media(max-width:460px){.row:has(#date){grid-template-columns:1fr} .top p{font-size:14px}}</style></head>')
         html = html.replace('<div class="wrap"><a class="back" href="/">← トップへ</a></div>', '')
     return html
@@ -270,7 +279,7 @@ else:
         copy("kondate/" + f, f)
     write("manifest.webmanifest", read("kondate/manifest.webmanifest").replace("/kondate/", "/"))
     copy(HERE / "offline.js", "sw.js")
-    write("guide/index.html", page("/guide/", "AKT献立の使い方", "手元の食材と人数から献立を決め、買い物リストを使う手順。", read(HERE / "meal.inc") + promotion("食事記録と同期の機能を比較", "#compare") + read(HERE / "ads.inc")))
+    write("guide/index.html", page("/guide/", "冷蔵庫の食材から人数分の献立と買い物リストを作る方法｜AKT献立", "卵とほうれん草を使った2人分の雑炊を例に、食材の入力から買い物リストのコピーまでを紹介。残量を引いて買い足す量を計算する無料デモも試せます。", read(HERE / "meal.inc") + promotion("食事記録と同期の機能を比較", "#compare") + read(HERE / "ads.inc")))
     write("privacy/index.html", page("/privacy/", "プライバシーポリシー｜AKT献立", "AKT献立の記録の保存と削除について。", read(HERE / "privacy.inc")))
     write("_redirects", "/kondate/ / 301\n")
 transfer = read(HERE / "receive.inc")
