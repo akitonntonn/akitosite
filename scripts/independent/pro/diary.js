@@ -447,7 +447,7 @@ window.KaradaDiary = (() => {
     const count=total.toLocaleString('ja-JP');
     summary.textContent='定番の食品をもっと見る（全'+count+'品）';
     const filter=document.createElement('input'),group=document.createElement('select');
-    const status=document.createElement('small'),sections=[];
+    const status=document.createElement('small'),results=document.createElement('div');
     filter.type='search';
     filter.placeholder='定番'+count+'品を検索（例　枝豆）';
     filter.setAttribute('aria-label','定番食品を検索');
@@ -455,72 +455,67 @@ window.KaradaDiary = (() => {
     filter.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
     group.setAttribute('aria-label','定番食品の分類');
     status.setAttribute('role','status');
-    more.append(summary,filter,group,status);
-    function update(){
-      const words=filter.value.trim().split(/\s+/).map(foods.fold).filter(Boolean);
-      const searching=words.length>0;
-      if(group.hidden!==searching){
-        // Keep matches below the search box, including the six pinned choices.
-        const pinned=sections[0].buttons.map(([button])=>button);
-        if(searching)status.after(...pinned);
-        else root.prepend(...pinned);
-      }
-      group.hidden=searching;
-      let matches=0;
-      for(const {section,title,buttons} of sections){
-        const show=!words.length && (!title||title===group.value);
-        let count=0;
-        for(const [button,terms] of buttons){
-          button.hidden=!(show || (words.length && words.every(word=>terms.some(t=>t.includes(word)))));
-          if(!button.hidden)count++;
-        }
-        if(title)section.hidden=!count;
-        matches+=count;
-      }
-      status.textContent=words.length?(matches?matches+'品が見つかりました':'定番にありません。上の検索欄で全食品を検索できます。'):'';
-    }
-    filter.oninput=group.onchange=update;
-    const sizes=new Map(foods.quickGroups.map(([title,choices])=>[title,choices.length]));
+    more.append(summary,filter,group,status,results);
+    const sections=new Map(foods.quickGroups.map(([title,choices])=>[title,choices.map(([id,label])=>{
+      const food=foods.items.get(id);
+      const caption=label||food.name;
+      return {food,caption,terms:[foods.fold(caption),food.search,...food.aliases]};
+    })]));
     for(const [label,titles] of foods.quickSections){
       const options=document.createElement('optgroup');
       options.label=label;
-      for(const title of titles)options.append(new Option(title+'（'+sizes.get(title)+'品）',title));
+      for(const title of titles)options.append(new Option(title+'（'+sections.get(title).length+'品）',title));
       group.append(options);
     }
-    for(const [title,choices] of foods.quickGroups){
-      const section=title?document.createElement('section'):root;
-      const buttons=[];
-      sections.push({section,title,buttons});
-      if(title){
-        const heading=document.createElement('h4');
-        heading.textContent=title;
-        section.append(heading);
-        more.append(section);
+    function shortcut({food,caption}){
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.quickId=food.id;
+      button.textContent=caption;
+      button.onclick=()=>{
+        if(chooseMeal(foods.calculate(food,food.amount),false)){
+          more.open=false;
+          get('foodScale').scrollIntoView({block:'nearest'});
+        }
+      };
+      return button;
+    }
+    const pinned=sections.get('').map(shortcut);
+    root.append(...pinned,more);
+    // Render only the active group or a page of search results on mobile.
+    function update(){
+      const words=filter.value.trim().split(/\s+/).map(foods.fold).filter(Boolean);
+      const searching=words.length>0;
+      group.hidden=searching;
+      for(const button of pinned)button.hidden=searching;
+      const matches=searching ? Array.from(sections.values()).flat().filter(({terms})=>
+        words.every(word=>terms.some(term=>term.includes(word)))) : sections.get(group.value);
+      status.textContent=!searching?'':matches.length?matches.length+'品が見つかりました':'定番にありません。上の検索欄で全食品を検索できます。';
+      results.replaceChildren();
+      function page(start){
+        const end=Math.min(matches.length,start+50);
+        for(let i=start;i<end;i++)results.append(shortcut(matches[i]));
+        if(end<matches.length){
+          const next=document.createElement('button');
+          next.type='button';
+          next.textContent='さらに表示（残り'+(matches.length-end)+'品）';
+          next.onclick=()=>{next.remove();page(end)};
+          results.append(next);
+        }
       }
-      for(const [id,label] of choices){
-        const food=foods.items.get(id);
-        if(!food)continue;
-        const button=document.createElement('button');
-        button.type='button';
-        button.textContent=label||food.name;
-        buttons.push([button,[foods.fold(button.textContent),food.search,...food.aliases]]);
-        button.onclick=()=>{
-          if(chooseMeal(foods.calculate(food,food.amount),false)){
-            more.open=false;
-            get('foodScale').scrollIntoView({block:'nearest'});
-          }
-        };
-        section.append(button);
-      }
+      page(0);
     }
     function reset(){
       filter.value='';
-      update();
+      results.replaceChildren();
+      for(const button of pinned)button.hidden=false;
+      group.hidden=false;
+      status.textContent='';
+      if(more.open)update();
     }
-    more.ontoggle=()=>{if(!more.open)reset();else update()};
+    filter.oninput=group.onchange=update;
+    more.ontoggle=()=>more.open?update():reset();
     get('mealForm').onreset=()=>queueMicrotask(reset);
-    root.append(more);
-    reset();
   }
   function setupCatalog(){
     if(!foods?.catalog)return;
