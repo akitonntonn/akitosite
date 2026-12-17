@@ -19,12 +19,6 @@ export default {
     const route = request.method+' '+url.pathname;
     try {
       const db = env.DB;
-      if(route==="GET /pro/api/account"&&config?.sales&&request.headers.has("X-AKT-Readiness") && Date.now()<1797570760000 &&
-         await hash(request.headers.get("X-AKT-Probe")||"")==="5cc6bb5fba94ecbb1ad424945a9a21da38e6a3ba374bf14025381142a4df33be"){
-        const call=path=>stripeCall(config,path);
-        const ok=await checkSalesRead(request.headers.get("X-AKT-Readiness"),call,config.price);
-        return reply(200,{available:ok});
-      }
       if(notification)return await webhook(request,env,config,reply,fail);
       const token = request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-kondate=(r?[a-f0-9-]{72})(?:;|$)/)?.[1];
       const digest = token ? await hash(token) : null;
@@ -171,27 +165,3 @@ export default {
     } catch {return fail(503,'保存先に接続できません。時間をおいて再度お試しください。')}
   }
 };
-
-// Rollout check on the existing availability route only. An exact timestamp
-// before Stripe existed keeps customer and payment data out of these reads.
-const readinessCache=new Map();
-async function checkSalesRead(resource,call,priceId){
-  if(!["invoice_payments","payment_intents","charges","refunds","subscriptions","customers","price"].includes(resource))return false;
-  const entry=readinessCache.get(resource);
-  if(entry?.until>Date.now())return entry.ok;
-  let ok=false;
-  try{
-    if(resource==="price"){
-      if(!priceId)return false;
-      const price=await call("prices/"+priceId);
-      ok=price.active && price.currency==="jpy" && price.unit_amount===480 &&
-        price.recurring?.interval==="month" && price.recurring.interval_count===1 && price.tax_behavior==="inclusive";
-    }else{
-      const expand=resource==="invoice_payments"?"&status=paid&expand%5B%5D=data.payment.payment_intent.latest_charge":"";
-      const result=await call(resource+"?created=1&limit=1"+expand);
-      ok=result.object==="list"&&result.data?.length===0;
-    }
-  }catch{}
-  readinessCache.set(resource,{ok,until:Date.now()+60000});
-  return ok;
-}

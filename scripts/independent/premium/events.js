@@ -1,8 +1,9 @@
-// The only stored fulfillment data is a digest of a verified, paid checkout.
-// Live subscription status (including renewals, pauses and cancellations) is
-// always checked against Stripe again before the browser gets access.
+// Receipts unlock claim only. Audit markers never grant or revoke access.
 const hookTarget=DOMAIN+"/api/plans/webhook";
-const eventTypes=["checkout.session.completed","checkout.session.async_payment_succeeded","checkout.session.async_payment_failed"];
+const checkoutEvents=["checkout.session.completed","checkout.session.async_payment_succeeded","checkout.session.async_payment_failed"];
+const eventTypes=[...checkoutEvents,...paymentChangeEvents,
+  "invoice.paid","invoice.payment_failed","customer.subscription.created","customer.subscription.updated",
+  "customer.subscription.deleted","customer.subscription.paused","customer.subscription.resumed"];
 async function receiptKey(s){
   return "paid:"+await digest([s.id,s.subscription,s.customer,s.metadata.proof_hash,s.metadata.service,s.metadata.plan].join("|"));
 }
@@ -22,7 +23,9 @@ async function prepareBillingEvents(env,call){
     await openSigningSecret(env,record);
     const current=await call("webhook_endpoints/"+record.id);
     if(!current.livemode||current.url!==hookTarget||current.status!=="enabled"||
-       !eventTypes.every(type=>current.enabled_events?.includes(type)))throw Error("webhook disabled");
+       !checkoutEvents.every(type=>current.enabled_events?.includes(type)))throw Error("webhook disabled");
+    // Existing endpoints are extended separately by the operator.
+    if(!eventTypes.every(type=>current.enabled_events.includes(type)))console.warn("AKT billing: incomplete lifecycle events");
     return;
   }
   const form={url:hookTarget,description:"AKT語学 プレミアム・MAX",api_version:"2026-11-18.endive"};
@@ -32,6 +35,53 @@ async function prepareBillingEvents(env,call){
   const iv=crypto.getRandomValues(new Uint8Array(12));
   const enc=await crypto.subtle.encrypt({name:"AES-GCM",iv},await sealingKey(env),new TextEncoder().encode(created.secret));
   await kv.put("stripe-hook-v1",JSON.stringify({id:created.id,iv:[...iv],enc:[...new Uint8Array(enc)]}));
+}
+// A matching email is only a signal for the operator. It is NOT proof of
+// ownership and must never expose a different customer's portal or key.
+async function reviewOverlap(s,env){
+  const email=s.customer_details?.email;
+  if(!email)return;
+  const call=stripeClient(env.AKT_STRIPE_SECRET_KEY);
+  const customers=await call("customers?"+new URLSearchParams({email,limit:"10"}));
+  let review=customers.has_more;
+  for(const c of customers.data){
+    if(review)break;
+    if(!c.livemode||c.email!==email)continue;
+    const list=await call("subscriptions?"+new URLSearchParams({customer:c.id,status:"all",limit:"100"}));
+    review=list.has_more||list.data.some(sub=>{
+      const app=sub.metadata?.service;
+      return sub.id!==s.subscription && sub.livemode && sub.customer===c.id &&
+        !["canceled","incomplete_expired"].includes(sub.status) &&
+        sub.metadata?.billing==="v2" && Object.hasOwn(PRODUCTS,app) &&
+        sub.items?.data?.[0]?.price?.product===productId(app) &&
+        (app===s.metadata.service||app==="max"||s.metadata.service==="max");
+    });
+  }
+  if(review){
+    const key="review-overlap:"+await digest(s.id);
+    if(!await env.AKT_BILLING.get(key)){
+      await env.AKT_BILLING.put(key,JSON.stringify({service:s.metadata.service,created:s.created}),{expirationTtl:2592000});
+      console.warn("AKT subscription overlap: review paid checkouts",s.metadata.service,s.created);
+    }
+  }
+}
+async function recordBillingChange(event,env){
+  const call=stripeClient(env.AKT_STRIPE_SECRET_KEY);
+  const customer=await billingCustomer(call,event,true);
+  if(!customer)return sendPlan({ignored:true});
+  const list=await call("subscriptions?"+new URLSearchParams({customer,status:"all",limit:"100"}));
+  if(list.has_more)throw Error("ambiguous customer");
+  const related=list.data.filter(sub=>sub.customer===customer && sub.livemode &&
+    sub.metadata?.billing==="v2" && Object.hasOwn(PRODUCTS,sub.metadata.service) &&
+    sub.items?.data?.[0]?.price?.product===productId(sub.metadata.service));
+  if(!related.length)return sendPlan({ignored:true});
+  if(!/^evt_[a-zA-Z0-9_]+$/.test(event.id))throw Error("missing event");
+  const auditKey="billing-event:"+await digest(event.id);
+  if(!await env.AKT_BILLING.get(auditKey)){
+    if(paymentChangeEvents.includes(event.type))console.warn("AKT billing review",event.type);
+    await env.AKT_BILLING.put(auditKey,JSON.stringify({type:event.type,created:event.created}),{expirationTtl:2592000});
+  }
+  return sendPlan({received:true});
 }
 async function billingEvent(request,env){
   if(request.method!=="POST"||new URL(request.url).origin!==DOMAIN)return sendPlan({error:"forbidden"},403);
@@ -43,13 +93,17 @@ async function billingEvent(request,env){
     const raw=await request.text();
     if(!await verifyStripeSignature(secret,signature,raw))return sendPlan({error:"signature"},400);
     const event=JSON.parse(raw),s=event.data?.object,meta=s?.metadata;
-    if(!event.livemode||!eventTypes.includes(event.type)||s?.object!=="checkout.session"||
+    if(!event.livemode||!eventTypes.includes(event.type))return sendPlan({ignored:true});
+    if(!checkoutEvents.includes(event.type))return await recordBillingChange(event,env);
+    if(s?.object!=="checkout.session"||
        !s.livemode||s.mode!=="subscription"||meta?.billing!=="v2"||!Object.hasOwn(PRODUCTS,meta.service)||
        !Object.hasOwn(PRICES,meta.plan)||!s.id||!s.subscription||!s.customer||!meta.proof_hash)return sendPlan({ignored:true});
     if(event.type!=="checkout.session.async_payment_failed"&&s.payment_status==="paid"&&s.status==="complete"&&
        s.currency==="jpy"&&s.amount_total===amount(meta.service,meta.plan)){
       const key=await receiptKey(s);
       if(!await kv.get(key))await kv.put(key,"1");
+      // Store the receipt first so retrying a review cannot block claim.
+      if(env.AKT_REVIEW_EMAIL_OVERLAP==="1")await reviewOverlap(s,env);
     }
     return sendPlan({received:true});
   }catch{return sendPlan({error:"retry"},503);}

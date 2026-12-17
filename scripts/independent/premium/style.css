@@ -31,6 +31,9 @@ body main h1{font-size:clamp(1.7rem,5vw,2.25rem);letter-spacing:-.035em;margin:2
 .pricing .alt{background:#ebf0ed;color:#184944}
 .pricing input{border:1px solid #9fb7b0;border-radius:8px;padding:10px;width:100%;font-size:16px;display:block;margin:8px 0}
 .pricing [hidden]{display:none!important}
+.duplicate-check{display:flex;gap:10px;align-items:flex-start;line-height:1.6;margin:16px 0;cursor:pointer}
+.duplicate-check #noOverlap{flex:none;width:20px;height:20px;margin:3px 0;accent-color:#006f60}
+#purchase:disabled{background:#546c69;cursor:not-allowed}
 .pricing .fine{margin:15px 0}
 .legal{display:flex;gap:8px 18px;flex-wrap:wrap;margin:24px 0}
 @media(max-width:580px){

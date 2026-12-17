@@ -24,6 +24,7 @@
  }
  function buttons(){
    for(const b of document.querySelectorAll(".planbox button"))b.disabled=busy||!!(b.dataset.interval&&!enabled);
+   get("purchase").disabled=busy||!enabled||!get("noOverlap").checked;
  }
  function route(url,host){
   const target=new URL(url);
@@ -63,6 +64,7 @@
    get("reveal").textContent="表示する";
    const end=new Date(member.until).toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo"});
    if(active)return note(label+" 契約中　"+prices[member.plan]+"（税込）　"+(member.cancelAtEnd?"終了日 ":"次回更新日 ")+end+"。会員キーを控えてください。");
+   if(member.refunded)return note("今期分は全額返金され、利用は停止中です。"+(member.cancelAtEnd?"解約予約済みです。":"自動更新は停止していません。「支払い方法・解約」で確認してください。"));
    if(member.paymentIssue)return note("お支払いを確認できません。「支払い方法・解約」でご確認ください。");
    return note("以前の契約は終了しています。"+(enabled?"再開するには期間を選んでください。":"新規申し込みの準備中です。"));
   }
@@ -107,19 +109,25 @@
  get("resume").onclick=()=>route(pendingURL,"checkout");
  get("retry").onclick=()=>lock(checkOrder);
  get("back").onclick=()=>show(lastMember);
+ get("noOverlap").onchange=buttons;
+ get("restoreFirst").onclick=()=>{
+   show(lastMember);get("restore").open=true;get("entered").focus();
+ };
+ get("checkLabel").textContent=max?"別端末を含め、個別プラン・MAXの契約や申込途中の手続きはありません。":
+   "別端末を含め、"+name+"・MAXの契約や申込途中の手続きはありません。";
  for(const b of document.querySelectorAll("[data-interval]"))b.onclick=()=>{
    if(busy||!enabled||access.has(app))return;
    plan=b.dataset.interval;
    get("rates").hidden=true;get("confirmBox").hidden=false;
    get("summary").textContent=label+"　"+prices[plan]+"（税込）を今すぐお支払い。解約まで"+(plan==="month"?"毎月":"毎年")+"、同額で自動更新します。";
    note("まだ契約は確定していません。");
-   get("purchase").focus();
+   get("noOverlap").checked=false;buttons();get("noOverlap").focus();
  };
  // A MAX contract and individual subscriptions must not silently overlap.
  const others=max?Object.keys(services).filter(k=>k!=="max"):["max"];
  async function overlap(){
    for(const k of others){
-     const open=JSON.parse(localStorage.getItem("akt-order-v2-"+k)||"null")?.session;
+     const open=JSON.parse(localStorage.getItem("akt-order-v2-"+k)||"null")?.proof;
      if(!open&&!access.read(k))continue;
      const state=open?null:await access.check(k);
      if(!open&&!state?.ok&&state?.code!==401){
@@ -136,9 +144,10 @@
    }
    return false;
  }
- get("purchase").onclick=()=>lock(async()=>{
-   if(!enabled||!plan||access.has(app))return;
+ async function startPurchase(){
+   if(!enabled||!plan||access.has(app)||!get("noOverlap").checked||get("confirmBox").hidden)return;
    if(order()?.session)return checkOrder();
+   if(order()?.proof && order().plan!==plan)return note("前回の申込状況が未確認です。前回と同じ期間を選び直してください。");
    if(await overlap())return;
    if(access.read(app)){
     const m=await access.check(app);
@@ -146,13 +155,23 @@
     if(m.active||m.paymentIssue)return show(m);
    }
    const proof=(order()?.plan===plan&&order()?.proof)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
-   localStorage.setItem(store,JSON.stringify({proof,plan}));
+   if(!order()?.proof)localStorage.setItem(store,JSON.stringify({proof,plan}));
    note("決済画面を準備しています…");
-   const data=await access.request("checkout",{app,proof,plan});
-   if(!data.ok){note("現在、決済を開始できません。時間を置いて再度お試しください。");return;}
+   const data=await access.request("checkout",{app,proof,plan}).catch(()=>null);
+   if(!data?.ok){
+     // No redirect has been issued. Never erase an order already opened
+     // in another tab. Unsent requests must not lock out MAX indefinitely.
+     if(order()?.proof===proof&&!order()?.session)localStorage.removeItem(store);
+     note("決済画面を開けませんでした。時間を置いて再度お試しください。");return;
+   }
+   if(order()?.proof!==proof)return note("別のタブの申込状況を確認してください。");
    localStorage.setItem(store,JSON.stringify({proof,plan,session:data.session}));
    route(data.url,"checkout");
- });
+ }
+ get("purchase").onclick=()=>lock(()=>navigator.locks
+   ?navigator.locks.request("akt-checkout",{ifAvailable:true},held=>
+       held?startPurchase():note("別のタブで手続き中です。そのタブで申込状況をご確認ください。"))
+   :startPurchase());
  get("portal").onclick=()=>lock(async()=>{
   const data=await access.request("portal",{app,key:access.read(app)});
   if(data.ok)route(data.url,"billing");else note("管理画面を開けませんでした。お問い合わせからご連絡ください。");
@@ -196,6 +215,7 @@
    b.querySelector(".action").textContent=enabled?(b.dataset.interval==="month"?"月額":"年額")+"を選ぶ":"受付準備中";
   }
   show(m);
+  if(o?.proof&&enabled)note("前回の申込状況が未確認です。"+prices[o.plan]+"を選び、同じ手続きを再開してください。");
   if(!config.ok||typeof config.available!=="boolean")unavailable();
  }
  get("recheck").onclick=()=>lock(loadPage);

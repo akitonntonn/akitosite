@@ -5,14 +5,14 @@ function paymentConfig(env) {
   const key = mode==='test' ? env.KONDATE_STRIPE_TEST_KEY : env.KONDATE_STRIPE_LIVE_KEY;
   const secret = env.KONDATE_WEBHOOK_SECRET;
   if (!new RegExp('^(sk|rk)_'+mode+'_').test(key) || !secret?.startsWith('whsec_') || !/^price_\w+$/.test(env.KONDATE_PRICE) || !/^bpc_\w+$/.test(env.KONDATE_PORTAL_CONFIG)) return null;
-  return {key,secret,mode,price:env.KONDATE_PRICE,live:mode==='live',sales:env.KONDATE_SIGNUPS==='open'};
+  return {key,secret,mode,verifyRefunds:env.KONDATE_VERIFY_REFUNDS==='1',price:env.KONDATE_PRICE,live:mode==='live',sales:env.KONDATE_SIGNUPS==='open'};
 }
 const productTag='akt-kondate-monthly-v1';
 async function stripeCall(config,path,form,idempotency) {
   const headers={Authorization:'Bearer '+config.key};
   if(idempotency)headers['Idempotency-Key']=idempotency;
   const r=await fetch('https://api.stripe.com/v1/'+path,{
-    method:form?'POST':'GET',headers,redirect:'manual',
+    method:form?'POST':'GET',headers,redirect:'manual',signal:AbortSignal.timeout(8000),
     body:form?new URLSearchParams(form):undefined
   });
   if(!r.ok){
@@ -48,12 +48,15 @@ async function syncContract(db,config,row){
   const sub=matches.find(s=>s.status==='active')??matches[0];
   const item=sub?.items?.data?.[0],price=item?.price;
   const until=item?.current_period_end??sub?.current_period_end;
-  const paid=sub?.status==='active' && sub.latest_invoice?.status==='paid' &&
+  const eligiblePayment=sub?.status==='active' && sub.latest_invoice?.status==='paid' &&
     sub.latest_invoice.amount_paid>=480 && sub.latest_invoice.currency==='jpy' &&
     sub.items.data.length===1 && item.quantity===1 && price?.id===config.price && price.unit_amount===480 &&
     price.currency==='jpy' && price.recurring?.interval==='month' && price.recurring.interval_count===1 &&
     Number.isSafeInteger(until) && until>Date.now()/1000;
-  const state=sub?.status??'none';
+  const refunded=config.verifyRefunds && eligiblePayment && await currentInvoiceRefunded(
+    path=>stripeCall(config,path),sub.latest_invoice,row.customer,480,config.live);
+  const paid=eligiblePayment && !refunded;
+  const state=refunded?'refunded':(sub?.status??'none');
   const changes=await db.batch([
     db.prepare("UPDATE members SET plan=?,paid_until=? WHERE id=? AND plan!='owner' AND EXISTS(SELECT 1 FROM subscriptions WHERE member_id=? AND version=?)")
       .bind(paid?'pro':'inactive',paid?until:null,row.member_id,row.member_id,row.version),
@@ -75,11 +78,16 @@ async function webhook(request,env,config,reply,fail){
   if(!await validSignature(raw,request.headers.get('Stripe-Signature'),config.secret))return fail(400,'署名が不正です。');
   const event=JSON.parse(raw);
   if(event.livemode!==config.live)return fail(400,'環境が異なります。');
-  if(/^(checkout\.session\.completed|customer\.subscription\.(created|updated|deleted)|invoice\.(paid|payment_failed))$/.test(event.type)){
-    const customer=event.data.object.customer;
+  if(paymentChangeEvents.includes(event.type) ||
+     /^(checkout\.session\.(completed|async_payment_succeeded|async_payment_failed)|customer\.subscription\.(created|updated|deleted|paused|resumed)|invoice\.(paid|payment_failed))$/.test(event.type)){
+    const customer=await billingCustomer(path=>stripeCall(config,path),event,config.live);
     if(typeof customer==='string'){
       const row=await env.DB.prepare('SELECT * FROM subscriptions WHERE customer=? AND mode=?').bind(customer,config.mode).first();
-      if(row)await syncContract(env.DB,config,row);
+      if(row){
+        await syncContract(env.DB,config,row);
+        if(paymentChangeEvents.includes(event.type))
+          console.warn('Kondate billing review',event.type);
+      }
     }
   }
   return reply(200,{received:true});
@@ -109,6 +117,7 @@ async function memberBilling(origin,env,config,user,action,reply,fail){
       price.recurring?.interval!=='month'||price.recurring.interval_count!==1 || price.tax_behavior!=='inclusive')
     return fail(503,'料金設定を確認中です。決済は開始されていません。');
   const pending=await stripeCall(config,'checkout/sessions?'+new URLSearchParams({customer:row.customer,status:'open',limit:'100'}));
+  if(pending.has_more)throw Error('ambiguous checkouts');
   if((await syncContract(db,config,row)).current)return fail(409,'契約があります。契約管理を開いてください。');
   const existing=pending.data.find(s=>s.metadata?.member===user.id && s.metadata?.app===productTag);
   if(existing)return reply(200,{url:existing.url});

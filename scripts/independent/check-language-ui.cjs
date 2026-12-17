@@ -32,11 +32,15 @@ async function pages(browser,opts={}){
   const url=new URL(r.request().url()),key=url.pathname;
   if(url.origin!==site)return r.abort();
   if(key==='/api/plans/availability')return opts.offline?r.abort():r.fulfill({json:{available:true}});
+  if(key==='/api/plans/checkout'&&opts.countCheckout){
+    opts.countCheckout();
+    return r.fulfill({status:503,json:{error:'unavailable'}});
+  }
   if(key==='/api/plans/status'){
    if(opts.fail)return r.abort();
    const {app}=r.request().postDataJSON();
    if(opts.wait)await opts.wait;
-   return r.fulfill({json:{app,active:!opts.ended&&!opts.late,paymentIssue:opts.late,cancelAtEnd:opts.cancel,
+   return r.fulfill({json:{app,active:!opts.ended&&!opts.late&&!opts.refunded,paymentIssue:opts.late||opts.refunded,refunded:opts.refunded,cancelAtEnd:opts.cancel,
     plan:'month',until:Date.now()+(opts.ended?-1:1)*86400000}});
   }
   if(key.startsWith('/api/')||r.request().method()!=='GET')return r.abort();
@@ -258,6 +262,40 @@ async function membership(b){
  assert.match(await p.innerText('#notice'),/終了/);
  await ctx.close();console.log('04,09,11 OK: pending access, retry, 105 saved, expired plan');
 }
+async function billingUI(b){
+ let attempts=0;
+ const opts={countCheckout:()=>attempts++},ctx=await pages(b,opts),p=await ctx.newPage();
+ await visit(p,'/premium/?app=korean','[data-interval=month]:enabled');
+ await p.click('[data-interval=month]');
+ assert.ok(await p.isDisabled('#purchase'));
+ await p.check('#noOverlap');
+ assert.ok(await p.isEnabled('#purchase'));
+ const tab=await ctx.newPage();
+ await visit(tab,'/premium/?app=max','[data-interval=month]:enabled');
+ await tab.evaluate(()=>new Promise(ready=>navigator.locks.request("akt-checkout",()=>new Promise(release=>{
+   window.releaseCheckout=release;ready();
+ }))));
+ await p.click('#purchase');
+ await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('別のタブ'));
+ assert.equal(attempts,0);
+ await tab.evaluate(()=>window.releaseCheckout());await tab.close();
+ await p.evaluate(()=>{const b=document.querySelector('#purchase');b.click();b.click()});
+ await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('開けませんでした'));
+ assert.equal(attempts,1);
+ assert.equal(await p.evaluate(()=>localStorage.getItem('akt-order-v2-korean')),null);
+ await p.click('#back');await p.click('[data-interval=year]');
+ assert.ok(await p.isDisabled('#purchase'));
+ await p.click('#restoreFirst');await p.waitForSelector('#entered');
+ opts.refunded=true;
+ await p.fill('#entered','akt2.korean.sub_test.'+'0'.repeat(64));
+ await p.press('#entered','Enter');await p.waitForSelector('#portal');
+ assert.match(await p.innerText('#notice'),/全額返金.*自動更新/);
+ assert.ok(!await p.isVisible('#rates'));
+ await visit(p,'/premium/?app=max','#overlap');
+ assert.ok(!await p.isVisible('#rates'));
+ await ctx.close();
+ console.log('Refund UI, restore, MAX overlap and duplicate check OK');
+}
 async function mix(b){
  for(const app of ['max','english','korean']){
   const ctx=await pages(b,{app}),p=await ctx.newPage();
@@ -304,7 +342,7 @@ async function publicPages(b){
  const server=live?null:await serve();
  try{
   console.log(engine,live?'live assets':'local build');
-  const checks=process.argv.includes('meicho')?[books,bookLimit]:[notebooks,books,bookLimit,membership,mix,publicPages,photos];
+  const checks=process.argv.includes('meicho')?[books,bookLimit]:[billingUI,notebooks,books,bookLimit,membership,mix,publicPages,photos];
   for(const test of checks){
    try{await test(b)}catch(e){console.error(test.name,e.message.slice(0,550),e.stack.split('\n').find(x=>x.includes('check-language-ui.')));process.exitCode=1}
   }

@@ -17,7 +17,9 @@
 <p>初回と、解約するまで毎月または毎年の更新日に、選んだ金額の全額が請求されます。お支払いはStripeの決済画面で選べる方法です。契約はお支払い完了後に有効になります。このページの「支払い方法・解約」から解約すると、次回更新は止まり、支払い済みの期間は引き続き使えます。</p>
 </div>
 <div id="confirmBox" hidden><h3>お申し込み内容</h3><p id="summary"></p><p>MAXと個別プランは別契約で、他の契約は自動解約されません。すでに契約済みの方は、重複して申し込まず会員キーで復元してください。お支払い後は同じブラウザでこの画面に戻り、会員キーを控えてください。</p><p>申込前に<a href="/korean/terms" target="_blank" rel="noopener">利用規約</a>と<a href="/korean/tokushoho" target="_blank" rel="noopener">販売条件</a>をご確認ください。</p>
-<button id="purchase">Stripeの決済画面へ進む</button> <button class="alt" id="back">選び直す</button></div>
+<p><a id="restoreFirst" href="#restore">別の端末で購入済みの方は会員キーで復元</a></p>
+<label class="duplicate-check"><input id="noOverlap" type="checkbox" autocomplete="off"><span id="checkLabel"></span></label>
+<button id="purchase" disabled>Stripeの決済画面へ進む</button> <button class="alt" id="back">選び直す</button></div>
 <div id="pending" hidden><button id="retry">決済状況を再確認</button> <button class="alt" id="resume" hidden>決済を再開する</button></div>
 <div id="account" hidden><button id="portal">支払い方法・解約</button>
 <details><summary>会員キーを控える</summary><p>このサービスの契約を別の端末で復元するために必要です。安全な場所に保管し、他人と共有しないでください。ブラウザのデータを消去しても契約は継続します。</p>

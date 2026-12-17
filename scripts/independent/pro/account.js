@@ -289,6 +289,7 @@ window.KaradaAccount = (() => {
     get('memberTitle').textContent=m.test?'Pro 契約テスト（請求なし）':'Pro 契約管理';
     get('memberStatus').textContent=!m.available?'契約先に接続できません。運営者にお問い合わせください。':
       m.active?(m.cancelPending?'解約予約済み・利用期限 ':'契約中・次回更新予定 ')+new Date(m.until*1000).toLocaleDateString('ja-JP'):
+      m.state==='refunded'?'今期分は全額返金され、Proの利用は停止中です。'+(m.cancelPending?'解約予約済みです。':'自動更新は停止していません。「支払い方法・解約」で確認してください。'):
       ['none','new'].includes(m.state)?'現在、有効な契約はありません。':'お支払い状況をご確認ください。';
     get('offer').hidden=!account.sales || !m.available || !['none','new'].includes(m.state);
     get('manage').hidden=get('recheck').hidden=!m.customer || !m.available;
@@ -305,7 +306,8 @@ window.KaradaAccount = (() => {
         if(m.active && !await flush())return;
         const result=await request('membership/'+action,'POST');
         if(action==='refresh'){
-          if(account.awaitingBilling && !(await request('account')).membership?.active){
+          const current=account.awaitingBilling && (await request('account')).membership;
+          if(account.awaitingBilling && !current?.active && current?.state!=='refunded'){
             get('memberStatus').textContent='契約の反映を待っています。時間をおいて再度更新してください。';
             return;
           }
@@ -329,7 +331,7 @@ window.KaradaAccount = (() => {
       try{
         await request('membership/refresh','POST');
         account=await request('account');
-        account.awaitingBilling=success&&!account.membership?.active;
+        account.awaitingBilling=success&&!account.membership?.active&&account.membership?.state!=='refunded';
       }catch{account.awaitingBilling=true}
       if(!account.awaitingBilling)history.replaceState(null,'',location.pathname);
     }

@@ -11,14 +11,14 @@ async function check(browser){
   p.on('pageerror',e=>errors.push(e.message));
   p.setDefaultTimeout(5000);
   await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}}));
-  let failed=false,returning=false,saved={revision:0,data:null};
+  let failed=false,returning=false,refunded=false,saved={revision:0,data:null};
   await p.route('**/*',route=>{
     const req=route.request(), url=new URL(req.url());
     if(url.origin!==host)return route.abort();
     const reply=json=>route.fulfill({json});
     if(url.pathname==='/pro/api/account')return reply({
       name:returning?null:'Pro会員',mode:'personal',sales:'live',mailReady:true,hasPassword:true,
-      membership:{active:!returning,available:true,customer:true,state:returning?'none':'active',until:1900000000}
+      membership:{active:!returning,available:true,customer:true,state:refunded?'refunded':returning?'none':'active',until:1900000000}
     });
     if(url.pathname==='/pro/api/membership/refresh')return route.fulfill({status:424,json:{error:'通信失敗'}});
     if(url.pathname==='/pro/api/state'){
@@ -210,6 +210,11 @@ async function check(browser){
   await p.waitForSelector('#recheck');
   assert.equal(await p.isVisible('#subscribe'),false);
   assert.match(await p.innerText('#memberStatus'),/確認中/);
+  refunded=true;
+  await p.goto(host+'/pro/');
+  await p.waitForSelector('#manage');
+  assert.match(await p.innerText('#memberStatus'),/全額返金.*自動更新/);
+  assert.equal(await p.isVisible('#subscribe'),false);
   assert.deepEqual(errors,[]);
 }
 (async()=>{

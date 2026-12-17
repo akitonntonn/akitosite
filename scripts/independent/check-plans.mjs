@@ -8,7 +8,7 @@ const kv=new Map(),env={AKT_STRIPE_SECRET_KEY:"sk_live_mock",AKT_BILLING:{
 }};
 async function notify(session,type="checkout.session.completed",bad=false){
  const t=Math.floor(Date.now()/1000);
- const body=JSON.stringify({type,livemode:true,data:{object:session}});
+ const body=JSON.stringify({id:'evt_'+type.replaceAll('.','_'),type,created:123,livemode:true,data:{object:session}});
  const sig=createHmac("sha256",bad?"bad":"test-hook").update(t+"."+body).digest("hex");
  return (await api.fetch(new Request(origin+"/api/plans/webhook",{method:"POST",body,headers:{"Stripe-Signature":"t="+t+",v1="+sig}}),env)).status;
 }
@@ -19,6 +19,7 @@ async function post(action,payload,config=env,base=origin){
 }
 const calls=[],prices=new Map(),sessions=new Map(),subs=new Map();
 const products=new Map();
+let refundedYen=0,refundState='succeeded',invalidCustomer=false,overlapApp=null;
 let portal=null,accountReady=true,accountId="acct_1UiTEoRhoO8huRmL";
 const original=global.fetch;
 global.fetch=async(input,opts)=>{
@@ -62,7 +63,26 @@ global.fetch=async(input,opts)=>{
    const customer='cus_'+sessions.size;
    data={metadata,id,object:'checkout.session',amount_total:prices.get(params['line_items[0][price]']).unit_amount,currency:'jpy',customer,livemode:true,mode:'subscription',status:'open',payment_status:'unpaid',subscription:sub,url:'https://checkout.stripe.com/mock'};
    sessions.set(id,data);
-   subs.set(sub,{metadata,id:sub,livemode:true,customer,status:'active',items:{data:[{quantity:1,current_period_end:Math.floor(Date.now()/1000)+3000,price:prices.get(params['line_items[0][price]'])}]}});
+   subs.set(sub,{metadata,id:sub,livemode:true,customer,latest_invoice:'in_'+sub,status:'active',items:{data:[{quantity:1,current_period_end:Math.floor(Date.now()/1000)+3000,price:prices.get(params['line_items[0][price]'])}]}});
+ }else if(path==='invoice_payments'){
+   const invoice=u.searchParams.get('invoice');
+   const sub=subs.get(invoice.slice(3)),yen=sub.items.data[0].price.unit_amount;
+   const charge={id:'ch_test',currency:'jpy',paid:true,amount_captured:yen,livemode:true,
+     customer:invalidCustomer?'cus_other':sub.customer,payment_intent:'pi_test',amount_refunded:refundedYen};
+   data={has_more:false,data:[{status:'paid',amount_paid:yen,currency:'jpy',invoice,livemode:true,
+     payment:{type:'payment_intent',payment_intent:{id:'pi_test',status:'succeeded',customer:sub.customer,
+       livemode:true,latest_charge:charge}}}]};
+ }else if(path==='refunds'){
+   data={has_more:false,data:[{id:'re_test',charge:'ch_test',amount:refundedYen,status:refundState,currency:'jpy'}]};
+ }else if(path==='payment_intents/pi_test'){
+   data={id:'pi_test',latest_charge:'ch_test',customer:'cus_0',livemode:true};
+ }else if(path==='customers'){
+   data={has_more:false,data:[{id:'cus_previous',livemode:true,email:u.searchParams.get('email')}]};
+ }else if(path==='subscriptions'){
+   const customer=u.searchParams.get('customer');
+   const other={id:'sub_previous',customer,livemode:true,status:'active',metadata:{service:overlapApp,billing:'v2'},
+     items:{data:[{price:{product:'akt_languages_'+overlapApp+'_v1'}}]}};
+   data={has_more:false,data:customer==='cus_previous'?[other]:[...subs.values()].filter(s=>s.customer===customer)};
  }else if(path.startsWith('checkout/sessions/')){
    data=sessions.get(path.split('/')[2]);if(path.endsWith('/expire'))data.status='expired';
  }else if(path.startsWith('subscriptions/'))data=subs.get(path.split('/')[1]);
@@ -106,6 +126,45 @@ try{
    const c=await post('claim',claim);
    assert.equal(c.active,true);assert.equal(c.plan,plan);
    const key=c.key;
+   if(app==='korean'&&plan==='month'){
+     const count=prefix=>[...kv.keys()].filter(k=>k.startsWith(prefix)).length;
+     const paid={...session,customer_details:{email:'buyer@example.invalid'},created:123};
+     assert.equal(await notify(paid),200);
+     assert.equal((await post('status',{app,key})).active,true);
+     assert.ok(!calls.some(path=>['invoice_payments','charges','refunds','customers'].includes(path)));
+     env.AKT_REVIEW_EMAIL_OVERLAP='1';
+     overlapApp='english';await notify(paid);
+     assert.equal(count('review-overlap:'),0);
+     overlapApp='max';assert.equal(await notify(paid),200);await notify(paid);
+     assert.equal(count('review-overlap:'),1);
+     assert.ok(!JSON.stringify([...kv]).includes('buyer@example.invalid'));
+     for(const type of ['invoice.paid','invoice.payment_failed','customer.subscription.updated','customer.subscription.deleted','charge.refunded','refund.created','refund.updated','refund.failed','charge.dispute.created','radar.early_fraud_warning.created','customer.subscription.created','customer.subscription.paused','customer.subscription.resumed']){
+       const event={customer:session.customer,charge:'ch_test',payment_intent:'pi_test'};
+       const n=count('billing-event:');
+       assert.equal(await notify(event,type,true),400);
+       assert.equal(await notify(event,type),200);
+       assert.equal(await notify(event,type),200);
+       assert.equal(count('billing-event:'),n+1);
+     }
+     env.AKT_VERIFY_REFUNDS='1';
+     invalidCustomer=true;
+     assert.equal((await post('status',{app,key})).code,503);
+     invalidCustomer=false;
+   }
+   const yen=session.amount_total;
+   refundedYen=yen-1;
+   assert.equal((await post('status',{app,key})).active,true);
+   refundedYen=yen;
+   for(const state of ['pending','failed','succeeded']){
+     refundState=state;
+     const m=await post('status',{app,key});
+     assert.equal(m.active,state!=='succeeded');
+     assert.equal(m.refunded,state==='succeeded');
+   }
+   assert.equal((await post('claim',claim)).active,false);
+   assert.equal((await post('portal',{app,key})).code,200);
+   refundedYen=0;
+   assert.equal((await post('status',{app,key})).active,true);
    if(app==='max'){
      const price=sub.items.data[0].price,original=price.unit_amount;
      price.unit_amount=480;assert.equal((await post('status',{app,key})).code,401);

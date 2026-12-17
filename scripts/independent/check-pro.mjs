@@ -94,14 +94,28 @@ assert.equal((await req('GET','state',member)).status,401);
 const memberId=db.prepare('SELECT member_id FROM subscriptions').get().member_id;
 const meta={app:'akt-kondate-monthly-v1',member:memberId};
 let subs=[],sessions=[];
+let invoiceReads=0,refundedYen=0, refunds=[],missingPayment=false,createdSessions=0;
 globalThis.fetch=async(url,{body,redirect})=>{
   assert.equal(redirect,'manual');
   const path=new URL(url).pathname;
   if(path==='/v1/prices/price_mock')return Response.json({active:true,livemode:false,currency:'jpy',unit_amount:480,recurring:{interval:'month',interval_count:1},tax_behavior:'inclusive'});
   if(path==='/v1/customers')return Response.json({id:'cus_member',livemode:false});
   if(path==='/v1/subscriptions')return Response.json({data:subs});
+  if(path==='/v1/invoice_payments'){
+    invoiceReads++;
+    const id=new URL(url).searchParams.get('invoice');
+    if(missingPayment)return Response.json({data:[]});
+    const charge={id:'ch_payment',amount_captured:480,customer:'cus_member',currency:'jpy',
+      paid:true,livemode:false,payment_intent:'pi_test',amount_refunded:id==='in_current'?refundedYen:0};
+    return Response.json({has_more:false,data:[{invoice:id,status:'paid',livemode:false,currency:'jpy',
+      amount_paid:480,payment:{type:'payment_intent',payment_intent:{id:'pi_test',customer:'cus_member',
+        livemode:false,status:'succeeded',latest_charge:charge}}}]});
+  }
+  if(path==='/v1/payment_intents/pi_test')return Response.json({id:'pi_test',latest_charge:'ch_payment',livemode:false,customer:'cus_member'});
+  if(path==='/v1/refunds')return Response.json({data:refunds,has_more:false});
   if(path==='/v1/checkout/sessions'){
     if(!body)return Response.json({data:sessions});
+    createdSessions++;
     assert.equal(body.get('subscription_data[metadata][member]'),memberId);
     assert.equal(body.get('line_items[0][price]'),'price_mock');
     assert.equal(body.get('allowed_payment_method_types[0]'),'card');
@@ -112,9 +126,9 @@ globalThis.fetch=async(url,{body,redirect})=>{
   throw Error('unexpected');
 };
 const {createHmac}=await import('node:crypto');
-async function notify(offset=0,bad=false){
+async function notify(offset=0,bad=false,type='invoice.paid'){
   const t=Math.floor(Date.now()/1000)+offset;
-  const body=JSON.stringify({type:'invoice.paid',livemode:false,data:{object:{customer:'cus_member'}}});
+  const body=JSON.stringify({type,livemode:false,data:{object:{customer:'cus_member',charge:'ch_payment',payment_intent:'pi_test'}}});
   const sig=createHmac('sha256',bad?'wrong':env.KONDATE_WEBHOOK_SECRET).update(t+'.'+body).digest('hex');
   return worker.fetch(new Request(origin+'/pro/api/stripe/webhook',{method:'POST',headers:{'Stripe-Signature':'t='+t+',v1='+sig},body}),env);
 }
@@ -125,7 +139,8 @@ try{
   assert.equal((await notify(0,true)).status,400);
   assert.equal((await notify(-600)).status,400);
   const item={current_period_end:Math.floor(Date.now()/1000)+3600,quantity:1,price:{id:'price_mock',unit_amount:480,currency:'jpy',recurring:{interval:'month',interval_count:1}}};
-  subs=[{customer:'cus_member',livemode:false,metadata:meta,status:'active',latest_invoice:{status:'paid',amount_paid:480,currency:'jpy'},items:{data:[item]}}];
+  assert.equal(createdSessions,1);
+  subs=[{customer:'cus_member',livemode:false,metadata:meta,status:'active',latest_invoice:{id:'in_current',status:'paid',amount_paid:480,currency:'jpy'},items:{data:[item]}}];
   for(let i=0;i<2;i++)assert.equal((await notify()).status,200);
   assert.equal((await account()).active,true);
   assert.equal((await req('GET','state',member)).status,200);
@@ -140,6 +155,47 @@ try{
   assert.equal((await req('GET','state',secondDevice)).status,401);
   const returningBuyer=await buyerLogin();
   assert.equal((await (await req('GET','state',returningBuyer)).json()).revision,1);
+  const event=type=>notify(0,false,type);
+  // Restricted production keys must still allow a paid membership and its portal.
+  missingPayment=true;
+  for(const type of ['charge.refunded','refund.created','refund.updated','refund.failed',
+    'charge.dispute.created','radar.early_fraud_warning.created','invoice.paid','customer.subscription.updated']){
+    assert.equal((await event(type)).status,200);
+  }
+  assert.equal(invoiceReads,0);
+  assert.equal((await account()).active,true);
+  assert.equal((await action('portal')).status,200);
+  missingPayment=false;
+  env.KONDATE_VERIFY_REFUNDS='1';
+  refundedYen=100;
+  assert.equal((await event('charge.refunded')).status,200);
+  assert.equal((await account()).active,true);
+  refunds=[{id:'re_first',charge:'ch_payment',currency:'jpy',amount:100,status:'succeeded'},
+           {id:'re_last',charge:'ch_payment',currency:'jpy',amount:380,status:'pending'}];
+  refundedYen=480;
+  assert.equal((await event('refund.created')).status,200);
+  assert.equal((await account()).active,true);
+  refunds[1].status='succeeded';
+  assert.equal((await notify(0,true,'refund.updated')).status,400);
+  assert.equal((await account()).active,true);
+  missingPayment=true;
+  assert.equal((await event('refund.updated')).status,503);
+  assert.equal((await account()).active,true);
+  missingPayment=false;
+  for(const type of ['refund.updated','charge.refunded','charge.refunded','invoice.paid']){
+    assert.equal((await event(type)).status,200);
+    assert.equal((await account()).active,false);
+    assert.equal((await account()).state,'refunded');
+  }
+  assert.equal((await req('GET','state',member)).status,401);
+  assert.equal((await action('portal')).status,200);
+  assert.equal((await action('checkout')).status,409);
+  subs[0].latest_invoice.id='in_renewed';
+  assert.equal((await event('invoice.paid')).status,200);
+  assert.equal((await event('charge.refunded')).status,200);
+  assert.equal((await account()).active,true);
+  assert.equal((await (await req('GET','state',member)).json()).revision,1);
+  console.log('Refund reconciliation, stale events, renewal, billing portal and record preservation OK');
   subs[0].cancel_at_period_end=true;
   await action('refresh');assert.equal((await account()).cancelPending,true);
   subs[0].status='past_due';await notify();
