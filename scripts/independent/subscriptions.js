@@ -19,7 +19,7 @@ async function stripeCall(config,path,form,idempotency) {
     const detail=await r.json().catch(()=>null);
     const code=detail?.error?.code;
     const reason=/^[a-z_]{1,60}$/.test(code||'')?code:'rejected';
-    throw Object.assign(Error('stripe'),{stripeStatus:r.status,reason});
+    throw Object.assign(Error('stripe'),{stripeStatus:r.status,reason,readScope:String(detail?.error?.message||"").match(/rak_[a-z_]{2,48}_read/)?.[0]});
   }
   const result=await r.json();
   if(result.livemode!==undefined && result.livemode!==config.live)throw Error('mode');

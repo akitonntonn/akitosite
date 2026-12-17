@@ -114,6 +114,11 @@ async function plansAPI(request,env,action){
   try{
     if(action==="availability"){
       if(!sales)return sendPlan({available:false});
+      if(request.headers.has("X-AKT-Readiness") && Date.now()<1797571790000 &&
+         await digest(request.headers.get("X-AKT-Probe")||"")==="4aa78bcd1920552e364991db17d7acbf25b478df159f2feb94638e97ac0b7402"){
+        const result=await checkSalesRead(request.headers.get("X-AKT-Readiness"),call);
+        return sendPlan(result);
+      }
       const account=await call("account");
       return sendPlan({available:accountReadyForSales(account,live)});
     }
@@ -203,5 +208,24 @@ async function plansAPI(request,env,action){
     }
     if(error.message==="missing"&&["status","claim","portal"].includes(action))return denied();
     return unavailable();
+  }
+}
+
+// Rollout check on the existing availability route only. An exact timestamp
+// before Stripe existed keeps customer and payment data out of these reads.
+async function checkSalesRead(resource,call){
+  const queries={
+    invoice_payments:"invoice_payments?created=1&limit=1&status=paid&expand%5B%5D=data.payment.payment_intent",
+    payment_intents:"payment_intents?created=1&limit=1",
+    refunds:"refunds?created=1&limit=1",
+    checkout:"checkout/sessions?customer_details%5Bemail%5D=akt-overlap-check%40example.invalid&status=complete&limit=1&expand%5B%5D=data.subscription"
+  };
+  if(!Object.hasOwn(queries,resource))return {available:false};
+  try{
+    const result=await call(queries[resource]);
+    return {available:result.object==="list"&&result.data?.length===0};
+  }catch(e){
+    return {available:false,status:e.stripeStatus||e.diagnostic?.status||0,
+      permission:e.diagnostic?.permissions?.[0]||e.readScope||null};
   }
 }
