@@ -472,6 +472,12 @@ window.KaradaDiary = (() => {
       button.type='button';
       button.dataset.quickId=food.id;
       button.textContent=caption;
+      if(food.parts){
+        const badge=document.createElement('span');
+        badge.className='quick-estimate';
+        badge.textContent='推定';
+        button.append(badge);
+      }
       button.onclick=()=>{
         if(chooseMeal(foods.calculate(food,food.amount),false)){
           more.open=false;
