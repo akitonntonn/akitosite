@@ -52,6 +52,13 @@ global.fetch=async(input,opts)=>{
     data={product:params.product,id:'price_'+prices.size,lookup_key:params.lookup_key,unit_amount:+params.unit_amount,currency:params.currency,active:true,livemode:true,recurring:{interval:params['recurring[interval]'],interval_count:+params['recurring[interval_count]'],usage_type:'licensed'}};
     prices.set(data.id,data);
    }
+ }else if(path==='checkout/sessions'&&!f){
+   assert.equal(u.searchParams.get('customer_details[email]'),'buyer@example.invalid');
+   assert.equal(u.searchParams.get('expand[]'),'data.subscription');
+   const other={id:'sub_previous',customer:'cus_previous',livemode:true,status:'active',metadata:{service:overlapApp,billing:'v2'},
+      items:{data:[{price:{product:'akt_languages_'+overlapApp+'_v1'}}]}};
+   data={has_more:false,data:[{id:'cs_other',payment_status:'paid',status:'complete',mode:'subscription',livemode:true,
+     customer_details:{email:'buyer@example.invalid'},customer:'cus_previous',subscription:other}]};
  }else if(path==='checkout/sessions'){
    const id='cs_live_'+sessions.size,sub='sub_'+sessions.size;
    const metadata={};
@@ -76,13 +83,9 @@ global.fetch=async(input,opts)=>{
    data={has_more:false,data:[{id:'re_test',charge:'ch_test',amount:refundedYen,status:refundState,currency:'jpy'}]};
  }else if(path==='payment_intents/pi_test'){
    data={id:'pi_test',latest_charge:'ch_test',customer:'cus_0',livemode:true};
- }else if(path==='customers'){
-   data={has_more:false,data:[{id:'cus_previous',livemode:true,email:u.searchParams.get('email')}]};
  }else if(path==='subscriptions'){
    const customer=u.searchParams.get('customer');
-   const other={id:'sub_previous',customer,livemode:true,status:'active',metadata:{service:overlapApp,billing:'v2'},
-     items:{data:[{price:{product:'akt_languages_'+overlapApp+'_v1'}}]}};
-   data={has_more:false,data:customer==='cus_previous'?[other]:[...subs.values()].filter(s=>s.customer===customer)};
+   data={has_more:false,data:[...subs.values()].filter(s=>s.customer===customer)};
  }else if(path.startsWith('checkout/sessions/')){
    data=sessions.get(path.split('/')[2]);if(path.endsWith('/expire'))data.status='expired';
  }else if(path.startsWith('subscriptions/'))data=subs.get(path.split('/')[1]);
@@ -132,7 +135,6 @@ try{
      assert.equal(await notify(paid),200);
      assert.equal((await post('status',{app,key})).active,true);
      assert.ok(!calls.some(path=>['invoice_payments','charges','refunds','customers'].includes(path)));
-     env.AKT_REVIEW_EMAIL_OVERLAP='1';
      overlapApp='english';await notify(paid);
      assert.equal(count('review-overlap:'),0);
      overlapApp='max';assert.equal(await notify(paid),200);await notify(paid);

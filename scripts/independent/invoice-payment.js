@@ -59,3 +59,34 @@ async function billingCustomer(call, event, live) {
   }
   return obj.customer;
 }
+
+// Only a verified, paid Checkout can trigger a comparison. Email is a
+// search hint, never a credential or permission to share a portal.
+async function checkoutOverlap(call, session, matches) {
+  const email = session.customer_details?.email?.trim();
+  if (!email || email.length > 254 || !session.subscription) return false;
+  const args = new URLSearchParams({
+    "customer_details[email]":email, status:"complete", limit:"50",
+    "expand[]":"data.subscription"
+  });
+  for (let page=0; page<4; page++) {
+    const list = await call("checkout/sessions?" + args);
+    for (const other of list.data) {
+      if (other.id === session.id || other.mode !== "subscription" ||
+          other.status !== "complete" || other.payment_status !== "paid" ||
+          other.livemode !== session.livemode ||
+          other.customer_details?.email?.trim().toLowerCase() !== email.toLowerCase()) continue;
+      const sub = other.subscription;
+      if (typeof sub === "string") throw Error("subscription not expanded");
+      if (!sub?.id || sub.id === session.subscription || sub.customer !== other.customer ||
+          sub.livemode !== session.livemode ||
+          !["active","trialing","past_due","unpaid","paused"].includes(sub.status)) continue;
+      if (matches(sub)) return true;
+    }
+    if (!list.has_more) return false;
+    const last = list.data.at(-1)?.id;
+    if (!last || last === args.get("starting_after")) break;
+    args.set("starting_after",last);
+  }
+  throw Error("checkout review incomplete");
+}

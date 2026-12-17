@@ -19,7 +19,7 @@ async function stripeCall(config,path,form,idempotency) {
     const detail=await r.json().catch(()=>null);
     const code=detail?.error?.code;
     const reason=/^[a-z_]{1,60}$/.test(code||'')?code:'rejected';
-    throw Object.assign(Error('stripe'),{stripeStatus:r.status,reason,readScope:String(detail?.error?.message||"").match(/rak_[a-z_]{2,48}_read/)?.[0]});
+    throw Object.assign(Error('stripe'),{stripeStatus:r.status,reason});
   }
   const result=await r.json();
   if(result.livemode!==undefined && result.livemode!==config.live)throw Error('mode');
@@ -84,7 +84,17 @@ async function webhook(request,env,config,reply,fail){
     if(typeof customer==='string'){
       const row=await env.DB.prepare('SELECT * FROM subscriptions WHERE customer=? AND mode=?').bind(customer,config.mode).first();
       if(row){
+        const call=path=>stripeCall(config,path);
         await syncContract(env.DB,config,row);
+        const s=event.data.object;
+        if(event.type.startsWith('checkout.session.') && event.type!=='checkout.session.async_payment_failed' &&
+           s.object==='checkout.session' && s.mode==='subscription' && s.livemode===config.live &&
+           s.status==='complete' && s.payment_status==='paid' && s.amount_total===480 && s.currency==='jpy' &&
+           s.metadata?.app===productTag && s.metadata.member===row.member_id &&
+           await checkoutOverlap(call,s,other=>other.metadata?.app===productTag &&
+             other.items?.data?.[0]?.price?.id===config.price)){
+          console.warn('Kondate subscription overlap: review paid checkouts',s.created);
+        }
         if(paymentChangeEvents.includes(event.type))
           console.warn('Kondate billing review',event.type);
       }

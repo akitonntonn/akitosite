@@ -94,7 +94,7 @@ assert.equal((await req('GET','state',member)).status,401);
 const memberId=db.prepare('SELECT member_id FROM subscriptions').get().member_id;
 const meta={app:'akt-kondate-monthly-v1',member:memberId};
 let subs=[],sessions=[];
-let invoiceReads=0,refundedYen=0, refunds=[],missingPayment=false,createdSessions=0;
+let overlaps=[],invoiceReads=0,refundedYen=0, refunds=[],missingPayment=false,createdSessions=0;
 globalThis.fetch=async(url,{body,redirect})=>{
   assert.equal(redirect,'manual');
   const path=new URL(url).pathname;
@@ -114,6 +114,10 @@ globalThis.fetch=async(url,{body,redirect})=>{
   if(path==='/v1/payment_intents/pi_test')return Response.json({id:'pi_test',latest_charge:'ch_payment',livemode:false,customer:'cus_member'});
   if(path==='/v1/refunds')return Response.json({data:refunds,has_more:false});
   if(path==='/v1/checkout/sessions'){
+    if(!body&&new URL(url).searchParams.has('customer_details[email]')){
+      assert.equal(new URL(url).searchParams.get('customer_details[email]'),'buyer@example.invalid');
+      return Response.json({data:overlaps,has_more:false});
+    }
     if(!body)return Response.json({data:sessions});
     createdSessions++;
     assert.equal(body.get('subscription_data[metadata][member]'),memberId);
@@ -126,9 +130,9 @@ globalThis.fetch=async(url,{body,redirect})=>{
   throw Error('unexpected');
 };
 const {createHmac}=await import('node:crypto');
-async function notify(offset=0,bad=false,type='invoice.paid'){
+async function notify(offset=0,bad=false,type='invoice.paid',fields={}){
   const t=Math.floor(Date.now()/1000)+offset;
-  const body=JSON.stringify({type,livemode:false,data:{object:{customer:'cus_member',charge:'ch_payment',payment_intent:'pi_test'}}});
+  const body=JSON.stringify({type,livemode:false,data:{object:{customer:'cus_member',charge:'ch_payment',payment_intent:'pi_test',...fields}}});
   const sig=createHmac('sha256',bad?'wrong':env.KONDATE_WEBHOOK_SECRET).update(t+'.'+body).digest('hex');
   return worker.fetch(new Request(origin+'/pro/api/stripe/webhook',{method:'POST',headers:{'Stripe-Signature':'t='+t+',v1='+sig},body}),env);
 }
@@ -156,6 +160,21 @@ try{
   const returningBuyer=await buyerLogin();
   assert.equal((await (await req('GET','state',returningBuyer)).json()).revision,1);
   const event=type=>notify(0,false,type);
+  const checkout={object:'checkout.session',status:'complete',payment_status:'paid',mode:'subscription',id:'cs_paid',subscription:'sub_main',
+    livemode:false,amount_total:480,currency:'jpy',metadata:meta,created:234,customer_details:{email:'buyer@example.invalid'}};
+  overlaps=[{...checkout,id:'cs_other',customer:'cus_other',subscription:{id:'sub_other',status:'active',metadata:meta,
+    customer:'cus_other',livemode:false,items:{data:[item]}}}];
+  const warnings=[],warn=console.warn;
+  try{
+    console.warn=(...args)=>warnings.push(args);
+    assert.equal((await notify(0,true,'checkout.session.completed',checkout)).status,400);
+    assert.equal(warnings.length,0);
+    assert.equal((await notify(0,false,'checkout.session.completed',checkout)).status,200);
+    assert.equal(warnings.length,1);assert.ok(!JSON.stringify(warnings).includes('@'));
+    overlaps[0].subscription.status='canceled';
+    await notify(0,false,'checkout.session.completed',checkout);
+    assert.equal(warnings.length,1);
+  }finally{console.warn=warn;}
   // Restricted production keys must still allow a paid membership and its portal.
   missingPayment=true;
   for(const type of ['charge.refunded','refund.created','refund.updated','refund.failed',

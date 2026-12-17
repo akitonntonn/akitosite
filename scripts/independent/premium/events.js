@@ -39,24 +39,13 @@ async function prepareBillingEvents(env,call){
 // A matching email is only a signal for the operator. It is NOT proof of
 // ownership and must never expose a different customer's portal or key.
 async function reviewOverlap(s,env){
-  const email=s.customer_details?.email;
-  if(!email)return;
   const call=stripeClient(env.AKT_STRIPE_SECRET_KEY);
-  const customers=await call("customers?"+new URLSearchParams({email,limit:"10"}));
-  let review=customers.has_more;
-  for(const c of customers.data){
-    if(review)break;
-    if(!c.livemode||c.email!==email)continue;
-    const list=await call("subscriptions?"+new URLSearchParams({customer:c.id,status:"all",limit:"100"}));
-    review=list.has_more||list.data.some(sub=>{
-      const app=sub.metadata?.service;
-      return sub.id!==s.subscription && sub.livemode && sub.customer===c.id &&
-        !["canceled","incomplete_expired"].includes(sub.status) &&
-        sub.metadata?.billing==="v2" && Object.hasOwn(PRODUCTS,app) &&
-        sub.items?.data?.[0]?.price?.product===productId(app) &&
-        (app===s.metadata.service||app==="max"||s.metadata.service==="max");
-    });
-  }
+  const review=await checkoutOverlap(call,s,sub=>{
+    const app=sub.metadata?.service;
+    return sub.metadata?.billing==="v2" && Object.hasOwn(PRODUCTS,app) &&
+      sub.items?.data?.[0]?.price?.product===productId(app) &&
+      (app===s.metadata.service||app==="max"||s.metadata.service==="max");
+  });
   if(review){
     const key="review-overlap:"+await digest(s.id);
     if(!await env.AKT_BILLING.get(key)){
@@ -103,7 +92,7 @@ async function billingEvent(request,env){
       const key=await receiptKey(s);
       if(!await kv.get(key))await kv.put(key,"1");
       // Store the receipt first so retrying a review cannot block claim.
-      if(env.AKT_REVIEW_EMAIL_OVERLAP==="1")await reviewOverlap(s,env);
+      if(env.AKT_REVIEW_EMAIL_OVERLAP!=="0")await reviewOverlap(s,env);
     }
     return sendPlan({received:true});
   }catch{return sendPlan({error:"retry"},503);}
