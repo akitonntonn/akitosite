@@ -25,7 +25,7 @@ function show(member, message){
   const expiry = member.until ? new Date(member.until).toLocaleDateString("ja-JP", {timeZone: "Asia/Tokyo"}) : "";
   statusLine.textContent = message || (subscribed
     ? `プレミアム契約中${expiry ? `（${member.cancelAtEnd ? "終了日" : "次回更新日"} ${expiry}）` : ""}`
-    : enabled ? "月額・年額から選べます。" : "新規のお申し込みは準備中です。英語学習は無料で続けられます。");
+    : enabled ? "月額・年額から選べます。" : "旧サイトでの新規受付は終了しました。");
 }
 
 async function action(name, data, success){
@@ -83,10 +83,5 @@ restoreForm.addEventListener("submit", event => {
     });
     return;
   }
-  const [config, member] = await Promise.all([
-    request("availability").catch(() => null),
-    refresh(true),
-  ]);
-  availability = config?.plans || {};
-  show(member);
+  show(await refresh(true));
 })();
