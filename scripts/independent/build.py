@@ -303,6 +303,11 @@ else:
 write("404.html", page("/404", "ページが見つかりません｜" + NAME, "", '<h1>ページが見つかりません</h1><a href="/">トップに戻る</a>', True))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{ORIGIN}{url}</loc></url>\n" for url in urls) + "</urlset>\n")
+# Public site ownership proofs for the two Appmikke listings.
+write(".well-known/appmikke-verification.txt", {
+    MEAL: "e2581a56bd797de3271fbba547fabddcf7ec6a56bd2c7f21259c326de7da3077",
+    LANG: "74f227ffa3e6873ba5982845cb699d9ffcba7008c1e1fa330958f0d3c84d804a",
+}[SITE])
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n")
 write("_headers", """/*
   X-Content-Type-Options: nosniff
