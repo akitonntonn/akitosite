@@ -446,27 +446,35 @@ window.KaradaDiary = (() => {
     const total=foods.quickGroups.reduce((n,[,choices])=>n+choices.length,0);
     const count=total.toLocaleString('ja-JP');
     summary.textContent='定番の食品をもっと見る（全'+count+'品）';
-    const filter=document.createElement('input'),group=document.createElement('select');
+    const filter=document.createElement('input'),family=document.createElement('select'),group=document.createElement('select');
     const status=document.createElement('small'),results=document.createElement('div');
     filter.type='search';
     filter.placeholder='定番'+count+'品を検索（例　枝豆）';
     filter.setAttribute('aria-label','定番食品を検索');
     filter.autocomplete='off';
     filter.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
-    group.setAttribute('aria-label','定番食品の分類');
+    family.id='quickFamily';
+    family.setAttribute('aria-label','定番食品・料理の種類');
+    group.id='quickCategory';
+    group.setAttribute('aria-label','食品の分類または料理の主材料');
     status.setAttribute('role','status');
-    more.append(summary,filter,group,status,results);
+    more.append(summary,filter,family,group,status,results);
     const sections=new Map(foods.quickGroups.map(([title,choices])=>[title,choices.map(([id,label])=>{
       const food=foods.items.get(id);
       const caption=label||food.name;
-      return {food,caption,terms:[foods.fold(caption),food.search,...food.aliases]};
+      return {food,caption,alternate:label?foods.fold(label):''};
     })]));
-    for(const [label,titles] of foods.quickSections){
-      const options=document.createElement('optgroup');
-      options.label=label;
-      for(const title of titles)options.append(new Option(title+'（'+sections.get(title).length+'品）',title));
-      group.append(options);
+    const allChoices=Array.from(sections.values()).flat();
+    for(const [label] of foods.quickSections)family.add(new Option(label));
+    function setGroups(){
+      const [,titles]=foods.quickSections[family.selectedIndex];
+      group.replaceChildren();
+      for(const title of titles){
+        const label=title.split('｜').pop();
+        group.add(new Option(label+'（'+sections.get(title).length+'品）',title));
+      }
     }
+    setGroups();
     function shortcut({food,caption}){
       const button=document.createElement('button');
       button.type='button';
@@ -492,10 +500,10 @@ window.KaradaDiary = (() => {
     function update(){
       const words=filter.value.trim().split(/\s+/).map(foods.fold).filter(Boolean);
       const searching=words.length>0;
-      group.hidden=searching;
+      family.hidden=group.hidden=searching;
       for(const button of pinned)button.hidden=searching;
-      const matches=searching ? Array.from(sections.values()).flat().filter(({terms})=>
-        words.every(word=>terms.some(term=>term.includes(word)))) : sections.get(group.value);
+      const matches=searching ? allChoices.filter(({food,alternate})=>
+        words.every(word=>food.search.includes(word)||alternate.includes(word)||food.aliases.some(term=>term.includes(word)))) : sections.get(group.value);
       status.textContent=!searching?'':matches.length?matches.length+'品が見つかりました':'定番にありません。上の検索欄で全食品を検索できます。';
       results.replaceChildren();
       function page(start){
@@ -515,13 +523,14 @@ window.KaradaDiary = (() => {
       filter.value='';
       results.replaceChildren();
       for(const button of pinned)button.hidden=false;
-      group.hidden=false;
+      family.hidden=group.hidden=false;
       status.textContent='';
       if(more.open)update();
     }
+    family.onchange=()=>{setGroups();update()};
     filter.oninput=group.onchange=update;
     more.ontoggle=()=>more.open?update():reset();
-    get('mealForm').onreset=()=>queueMicrotask(reset);
+    get('mealForm').onreset=()=>queueMicrotask(()=>{setGroups();reset()});
   }
   function setupCatalog(){
     if(!foods?.catalog)return;
