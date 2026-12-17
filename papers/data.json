@@ -1,6 +1,118 @@
 {
- "updated": "2026-12-16T10:01:51.995Z",
+ "updated": "2026-12-17T02:47:07.423Z",
  "items": [
+  {
+   "id": "2612.25541",
+   "title": "An information budget for neural decoding",
+   "authors": [
+    "Michael X Cohen"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Decoding accuracy is used as evidence for neural representations, as the objective of brain-computer interfaces, and as the premise of neural-data regulation, yet it confounds how much information a recording contains with how well a decoder extracts it. We present a decoding information budget that follows an explicit neural code from spikes to electrodes, and computes the information available to an ideal observer at each stage. The budget separates the losses due to the physics of the measurement, instrument noise, code-unrelated brain and body activity, decoders and training data, and differences between people, and converts information into the recording time needed for a given accuracy. Simulations combine biophysical transfer kernels with a realistic head model for EEG and near-field models for ECoG and intracortical recordings. The framework provides a ceiling against which empirical decoding results can be interpreted, and it is implemented as a Python package in which every assumption is an explicit parameter.",
+   "url": "https://arxiv.org/abs/2612.25541",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "2612.24909",
+   "title": "A foundation model of visual brain activity across modalities and species",
+   "authors": [
+    "Dongyang Li",
+    "Fan Ye",
+    "Liyuan Wang",
+    "Xiaoxuan Jia"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Most brain foundation models are specific to a single recording modality or species. Here we introduce NeuroPlato, a model that maps between visual stimuli and neural recordings by aligning them in a shared representation space. Our training and evaluation corpus comprises 4.4 million human and macaque trials. We jointly pretrain the neural backbone from scratch on electroencephalography, magnetoencephalography, functional magnetic resonance imaging, multi-unit activity and local field potentials. With repetition-averaged embeddings, top-1 image retrieval accuracy among 200 candidates reaches 96.3% on THINGS-EEG2 and 81.2% on THINGS-MEG. Under a common linear read-out protocol, NeuroPlato achieves the highest encoding scores among the models tested on six benchmarks. Both decoding and encoding improve as the training corpus grows. NeuroPlato also predicts neuronal responses in each of two held-out macaques from human recordings, electrode descriptors and unlabelled target responses without fitting a read-out to the target animal. An earlier version adapted to mice improves image and video decoding across five datasets, including our chronic Neuropixels recordings. Object representations align across humans and macaques. Dimensions preferentially represented in higher macaque visual areas tend to peak later in human electroencephalography and magnetoencephalography.",
+   "url": "https://arxiv.org/abs/2612.24909",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "2612.24853",
+   "title": "How recurrent networks learn from many patterns: a forward-backward dynamical mean-field theory",
+   "authors": [
+    "Mauricio Diaz-Ortiz",
+    "Christian Keup",
+    "Pietro Rotondo",
+    "Alessandro Ingrosso"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Recurrent networks learn by reshaping the weights that govern their dynamics, and how they do so, when the number of training patterns is comparable to the number of neurons, has remained beyond the reach of existing theories. In this work, we develop a dynamical mean-field theory of Bayesian learning in this regime. For linear networks trained on sequences of T steps, learning is described by a single T x T matrix, the covariance of the readout weights carried backward through the dynamics, whose size does not depend on the number of patterns. This matrix is determined by a forward-backward self-consistency that balances the fit to the targets against the cost of generating these back-propagated readouts with the same recurrent weights at every step. Our theory explains how learning imprints a low-rank structure on the full-rank recurrent weights, predicts this structure together with the generalization error, and for linear units gives the exact distribution of this covariance at any finite number of neurons. Good generalization does not require outliers in the spectrum of the recurrent weights, since the learned time scales can also stay hidden in its random bulk. Further, through a Gaussian equivalence on the given training data, we extend the theory to nonlinear networks. Several earlier approaches to linear recurrent networks and to deep feedforward networks are recovered as special cases.",
+   "url": "https://arxiv.org/abs/2612.24853",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "2612.24729",
+   "title": "Neural Decoding for Brain-Machine Interfaces: A Review and Roadmap via the Lens of Signal Separation",
+   "authors": [
+    "Yangang Li",
+    "Yueming Wang"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Neural decoding for intracortical brain-machine interfaces (BMIs) faces two persistent challenges: achieving high within-domain accuracy and maintaining cross-domain robustness. Substantial trial-to-trial variability and limited understanding of complex neural structures and their behavioral roles complicate decoder design, while cross-session nonstationarity undermines robustness. We classify and analyze existing decoders through two complementary lenses: neural signal separation and the model-objective-algorithm triad. The former considers an idealized additive decomposition of neural observations in which the relevant component retains all information about the target behavior in the observations, whereas the irrelevant component carries none. Although the components are generally unknown, these conditions provide a conceptual reference for analyzing how decoders may exploit relevant information and handle irrelevant variability. The latter examines how modeling assumptions, objectives, and algorithms facilitate or limit these processes. Our analyses show why accurate modeling of marginal neural distributions need not yield accurate decoding and why cross-domain marginal alignment need not recover correct neural-behavioral correspondence. For empirical investigation, we propose the Separation-Diagnosis-Design (SDD) loop as a research roadmap. Guided by empirical criteria informed by the ideal conditions, we advocate estimating both components using expressive models without overly restrictive structural assumptions. Subsequent diagnosis characterizes their structures, investigates potential explanatory factors, and examines cross-domain changes to inform faithful neural modeling and principled decoder design. Evaluations of separation quality and decoding performance guide iterative refinement toward a deeper understanding of neural encoding and more accurate and robust decoders.",
+   "url": "https://arxiv.org/abs/2612.24729",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "2612.24200",
+   "title": "Developmental Reorganization of Neuronal Activity from One-Mode to Many-Mode Criticality",
+   "authors": [
+    "Gustavo Menesse",
+    "Joaquín J. Torres",
+    "Enrique G. Toribio",
+    "Ana P. Millán",
+    "Serena Di Santo"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "In the developing brain, spontaneous activity guides circuit formation, with highly synchronized bursts progressively giving way to weakly correlated, sparse activity as inhibition matures. How this transition reshapes the collective and informational organization of neural activity beyond the reduction in mean pairwise correlations, and which circuit changes underlie it, remain unclear. Combining longitudinal two-photon calcium imaging of developing mouse somatosensory cortex, adult recordings and a minimal model of a sparse excitatory-inhibitory network, we show that the collective structure of cortical activity reorganizes in a coordinated way, consistent with a transition between two forms of criticality: from one-mode criticality, in which a single collective mode dominates, to many-mode criticality, in which multiple, more localized modes approach instability. This transition emerges from circuit maturation: increasing inhibition progressively weakens the dominant collective mode and brings multiple modes closer to instability, while changes in synaptic density maintain network stability. Finally, incorporating early spatially structured inputs that weaken with age allows the model to reproduce key features of the informational organization observed in the data, linking synergistic information across neuronal groups in adulthood to many-mode criticality.",
+   "url": "https://arxiv.org/abs/2612.24200",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "2612.24080",
+   "title": "Stimulus-Evoked Network Dynamics in Human Cortical Organoids: An Invariant Synchronous Response, Frequency-Dependent Bidirectional Plasticity, and the Reproducibility of Organoid Intelligence",
+   "authors": [
+    "Esmaeil S. Nadimi",
+    "Anne W. Mikkelsen",
+    "Vinay C. Gogineni",
+    "Jan-Matthias Braun",
+    "Sissel I. Schmidt",
+    "Victoria Blanes-Vidal"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-15",
+   "field": "脳科学",
+   "source": "arXiv",
+   "venue": "arXiv",
+   "peer_reviewed": false,
+   "abstract": "Human cortical organoids are increasingly used as computational substrates in organoid intelligence, where patterned electrical stimulation is used to train networks, and their evoked responses are read out to classify inputs or drive behaviour. This premise assumes that stimulus-evoked plasticity is a stable, reliable property of the tissue. We tested this assumption directly by characterizing stimulus-evoked network dynamics in human cortical organoids on high-density microelectrode arrays under two stimulation regimes differing in their intra-burst frequency. We first developed a graph-computational framework to quantify stimulus-evoked signal propagation. Applied across both regimes, this framework revealed that the evoked response was a fast, near-synchronous, network-wide burst with no measurable outward propagation. Against this invariant backdrop, the direction of stimulation-induced plasticity was regime-dependent. Under a high-frequency burst regime (ten pulses at 1 kHz), repeated stimulation progressively depressed and spatially contracted the evoked response. Under a low-frequency burst regime (ten pulses at 20 Hz), the same measures instead showed facilitation. The evoked response grew across stimuli with the response starting weaker and building. Our results highlight the importance of characterizing activity-dependent changes in network responsiveness when using human cortical organoids to investigate neuronal function and biological computing.",
+   "url": "https://arxiv.org/abs/2612.24080",
+   "added": "2026-12-17"
+  },
   {
    "id": "doi:10.2147/nss.s632326",
    "title": "Subjective Sleep Experience and Night-to-Night Sleep Variability Associated with Clinically Meaningful Insomnia Improvement: A Post Hoc Observational Analysis of 12-Week Home-Based Monitoring in Korean Adults",
