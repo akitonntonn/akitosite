@@ -37,7 +37,7 @@ async function validSignature(raw,header,secret){
   }
   return false;
 }
-async function syncContract(db,config,row){
+async function syncContract(db,config,row,recheckPayment=false){
   // Read current Stripe state even for retries and out-of-order notifications.
   const q=new URLSearchParams({customer:row.customer,status:'all',limit:'100','expand[]':'data.latest_invoice'});
   const list=await stripeCall(config,'subscriptions?'+q);
@@ -53,7 +53,10 @@ async function syncContract(db,config,row){
     sub.items.data.length===1 && item.quantity===1 && price?.id===config.price && price.unit_amount===480 &&
     price.currency==='jpy' && price.recurring?.interval==='month' && price.recurring.interval_count===1 &&
     Number.isSafeInteger(until) && until>Date.now()/1000;
-  const refunded=config.verifyRefunds && eligiblePayment && await currentInvoiceRefunded(
+  // Once suspended, a login, retry or renewal must not clear the state without rechecking.
+  const verify=config.verifyRefunds || recheckPayment ||
+    ['refunded','paused','past_due','unpaid'].includes(row.state);
+  const refunded=verify && eligiblePayment && await currentInvoiceRefunded(
     path=>stripeCall(config,path),sub.latest_invoice,row.customer,480,config.live);
   const paid=eligiblePayment && !refunded;
   const state=refunded?'refunded':(sub?.status??'none');
@@ -85,7 +88,7 @@ async function webhook(request,env,config,reply,fail){
       const row=await env.DB.prepare('SELECT * FROM subscriptions WHERE customer=? AND mode=?').bind(customer,config.mode).first();
       if(row){
         const call=path=>stripeCall(config,path);
-        await syncContract(env.DB,config,row);
+        await syncContract(env.DB,config,row,refundNotice(event.type)||event.type==='customer.subscription.resumed');
         const s=event.data.object;
         if(event.type.startsWith('checkout.session.') && event.type!=='checkout.session.async_payment_failed' &&
            s.object==='checkout.session' && s.mode==='subscription' && s.livemode===config.live &&

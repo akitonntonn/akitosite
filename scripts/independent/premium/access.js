@@ -94,6 +94,6 @@
   });
   refresh();
   window.addEventListener("pageshow",e=>{if(e.persisted)refresh();});
-  setInterval(()=>{if(!document.hidden)refresh();},1800000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&relevant.some(app=>read(app)&&!has(app)))refresh();});
+  setInterval(()=>{if(!document.hidden)refresh();},300000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&relevant.some(app=>read(app)&&(!has(app)||states.get(app)?.checked<Date.now()-60000)))refresh();});
 })();

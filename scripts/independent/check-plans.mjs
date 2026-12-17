@@ -19,7 +19,7 @@ async function post(action,payload,config=env,base=origin){
 }
 const calls=[],prices=new Map(),sessions=new Map(),subs=new Map();
 const products=new Map();
-let refundedYen=0,refundState='succeeded',invalidCustomer=false,overlapApp=null;
+let refundedYen=0,refundState='succeeded',invalidCustomer=false,overlapApp=null,deniedRefund=false;
 let portal=null,accountReady=true,accountId="acct_1UiTEoRhoO8huRmL";
 const original=global.fetch;
 global.fetch=async(input,opts)=>{
@@ -74,13 +74,13 @@ global.fetch=async(input,opts)=>{
  }else if(path==='invoice_payments'){
    const invoice=u.searchParams.get('invoice');
    const sub=subs.get(invoice.slice(3)),yen=sub.items.data[0].price.unit_amount;
-   const charge={id:'ch_test',currency:'jpy',paid:true,amount_captured:yen,livemode:true,
-     customer:invalidCustomer?'cus_other':sub.customer,payment_intent:'pi_test',amount_refunded:refundedYen};
    data={has_more:false,data:[{status:'paid',amount_paid:yen,currency:'jpy',invoice,livemode:true,
-     payment:{type:'payment_intent',payment_intent:{id:'pi_test',status:'succeeded',customer:sub.customer,
-       livemode:true,latest_charge:charge}}}]};
+     payment:{type:'payment_intent',payment_intent:{id:'pi_test',status:'succeeded',customer:invalidCustomer?'cus_other':sub.customer,
+       livemode:true,amount_received:yen,currency:'jpy',latest_charge:'ch_test'}}}]};
  }else if(path==='refunds'){
-   data={has_more:false,data:[{id:'re_test',charge:'ch_test',amount:refundedYen,status:refundState,currency:'jpy'}]};
+   if(deniedRefund)return Response.json({},{status:403});
+   assert.equal(u.searchParams.get('payment_intent'),'pi_test');
+   data={has_more:false,data:refundedYen?[{id:'re_test',payment_intent:'pi_test',charge:'ch_test',amount:refundedYen,status:refundState,currency:'jpy'}]:[]};
  }else if(path==='payment_intents/pi_test'){
    data={id:'pi_test',latest_charge:'ch_test',customer:'cus_0',livemode:true};
  }else if(path==='subscriptions'){
@@ -135,6 +135,7 @@ try{
      assert.equal(await notify(paid),200);
      assert.equal((await post('status',{app,key})).active,true);
      assert.ok(!calls.some(path=>['invoice_payments','charges','refunds','customers'].includes(path)));
+
      overlapApp='english';await notify(paid);
      assert.equal(count('review-overlap:'),0);
      overlapApp='max';assert.equal(await notify(paid),200);await notify(paid);
@@ -148,6 +149,27 @@ try{
        assert.equal(await notify(event,type),200);
        assert.equal(count('billing-event:'),n+1);
      }
+     const refund={charge:'ch_test',payment_intent:'pi_test'};
+     refundedYen=session.amount_total;
+     deniedRefund=true;
+     assert.equal(await notify(refund,'refund.created'),503);
+     assert.equal((await post('status',{app,key})).active,true);
+     deniedRefund=false;
+     sub.status='paused';
+     assert.equal(await notify(refund,'refund.updated'),200);
+     sub.status='active';
+     assert.equal(await notify({customer:session.customer},'customer.subscription.resumed'),200);
+     assert.equal((await post('status',{app,key})).refunded,true);
+     assert.equal(await notify(refund,'refund.updated'),200);
+     assert.equal(await notify(refund,'refund.updated'),200);
+     assert.equal(count('refund-check:'),1);
+     assert.equal((await post('status',{app,key})).refunded,true);
+     assert.equal((await post('claim',claim)).active,false);
+     assert.equal((await post('portal',{app,key})).code,200);
+     sub.latest_invoice='in_renewed';
+     assert.equal((await post('status',{app,key})).active,true);
+     sub.latest_invoice='in_'+sub.id;
+     refundedYen=0;
      env.AKT_VERIFY_REFUNDS='1';
      invalidCustomer=true;
      assert.equal((await post('status',{app,key})).code,503);

@@ -6,7 +6,7 @@ async function currentInvoiceRefunded(call, invoice, customer, yen, live) {
   if (!/^in_[a-zA-Z0-9_]+$/.test(id) || !customer) throw Error("invoice unavailable");
   const params = new URLSearchParams({
     invoice:id, status:"paid", limit:"2",
-    "expand[]":"data.payment.payment_intent.latest_charge"
+    "expand[]":"data.payment.payment_intent"
   });
   const list = await call("invoice_payments?" + params);
   const payment = list.data?.[0];
@@ -14,23 +14,19 @@ async function currentInvoiceRefunded(call, invoice, customer, yen, live) {
       payment.livemode !== live || payment.status !== "paid" ||
       payment.amount_paid !== yen || payment.currency !== "jpy") throw Error("payment not reconciled");
   const intent = payment.payment?.payment_intent;
-  const charge = intent?.latest_charge;
   if (payment.payment?.type !== "payment_intent" || intent?.status !== "succeeded" ||
-      intent.customer !== customer || intent.livemode !== live ||
-      !/^ch_[a-zA-Z0-9_]+$/.test(charge?.id) || charge.customer !== customer ||
-      charge.livemode !== live || charge.payment_intent !== intent.id || !charge.paid ||
-      charge.currency !== "jpy" || charge.amount_captured !== yen ||
-      !Number.isSafeInteger(charge.amount_refunded) || charge.amount_refunded < 0 ||
-      charge.amount_refunded > yen) throw Error("charge not reconciled");
-  if (charge.amount_refunded < yen) return false;
+      !/^pi_[a-zA-Z0-9_]+$/.test(intent.id) || intent.customer !== customer ||
+      intent.livemode !== live || intent.amount_received !== yen || intent.currency !== "jpy" ||
+      !/^ch_[a-zA-Z0-9_]+$/.test(intent.latest_charge)) throw Error("payment intent mismatch");
 
-  // Pending or failed refunds must not revoke paid time.
-  const refunds = await call("refunds?" + new URLSearchParams({charge:charge.id, limit:"100"}));
+  // No Charges expansion or refund write permission is needed.
+  const refunds = await call("refunds?" + new URLSearchParams({payment_intent:intent.id, limit:"100"}));
   if (refunds.has_more || !Array.isArray(refunds.data)) throw Error("ambiguous refunds");
   const seen = new Set();
   let total = 0;
   for (const r of refunds.data) {
-    if (!r.id || seen.has(r.id) || r.charge !== charge.id || r.currency !== "jpy" ||
+    if (!/^re_[a-zA-Z0-9_]+$/.test(r.id) || seen.has(r.id) || r.charge !== intent.latest_charge ||
+        r.payment_intent !== intent.id || r.currency !== "jpy" ||
         !Number.isSafeInteger(r.amount) || r.amount <= 0) throw Error("invalid refund");
     seen.add(r.id);
     if (r.status === "succeeded") total += r.amount;
@@ -39,6 +35,7 @@ async function currentInvoiceRefunded(call, invoice, customer, yen, live) {
   return total === yen;
 }
 
+const refundNotice = type => type === "charge.refunded" || type.startsWith("refund.");
 const paymentChangeEvents = [
   "charge.refunded", "refund.created", "refund.updated", "refund.failed",
   "charge.dispute.created", "radar.early_fraud_warning.created"
@@ -89,18 +86,4 @@ async function checkoutOverlap(call, session, matches) {
     args.set("starting_after",last);
   }
   throw Error("checkout review incomplete");
-}
-
-// Fixed empty reads only, during release verification. Return no Stripe data.
-async function refundReadCheck(call){
-  return Promise.all([
-    'invoice_payments?created=1&limit=1&status=paid&expand%5B%5D=data.payment.payment_intent',
-    'payment_intents?created=1&limit=1',
-    'refunds?created=1&limit=1'
-  ].map(async path=>{
-    try{
-      const r=await call(path);
-      return r.object==='list' && r.data?.length===0 && !r.has_more ? 200 : 0;
-    }catch(e){return e.stripeStatus || e.diagnostic?.status || 0}
-  }));
 }

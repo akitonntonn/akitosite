@@ -54,6 +54,9 @@ async function reviewOverlap(s,env){
     }
   }
 }
+async function refundKey(sub){
+  return "refund-check:"+await digest(JSON.stringify([sub.id,sub.customer,sub.latest_invoice]));
+}
 async function recordBillingChange(event,env){
   const call=stripeClient(env.AKT_STRIPE_SECRET_KEY);
   const customer=await billingCustomer(call,event,true);
@@ -65,6 +68,21 @@ async function recordBillingChange(event,env){
     sub.items?.data?.[0]?.price?.product===productId(sub.metadata.service));
   if(!related.length)return sendPlan({ignored:true});
   if(!/^evt_[a-zA-Z0-9_]+$/.test(event.id))throw Error("missing event");
+  // Bind the marker to one invoice. Never infer money or access from
+  // the event payload, replay count, or an eventually consistent KV value.
+  if(refundNotice(event.type)||event.type==="customer.subscription.resumed"){
+    if(related.length>10)throw Error("billing review required");
+    for(const sub of related){
+      const {service,plan}=sub.metadata;
+      if(!["active","paused"].includes(sub.status)||!sub.latest_invoice||!Object.hasOwn(PRICES,plan)||
+         !validPrice(sub.items.data[0].price,service,plan,true))continue;
+      const full=await currentInvoiceRefunded(call,sub.latest_invoice,customer,amount(service,plan),true);
+      if(full){
+        const key=await refundKey(sub);
+        if(!await env.AKT_BILLING.get(key))await env.AKT_BILLING.put(key,"1",{expirationTtl:34560000});
+      }
+    }
+  }
   const auditKey="billing-event:"+await digest(event.id);
   if(!await env.AKT_BILLING.get(auditKey)){
     if(paymentChangeEvents.includes(event.type))console.warn("AKT billing review",event.type);
