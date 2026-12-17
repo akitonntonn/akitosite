@@ -25,6 +25,18 @@ for(const item of items.values()){
 assert(items.size>10000);
 assert.equal(names.size-recipes.size,2540);
 for(const q of ['枝豆','えだまめ','エダマメ','ゆで枝豆','茹で枝豆'])assert.equal(search(q)[0].id,'06016',q);
+// Match the same foods in the same order, including multi-ingredient searches.
+for(const [canonical,...variants] of [
+  ['鮭 キャベツ','しゃけ キャベツ','シャケ きゃべつ','ｼｬｹ　ｷｬﾍﾞﾂ','さけ キャベツ'],
+  ['鮭おにぎり','しゃけおにぎり'],['タラ','鱈'],['ホタテ','帆立'],['イカ','烏賊'],['あさり','浅蜊'],
+  ['長ねぎ','長葱','ながねぎ'],['まいたけ','舞茸'],['れんこん','蓮根'],['ごぼう','牛蒡'],
+  ['ニラ','韮'],['チンゲン菜','青梗菜'],['じゃがいも','馬鈴薯','ジャガ芋'],
+  ['木綿豆腐','もめんどうふ'],['厚揚げ','あつあげ'],['油揚げ','あぶらあげ'],['牛ひき肉','ぎゅうひきにく']
+]){
+  const expected=search(canonical).map(item=>item.id);
+  assert(expected.length,canonical);
+  for(const query of variants)assert.deepEqual(search(query).map(item=>item.id),expected,query);
+}
 assert.equal(search('冷凍枝豆')[0].id,'06017');
 assert.equal(search('生枝豆')[0].id,'06015');
 assert.equal(calculate(search('枝豆')[0],50).kcal,59);

@@ -23,7 +23,12 @@ window.KondateFoods = (() => {
     .replace(/空豆|蚕豆/g,'そらまめ').replace(/薩摩芋/g,'さつまいも').replace(/南瓜/g,'かぼちゃ')
     .replace(/人参/g,'にんじん').replace(/玉ねぎ|玉葱/g,'たまねぎ').replace(/大根/g,'だいこん').replace(/白菜/g,'はくさい')
     .replace(/茄子/g,'なす').replace(/椎茸/g,'しいたけ').replace(/胡瓜/g,'きゅうり')
-    .replace(/海老/g,'えび').replace(/鮭/g,'さけ').replace(/鯖/g,'さば').replace(/炒め/g,'いため')
+    .replace(/海老/g,'えび').replace(/鮭|しゃけ/g,'さけ').replace(/鯖/g,'さば').replace(/炒め/g,'いため')
+    .replace(/鱈/g,'たら').replace(/帆立貝?/g,'ほたて').replace(/烏賊/g,'いか').replace(/浅蜊/g,'あさり')
+    .replace(/長ねぎ|長葱/g,'ながねぎ').replace(/舞茸/g,'まいたけ').replace(/蓮根/g,'れんこん').replace(/牛蒡/g,'ごぼう')
+    .replace(/韮/g,'にら').replace(/青梗菜|ちんげん菜/g,'ちんげんさい').replace(/馬鈴薯|じゃが芋/g,'じゃがいも')
+    .replace(/もめん[とど]うふ/g,'木綿とうふ').replace(/あつあげ/g,'厚あげ').replace(/あぶらあげ/g,'油あげ')
+    .replace(/ぎゅう(?=ひき|もも)/g,'牛').replace(/ひきにく/g,'ひき肉')
     .replace(/ほうれん草/g,'ほうれんそう').replace(/小松菜/g,'こまつな').replace(/茹で/g,'ゆで').replace(/揚げ/g,'あげ');
   // Grams per suggested portion, always editable. Raw/cooked and skin explicitly distinguished.
   const popular={
