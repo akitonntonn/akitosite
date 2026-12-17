@@ -49,7 +49,11 @@ def write(path, text):
         from install_apps import links
         text = links(path, share_card(str(path), text))
         if str(path) in ("korean/index.html","english/index.html","meicho/index.html","quiz/index.html","mix/index.html","premium/index.html") or 'class="drill"' in text:
-            text=text.replace("<head>",'<head><script src="/assets/access.js"></script>',1)
+            scripts = '<script src="/assets/access.js"></script>'
+            if str(path) == "korean/index.html":
+                # Restore pending progress synchronously before the inline app reads localStorage.
+                scripts += '\n<script src="/assets/haru-import.js"></script>'
+            text = text.replace("<head>", "<head>" + scripts, 1)
         # No Google tag or requests until H5 approval and consent configuration.
         if str(path) in ("english/index.html","korean/index.html") or 'class="drill"' in text:
             text = text.replace("</head>", '<script src="/assets/round-ads.js"></script></head>')
@@ -189,6 +193,7 @@ if STUDY:
     urls = ["/", "/korean/", "/english/", "/meicho/", "/quiz/", "/premium/", "/mix/"]
     paid = HERE/"premium"
     copy(paid/"access.js","assets/access.js")
+    copy("assets/haru-import.js")
     for file in ("page.js","style.css"):
         copy(paid/file, "premium/"+file)
     pricing=page("/premium/","プレミアムの料金と契約管理｜AKT語学","全4分野のミックス復習が使えるMAXは月額1,280円・年額9,800円。個別プランは月額480円・年額3,800円（すべて税込）。",read(paid/"page.inc"))
