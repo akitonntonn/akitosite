@@ -106,8 +106,8 @@ function noteGrade(it,ok){
     return true;
   });
 }
-function bookGrade(it,ok){
-  const s=readJSON("meicho_v2")||{xp:0,total:0,correct:0,best:0,dayStreak:0,cards:{}};
+function bookGrade(it,ok,record){
+  const s=record||{xp:0,total:0,correct:0,best:0,dayStreak:0,cards:{}};
   const now=Date.now(),day=t=>{const d=new Date(t);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");};
   if(s.lastDay!==day(now)){
     s.dayStreak=s.lastDay===day(now-86400000)?(s.dayStreak||0)+1:1;s.lastDay=day(now);
@@ -124,8 +124,7 @@ function bookGrade(it,ok){
     c.b=ok?Math.min(c.b+1,6):Math.max(c.b-1,0);
     c.d=now+[0,1,3,7,16,35,75][c.b]*86400000;
   }
-  STATES.book=s;
-  if(!writeJSON("meicho_v2",s))throw Error("book storage failed");
+  return s;
 }
 const known=it=>it.lang==="note"?!!it.item.done:!!cardOf(it);
 function daysLeft(it){
@@ -246,8 +245,11 @@ async function answer(ok){
   if(it.lang==="book"||it.lang==="note"){
     const active=sess;
     sess.saving=true;
-    try{if(it.lang==="book" && navigator.locks)await navigator.locks.request("meicho_v2",()=>bookGrade(it,ok));
-    else if(it.lang==="book")bookGrade(it,ok);
+    try{if(it.lang==="book"){
+      const result=await AKTBooks.update(record=>sess===active && checkScope()?bookGrade(it,ok,record):null);
+      if(!result.saved)throw Error("book update interrupted");
+      STATES.book=result.record;
+    }
     else await noteGrade(it,ok);}
     catch{active.failed++;toast("保存できません。元の問題や保存設定を確認してください。","bad");}
     active.saving=false;
@@ -460,7 +462,7 @@ document.addEventListener("keydown", e => {
 
 async function updateAccess(){
   if(view==="session"){checkScope();return;}
-  STATES={ko:readState("ko"),en:readState("en"),book:readJSON("meicho_v2")};
+  STATES={ko:readState("ko"),en:readState("en"),book:await AKTBooks.read().catch(()=>readJSON("meicho_v2"))};
   await loadNotes();
   if(view==="session")return;
   if(!choices.mode&&mode==="due"&&!selection().some(k=>allOf(k).some(known))){

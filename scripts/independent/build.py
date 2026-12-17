@@ -46,7 +46,8 @@ def share_card(path, text):
 
 def write(path, text):
     if STUDY and str(path).endswith(".html"):
-        text = share_card(str(path), text)
+        from install_apps import links
+        text = links(path, share_card(str(path), text))
         if str(path) in ("korean/index.html","english/index.html","meicho/index.html","quiz/index.html","mix/index.html","premium/index.html") or 'class="drill"' in text:
             text=text.replace("<head>",'<head><script src="/assets/access.js"></script>',1)
         # No Google tag or requests until H5 approval and consent configuration.
@@ -196,12 +197,12 @@ if STUDY:
     for asset in (HERE/"social").glob("*.png"):
         copy(asset, "assets/share/" + asset.name)
     copy(HERE/"social/meicho.png", "meicho/og.png")
-    for file in ("apple-touch-icon.png", "icon-192.png", "icon-512.png"):
-        copy("meicho/" + file)
-    copy("meicho/manifest.webmanifest")
+    from install_apps import publish_icons
+    publish_icons(OUT)
     books = app_html("meicho/index.html", "/meicho/").replace("← Hub", "← AKT語学")
     books = books.replace("を、思い出す練習（クイズ）でインストール。正解した名著は間隔をあけて自動で再出題され、忘れる前に復習する「分散学習」で、読まなくても中身が定着します。", "を4択で練習できます。初めての本は要点を読んでからクイズに挑戦。正解した本も日を空けて復習できます。")
-    books = books.replace('収録内容は名著の要点を学習用に要約したものです。','収録内容は名著の要点を学習用に要約したものです。<br><a href="https://akitosite.com/meicho/" style="color:inherit">旧サイトの学習記録を開く</a>')
+    books = books.replace("旧サイトで保存したファイルを選び", '<a href="https://akitosite.com/meicho/records.html" style="color:inherit">旧サイトで記録を保存</a>してからファイルを選び')
+    copy("meicho/import.js")
     write("meicho/index.html", books)
     # Keep the source order: book progress is keyed by the original numeric index.
     book_data = books.split("var BOOKS=",1)[1].split("\n];",1)[0]
@@ -221,6 +222,7 @@ if STUDY:
     from lessons import publish
     urls += publish(page, write, read, HERE)
     copy("assets/language-study.css")
+    copy("assets/book-store.js")
     for folder in ("english", "korean", "mix"):
         for src in sorted((ROOT / folder).iterdir()):
             dest = src.relative_to(ROOT)
@@ -286,6 +288,7 @@ transfer = read(HERE / "receive.inc")
 if not STUDY:
     transfer = transfer.replace('id="back" href="https://akitosite.com/transfer/', 'id="back" href="https://kondate.akitosite.com/move/')
 if STUDY:
+    transfer = transfer.replace('<p id="status"', '<p>名著クイズは<a href="/meicho/#import">専用の引き継ぎ画面</a>から取り込めます。</p><p><a href="https://akitosite.com/english/premium.html">旧サイトの契約を確認・解約する</a></p><p id="status"')
     transfer = transfer.replace('<p><a href="/">', '<p><a href="https://akt-languages.pages.dev/move/">無料URL（pages.dev）で使っていた記録を引き継ぐ</a></p>\n<p><a href="/">')
 write("transfer/index.html", page("/transfer/", "記録の引き継ぎ｜" + NAME, "以前のブラウザの記録を引き継ぎます。",
       transfer.replace("{{SITE}}", SITE).replace("{{NAME}}", NAME), True))

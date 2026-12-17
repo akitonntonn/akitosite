@@ -126,3 +126,22 @@ assert "MIX_BOOKS" in (study/"mix/mix.js").read_text()
 assert not (study/"premium/events.js").exists()
 assert not (root/"mix").exists()
 print("MAX, mixed reviews and pricing OK")
+
+# Pin each installed shortcut to its own app, including the iOS touch icon.
+from install_apps import APPS
+for app, (label, _) in APPS.items():
+    start = "/" if app == "home" else f"/{app}/"
+    folder = study / start.lstrip("/")
+    html = (folder / "index.html").read_text()
+    assert html.count('rel="manifest"') == html.count('rel="apple-touch-icon"') == 1
+    assert f'href="{start}manifest.webmanifest"' in html
+    assert f'href="{start}apple-touch-icon.png?v=2"' in html
+    info = json.loads((folder / "manifest.webmanifest").read_text())
+    assert info["name"] == label and info["start_url"] == info["scope"] == info["id"] == start
+    for n in (180,192,512):
+        name = "apple-touch-icon.png" if n == 180 else f"icon-{n}.png"
+        png = (folder / name).read_bytes()
+        assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",png[16:24]) == (n,n)
+        if n != 180:
+            assert any(x["src"]==start+name+"?v=2" and x["sizes"]==f"{n}x{n}" for x in info["icons"])
+print("Six independent home screen shortcuts and 18 PNGs OK")

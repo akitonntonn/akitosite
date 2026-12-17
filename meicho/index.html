@@ -72,6 +72,12 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .btn.full{width:100%}
 .btn:disabled{opacity:.5;cursor:default;box-shadow:none;transform:none}
 .btn:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+#import{font-size:.93rem;line-height:1.75}
+#import summary{cursor:pointer;font-size:1rem;font-weight:700}
+#import .pick{display:block;position:relative;text-align:center;font-size:.95rem}
+#oldRecord{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#import .pick:focus-within{outline:3px solid var(--a);outline-offset:4px}
+#importInfo:not(:empty){white-space:pre-line;background:var(--soft);padding:12px;border-radius:12px;font-variant-numeric:tabular-nums}
 .wrap [hidden]{display:none!important}
 .book-quota{background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.65}
 .book-quota strong{display:block;font-size:15px;margin-bottom:2px}
@@ -141,6 +147,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/site-frame.css?v=20261214">
   <!-- /site-frame:head -->
+<script src="../assets/book-store.js"></script>
+<script defer src="import.js"></script>
 </head>
 <body>
   <!-- site-frame:header -->
@@ -195,6 +203,16 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
       <p class="lede" id="bookOffer">名著クイズの個別プランまたはMAXでは、回答数の制限なく、書名・著者の検索や苦手な本の復習もできます。</p>
       <p><a style="color:var(--a);font-weight:bold" href="/mix/">ミックス復習でほかの分野と混ぜる →</a></p>
       <a style="color:var(--a);font-weight:bold" id="bookPlans" href="/premium/?app=meicho">名著クイズのプレミアムを見る →</a>
+    </div>
+    <div class="card">
+      <details id="import">
+        <summary>旧サイトの記録を引き継ぐ</summary>
+        <p>旧サイトで保存したファイルを選び、回答数を確認します。学習記録はこのブラウザで処理されます。</p>
+        <p>同じ本は多い方の回答数を使い、今の復習予定を残します。別々の本は両方残します。旧記録も無料の累計50問に含みます。</p>
+        <label class="btn pick">引き継ぎファイルを選ぶ<input id="oldRecord" type="file" accept=".json,application/json"></label>
+        <p id="importInfo" role="status"></p>
+        <button id="applyRecord" class="btn main" hidden>確認して取り込む</button>
+      </details>
     </div>
     <div class="card">
       <h2>🧠 科学的に“覚える”しくみ</h2>
@@ -1341,10 +1359,16 @@ if(typeof st.dayStreak!=="number")st.dayStreak=0;
 // Category preferences never write the learning record. Mix takes this same
 // lock before updating a book, so answers from concurrent tabs accumulate.
 const CAT_KEY=LS+"_categories";
+// Older versions kept preferences on the main record. Preserve them
+// before any transaction mirrors a record without category preferences.
+try{
+  if(s?.cats && !localStorage.getItem(CAT_KEY))
+    localStorage.setItem(CAT_KEY,JSON.stringify(st.cats));
+}catch{}
 function syncBooks(){
   try{
     const saved=JSON.parse(localStorage.getItem(LS));
-    if(saved?.cards) Object.assign(st,saved,{cats:st.cats});
+    if(saved?.cards && saved.total>=st.total) Object.assign(st,saved,{cats:st.cats});
     const chosen=JSON.parse(localStorage.getItem(CAT_KEY));
     if(chosen&&Object.keys(CATS).some(k=>chosen[k]===true)){
       for(const k of Object.keys(CATS))st.cats[k]=chosen[k]===true;
@@ -1356,22 +1380,23 @@ function saveCategories(){
   catch{toast("このブラウザで分野の設定を保存できませんでした")}
   renderCats();renderHome();
 }
-function bookWrite(change){
-  const write=()=>{
-    syncBooks();
-    // Use the latest total inside the shared book lock. A second tab can
-    // consume the final answer between displaying a question and grading it.
-    if(!answersLeft())return false;
-    change();
-    try{
+async function bookWrite(change){
+  const before=structuredClone(st);
+  try{
+    const {saved}=await AKTBooks.update(latest=>{
+      if(latest)Object.assign(st,latest,{cats:st.cats});
+      if(!answersLeft())return null;
+      change();
       const {cats,...record}=st;
-      if(!localStorage.getItem(CAT_KEY))localStorage.setItem(CAT_KEY,JSON.stringify(cats));
-      localStorage.setItem(LS,JSON.stringify(record));
-    }catch{toast("記録を保存できません。ブラウザの保存設定を確認してください")}
-    return true;
-  };
-  if(navigator.locks)return navigator.locks.request(LS,write);
-  return write();
+      return record;
+    });
+    return saved;
+  }catch{
+    st=before;
+    toast("保存できませんでした。ブラウザの空き容量と保存設定を確認してください。");
+    renderHome();show("home");
+    return null;
+  }
 }
 function resumeBooks(){
   syncBooks();
@@ -1644,10 +1669,10 @@ function renderLearn(idx){
   var btn=document.createElement("button");btn.type="button";btn.className="btn big learn-next";btn.textContent="覚えた！次へ";
   btn.onclick=async function(){
     btn.disabled=true;$("quitBtn").disabled=true;
-    try{if(!await bookWrite(()=>{
+    try{const saved=await bookWrite(()=>{
       touchDay();
       if(!st.cards[idx])st.cards[idx]={b:0,d:Date.now(),s:0,c:0};
-    }))return stopAtLimit();}finally{$("quitBtn").disabled=false}
+    });if(saved===null)return;if(!saved)return stopAtLimit();}finally{$("quitBtn").disabled=false}
     run.newBooks.delete(idx);
     run.learned=(run.learned||0)+1;
     var pos=Math.min(run.i+3,run.queue.length);run.queue.splice(pos,0,idx);
@@ -1683,7 +1708,7 @@ async function answer(choice,btn){
   $("opts").querySelectorAll(".opt").forEach(o=>o.disabled=true);
   var hint=$("rHint");if(hint)hint.style.display="none";
   $("quitBtn").disabled=true;
-  try{if(!await bookWrite(()=>{
+  try{const saved=await bookWrite(()=>{
     touchDay();
     schedule(q.idx,ok);
     st.total++;run.answered++;
@@ -1701,7 +1726,7 @@ async function answer(choice,btn){
         run.queue.splice(pos,0,q.idx);
       }
     }
-  }))return stopAtLimit();}finally{$("quitBtn").disabled=false}
+  });if(saved===null)return;if(!saved)return stopAtLimit();}finally{$("quitBtn").disabled=false}
   $("opts").querySelectorAll(".opt").forEach(function(o){var label=o.querySelector("span:last-child").textContent;if(label===q.correct)o.classList.add("ok");else if(o===btn)o.classList.add("ng");else o.classList.add("dim");});
   showRoundQuota();
   var v=$("verdict");v.className="verdict "+(ok?"y":"n");v.textContent=ok?"✓ 正解！覚えた！":"✗ おしい！ここで覚えよう";
@@ -1748,6 +1773,12 @@ $("startBtn").onclick=startSession;
 
 /* 初期化 */
 renderHome();renderCats();
+AKTBooks.read().then(record=>{
+  if(record && record.total>=st.total && !$("quitBtn").disabled){
+    Object.assign(st,record,{cats:st.cats});
+    resumeBooks();
+  }
+}).catch(()=>toast("学習記録を開けません。ブラウザの保存設定を確認してください。"));
 </script>
   <!-- site-frame:footer -->
   <footer class="sf-end">
