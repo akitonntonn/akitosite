@@ -80,6 +80,8 @@ def copy(path, dest=None):
 
 NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/lessons/", "日常会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ"), ("/premium/", "料金")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
 FOOT = [("/premium/", "プレミアム"), ("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー"), ("/sales/", "特商法表記")]
+if STUDY:
+    FOOT = [("/articles/", "学習記事")] + FOOT
 FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://kondate.akitosite.com/move/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
@@ -285,6 +287,8 @@ if STUDY:
     copy(HERE / "round-ads.js", "assets/round-ads.js")
     from lessons import publish
     urls += publish(page, write, read, HERE)
+    from study_articles import publish as publish_articles
+    urls += publish_articles(page, write)
     copy("assets/language-study.css")
     copy("assets/book-store.js")
     for folder in ("english", "korean", "mix"):
