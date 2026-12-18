@@ -4,8 +4,10 @@ async function main(){
  const worker=(await import('./dist/kondate/_worker.js')).default;
  const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync('kondate-metrics.sql','utf8'));
  const env={DB:{prepare:q=>({bind:(...args)=>({run:()=>db.prepare(q).run(...args)})})}};
- const hit=async(s,e,from=origin)=> (await worker.fetch(new Request(origin+'/pro/api/count?s='+s+'&e='+e,{method:'POST',headers:{Origin:from}}),env)).status;
- assert.equal(await hit('x','visit'),204);assert.equal(await hit('x','visit'),204);
+ const hit=async(s,e,from=origin,body)=> (await worker.fetch(new Request(origin+'/pro/api/count?s='+s+'&e='+e,{method:'POST',headers:{Origin:from},body,duplex:'half'}),env)).status;
+ assert.equal(await hit('x','visit'),204);
+ assert.equal(await hit('x','visit',origin,new ReadableStream({start(c){c.close()}})),204);
+ assert.equal(await hit('x','visit',origin,'unexpected'),400);
  assert.equal(await hit('x','visit','https://example.org'),403);
  assert.equal(await hit('invalid','visit'),400);assert.equal(await hit('x','invalid'),400);
  assert.equal(db.prepare('select sum(hits) as hits from kondate_daily').get().hits,2);
@@ -35,7 +37,9 @@ async function main(){
    await page.goto(origin+'/guide/eggs/?utm_source=threads&example=private');
    await page.locator('main a[href="/"]').click();
    await page.fill('#home','卵1個');await page.click('#gen');await page.goto(origin+'/plans/#stock');
+   await page.waitForLoadState('load');
    await page.locator('#qty').press('ArrowRight');await page.locator('#qty').press('ArrowRight');
+   assert.equal(await page.locator('#need').innerText(),'250 g');
    await page.locator('.pitch a[href="/pro/#join"]').click();
    await page.waitForURL('**/pro/#join');
    await page.fill('#signupEmail','simulation@example.invalid');
