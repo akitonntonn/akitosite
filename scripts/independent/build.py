@@ -55,7 +55,7 @@ def write(path, text):
                 scripts += '\n<script src="/assets/haru-import.js"></script>'
             text = text.replace("<head>", "<head>" + scripts, 1)
         # No Google tag or requests until H5 approval and consent configuration.
-        if str(path) in ("english/index.html","korean/index.html") or 'class="drill"' in text:
+        if str(path) in ("english/index.html","korean/index.html","meicho/index.html","mix/index.html") or 'class="drill"' in text:
             text = text.replace("</head>", '<script src="/assets/round-ads.js"></script></head>')
         assert text.count("</head>") == 1 and 'name="google-adsense-account"' not in text, path
         text = text.replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099">\n</head>')

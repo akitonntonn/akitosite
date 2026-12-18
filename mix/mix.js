@@ -290,6 +290,13 @@ async function answer(ok){
     sess.q.splice(at,0,{key:cur.key,lang:cur.lang,relearn:true});
   }
   sess.lastOk = ok;
+  if(!ok && sess.legacy && window.AKTRoundAds){
+    const round = sess;
+    round.saving = true;
+    try { await AKTRoundAds.miss(round, false, false, subjects[it.lang]); }
+    finally { round.saving = false; }
+    if(sess !== round || view !== "session" || !checkScope()) return;
+  }
   render();
   if(LANG[it.lang])say(it);
   const fb = $(".fb"); if(fb && fb.getBoundingClientRect().bottom > innerHeight) fb.scrollIntoView({block: "end", behavior: "smooth"});
@@ -343,6 +350,7 @@ function homeHTML(){
   <div class="amount"><b>問題数</b>${[5,10,20].map(n=>`<button data-size="${n}" aria-pressed="${size===n}">${n}問</button>`).join("")}</div>
   <button class="btn big" id="go" ${count?"":"disabled"}>${count?Math.min(size,count)+"問でスタート":fields.length?"対象の問題がありません":"分野を選んでください"}</button>
   ${bilingual()?'<button class="btn alt" id="legacy">英韓ミックスを始める</button>':""}
+  ${bilingual() && !(allowed("ko") && allowed("en")) ? '<p class="hint">英韓ミックスでは未契約の言語を間違えたときに広告が表示されます。</p>' : ""}
   ${AKTAccess.has("max")?"":'<a href="/premium/?app=max">MAXで全4分野を自由に混ぜる →</a>'}
   <p class="hint">間違えた問題は追加でもう一度。結果はこのブラウザの各サービスに保存します。</p></section>`;
 }

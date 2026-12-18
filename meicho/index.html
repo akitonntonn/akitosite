@@ -1554,22 +1554,129 @@ function norm(s){return (s||"").replace(/[\s　「」『』（）()・／\/、�
 function bigrams(s){s=norm(s);var g={},i;if(s.length<2){if(s)g[s]=1;return g;}for(i=0;i<s.length-1;i++)g[s.substr(i,2)]=1;return g;}
 function kanji(s){var m=(s||"").match(/[々一-龯ァ-ヶ]/g)||[],g={};m.forEach(function(c){g[c]=1;});return g;}
 function jac(ga,gb){var inter=0,na=0,nb=0,k;for(k in ga){na++;if(gb[k])inter++;}for(k in gb)nb++;var u=na+nb-inter;return u?inter/u:0;}
-/* 話題の近さ＝漢字・カタカナ語の重なりを重視（日本語で最も効く）＋文字2-gram */
-function simScore(a,b){return 0.7*jac(kanji(a),kanji(b))+0.3*jac(bigrams(a),bigrams(b));}
-/* 同分野から「話題が近く紛らわしい」誤答を選ぶ。正解と同義の近すぎる選択肢は除外し、消去法を防ぐ */
-function distract(book,ansField,topicField,n){
-  var ansVal=book[ansField],topicVal=book[topicField],i,b,same=[],other=[];
-  for(i=0;i<BOOKS.length;i++){b=BOOKS[i];if(b===book||b[ansField]===ansVal)continue;
-    var row={v:b[ansField],sim:simScore(b[topicField],topicVal),dup:simScore(b[ansField],ansVal)};
-    (b.c===book.c?same:other).push(row);}
-  function byTopic(x,y){return y.sim-x.sim;}
-  var sameSafe=same.filter(function(x){return x.dup<0.82;}).sort(byTopic);
-  var otherSafe=other.filter(function(x){return x.dup<0.82;}).sort(byTopic);
-  var win=sameSafe.slice(0,Math.max(n+5,9));shuffle(win);
-  var out=[],seen={};seen[ansVal]=1;
-  function take(list){for(var j=0;j<list.length&&out.length<n;j++){var v=list[j].v;if(!seen[v]){seen[v]=1;out.push(v);}}}
-  take(win);take(sameSafe);take(otherSafe);take(same);take(other);
-  return out;
+/* 同じ場面で、判断の根拠だけが異なる四択。先頭が正解で、表示時に順序を変える。 */
+const closeQuestions = new Map([
+  ["ファスト&スロー", ["値引き率を見て即座に「安い」と感じ、その後に単価を計算した。二つの思考の違いは？",
+    "先に自動的な判断が働き、後から意識的に検算した",
+    "先に意識的な判断が働き、後から自動的に検算した",
+    "どちらも自動的な判断で、使った情報の量だけが違う",
+    "どちらも意識的な判断で、結論を出す速さだけが違う",
+    "見分ける手掛かりは、注意を向けて計算する必要があったかどうか。"]],
+  ["影響力の武器", ["無料サンプルを受け取り、何かお返しをしたくて購入した。最も直接働いた原理は？",
+    "厚意に応えたいという返報性", "自分の行動に沿いたいという一貫性",
+    "親しみを感じた人に応じる好意", "周囲の選択に従う社会的証明",
+    "店員への親しみや過去の発言ではなく、受け取った厚意を返したい気持ちが決め手。"]],
+  ["予想どおりに不合理", ["同じ商品でも、最初に見た価格で支払ってよい金額が変わる。この例から読み取れることは？",
+    "判断の偏りには、条件に応じて繰り返す傾向がある",
+    "判断の偏りは、価格を正確に記憶できないときに生じる",
+    "判断の偏りは、条件をそろえるほど偶然に左右される",
+    "判断の偏りには、商品の価格に応じた一定の上限がある",
+    "注目するのは、最初の提示額を変えると判断が一定の方向に動くこと。"]],
+  ["マインドセット「やればできる!」の研究", ["難しい課題で失敗した。能力の成長を信じる姿勢が最もよく表れた振り返りは？",
+    "つまずいた所を調べ、次は別の解き方を試そう",
+    "努力の量で力が決まるから、同じ解き方を倍の時間続けよう",
+    "自信を保つため、今の力を示しやすい課題で成功を重ねよう",
+    "得意な方法を見極め、その方法が使える課題に集中しよう",
+    "能力は伸ばせると考え、失敗を次の工夫に生かす点が重要。"]],
+  ["やり抜く力 GRIT", ["数年にわたる取り組みで、グリットを最もよく示すのは？",
+    "長期の目標に情熱を保ち、失敗しても方法を変えて続ける",
+    "短期の目標に情熱を注ぎ、達成のたびに専門を変える",
+    "当初の手順に忠実に取り組み、目的が変わっても守り抜く",
+    "得意な課題を選び続け、毎回の達成率を高く維持する",
+    "長く保つのは目標への関心と努力。手順へのこだわりとは区別する。"]],
+  ["フロー体験 喜びの現象学", ["演奏技術が上がり、以前の課題が退屈になった。没入を取り戻すための調整は？",
+    "今の技術を十分に使えば届く難度に上げる",
+    "今の技術に余裕が残る難度まで下げる",
+    "今の技術を大幅に超える難度まで上げる",
+    "今の難度を保ち、成功したときの報酬を上げる",
+    "技能に見合う挑戦が必要。易しすぎれば退屈し、難しすぎれば不安が強まる。"]],
+  ["サピエンス全史", ["面識のない大勢が協力できる理由として、認知革命の説明に最も近いものは？",
+    "同じ物語を信じて、互いの役割を理解できるから",
+    "同じ言葉を話して、全員の人柄を把握できるから",
+    "同じ土地で暮らして、血縁を確かめ合えるから",
+    "同じ道具を使って、作業の手順を統一できるから",
+    "国家や貨幣のような共通の物語は、直接の面識がない人の間でも成立する。"]],
+  ["国富論", ["「見えざる手」の例として最も適切なものは？",
+    "各店が利益を求めて増産し、結果として品不足が緩和した",
+    "各店が地域への貢献を目的に増産し、品不足を緩和した",
+    "各店が協議して生産量を割り当て、品不足を緩和した",
+    "各店が行政の指定した量を生産し、品不足を緩和した",
+    "自分の利益を求めた行動が、意図せず社会の利益につながる点に注目。"]],
+  ["嫌われる勇気", ["友人に頼み事を断られた。「課題の分離」に沿う対応は？",
+    "頼み方は自分で見直し、引き受ける判断は友人に委ねる",
+    "頼み方は友人に決めてもらい、引き受ける判断は自分でする",
+    "友人の納得までを自分の責任と考え、頼み方を変え続ける",
+    "友人の反応は友人の責任と考え、自分の伝え方も振り返らない",
+    "自分の伝え方には責任を持てる。最終的に引き受けるかは相手の課題。"]],
+  ["7つの習慣", ["急ぎの連絡が続く中で「最優先事項を優先する」ために、予定をどう組む？",
+    "将来の目標に重要な準備の時間を先に確保する",
+    "締め切りが近い連絡から順に予定を埋めていく",
+    "短時間で終わる連絡から片付けて件数を減らす",
+    "依頼の多い相手の予定から先に時間を確保する",
+    "緊急度に引っ張られやすい場面で、重要だが急ぎでない活動に時間を取る。"]],
+  ["人を動かす", ["相手に改善を頼みたい。相手の重要感を満たす切り出し方は？",
+    "相手が工夫した点を具体的に認め、相談を持ちかける",
+    "相手の不足を具体的に挙げ、改善後に評価すると伝える",
+    "周囲の優れた例を具体的に示し、同じ成果を求める",
+    "改善による自分の負担の減少を具体的に伝え、協力を求める",
+    "相手の視点に立ち、その人の貢献を具体的に認めることから始める。"]],
+  ["エッセンシャル思考", ["重要な仕事に十分な時間を割けない。まず何を見直す？",
+    "成果に直結する仕事を選び、残りを引き受けるか再検討する",
+    "各仕事の所要時間を削り、今の仕事をすべて予定に収める",
+    "各仕事に最低限の時間を確保し、余った時間を重点配分する",
+    "着手しやすい仕事を先に終え、残りを期限順に並べる",
+    "効率を上げる前に、そもそも何をやめられるかを考える。"]],
+  ["イシューからはじめよ", ["調査の初日に優先する判断は？",
+    "答えが意思決定を変え、検証もできる問いを選ぶ",
+    "使える資料が多く、最も早く検証できる問いを選ぶ",
+    "関係者が多く、最も広い範囲を扱える問いを選ぶ",
+    "分析手法が確立し、最も精密に測定できる問いを選ぶ",
+    "解きやすさに加えて、答えを出す価値があるかを見極める。"]],
+  ["こころ", ["「先生」が抱え続ける罪の意識の核心は？",
+    "親友の恋心を知りながら、先に結婚を申し込んだこと",
+    "親友の恋心を知らずに、先に結婚を申し込んだこと",
+    "親友の恋心を知りながら、その告白を娘に伝えたこと",
+    "親友の恋心を誤解して、自分の結婚を諦めたこと",
+    "Ｋの思いを知った後で先に動いたという順序が、先生の自責につながる。"]],
+  ["吾輩は猫である", ["知識人の日常を風刺する語りの仕掛けは？",
+    "飼い猫が主人や来客を観察し、人間の言動を評する",
+    "主人が飼い猫の行動を観察し、来客の言動になぞらえる",
+    "来客が主人の言動を観察し、猫に向かって批評する",
+    "主人が来客と交わした会話を、猫の言葉として書き残す",
+    "人間を外から眺める猫自身が語り手になり、主人たちの滑稽さを浮かび上がらせる。"]]
+]);
+/* 用語、説明、要点を併せて比較。表記だけ違う候補や同じ本を除く。 */
+const features = new Map();
+function terms(text){
+  if(!features.has(text))features.set(text,{chars:kanji(text),pairs:bigrams(text)});
+  return features.get(text);
+}
+function proximity(a,b){
+  const x=terms(a),y=terms(b);
+  return 0.6*jac(x.chars,y.chars)+0.4*jac(x.pairs,y.pairs);
+}
+function distract(book,field){
+  const answer=book[field];
+  const topic=book.key+book.idea+book.one;
+  const candidates=[];
+  for(const other of BOOKS){
+    if(other.t===book.t || norm(other.key)===norm(book.key))continue;
+    const value=other[field];
+    const wording=proximity(answer,value);
+    if(wording>=0.78 || norm(answer)===norm(value))continue;
+    const related=proximity(topic,other.key+other.idea+other.one);
+    const length=Math.min(answer.length,value.length)/Math.max(answer.length,value.length);
+    const score=related*5 + wording*2 + length*0.18 + (book.c===other.c?0.22:0);
+    candidates.push({value,score,other});
+  }
+  candidates.sort((a,b)=>b.score-a.score);
+  const selected=[];
+  for(const row of candidates){
+    if(selected.some(item=>proximity(item.value,row.value)>=0.78))continue;
+    selected.push(row);
+    if(selected.length===3)break;
+  }
+  return selected;
 }
 /* concept型では説明文中のキーワードの語を伏せ字にして、思い出して答えさせる */
 function maskKey(idea,key){
@@ -1586,18 +1693,27 @@ function maskKey(idea,key){
 }
 function buildQ(i){
   var book=BOOKS[i];
+  const challenge=closeQuestions.get(book.t);
+  if(challenge && !(st.cards[i]?.s % 2)){
+    const [text,correct,b,c,d,why]=challenge;
+    return {idx:i,book,type:"contrast",tag:"違いを見抜こう",text:"『"+book.t+"』"+text,
+      correct,choices:shuffle([correct,b,c,d]),why};
+  }
   var type=QTYPES[Math.floor(Math.random()*QTYPES.length)];
   var q={idx:i,book:book,type:type,tag:QTAG[type],quote:null};
   if(type==="concept"){
-    q.text="次の説明に当てはまる考え方・キーワードは？";q.quote="「"+maskKey(book.idea,book.key)+"」";
-    q.correct=book.key;q.choices=shuffle([book.key].concat(distract(book,"key","idea",3)));
+    q.text="次の説明に最もよく当てはまるキーワードは？";q.quote="「"+maskKey(book.idea,book.key)+"」";
+    q.field="key";
   }else if(type==="meaning"){
-    q.text="キーワード「"+book.key+"」とは、どういう考え方？";
-    q.correct=book.idea;q.choices=shuffle([book.idea].concat(distract(book,"idea","idea",3)));
+    q.text="『"+book.t+"』のキーワード「"+book.key+"」とは、どういう考え方？";
+    q.field="idea";
   }else{
-    q.text="『"+book.t+"』が伝える要点は？";
-    q.correct=book.one;q.choices=shuffle([book.one].concat(distract(book,"one","one",3)));
+    q.text="『"+book.t+"』の学習カードに最も近い要点は？";
+    q.field="one";
   }
+  q.correct=book[q.field];
+  q.alternatives=distract(book,q.field);
+  q.choices=shuffle([q.correct,...q.alternatives.map(row=>row.value)]);
   return q;
 }
 
@@ -1726,13 +1842,17 @@ async function answer(choice,btn){
         run.queue.splice(pos,0,q.idx);
       }
     }
-  });if(saved===null)return;if(!saved)return stopAtLimit();}finally{$("quitBtn").disabled=false}
+  });if(saved===null)return;if(!saved)return stopAtLimit();
+    if(!ok && window.AKTRoundAds) await AKTRoundAds.miss(run,false);
+  }finally{$("quitBtn").disabled=false}
   $("opts").querySelectorAll(".opt").forEach(function(o){var label=o.querySelector("span:last-child").textContent;if(label===q.correct)o.classList.add("ok");else if(o===btn)o.classList.add("ng");else o.classList.add("dim");});
   showRoundQuota();
   var v=$("verdict");v.className="verdict "+(ok?"y":"n");v.textContent=ok?"✓ 正解！覚えた！":"✗ おしい！ここで覚えよう";
   $("eBk").textContent="📘 "+q.book.t;
   $("eAu").innerHTML=esc(q.book.a)+" ／ <span class='cat'>"+catLabel(q.book.c)+"</span>";
-  $("eOne").textContent=q.book.one;
+  const picked=q.alternatives?.find(row=>row.value===choice);
+  const contrast=picked ? " 選んだ答えは『"+picked.other.t+"』で扱う「"+picked.other.key+"」に対応します。" : "";
+  $("eOne").textContent=q.why || (q.book.one+contrast);
   $("eKw").textContent="🔑 "+q.book.key;
   $("expl").classList.add("on");
   $("qStreak").textContent="🔥 "+run.streak;

@@ -29,10 +29,13 @@
     }
     enable(true);
   }
-  function member(){
+  function member(subject){
     const service=location.pathname.split("/")[1];
     const language=document.querySelector('.drilltop [aria-pressed="true"]')?.dataset.lang;
-    const app=["quiz","english","korean","meicho"].includes(service)?service:language==="en"?"english":"korean";
+    const app=service==="mix" ? subject :
+      ["quiz","english","korean","meicho"].includes(service) ? service :
+      language==="en" ? "english" : "korean";
+    if(!app)return true;
     return !!(window.AKTAccess?.has(app)||window.AKTAccess?.uncertain?.(app));
   }
 
@@ -105,8 +108,8 @@
   }
   // A mistake is consumed once: house spot now, or a single eligible H5
   // opportunity at the end of the round, never both.
-  function miss(round,eligible=true,premium=member()){
-    if(premium||member())return;
+  function miss(round,eligible=true,premium=false,subject){
+    if(premium||member(subject))return;
     if(round.deferAd || (ready && eligible)){round.deferAd=true;return;}
     return run(false);
   }
