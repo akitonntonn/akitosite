@@ -552,6 +552,28 @@ function attempt(rnd,T,W,A,ban,nDays){
   }
   return{days};
 }
+// 同じ材料・分量で調理法を変える。栄養、買い物、直近の食材の判定には元のIDを使う。
+const cookingOptions={
+ b1:['納豆とねぎの卵焼き定食',10,'刻んだねぎと納豆を溶き卵に混ぜ、焦げつきにくいフライパンで中まで焼く。','だしでわかめを煮て味噌を溶き、ごはんと卵焼きに添える。'],
+ b2:['キウイとベリーの温かいオートミール',10,'オートミールを水でやわらかく煮て、ベリーを加え十分に加熱する。','火を止めてヨーグルト、切ったキウイ、砕いたくるみ、はちみつをのせる。'],
+ b3:['鮭と根菜の味噌雑炊',20,'鮭を中まで焼いて皮と骨を取り、身をほぐす。','刻んだにんじん、大根、しめじを水で煮る。やわらかくなったらごはん、豆腐、鮭を加え、味噌を溶き、のりをちぎって散らす。'],
+ b4:['ツナとブロッコリーのオムレツプレート',15,'ゆでたブロッコリーを刻み、汁を切ったツナ、卵、マヨネーズと混ぜる。','焦げつきにくいフライパンで両面を中まで焼き、ミニトマトとトーストを添える。'],
+ b5:['ささみとほうれん草の親子丼',15,'ささみを薄く切り、少量の水とだし、しょうゆで中心まで火を通す。','下ゆでして刻んだほうれん草と溶き卵を入れ、ふたをして卵が固まったらごはんにのせる。'],
+ b6:['温かいきな粉バナナ豆乳と炒り卵',10,'バナナをつぶし、きな粉と豆乳を加えて弱火で混ぜながら温める。','溶き卵を焦げつきにくいフライパンでかき混ぜながら中まで焼く。'],
+ m1:['鶏むね肉と長ねぎの生姜焼き',15,'鶏肉はそぎ切り、ねぎは斜め切りにする。ごま油で両面を焼く。','酒とすりおろしたしょうがを入れてふたをし、鶏肉の中心まで火を通す。しょうゆを絡める。'],
+ m2:['鮭ときのこのバター醤油炒め',15,'鮭は骨を除いてひと口大に切り、玉ねぎは薄切りにし、きのこをほぐす。','バターで鮭の両面を焼き、野菜ときのこを加える。中まで火を通し、しょうゆを回しかける。'],
+ m3:['豚ヒレとピーマンの生姜あん',20,'豚肉と野菜を細切りにし、油で炒めて肉の中心まで火を通す。','すりおろしたしょうが、しょうゆ、みりん、水を加えて煮立て、水溶き片栗粉でとろみをつける。'],
+ m4:['牛肉のパプリカ巻きと温ブロッコリー',20,'ブロッコリーをゆでる。細切りのパプリカを牛肉で巻く。','油と刻んだにんにくを熱し、巻き終わりから焼く。中まで火を通し、ブロッコリーと両方の調味料を加えて絡める。'],
+ m5:['さばの生姜味噌蒸し',20,'味噌、砂糖、酒、すりおろしたしょうがを混ぜてさばに塗る。','耐熱皿にのせ、蒸気の上がった蒸し器で中心までしっかり蒸す。'],
+ m8:['たらと小松菜のみぞれ煮',20,'大根をすりおろす。水、だし、しょうゆ、みりんで薄切りのにんじんを煮る。','骨を除いたたらと大根おろしを入れ、魚の中まで火を通す。刻んだ小松菜を加えてひと煮する。']
+};
+function changeCooking(d,seed,ban){
+  const option=cookingOptions[d.id];
+  if(!option || (seed+Number(d.id.slice(1)))%2===0)return d;
+  const [name,min,...st]=option;
+  const other={...d,n:name+(d.mult===1.5?'（1.5人前）':''),min,st};
+  return ban(other)?d:other;
+}
 function gen(seed){
   const T=targets(),{W,A}=wants(),ban=banF(),nDays=+S.pref.days||1,RQm=reqs().filter(r=>r.ty==='min'&&MK.includes(r.k));HH=homeRe();REC=recentIds(cur);let best=null,bf=-1e9;
   for(let i=0;i<80;i++){const pl=attempt(rng(seed*977+i),T,W,A,ban,nDays);let f=0;
@@ -560,7 +582,8 @@ function gen(seed){
     f-=pl.days.flatMap(day=>day.meals.flatMap(m=>m.dishes)).reduce((a,d)=>a+(REC.get(d.id)||0)*(d.s==='m'||d.s==='b'?30:6),0);
     if(HH.length)f+=new Set(pl.days.flatMap(day=>day.meals.flatMap(m=>m.dishes.flatMap(d=>homeHits(d,HH))))).size*15;
     if(f>bf){bf=f;best=pl}}
-  const conv=d=>d.rice?d:{...d,why:hits(d,W).length?hits(d,W).map(x=>TAGN[x]).join('・')+'がとれる':''};
+  const cookingSeed=seed+Math.floor(Date.parse(cur)/86400000);
+  const conv=d=>d.rice?d:{...changeCooking(d,cookingSeed,ban),why:hits(d,W).length?hits(d,W).map(x=>TAGN[x]).join('・')+'がとれる':''};
   best.days.forEach(day=>day.meals.forEach(m=>m.dishes=m.dishes.map(conv)));
   return{src:'local',seed,days:best.days,people:+S.pref.people||1,date:cur};
 }

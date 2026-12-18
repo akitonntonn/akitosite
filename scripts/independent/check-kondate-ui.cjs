@@ -51,6 +51,43 @@ async function check(browser){
   assert.notEqual(await p.inputValue('#wt'),'-5');
   await p.clock.setFixedTime(new Date('2026-12-16T23:59:00+09:00'));
   await p.goto(host+'/pro/');
+  await p.waitForSelector('#exerciseList .exercise');
+  for(const [button,list,count] of [['#nextWorkout','#exerciseList',3],['#nextMenu','#mealList',4]]){
+    const seen=new Set();
+    for(let i=0;i<count;i++){
+      seen.add(await p.innerText(list));
+      await p.click(button);
+    }
+    assert.equal(seen.size,count);
+    assert.equal(await p.innerText(list),[...seen][0]);
+  }
+  const lunch='[data-recipe="lunch"]';
+  await p.click(lunch+' summary');
+  await p.selectOption(lunch+' select','鮭と枝豆の混ぜごはん');
+  assert.match(await p.innerText(lunch),/主な材料の概算 約[0-9]+ kcal/);
+  assert.match(await p.textContent('#fullShop'),/鶏むね肉400g/);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.click('#nextMenu');
+  const first='#exerciseList .exercise:first-child';
+  await p.click(first+' summary');
+  const before=await p.innerText(first+' b');
+  const opts=await p.locator(first+' option').allTextContents();
+  const other=opts.find(n=>n!==before);
+  assert(other && !opts.some(n=>/ダンベル|マシン/.test(n)));
+  await p.selectOption(first+' select',other);
+  assert.equal(await p.innerText(first+' b'),other);
+  assert((await p.textContent('#weekCards article:first-child')).includes(other));
+  assert.equal(await p.locator('#exerciseList .exercise').count(),1);
+  assert.match(await p.innerText('#exerciseList em'),/3回 × 1/);
+  await p.click('[data-rating=easy]');
+  await p.waitForSelector('[data-rating=undo]');
+  assert.equal(await p.locator('[data-rating=easy]').count(),0);
+  await p.waitForTimeout(350);
+  assert.equal(saved.data.workouts.length,1);
+  await p.reload();
+  await p.waitForSelector('[data-rating=undo]');
+  await p.click('[data-rating=undo]');
+  await p.waitForSelector('[data-rating=small]');
   await p.check('#stretchList label:first-child input');
   await view('fridge');
   assert.equal(await p.locator('[data-qty]').count(),0);
@@ -82,6 +119,8 @@ async function check(browser){
   assert.equal(saved.data.inventory.length,3);
   await p.clock.setFixedTime(new Date('2026-12-17T00:05:00+09:00'));
   await view('today');
+  assert.equal(await p.isVisible('#nextWorkout'),false);
+  assert.doesNotMatch(await p.innerText('#mealList'),/鶏むね肉|鮭/);
   assert.equal(await p.isChecked('#stretchList label:first-child input'),false);
   await view('diary');
   assert.equal(await p.inputValue('#mealDate'),'2026-12-17');
@@ -103,6 +142,11 @@ async function check(browser){
   assert.equal(await p.inputValue('#meal-protein'),'11');
   assert.equal(await p.inputValue('#meal-fat'),'');
   await p.click('#saveMeal');
+  await view('today');
+  const recorded=await p.innerText('#mealList .meal:has(h4:text("記録済み"))');
+  await p.click('#nextMenu');
+  assert.equal(await p.innerText('#mealList .meal:has(h4:text("記録済み"))'),recorded);
+  await view('diary');
   await p.click('#customList');
   await p.click('#customRows section .btn');
   await p.fill('#customValue0','150');

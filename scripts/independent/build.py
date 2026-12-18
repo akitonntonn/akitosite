@@ -297,7 +297,7 @@ else:
 
     copy("ads.txt")
     write("pro/index.html", read(HERE / "pro/index.html"))
-    for name in ("account.js", "diary.js", "dishes.js", "chains.js", "composition.js", "foods.js", "phase.js", "sync.js", "backup.js"):
+    for name in ("account.js", "rotation.js", "habit.js", "diary.js", "dishes.js", "chains.js", "composition.js", "foods.js", "phase.js", "sync.js", "backup.js"):
         copy(HERE / "pro" / name, "pro/" + name)
     write("_worker.js", read(HERE / "invoice-payment.js") + "\n" + read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "subscriptions.js") + "\n" + read(HERE / "credentials.js") + "\n" + read(HERE / "recovery.js") + "\n" + read(HERE / "kondate-counter.js") + "\n" + read(HERE / "pro-api.js"))
     write("_routes.json", json.dumps({"version":1,"include":["/pro/api/*"],"exclude":[]}))

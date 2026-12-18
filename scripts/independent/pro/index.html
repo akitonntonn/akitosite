@@ -127,6 +127,18 @@
     #verifyShortcut{margin-bottom:14px;white-space:normal}
     #view-fridge .section-title,#view-plan .section-title{flex-wrap:wrap}
     #regenPlan,#resetFridge{white-space:nowrap}
+    .recipe-note{margin-top:6px;font-size:13px;line-height:1.65}
+    .recipe-note summary{cursor:pointer;color:var(--green);font-weight:700}
+    .recipe-note select{min-width:0;width:100%;max-width:100%;font-size:16px;margin:6px 0}
+    .recipe-note p{margin:6px 0}
+    #mealList .meal>div:nth-child(2),#exerciseList .exercise>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+    #nextMenu,#nextWorkout{white-space:normal;margin-top:8px}
+    #habitBox{margin-top:16px;padding:14px;background:var(--soft);border-radius:14px;font-size:14px;line-height:1.6}
+    #habitBox p{margin:5px 0 10px;overflow-wrap:anywhere}
+    #habitActions{display:flex;gap:6px;flex-wrap:wrap}
+    #habitActions button{white-space:normal;min-height:44px}
+    #habitBox summary{cursor:pointer;padding:8px 0}
+    #habitHistory{padding-left:18px;overflow-wrap:anywhere}
   </style>
 </head>
 <body>
@@ -249,7 +261,20 @@
       <div class="grid">
         <article class="card span8" id="workout">
           <div class="card-head"><div><h3>今日の筋トレ</h3><p id="workoutMeta">全身・約40分</p></div><span class="badge orange" id="levelBadge">初級〜中級</span></div>
+          <p id="exerciseHint" class="small"></p>
           <div id="exerciseList"></div>
+          <button type="button" class="btn ghost" id="nextWorkout">別の種目に切り替える</button>
+          <div id="habitBox">
+            <strong id="habitTitle"></strong><p id="habitCue"></p>
+            <p id="habitStatus" aria-live="polite"></p>
+            <div id="habitActions"></div>
+            <details><summary>最近の記録と続け方</summary>
+              <ol id="habitHistory"></ol>
+              <p>いつもの行動の後に、まず1回。できない日は取り戻そうとせず、次の予定日から再開しましょう。「からだ設定」で始め方ときっかけを選べます。</p>
+              <p>このアプリでは、同じ始め方・経験・器具・頻度で「余裕あり」が2回続くと次回に1段階進みます。「きつかった」で1段階戻り、それ以外は維持。上限は16段階です。痛みや体調不良があれば中止してください。</p>
+              <a href="https://kennet.mhlw.go.jp/information/information/exercise/s-00-005.html" target="_blank" rel="noopener">厚労省の筋トレ指針</a> · <a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">習慣形成の研究</a>
+            </details>
+          </div>
         </article>
         <article class="card span4">
           <div class="card-head"><div><h3>運動後ストレッチ</h3><p>反動をつけず、呼吸を続ける</p></div><span class="badge">約6分</span></div>
@@ -259,7 +284,10 @@
         <article class="card span7">
           <div class="card-head"><div><h3>今日の食事</h3><p id="calorieNote">体格と目標から自動調整</p></div><span class="badge" id="calBadge">2,200 kcal</span></div>
           <div class="intake-overview" aria-live="polite"><b id="intakeHeadline"></b><p id="intakeRemaining"></p></div>
+          <p class="small">全100品から食事スタイル・在庫・残りのカロリーとたんぱく質を参考に提案。配分の目安は目標値です。</p>
           <div id="mealList"></div>
+          <details class="recipe-note"><summary>明日・明後日の献立</summary><div id="nextMeals"></div></details>
+          <button type="button" class="btn ghost" id="nextMenu">未記録の食事を別の案にする</button>
         </article>
         <article class="card span5">
           <div class="card-head"><div><h3>記録した栄養素</h3><p>入力された数値を合計しています。</p></div></div>
@@ -267,11 +295,11 @@
         </article>
 
         <article class="card span6">
-          <div class="card-head"><div><h3>冷蔵庫から使うもの</h3><p>基本の献立に使える在庫</p></div><button class="btn ghost" data-view="fridge">在庫を見る</button></div>
+          <div class="card-head"><div><h3>冷蔵庫から使うもの</h3><p>3日分の提案に使える在庫</p></div><button class="btn ghost" data-view="fridge">在庫を見る</button></div>
           <div id="useFromFridge"></div>
         </article>
         <article class="card span6">
-          <div class="card-head"><div><h3>買い足すもの</h3><p>基本の3日分の食材 − 現在の在庫</p></div><span id="shopCount" class="small"></span></div>
+          <div class="card-head"><div><h3>買い足すもの</h3><p>今日の未記録分と明日・明後日の主な食材から在庫を差し引きます。必要量が変わるとチェックが外れます。</p></div><span id="shopCount" class="small"></span></div>
           <div class="form-actions"><button class="btn ghost" id="copyShop">未購入だけコピー</button><button class="btn ghost" id="copyAll">全件コピー</button></div>
           <div class="shop-list" id="todayShop"></div>
         </article>
@@ -345,7 +373,7 @@
           <table class="inventory"><thead><tr><th>食材</th><th>在庫</th><th>目安</th><th></th></tr></thead><tbody id="inventoryBody"></tbody></table>
         </article>
         <article class="card span4">
-          <div class="card-head"><div><h3>3日分の買い物</h3><p>基本の献立をもとにした目安です。同じ食材名と単位の在庫を合算します。</p></div><button class="btn ghost" id="clearChecks">解除</button></div>
+          <div class="card-head"><div><h3>3日分の買い物</h3><p>今日の未記録分と明日・明後日の提案から計算。調味料は除き、食材名と単位が合う在庫を差し引きます。</p></div><button class="btn ghost" id="clearChecks">解除</button></div>
           <div class="shop-list" id="fullShop"></div>
         </article>
       </div>
@@ -371,6 +399,8 @@
               <div class="field"><label for="sex">性別（計算式用）</label><select id="sex"><option value="male">男性</option><option value="female">女性</option></select></div>
               <div class="field"><label for="age">年齢</label><input id="age" type="number" min="18" max="80" required></div>
               <div class="field"><label for="activity">普段の活動量</label><select id="activity"><option value="1.2">ほぼ座って過ごす</option><option value="1.375">軽く動く・週1〜3回運動</option><option value="1.55">週3〜5回運動</option><option value="1.725">かなり活発</option></select></div>
+              <div class="field"><label for="startMode">運動の始め方</label><select id="startMode"><option value="auto">経験に合わせる（初級は1種目から）</option><option value="small">運動習慣なし・久しぶり（1種目から）</option><option value="regular">習慣あり（5種目から）</option></select><small>少しずつ始める間は器具を使いません。</small></div>
+              <div class="field"><label for="cue">運動を始めるきっかけ</label><select id="cue"><option value="free">自分の好きな時間</option><option value="brush">朝の歯みがきの後</option><option value="home">帰宅して着替えた後</option><option value="lunch">昼休みの始まり</option><option value="bath">お風呂の前</option></select></div>
               <div class="field"><label for="experience">筋トレ経験</label><select id="experience"><option value="beginner">はじめて〜6か月</option><option value="intermediate">6か月〜2年</option><option value="advanced">2年以上</option></select></div>
               <div class="field"><label for="equipment">使える器具</label><select id="equipment"><option value="body">自重のみ</option><option value="dumbbell">ダンベルあり</option><option value="gym">ジム</option></select></div>
               <div class="field"><label for="sessions">筋トレ日数</label><select id="sessions"><option value="2">週2日</option><option value="3">週3日</option><option value="4">週4日</option></select><small>厚労省の一般向け推奨は週2〜3日です。</small></div>
@@ -488,6 +518,8 @@
 <script src="./chains.js"></script>
 <script src="./dishes.js"></script>
 <script src="./composition.js"></script>
+<script src="./rotation.js"></script>
+<script src="./habit.js"></script>
 <script src="./foods.js"></script>
 <script src="./diary.js"></script>
 <script src="./phase.js"></script>
@@ -502,7 +534,7 @@
   const esc = value => String(value).replace(/[&<>"']/g, char => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[char]);
-  const defaultProfile = {sex:'male',age:32,height:170,weight:68,goal:'maintain',targetWeight:null,targetDate:'',activity:1.375,experience:'beginner',equipment:'body',sessions:3,sleep:7,fatigue:2,diet:'normal'};
+  const defaultProfile = {sex:'male',age:32,height:170,weight:68,goal:'maintain',targetWeight:null,targetDate:'',activity:1.375,experience:'beginner',equipment:'body',sessions:3,sleep:7,fatigue:2,diet:'normal',startMode:'auto',cue:'free'};
   const numericProfileFields = new Set(['age','height','weight','activity','sessions','sleep','fatigue','targetWeight']);
   const weightFormat = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
   const paceFormat = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 2 });
@@ -516,30 +548,6 @@
     {id:'natto',name:'納豆',qty:2,unit:'パック',fresh:'あと4日'}, {id:'broccoli',name:'ブロッコリー',qty:150,unit:'g',fresh:'あと3日'},
     {id:'banana',name:'バナナ',qty:3,unit:'本',fresh:'あと4日'}, {id:'yogurt',name:'ヨーグルト',qty:200,unit:'g',fresh:'あと5日'}
   ];
-  const requirements = [
-    {id:'egg',name:'卵',qty:6,unit:'個'}, {id:'rice',name:'ごはん・米',qty:1200,unit:'g'}, {id:'chicken',name:'鶏むね肉',qty:600,unit:'g'},
-    {id:'tofu',name:'木綿豆腐',qty:2,unit:'パック'}, {id:'natto',name:'納豆',qty:3,unit:'パック'}, {id:'broccoli',name:'ブロッコリー',qty:300,unit:'g'},
-    {id:'banana',name:'バナナ',qty:3,unit:'本'}, {id:'yogurt',name:'ヨーグルト',qty:450,unit:'g'}, {id:'salmon',name:'鮭',qty:2,unit:'切れ'},
-    {id:'spinach',name:'ほうれん草',qty:1,unit:'袋'}, {id:'tomato',name:'トマト',qty:3,unit:'個'}, {id:'mushroom',name:'きのこ',qty:2,unit:'パック'},
-    {id:'milk',name:'牛乳・豆乳',qty:1,unit:'本'}, {id:'nuts',name:'無塩ナッツ',qty:1,unit:'袋'}, {id:'seaweed',name:'わかめ・海藻',qty:1,unit:'袋'}
-  ];
-  const plans = {
-    body:{
-      full:[['スクワット','10〜15回 × 3','脚・お尻'],['プッシュアップ','6〜12回 × 3','胸・腕'],['ヒップリフト','12〜15回 × 3','お尻・もも裏'],['バックエクステンション','10〜12回 × 2','背中'],['デッドバグ','左右8回 × 3','体幹']],
-      upper:[['膝つきプッシュアップ','8〜12回 × 3','胸・腕'],['パイクプッシュアップ','6〜10回 × 3','肩'],['タオルロー','10秒 × 5','背中'],['リバースプランク','20秒 × 3','背面'],['プランク','30秒 × 3','体幹']],
-      lower:[['スクワット','12〜15回 × 3','脚'],['リバースランジ','左右8回 × 3','脚・お尻'],['片脚ヒップリフト','左右10回 × 3','もも裏'],['カーフレイズ','20回 × 3','ふくらはぎ'],['サイドプランク','左右20秒 × 2','体幹']]
-    },
-    dumbbell:{
-      full:[['ゴブレットスクワット','8〜12回 × 3','脚'],['ダンベルベンチプレス','8〜12回 × 3','胸'],['ワンハンドロー','左右10回 × 3','背中'],['ルーマニアンデッドリフト','8〜12回 × 3','もも裏'],['ショルダープレス','8〜12回 × 2','肩']],
-      upper:[['ダンベルプレス','8〜12回 × 3','胸'],['ワンハンドロー','左右10回 × 3','背中'],['ショルダープレス','8〜12回 × 3','肩'],['サイドレイズ','12〜15回 × 2','肩'],['アームカール','10〜15回 × 2','腕']],
-      lower:[['ゴブレットスクワット','8〜12回 × 4','脚'],['ルーマニアンデッドリフト','8〜12回 × 4','もも裏'],['ブルガリアンスクワット','左右8回 × 3','脚・お尻'],['カーフレイズ','15回 × 3','ふくらはぎ'],['デッドバグ','左右10回 × 3','体幹']]
-    },
-    gym:{
-      full:[['レッグプレス','8〜12回 × 3','脚'],['チェストプレス','8〜12回 × 3','胸'],['ラットプルダウン','8〜12回 × 3','背中'],['ルーマニアンデッドリフト','8〜10回 × 3','もも裏'],['ケーブルロー','10〜12回 × 2','背中']],
-      upper:[['ベンチプレス','6〜10回 × 4','胸'],['ラットプルダウン','8〜12回 × 4','背中'],['シーテッドロー','8〜12回 × 3','背中'],['ショルダープレス','8〜12回 × 3','肩'],['フェイスプル','12〜15回 × 2','肩後部']],
-      lower:[['スクワット','6〜10回 × 4','脚'],['ルーマニアンデッドリフト','8〜10回 × 4','もも裏'],['レッグプレス','10〜12回 × 3','脚'],['レッグカール','10〜15回 × 3','もも裏'],['カーフレイズ','12〜15回 × 3','ふくらはぎ']]
-    }
-  };
   const stretches = {
     full:[['胸を開くストレッチ','30秒 × 左右'],['もも前ストレッチ','30秒 × 左右'],['お尻のストレッチ','30秒 × 左右'],['チャイルドポーズ','40秒'],['股関節まわし','ゆっくり10回']],
     upper:[['胸を開くストレッチ','30秒 × 左右'],['広背筋ストレッチ','30秒 × 左右'],['肩のクロスストレッチ','30秒 × 左右'],['首すじストレッチ','20秒 × 左右']],
@@ -568,33 +576,106 @@
     if(carbs<80)return {bmr:Math.round(bmr),tdee:Math.round(tdee),kcal,protein:null,fat:null,carbs:null,fiber:sex==='male'?22:18};
     return { bmr: Math.round(bmr), tdee: Math.round(tdee), kcal, protein, fat, carbs, fiber: sex === 'male' ? 22 : 18 };
   }
-  function dayType(offset=0){const d=(new Date(KaradaPhase.today()).getUTCDay()+offset)%7;const sessions=Number(state.profile.sessions);if(state.profile.fatigue>=3&&offset===0)return 'recovery';if(sessions===2)return [2,5].includes(d)?'full':'recovery';if(sessions===4)return ({1:'upper',2:'lower',4:'upper',5:'lower'})[d]||'recovery';return ({1:'full',3:'upper',5:'lower'})[d]||'recovery'}
-  function currentWorkout(){const type=dayType();return type==='recovery'?[]:plans[state.profile.equipment][type]}
-  function mealData() {
-    const veg = state.profile.diet === 'vegetarian';
-    const fish = state.profile.diet === 'fish';
-    return [
-      { id:'breakfast', icon:'☀', name:'朝食', dish:'オートミール、ヨーグルト、バナナ、卵', share:26 },
-      { id:'lunch', icon:'昼', name:'昼食', dish:`ごはん、${veg ? '豆腐ステーキ' : fish ? '鮭の塩焼き' : '鶏むね肉のソテー'}、ブロッコリー、みそ汁`, share:34 },
-      { id:'dinner', icon:'夜', name:'夕食', dish:`ごはん、${veg ? '納豆と豆腐のそぼろ' : '鮭ときのこの蒸し焼き'}、ほうれん草、海藻サラダ`, share:31 },
-      { id:'snack', icon:'＋', name:'間食', dish:'無塩ナッツと牛乳または無調整豆乳', share:9 }
-    ];
+  // Preview choices stay in this tab only. Never write them into the food log.
+  let preview = {};
+  function choices(){
+    const date=KaradaPhase.today();
+    const key=[date,state.profile.diet,state.profile.equipment,state.profile.experience,state.profile.sessions,state.profile.fatigue,state.profile.startMode].join('/');
+    if(preview.key!==key) preview={key,date,menu:0,workout:0,recipes:{},moves:{}};
+    return preview;
   }
-  // 3日分の昼食の鶏肉を、選択した食事スタイルに応じて1日1パックまたは1切れに置換。
-  function neededFoods(){
+  function workoutAt(offset=0){
+    const current=choices();
+    const plan=KaradaHabit.plan(current.date,state.profile,state.workouts,offset,offset ? 0 : current.workout);
+    if(!offset)plan.exercises=plan.exercises.map(e=>current.moves[e[0]]||e);
+    return plan;
+  }
+  function showHabit(plan){
+    const date=KaradaPhase.today(), p=state.profile;
+    const today=state.workouts.find(r=>r.id===date);
+    const recent=state.workouts.filter(r=>r.id<=date).sort((a,b)=>b.id.localeCompare(a.id));
+    const week=recent.filter(r=>Date.parse(date)-Date.parse(r.id)<7*86400000);
+    const rest=plan.type==='recovery';
+    $('#habitTitle').textContent='直近7日で'+week.length+'日実施 · 累計'+recent.length+'日';
+    $('#habitCue').textContent=rest?'今日は休養日。次の予定日にまた始めましょう。':
+      KaradaHabit.cues[p.cue]+'に、まず「'+plan.exercises[0][0]+'」を1回。少しだけでも記録できます。';
+    const next=KaradaHabit.progress(state.workouts,p,new Date(Date.parse(date)+86400000).toISOString().slice(0,10));
+    $('#habitStatus').textContent=today?'今日 · '+KaradaHabit.ratings[today.rating]+' ／ 次回は段階 '+(next.level+1):
+      rest?'':(plan.easy && plan.level<15?'あと1回「余裕あり」で次の段階へ。':'')+'運動を終えたら、今日の感覚を記録しましょう。';
+    $('#habitHistory').innerHTML=recent.slice(0,7).map(r=>`<li>${esc(r.id)} · ${esc(KaradaHabit.ratings[r.rating])}<br>${esc(r.summary)}</li>`).join('');
+    const actions=$('#habitActions');
+    actions.replaceChildren();
+    const buttons=today?{undo:'今日の記録を取り消す'}:rest?{}:KaradaHabit.ratings;
+    for(const [rating,title] of Object.entries(buttons)){
+      const button=document.createElement('button');
+      button.type='button';button.className='btn ghost';button.textContent=title;button.dataset.rating=rating;
+      button.onclick=async()=>{
+        if(date!==KaradaPhase.today()){rollDay();return}
+        if(rating==='undo')state.workouts=state.workouts.filter(r=>r.id!==date);
+        else if(!state.workouts.some(r=>r.id===date)){
+          state.workouts.push({id:date,track:KaradaHabit.track(p),rating,
+            summary:rating==='small'?'短い運動':plan.exercises.map(e=>e[0]+' '+e[1]).join('、')});
+        }
+        renderToday();renderWeek();
+        toast(await save()?(rating==='undo'?'記録を取り消しました':'今日の運動を記録しました'):'保存状況を確認してください');
+      };
+      actions.append(button);
+    }
+  }
+  function mealData(offset=0){
+    const current=choices();
+    const date=new Date(Date.parse(current.date)+offset*86400000).toISOString().slice(0,10);
+    const goal=metrics(state.profile,KaradaPhase.calculate(state.profile).phase);
+    const proposed=KaradaRotation.meals(current.date,state.profile.diet,offset?0:current.menu,inStock,offset,goal,state.meals.filter(m=>m.date===date));
+    if(offset)return proposed;
+    return proposed.map(m=>({...m,...current.recipes[m.id]}));
+  }
+  function recipeOptions(slot){
     const diet=state.profile.diet;
-    return requirements.filter(r=>!(diet==='vegetarian'&&['chicken','salmon'].includes(r.id))&&!(diet==='fish'&&r.id==='chicken'))
-      .map(r=>diet==='vegetarian'&&r.id==='tofu'?{...r,qty:5}:diet==='fish'&&r.id==='salmon'?{...r,qty:5}:r);
+    const groups=slot==='breakfast'||slot==='snack'?[slot]:
+      diet==='vegetarian'?['plant']:diet==='fish'?['plant','fish']:['plant','fish','chicken'];
+    return KaradaRotation.catalog.filter(r=>groups.includes(r.group));
   }
+  function showRecipes(proposals){
+    for(const meal of proposals){
+      const note=$('#mealList [data-recipe="'+meal.id+'"]');
+      if(!note)continue;
+      const select=note.querySelector('select');
+      const options=recipeOptions(meal.id);
+      for(const r of options)select.add(new Option(r.dish,r.dish,false,r.dish===meal.dish));
+      select.onchange=()=>{
+        choices().recipes[meal.id]=options[select.selectedIndex];
+        renderToday();
+        const updated=$('#mealList [data-recipe="'+meal.id+'"]');
+        updated.open=true;
+        updated.querySelector('select').focus({preventScroll:true});
+      };
+    }
+  }
+  $('#nextMenu').onclick=()=>{choices().menu++;choices().recipes={};renderToday()};
+  $('#nextWorkout').onclick=()=>{choices().workout++;choices().moves={};renderToday();renderWeek()};
+  function neededFoods(){
+    const today=KaradaPhase.today();
+    return KaradaRotation.shopping([0,1,2].map(offset=>{
+      const date=new Date(Date.parse(today)+offset*86400000).toISOString().slice(0,10);
+      const logged=new Set(state.meals.filter(m=>m.date===date).map(m=>m.slot));
+      return mealData(offset).filter(m=>!logged.has(m.id));
+    }));
+  }
+  const foodKey=name=>String(name).normalize('NFKC').replace(/\s/g,'').replace(/^鶏胸肉$/,'鶏むね肉')
+    .replace(/^(ご飯|ごはん・米)$/,'ごはん').replace(/^たまご$/,'卵').replace(/^豆腐$/,'木綿豆腐');
   function inStock(r){
-    return state.inventory.reduce((n,x)=>n+((x.id===r.id||String(x.name).normalize('NFKC').trim()===r.name)&&x.unit===r.unit?Number(x.qty):0),0);
+    return state.inventory.reduce((n,x)=>n+((x.id===r.id||foodKey(x.name)===r.name)&&x.unit===r.unit?Number(x.qty):0),0);
   }
   function shopping(){
-    return neededFoods().map(r=>({...r,need:Math.max(0,Math.round((r.qty-inStock(r))*100)/100)})).filter(r=>r.need>0);
+    return neededFoods().map(r=>{
+      const need=Math.max(0,Math.round((r.qty-inStock(r))*100)/100);
+      return {...r,need,checkKey:r.id+'|'+need+r.unit};
+    }).filter(r=>r.need>0);
   }
   function showShopping(){
     const items=shopping();
-    const needed=new Set(items.map(r=>r.id));
+    const needed=new Set(items.map(r=>r.checkKey));
     state.checked=state.checked.filter(id=>needed.has(id));
     renderShop('#todayShop',items.slice(0,6));
     $('#shopCount').textContent='全'+items.length+'品中'+Math.min(items.length,6)+'品を表示';
@@ -614,25 +695,55 @@
     const goal = profile.targetWeight ? ` · 目標 ${kg(profile.targetWeight)}` : '';
     const estimate = plan.endDate ? ` · 試算 ${formatDate(plan.endDate)}` : '';
     $('#todayPhaseDetail').textContent = state.profileConfirmed ? body + goal + estimate : '入力例　' + body;
-    const type=dayType(),recovery=type==='recovery',r=readiness();$('#readiness').innerHTML=`${r}<small>点</small>`;$('#readinessRing').style.setProperty('--p',r+'%');$('#sleepMini').textContent=profile.sleep+'h';$('#fatigueMini').textContent=['','軽い','普通','強い'][profile.fatigue];
-    $('#heroLabel').textContent=recovery?'ACTIVE RECOVERY':'TODAY\'S FOCUS';$('#heroTitle').innerHTML=recovery?'今日は回復を、<br>トレーニングにする。':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]}を動かして、<br>気持ちよく強くなる。`;$('#heroText').textContent=recovery?'20〜30分の散歩とやさしいストレッチ。休むことも、次のトレーニングの一部です。':'フォームを優先し、各セットはあと2回できる余力を残して終えましょう。強い痛みが出たら中止してください。';
-    const list=currentWorkout();$('#workoutMeta').textContent=recovery?'回復日・散歩20〜30分':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]}・約${state.profile.experience==='beginner'?35:45}分`;$('#levelBadge').textContent={beginner:'初級',intermediate:'中級',advanced:'経験者'}[state.profile.experience];$('#exerciseList').innerHTML=recovery?'<div class="empty">ゆっくり散歩 20〜30分<br>会話できる程度の楽な強さで</div>':list.map((e,i)=>`<div class="exercise"><div class="num">${String(i+1).padStart(2,'0')}</div><div><b>${e[0]}</b><span>${e[2]}</span></div><em>${e[1]}</em></div>`).join('');
+    const training=workoutAt(),{type,label,exercises:list,level,available}=training,recovery=type==='recovery',r=readiness();$('#readiness').innerHTML=`${r}<small>点</small>`;$('#readinessRing').style.setProperty('--p',r+'%');$('#sleepMini').textContent=profile.sleep+'h';$('#fatigueMini').textContent=['','軽い','普通','強い'][profile.fatigue];
+    $('#heroLabel').textContent=recovery?'ACTIVE RECOVERY':'TODAY\'S FOCUS';$('#heroTitle').innerHTML=recovery?'今日は回復を、<br>トレーニングにする。':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]}を動かして、<br>気持ちよく強くなる。`;$('#heroText').textContent=recovery?'体調に合わせて短い散歩やストレッチを。休むことも、次のトレーニングの一部です。':'フォームを優先し、各セットはあと2回できる余力を残して終えましょう。強い痛みが出たら中止してください。';
+    $('#nextWorkout').hidden=recovery;$('#workoutMeta').textContent=recovery?'回復日・無理せず休む':`${{full:'全身',upper:'上半身',lower:'下半身'}[type]} ${label}・段階 ${level+1} · ${list.length}種目`;$('#levelBadge').textContent={beginner:'初級',intermediate:'中級',advanced:'経験者'}[state.profile.experience];$('#exerciseList').innerHTML=recovery?'<div class="empty">休養または短い散歩<br>会話できる程度の楽な強さで</div>':list.map((e,i)=>`<div class="exercise"><div class="num">${String(i+1).padStart(2,'0')}</div><div><b>${e[0]}</b><span>${e[2]}</span></div><em>${e[1]}</em></div>`).join('');
+    showHabit(training);
+    $('#exerciseHint').textContent=recovery?'':level<5?'まずは自重で1セット。途中で終えても大丈夫です。':'全100種目のうち、器具と経験に合う'+available.length+'種目から選択。回数は無理のない範囲で調整してください。';
+    const original=KaradaHabit.plan(choices().date,profile,state.workouts,0,choices().workout);
+    $$('#exerciseList .exercise').forEach((row,i)=>{
+      const name=original.exercises[i][0];
+      const family=available.find(e=>e.name===name).family;
+      const options=available.filter(e=>e.family===family);
+      const note=document.createElement('details');
+      note.className='recipe-note';
+      note.innerHTML='<summary>種目を変更</summary>';
+      const select=document.createElement('select');
+      select.setAttribute('aria-label',list[i][2]+'の種目');
+      for(const e of options)select.add(new Option(e.name,e.name,false,e.name===list[i][0]));
+      select.onchange=()=>{
+        const e=options[select.selectedIndex];
+        choices().moves[name]=[e.name,KaradaHabit.dose(e.count,level,i,list[i][1].split(' × ')[1]),e.target];
+        renderToday();
+        renderWeek();
+        $$('#exerciseList summary')[i].focus({preventScroll:true});
+      };
+      note.append(select);
+      row.children[1].append(note);
+    });
     const ss=stretches[recovery?'full':type];$('#stretchList').innerHTML=ss.map((s,i)=>`<label><input type="checkbox" data-stretch="${KaradaPhase.today()}|${s[0]}" ${state.stretchDone.includes(KaradaPhase.today()+'|'+s[0])?'checked':''}><span><b>${s[0]}</b><br><small>${s[1]}</small></span></label>`).join('');
     $('#calBadge').textContent = nf.format(m.kcal) + ' kcal目安';
     $('#calorieNote').textContent = `推定消費 ${nf.format(m.tdee)} kcal · ${phase}`;
-    KaradaDiary.renderToday(m, mealData());
+    const proposals=mealData();
+    KaradaDiary.renderToday(m,proposals);
+    showRecipes(proposals);
+    $('#nextMeals').innerHTML=[1,2].map(offset=>{
+      const dishes=mealData(offset).map(m=>'<p>'+m.name+' · '+esc(m.dish)+'</p>').join('');
+      return '<h4>'+(offset===1?'明日':'明後日')+'</h4>'+dishes;
+    }).join('');
+
     const used=neededFoods().filter(r=>inStock(r)>0).slice(0,5);
-    $('#useFromFridge').innerHTML=used.length?used.map(x=>`<div class="meal"><div class="meal-time">✓</div><div><h4>${x.name}</h4><p>在庫 ${Number(inStock(x).toFixed(2))}${x.unit}</p></div><strong>先に使う</strong></div>`).join(''):'<div class="empty">基本の献立に使える在庫はありません</div>';
+    $('#useFromFridge').innerHTML=used.length?used.map(x=>`<div class="meal"><div class="meal-time">✓</div><div><h4>${x.name}</h4><p>在庫 ${Number(inStock(x).toFixed(2))}${x.unit}</p></div><strong>先に使う</strong></div>`).join(''):'<div class="empty">3日分の提案に使える在庫はありません</div>';
     showShopping();
   }
-  function renderShop(sel,items){const el=$(sel);el.innerHTML=items.length?items.map(x=>`<label class="shop-item ${state.checked.includes(x.id)?'checked':''}"><input type="checkbox" data-shop="${x.id}" ${state.checked.includes(x.id)?'checked':''}><span>${x.name}</span><b>${x.need}${x.unit}</b></label>`).join(''):'<div class="empty">買い足しはありません</div>'}
+  function renderShop(sel,items){const el=$(sel);el.innerHTML=items.length?items.map(x=>`<label class="shop-item ${state.checked.includes(x.checkKey)?'checked':''}"><input type="checkbox" data-shop="${x.id}" ${state.checked.includes(x.checkKey)?'checked':''}><span>${x.name}</span><b>${x.need}${x.unit}</b></label>`).join(''):'<div class="empty">買い足しはありません</div>'}
   function renderFridge(){const body=$('#inventoryBody');body.innerHTML=state.inventory.length?state.inventory.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td><div class="qty"><button type="button" data-dec="${i}" aria-label="${esc(x.name)}を減らす">−</button>
       <input data-qty="${i}" aria-label="${esc(x.name)}の在庫（${esc(x.unit)}）" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(x.qty)}">
       <span>${esc(x.unit)}</span>
       <button type="button" data-inc="${i}" aria-label="${esc(x.name)}を増やす">＋</button></div></td><td><span class="fresh ${String(x.fresh).includes('2日')?'soon':''}">${esc(x.fresh||'登録済み')}</span></td><td><button class="btn ghost" data-del="${i}">削除</button></td></tr>`).join(''):'<tr><td colspan="4"><div class="empty">食材を追加してください</div></td></tr>';renderShop('#fullShop',shopping())}
   function renderWeek(){
     $('#weekInfo').textContent='週'+state.profile.sessions+'日設定 · 今日から7日間の予定。日数や疲労感は「からだ設定」で変更できます。';
-    const names=['日','月','火','水','木','金','土'],today=new Date(KaradaPhase.today()+'T12:00:00');$('#dayStrip').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);return `<div class="day ${o===0?'active':''}"><b>${names[d.getDay()]}</b><span>${d.getMonth()+1}/${d.getDate()}</span></div>`}).join('');$('#weekCards').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);const t=dayType(o),rec=t==='recovery',title=rec?'回復・モビリティ':({full:'全身トレーニング',upper:'上半身トレーニング',lower:'下半身トレーニング'})[t];return `<article class="card span${o===0?'12':'4'}"><div class="card-head"><div><h3>${o===0?'今日・':''}${names[d.getDay()]}曜日</h3><p>${rec?'散歩とストレッチ':'筋力トレーニング'}</p></div><span class="badge ${rec?'':'orange'}">${rec?'20〜30分':'35〜45分'}</span></div><h2 style="margin:0 0 8px;font-size:20px">${title}</h2><p style="margin:0;color:var(--muted);font-size:13px">${rec?'疲労を抜き、次の運動に備える日。座りっぱなしを避けます。':'同じ部位を連日追い込まず、フォームと回復を優先します。'}</p></article>`}).join('')}
+    const names=['日','月','火','水','木','金','土'],today=new Date(KaradaPhase.today()+'T12:00:00');$('#dayStrip').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);return `<div class="day ${o===0?'active':''}"><b>${names[d.getDay()]}</b><span>${d.getMonth()+1}/${d.getDate()}</span></div>`}).join('');$('#weekCards').innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date(today);d.setDate(today.getDate()+o);const {type:t,label,exercises}=workoutAt(o),rec=t==='recovery',title=rec?'回復・モビリティ':({full:'全身トレーニング',upper:'上半身トレーニング',lower:'下半身トレーニング'})[t];return `<article class="card span${o===0?'12':'4'}"><div class="card-head"><div><h3>${o===0?'今日・':''}${names[d.getDay()]}曜日</h3><p>${rec?'散歩とストレッチ':'筋力トレーニング'}</p></div><span class="badge ${rec?'':'orange'}">${rec?'休養':exercises.length+'種目'}</span></div><h2 style="margin:0 0 8px;font-size:20px">${title} ${label}</h2><p style="margin:0;color:var(--muted);font-size:13px">${rec?'疲労を抜き、次の運動に備える日。座りっぱなしを避けます。':exercises.map(e=>e[0]).join('、')}</p></article>`}).join('')}
   function updateGoalFields() {
     const hasTarget = $('#targetWeight').value !== '';
     $('#targetDate').disabled = !hasTarget;
@@ -790,7 +901,7 @@
     };
     renderAll();
   }});
-  document.addEventListener('change',e=>{if(e.target.dataset.stretch!=null){const n=e.target.dataset.stretch;state.stretchDone=state.stretchDone.filter(k=>String(k).startsWith(KaradaPhase.today()+'|'));state.stretchDone=e.target.checked?[...new Set([...state.stretchDone,n])]:state.stretchDone.filter(x=>x!==n);save()}if(e.target.dataset.shop){const id=e.target.dataset.shop;state.checked=e.target.checked?[...new Set([...state.checked,id])]:state.checked.filter(x=>x!==id);renderFridge();renderShop('#todayShop',shopping().slice(0,6));save()}});
+  document.addEventListener('change',e=>{if(e.target.dataset.stretch!=null){const n=e.target.dataset.stretch;state.stretchDone=state.stretchDone.filter(k=>String(k).startsWith(KaradaPhase.today()+'|'));state.stretchDone=e.target.checked?[...new Set([...state.stretchDone,n])]:state.stretchDone.filter(x=>x!==n);save()}if(e.target.dataset.shop){const id=shopping().find(r=>r.id===e.target.dataset.shop)?.checkKey;if(!id)return;state.checked=e.target.checked?[...new Set([...state.checked,id])]:state.checked.filter(x=>x!==id);renderFridge();renderShop('#todayShop',shopping().slice(0,6));save()}});
   $('#profileForm').addEventListener('input', () => {
     profileDirty = true;
     updateGoalFields();
@@ -814,12 +925,13 @@
   $('#resetFridge').onclick=async()=>{if(!confirm('現在の在庫'+state.inventory.length+'件をサンプル8件に入れ替え、買い物チェックを解除しますか？'))return;$('#undoFood').hidden=true;state.inventory=structuredClone(sampleInventory);state.checked=[];renderAll(false);if(await save())toast('サンプル在庫を読み込みました')};$('#clearChecks').onclick=()=>{state.checked=[];renderAll()};$('#regenPlan').onclick=()=>{const old=$('#weekCards').textContent;renderWeek();toast(old===$('#weekCards').textContent?'現在の設定では予定に変更はありません':'予定を更新しました')};
   $('#copyShop').onclick=()=>copyShopping(false);
   $('#copyAll').onclick=()=>copyShopping(true);
-  async function copyShopping(all){const text=shopping().filter(x=>all||!state.checked.includes(x.id)).map(x=>`・${x.name} ${x.need}${x.unit}`).join('\n');if(!text)return toast('コピーする食材がありません');try{await navigator.clipboard.writeText(text);toast('買い物リストをコピーしました')}catch{toast('コピーできませんでした')}};
+  async function copyShopping(all){const text=shopping().filter(x=>all||!state.checked.includes(x.checkKey)).map(x=>`・${x.name} ${x.need}${x.unit}`).join('\n');if(!text)return toast('コピーする食材がありません');try{await navigator.clipboard.writeText(text);toast('買い物リストをコピーしました')}catch{toast('コピーできませんでした')}};
   function completeState(saved) {
     return {
       profile: { ...defaultProfile, ...saved.profile },
       profileConfirmed: saved.profileConfirmed ?? Boolean(saved.profile),
       inventory: saved.inventory ?? [],
+      workouts: saved.workouts ?? [],
       checked: saved.checked ?? [],
       stretchDone: (saved.stretchDone??[]).filter(k=>String(k).startsWith(KaradaPhase.today()+'|')),
       customFoods: saved.customFoods ?? [],
@@ -844,6 +956,7 @@
   document.addEventListener('focusin',rollDay);
   setInterval(rollDay,30000);
   function startApp(data, local) {
+    preview={};
     const legacy = local && !data ? legacyState() : null;
     state = completeState(data ?? legacy ?? {});
     KaradaDiary.init(state, async message => {

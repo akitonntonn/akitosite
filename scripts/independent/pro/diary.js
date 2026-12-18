@@ -655,6 +655,7 @@ window.KaradaDiary = (() => {
         : '入力済みの食事で今日の目安に達しています。';
 
     const unlogged = suggestions.filter(meal => !items.some(item => item.slot === meal.id));
+    get('nextMenu').hidden = !unlogged.length || (!energy.unknown && remaining < 0.5);
     const totalWeight = unlogged.reduce((sum, meal) => sum + meal.share, 0);
     let allocated = 0;
     get('mealList').innerHTML = suggestions.map(meal => {
@@ -665,8 +666,13 @@ window.KaradaDiary = (() => {
       const budget = energy.unknown ? null : meal === unlogged.at(-1)
         ? Math.max(0, Math.round(remaining) - allocated) : Math.floor(remaining * meal.share / totalWeight);
       allocated += budget ?? 0;
+      const recipe=budget===0?'':`<details class="recipe-note" data-recipe="${meal.id}"><summary>材料・作り方・変更</summary>
+        <select aria-label="${meal.name}の料理"></select>
+        <p>1人分の目安 · ${meal.ingredients.map(r=>escape(r.name)+r.qty+r.unit+(r.unit==="g"||r.unit==="ml"?"":"（約"+r.grams+"g）")).join('、')}</p>
+        <p>主な材料の概算 約${meal.kcal} kcal・たんぱく質 ${meal.protein}g（食品成分表を使用。油・調味料を除く）</p>
+        <p>${escape(meal.method)}</p><p>調味料は別途。肉・魚介・卵は中心まで火を通してください。</p></details>`;
       const proposal = budget === 0 ? '食事量は空腹感や体調に合わせて調整してください。' : meal.dish;
-      return `<div class="meal"><div class="meal-time">${meal.icon}</div><div><h4>${meal.name}</h4><p>${proposal}</p>${budget > 0 ? `<p>配分の目安 約 ${nf.format(budget)} kcal</p>` : ''}</div><button class="btn ghost" data-log-slot="${meal.id}">記録</button></div>`;
+      return `<div class="meal"><div class="meal-time">${meal.icon}</div><div><h4>${meal.name}</h4><p>${proposal}</p>${budget > 0 ? `<p>配分の目安 約 ${nf.format(budget)} kcal</p>` : ''}${recipe}</div><button class="btn ghost" data-log-slot="${meal.id}">記録</button></div>`;
     }).join('');
 
     const examples = {

@@ -24,6 +24,8 @@ globalThis.KaradaBackup = (() => {
     return isObject(p) && ['male','female'].includes(p.sex) &&
       inRange(p.height, 130, 220) && inRange(p.weight, 35, 250) && inRange(p.age, 18, 80) &&
       ['gain','lose','maintain'].includes(p.goal) && [1.2, 1.375, 1.55, 1.725].includes(p.activity) &&
+      (p.startMode==null || ['auto','small','regular'].includes(p.startMode)) &&
+      (p.cue==null || ['free','brush','home','lunch','bath'].includes(p.cue)) &&
       ['beginner','intermediate','advanced'].includes(p.experience) &&
       ['body','dumbbell','gym'].includes(p.equipment) && [2, 3, 4].includes(p.sessions) &&
       inRange(p.sleep, 0, 14) && [1, 2, 3].includes(p.fatigue) &&
@@ -61,6 +63,8 @@ globalThis.KaradaBackup = (() => {
             inRange(row.nutrition.amount,0.01,2000) && Array.isArray(row.nutrition.values) &&
             row.nutrition.values.length===52 && row.nutrition.values.every(v=>v===null || v==='Tr' || inRange(v,0,100000000)))) &&
           ['kcal','protein','fat','carbs','fiber'].every(key => row[key] === null || inRange(row[key], 0, key === 'kcal' ? 10000 : 2000))) ||
+        !uniqueRows(data.workouts??[],r=>isDay(r.id)&&isText(r.track,80)&&
+          ['easy','steady','hard','small'].includes(r.rating)&&isText(r.summary,500)) ||
         !Array.isArray(data.checked) || !data.checked.every(id => isText(id, 100)) ||
         !Array.isArray(data.stretchDone) || !data.stretchDone.every(index => (Number.isInteger(index) && inRange(index, 0, 10)) || (isText(index,100) && isDay(index.split('|')[0]) && index.includes('|'))) ||
         (data.profileConfirmed != null && typeof data.profileConfirmed !== 'boolean')) {
@@ -68,7 +72,7 @@ globalThis.KaradaBackup = (() => {
     }
     return {
       customFoods: data.customFoods??[], profile: data.profile, inventory: data.inventory, meals: data.meals,
-      checked: data.checked, stretchDone: data.stretchDone, profileConfirmed: data.profileConfirmed
+      workouts:data.workouts??[], checked: data.checked, stretchDone: data.stretchDone, profileConfirmed: data.profileConfirmed
     };
   }
 
