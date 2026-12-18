@@ -96,12 +96,15 @@
   </header>
 
   <main id="view"></main>
+  <dialog id="phraseBook" aria-label="マイフレーズ"></dialog>
   <aside class="ad-slot" id="adSlot" hidden aria-label="広告"><div class="ad-head"><span>広告</span><button class="ad-off" id="adOff">広告を消す</button></div><div id="adBox"></div></aside>
   <p class="save-note" id="saveNote" data-st="local">進捗はこのブラウザに保存されています</p>
   <nav class="legal" id="legal" hidden><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法に基づく表記</a></nav>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<link rel="stylesheet" href="phrases.css">
+<script defer src="phrases.js"></script>
 <script>
 /* ================= 単語データ（基本の200件。続きは words.json の約1万件、使い切ったらAIで自動追加） ================= */
 const DAYS = [
@@ -159,7 +162,9 @@ async function loadExtra(){
       const j = await r.json();
       const seen = new Set(BANK.map(x=>x.ko.replace(/[\s?!.,~]/g,"")));
       EXTRA = j.items.filter(a=>!seen.has(a[1].replace(/[\s?!.,~]/g,""))).map(a=>({id:a[0],ko:a[1],ja:a[2],t:a[3],theme:j.themes[a[4]],pro:a[5]===1}));
-      extraState = "ok"; _idx = null; return true;
+      extraState = "ok"; _idx = null;
+      document.dispatchEvent(new Event("korean-bank-ready"));
+      return true;
     }catch(e){ await new Promise(r=>setTimeout(r, 1500*(k+1))); }
   }
   extraState = "error"; return false;
@@ -730,6 +735,7 @@ function homeHTML(){
       <div class="stat weak"><b>${weak.length}</b><span>苦手</span></div>
       <div class="stat ok"><b>${masteredCount()}</b><span>定着 ★4+</span></div>
     </div>
+    <button class="btn alt" id="myPhrases">マイフレーズ・テーマ別練習 ${S.phrases?.length ? "（"+S.phrases.length+"）" : ""}</button>
     <button class="btn big" id="go">エンドレス学習スタート  시작!</button>
     <div class="btn-row">
       <button class="btn alt" id="goShuffle" ${learned.length?"":"disabled"}>学習済みを全部シャッフル（${learned.length}）</button>

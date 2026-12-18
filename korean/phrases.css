@@ -1,0 +1,14 @@
+#phraseBook{width:min(94vw,510px);max-height:90dvh;border:0;border-radius:22px;padding:20px;color:var(--ink);background:#fff;box-sizing:border-box;overflow-wrap:anywhere}
+#phraseBook::backdrop{background:#17233388}
+#phraseBook header,#phraseBook section,#phraseBook form{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
+#phraseBook form{align-items:stretch;flex-direction:column}
+#phraseBook input,#phraseBook select{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid #bfcacb;padding:11px;border-radius:10px}
+#phraseBook button{font:inherit;cursor:pointer}
+#phraseBook button:disabled{opacity:.5}
+#phraseBook .line{display:block;width:100%;background:#f2f7f6;text-align:left;border:0;border-radius:12px;padding:12px;margin:6px 0;color:inherit}
+#phraseBook small{display:block;color:#536473;font-size:13px;line-height:1.6}
+#phraseBook .btn{font-weight:700;font-size:15px;flex:1;padding:11px}
+#phraseBook .plain{border:0;background:none;color:#17675b;padding:6px}
+#phraseBook h2{margin:0;font-size:19px}
+#phraseBook article{padding:24px 4px;text-align:center;font-size:23px;font-weight:bold}
+#phraseBook hr{border:0;border-top:1px solid #dce5e4;margin:18px 0}
