@@ -18,7 +18,9 @@ const freshState = () => ({
 });
 let S = freshState();
 let view = "home", sess = null, bookFilter = "all", bookQuery = "", confirmReset = false;
-let dict = webSpeechDict();
+const dict = createSpeechInput(SPEECH_LOCALE,
+  (text, item) => normalizeSpeech(text) === normalizeSpeech(item.en),
+  () => toast("英語を聞き取れました"));
 
 function TODAY(){
   const now = new Date();
@@ -173,6 +175,7 @@ function englishVoice(){
     || voices.find(voice => /^en(?:[-_]|$)/i.test(voice.lang));
 }
 function say(text, slow){
+  stopMic();
   if(!audioOK()) return;
   try {
     speechSynthesis.cancel();
@@ -483,7 +486,7 @@ function introHTML(it){
   return `<span class="intro-badge">NEW · ${esc(it.theme)}</span>
   <div class="prompt"><span class="ko" lang="en">${esc(it.en)}</span><span class="ja">${esc(it.ja)}</span>${tag(it.t)}</div>
   <div style="display:flex;justify-content:center;gap:12px;align-items:center">${spkBtn(it.en,true)}${audioOK()?`<button class="play" data-say="${esc(it.en)}" data-slow="1" aria-label="ゆっくり聞く" title="ゆっくり">🐢</button>`:""}</div>
-  ${dict?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声に出して言ってみる</span></button><div class="heard" id="heard">${esc(sess.heard||"")}</div></div>`:""}
+  ${dict?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声に出して言ってみる</span></button><div class="heard" id="heard" role="status">${esc(sess.heard||"")}</div></div>`:""}
   <div class="spacer"></div>
   <p class="hint">発音を聞いて、声に出して読んでみましょう。</p>
   <button class="btn big" id="gotIt">覚えた！ 次へ</button>`;
@@ -547,7 +550,7 @@ function tilesHTML(it){
   <div class="prompt"><span class="ja">${esc(it.ja)}</span>${tag(it.t)}</div>
   <div class="slots" id="slots">${cur.built.map(i=>`<button class="tile" data-unt="${i}" lang="en" ${sess.answered?"disabled":""}>${esc(cur.tiles[i].token)}</button>`).join("")}</div>
   <div class="pool">${cur.tiles.map(t=>`<button class="tile ${builtSet.has(t.i)?"used":""}" data-tile="${t.i}" lang="en" ${sess.answered || builtSet.has(t.i)?"disabled":""}>${esc(t.token)}</button>`).join("")}</div>
-  ${dict && !sess.answered ? `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声で答える</span></button><div class="heard" id="heard">${esc(sess.heard||"")}</div></div>`:""}
+  ${dict && !sess.answered ? `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声で答える</span></button><div class="heard" id="heard" role="status">${esc(sess.heard||"")}</div></div>`:""}
   <div class="spacer"></div>
   ${hintBtn(cur)}
   ${sess.answered?"":`<div class="btn-row"><button class="btn alt" id="giveUp">わからない</button><button class="btn" id="check" ${cur.built.length?"":"disabled"}>答え合わせ</button></div>`}`;
@@ -718,7 +721,9 @@ function howHTML(){
 }
 
 /* ================= イベント ================= */
+function stopMic(){ dict?.cancel(); }
 function bind(){
+  stopMic();
   document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say, b.dataset.slow?true:undefined));
   const on=(id,fn)=>{const el=document.getElementById(id); if(el) el.onclick=fn};
   on("go",()=>startSession("endless")); on("goWeak",()=>startSession("weak"));
@@ -760,7 +765,7 @@ function bind(){
   document.querySelectorAll("[data-unt]").forEach(b=>b.onclick=()=>{ const cur=current(); const i=+b.dataset.unt; cur.built=cur.built.filter(x=>x!==i); render(); });
   on("check",()=>{ const cur=current(), it=itemById(cur.id); const target=tilesFor(it); const built=cur.built.map(i=>cur.tiles[i].token); answer(built.length === target.length && built.every((token,i) => token === target[i])); });
   on("giveUp",()=>answer(false));
-  on("mic",toggleMic);
+  on("mic",()=>dict?.toggle());
   document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ bookFilter=b.dataset.f; render(); });
   const q=document.getElementById("q"); if(q){ q.oninput=()=>{ bookQuery=q.value; const pos=q.selectionStart; render(); const nq=document.getElementById("q"); nq.focus(); try{nq.setSelectionRange(pos,pos)}catch(e){} }; }
   on("goHow",()=>{ view="how"; render(); window.scrollTo({top:0}); });
@@ -776,94 +781,6 @@ document.addEventListener("keydown",e=>{
   if(/^[1-4]$/.test(e.key)){ const b=document.querySelectorAll("[data-pick]")[+e.key-1]; if(b && !sess.answered) b.click(); }
   if(e.key==="Enter" && !e.target.closest("button, a")){ const b=document.getElementById("next")||document.getElementById("gotIt")||document.getElementById("check"); if(b && !b.disabled){ e.preventDefault(); b.click(); } }
 });
-
-let micOn = false;
-let micUnsubs = [];
-function stopMic(){
-  micUnsubs.forEach(unsubscribe => unsubscribe());
-  micUnsubs = [];
-  if(micOn) dict?.cancel();
-  micOn = false;
-}
-function toggleMic(){
-  if(!dict) return;
-  if(micOn){ dict.stop(); return; }
-  const cur = current();
-  const it = itemById(cur.id);
-  let heard = "";
-  stopMic();
-  const show = text => { const el = $("#heard"); if(el) el.textContent = text; };
-  micUnsubs.push(dict.onPartial(({text}) => { if(text) show(text); }));
-  micUnsubs.push(dict.onFinal(({text}) => {
-    heard = text;
-    sess.heard = heard;
-    show(heard);
-    if(normalizeSpeech(heard) === normalizeSpeech(it.en)){
-      stopMic();
-      if(cur.kind === "intro"){
-        const button = $("#mic");
-        button.classList.remove("on");
-        button.querySelector("span").textContent = "もう一度言ってみる";
-        toast("英語を聞き取れました");
-      } else {
-        answer(true, {spoken:true});
-      }
-    }
-  }));
-  micUnsubs.push(dict.onState(({state,reason}) => {
-    micOn = state !== "idle";
-    const button = $("#mic");
-    if(button){
-      button.classList.toggle("on", micOn);
-      button.querySelector("span").textContent = micOn ? "聞いています… タップで終了"
-        : cur.kind === "intro" ? "声に出して言ってみる" : "声で答える";
-    }
-    if(state === "idle" && heard) toast(`「${heard}」と聞こえました。もう一度試せます`);
-    if(state === "idle" && reason === "upstream_error") toast("音声入力に接続できませんでした");
-  }));
-  if(audioOK()) speechSynthesis.cancel();
-  dict.start().catch(error => {
-    if(current() !== cur || !micUnsubs.length) return;
-    stopMic();
-    if(error.code === "not_granted") toast("マイクの使用を許可すると音声入力が使えます");
-    else if(error.code === "unavailable") toast("この環境では音声入力を使えません");
-  });
-}
-
-/* ブラウザの音声認識イベントをクイズ画面へ渡す。 */
-function webSpeechDict(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if(!SR) return null;
-  let rec=null, state="idle"; const hp=new Set(), hf=new Set(), hs=new Set();
-  const emit=(set,x)=>set.forEach(f=>{ try{ f(x) }catch(e){} });
-  const setS=(st,reason)=>{ state=st; emit(hs, reason?{state:st,reason}:{state:st}); };
-  const sub=set=>f=>{ set.add(f); return ()=>set.delete(f); };
-  return {
-    start(){
-      return new Promise((resolve,reject)=>{
-        try{
-          rec=new SR(); rec.lang = SPEECH_LOCALE;
-          rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
-          rec.onstart=()=>{ setS("listening"); resolve(); };
-          rec.onresult=e=>{ let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) emit(hf,{text:r[0].transcript}); else interim+=r[0].transcript; } emit(hp,{text:interim}); };
-          rec.onerror=e=>{ const code = (e.error==="not-allowed"||e.error==="service-not-allowed") ? "not_granted" : (e.error==="no-speech"||e.error==="aborted") ? "stopped" : "upstream_error";
-            if(state==="starting") reject({code}); setS("idle",code); };
-          rec.onend=()=>{ if(state!=="idle") setS("idle","stopped"); };
-          setS("starting"); rec.start();
-        }catch(err){ setS("idle","unavailable"); reject({code:"unavailable"}); }
-      });
-    },
-    stop(){ try { rec?.stop(); } catch {} },
-    cancel(){
-      const active = rec;
-      rec = null;
-      if(!active) return;
-      active.onstart = active.onresult = active.onerror = active.onend = null;
-      state = "idle";
-      try { active.abort(); } catch {}
-    },
-    onPartial:sub(hp), onFinal:sub(hf), onState:sub(hs)
-  };
-}
 
 /* ミックス復習や別タブで進めた記録を、学習中でなければ読み込み直す */
 window.addEventListener("storage", event => {

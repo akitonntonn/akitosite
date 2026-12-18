@@ -104,6 +104,7 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <link rel="stylesheet" href="phrases.css">
+<script src="speech.js"></script>
 <script defer src="phrases.js"></script>
 <script>
 /* ================= 単語データ（基本の200件。続きは words.json の約1万件、使い切ったらAIで自動追加） ================= */
@@ -445,6 +446,7 @@ function sayDevice(text, rate){
   }catch(e){ return false }
 }
 function say(text, slow){
+  stopMic();
   const rate = (slow ?? S.settings.slow) ? 0.75 : 0.95, eng = engine();
   if(tts && eng!=="device"){
     tts.speak(text,{language:"ko",rate}).catch(e=>{
@@ -540,6 +542,7 @@ function refill(){
 }
 function current(){ return sess && sess.q[sess.idx] }
 function nextItem(){
+  stopMic();
   sess.idx++; sess.answered=false; sess.picked=null; sess.heard="";
   if(sess.q.length - sess.idx < 4 || (sess.kind==="endless" && learnedItems().length < 10 && !sess.q.slice(sess.idx).some(x=>x.kind==="intro"))) refill();
   if(sess.idx >= sess.q.length) return finishSession();
@@ -552,7 +555,7 @@ function autoAudio(){
   else if(cur.mode==="listen") say(it.ko);
 }
 async function answer(ok, opts={}){
-  if(sess.answered) return; sess.answered=true;
+  if(sess.answered) return; stopMic(); sess.answered=true;
   const cur=current(), it=itemById(cur.id); const dt=(performance.now()-sess.shownAt)/1000;
   const first = !(cur.id in sess.firstTry);
   if(!S.cards[it.id]){ S.seq=(S.seq||0)+1; S.cards[it.id]={e:2.5,i:0,d:TODAY(),r:0,l:0,s:TODAY(),n:S.seq}; }
@@ -780,7 +783,7 @@ function introHTML(it){
   return `<span class="intro-badge">NEW · 새 ${it.t==="p"?"표현":"단어"}</span>
   <div class="prompt"><span class="ko">${esc(it.ko)}</span><span class="ja">${esc(it.ja)}</span>${tag(it.t)}</div>
   <div style="display:flex;justify-content:center;gap:12px;align-items:center">${spkBtn(it.ko,true)}${audioOK()?`<button class="play" data-say="${esc(it.ko)}" data-slow="1" aria-label="ゆっくり聞く" title="ゆっくり">🐢</button>`:""}</div>
-  ${dict?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声に出して言ってみる</span></button><div class="heard" id="heard">${esc(sess.heard||"")}</div></div>`:""}
+  ${dict?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声に出して言ってみる</span></button><div class="heard" id="heard" role="status">${esc(sess.heard||"")}</div></div>`:""}
   <div class="spacer"></div>
   <p class="hint">声に出して読むと記憶に残りやすくなります（プロダクション効果）</p>
   <button class="btn big" id="gotIt">覚えた！ 次へ</button>`;
@@ -876,7 +879,7 @@ function tilesHTML(it){
   <div class="prompt"><span class="ja">${esc(it.ja)}</span>${tag(it.t)}</div>
   <div class="slots" id="slots">${cur.built.map(i=>`<button class="tile" data-unt="${i}" ${sess.answered?"disabled":""}>${esc(cur.tiles[i].ch)}</button>`).join("")}</div>
   <div class="pool">${cur.tiles.map(t=>`<button class="tile ${builtSet.has(t.i)?"used":""}" data-tile="${t.i}" ${sess.answered?"disabled":""}>${esc(t.ch)}</button>`).join("")}</div>
-  ${dict && !sess.answered ? `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声で答える</span></button><div class="heard" id="heard">${esc(sess.heard||"")}</div></div>`:""}
+  ${dict && !sess.answered ? `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button class="mic" id="mic">${ICON_MIC}<span>声で答える</span></button><div class="heard" id="heard" role="status">${esc(sess.heard||"")}</div></div>`:""}
   <div class="spacer"></div>
   ${hintBtn(cur)}
   ${sess.answered?"":`<div class="btn-row"><button class="btn alt" id="giveUp">わからない</button><button class="btn" id="check" ${cur.built.length?"":"disabled"}>答え合わせ</button></div>`}`;
@@ -1095,7 +1098,9 @@ function howHTML(){
 }
 
 /* ================= イベント ================= */
+function stopMic(){ dict?.cancel(); }
 function bind(){
+  stopMic();
   document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say, b.dataset.slow?true:undefined));
   const on=(id,fn)=>{const el=document.getElementById(id); if(el) el.onclick=fn};
   on("go",()=>startSession("endless")); on("goWeak",()=>startSession("weak"));
@@ -1143,7 +1148,7 @@ function bind(){
   document.querySelectorAll("[data-unt]").forEach(b=>b.onclick=()=>{ const cur=current(); const i=+b.dataset.unt; cur.built=cur.built.filter(x=>x!==i); render(); });
   on("check",()=>{ const cur=current(), it=itemById(cur.id); const built=cur.built.map(i=>cur.tiles[i].ch).join(""); answer(norm(built)===norm(it.ko)); });
   on("giveUp",()=>answer(false));
-  on("mic",toggleMic);
+  on("mic",()=>dict?.toggle());
   document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ bookFilter=b.dataset.f; render(); });
   const q=document.getElementById("q"); if(q){ q.oninput=()=>{ bookQuery=q.value; const pos=q.selectionStart; render(); const nq=document.getElementById("q"); nq.focus(); try{nq.setSelectionRange(pos,pos)}catch(e){} }; }
   document.querySelectorAll("[data-eng]").forEach(b=>b.onclick=()=>{ S.settings.engine=b.dataset.eng; if(b.dataset.eng==="device") ttsDenied=false; persist(); render(); say("안녕하세요"); });
@@ -1161,52 +1166,11 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Enter"){ const b=document.getElementById("next")||document.getElementById("gotIt")||document.getElementById("check"); if(b && !b.disabled){ e.preventDefault(); b.click(); } }
 });
 
-/* 発音チェック（dictation） */
-let micOn=false, micUnsubs=[];
-function stopMic(){ if(dict && micOn){ dict.stop().catch(()=>{}); } micOn=false; }
-function toggleMic(){
-  if(!dict) return;
-  if(micOn){ dict.stop().catch(()=>{}); return; }
-  const cur=current(), it=itemById(cur.id); let heard="";
-  micUnsubs.forEach(u=>u()); micUnsubs=[];
-  micUnsubs.push(dict.onPartial(({text})=>{ const el=document.getElementById("heard"); if(el) el.textContent=(heard+" "+text).trim(); }));
-  micUnsubs.push(dict.onFinal(({text})=>{ heard=(heard+text).trim(); sess.heard=heard; const el=document.getElementById("heard"); if(el) el.textContent=heard;
-    const sim=similarity(heard,it.ko);
-    if(sim>=0.8){ dict.stop().catch(()=>{});
-      if(cur.kind==="intro"){ toast("발음 좋아요！ 発音ばっちり"); sess.xp+=addXP(5); }
-      else if(!sess.answered){ answer(true,{spoken:true}); }
-    } }));
-  micUnsubs.push(dict.onState(({state,reason})=>{ micOn = state!=="idle"; const b=document.getElementById("mic"); if(b){ b.classList.toggle("on",micOn); b.querySelector("span").textContent = micOn?"聞いています… タップで終了":(cur.kind==="intro"?"声に出して言ってみる":"声で答える"); }
-    if(state==="idle" && heard && similarity(heard,it.ko)<0.8 && reason!=="hidden"){ toast(`「${heard}」と聞こえました。もう一度！`); } }));
-  dict.start({language:"ko"}).catch(e=>{ micOn=false; if(e && (e.code==="not_granted"||e.code==="unavailable")){ dict=null; toast("この環境では発音チェックを使えません"); render(); } });
-}
-
-/* ブラウザ標準の音声認識（claude.ai の外で開いたときの発音チェック）。dictation と同じ形で使えるようにする */
-function webSpeechDict(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if(!SR) return null;
-  let rec=null, state="idle"; const hp=new Set(), hf=new Set(), hs=new Set();
-  const emit=(set,x)=>set.forEach(f=>{ try{ f(x) }catch(e){} });
-  const setS=(st,reason)=>{ state=st; emit(hs, reason?{state:st,reason}:{state:st}); };
-  const sub=set=>f=>{ set.add(f); return ()=>set.delete(f); };
-  return {
-    start(opts={}){
-      return new Promise((resolve,reject)=>{
-        try{
-          rec=new SR(); rec.lang = (!opts.language || opts.language==="ko") ? "ko-KR" : opts.language;
-          rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
-          rec.onstart=()=>{ setS("listening"); resolve(); };
-          rec.onresult=e=>{ let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) emit(hf,{text:r[0].transcript}); else interim+=r[0].transcript; } emit(hp,{text:interim}); };
-          rec.onerror=e=>{ const code = (e.error==="not-allowed"||e.error==="service-not-allowed") ? "not_granted" : (e.error==="no-speech"||e.error==="aborted") ? "stopped" : "upstream_error";
-            if(state==="starting") reject({code}); setS("idle",code); };
-          rec.onend=()=>{ if(state!=="idle") setS("idle","stopped"); };
-          setS("starting"); rec.start();
-        }catch(err){ setS("idle","unavailable"); reject({code:"unavailable"}); }
-      });
-    },
-    stop(){ try{ rec && rec.stop(); }catch(e){} return Promise.resolve(); },
-    active(){ return state!=="idle"; },
-    onPartial:sub(hp), onFinal:sub(hf), onState:sub(hs)
-  };
+function koreanSpeech(dictation) {
+  return createSpeechInput("ko-KR", (text, item) => similarity(text, item.ko) >= 0.8, () => {
+    toast("韓国語を聞き取れました");
+    sess.xp += addXP(5);
+  }, dictation);
 }
 
 /* ================= 不具合の記録と自動復旧 ================= */
@@ -1248,9 +1212,9 @@ window.addEventListener("storage", e=>{
 if(!IN_CLAUDE){ document.getElementById("legal").hidden=false; document.getElementById("adOff").onclick=()=>{ view="me"; render(); const el=document.getElementById("prem"); if(el) el.scrollIntoView({block:"start"}); }; if(!window.AKTAccess)premBoot(); }
 if('speechSynthesis' in window){ try{ let lastVoice=null; speechSynthesis.onvoiceschanged=()=>{ const v=koVoice(); const key=v?v.name:""; if(key!==lastVoice){ lastVoice=key; safeRender(); } } }catch(e){} }
 (async()=>{
-  if(!IN_CLAUDE){ dict = webSpeechDict(); safeRender(); return; }
+  if(!IN_CLAUDE){ dict = koreanSpeech(); safeRender(); return; }
   const [dbNs, userNs, ttsNs, dictNs, smp] = await Promise.all(["db","user","tts","dictation","sample"].map(n=>window.claude.use(n).catch(()=>null)));
-  tts = ttsNs; dict = dictNs; sampleFn = smp;
+  tts = ttsNs; dict = koreanSpeech(dictNs); sampleFn = smp;
   if(dbNs && userNs){
     setSync("connecting");
     try{ userId = await userNs.id(); }catch(e){}
