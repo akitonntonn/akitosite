@@ -37,8 +37,12 @@ def publish(page, write):
     for slug, subject, title, description, body, target, action in ARTICLES:
         path = f"{index}{slug}/"
         title = escape(title)
+        section = {"韓国語":"korean", "英語":"english", "名著クイズ":"meicho", "AKTクイズ":"quiz"}[subject]
+        practice = f'<a class="button" href="/{section}/">{subject}を開く →</a>'
+        related = f'<p><a href="{target}">{action}</a></p>' if target != f"/{section}/" else ""
+
         trail = f'<nav class="crumbs" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li><a href="{index}">学習記事</a></li><li aria-current="page">{subject}</li></ol></nav>'
-        content = f'{trail}<article><h1>{title}</h1>{body}<p><a href="{target}">{action} →</a></p></article>'
+        content = f'{trail}<article><h1>{title}</h1>{body}<section><h2>クイズで練習する</h2>{practice}{related}<p><a href="{index}">学習記事の一覧へ</a></p></section></article>'
         write(path.strip("/")+"/index.html", page(path, title+"｜AKT語学", description, content))
         cards.append(f'<li><h2><a href="{path}">{title}</a></h2><p>{description}</p></li>')
         paths.append(path)

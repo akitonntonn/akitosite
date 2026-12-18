@@ -15,5 +15,8 @@
       <img src="/quiz/icon-192.png" width="72" height="72" alt="">
       <div><h2>AKTクイズ</h2><p>板書やノートの写真から出題。<br>合計50問まで無料で保存。</p></div></a>
   </div>
-  <a class="mix-link" href="/mix/">ミックス復習を開く →</a>
+  <nav class="hub-more" aria-label="その他の学び方">
+    <a href="/articles/">学習記事を読む →</a>
+    <a href="/mix/">ミックス復習を開く →</a>
+  </nav>
 </div>

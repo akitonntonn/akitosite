@@ -203,3 +203,5 @@ main .prem-notice{text-align:right;margin:16px 0;font-size:.88rem}
   .subjects p{font-size:.84rem;margin-top:3px}
   .mix-link{margin-top:12px}
 }
+
+.hub-more{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:16px}.hub-more a{padding:10px 2px;font-size:.95rem}
