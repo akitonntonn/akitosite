@@ -61,10 +61,16 @@ study = Path(__file__).parent / "dist/languages"
 home = (study / "index.html").read_text()
 sitemap = (study / "sitemap.xml").read_text()
 assert len({s["slug"] for s in SCENES}) == 6
-assert "{{" not in home
+catalog = (study / "lessons/index.html").read_text()
+assert "{{" not in home + catalog
+assert 'class="drill"' not in home and 'class="scene"' not in home
+assert 'href="/lessons/"' in home and 'href="/premium/"' in home
+assert "https://aktlanguages.com/lessons/" in sitemap
+assert 'aria-label="パンくず"' in catalog and 'aria-label="パンくず"' in (study/"premium/index.html").read_text()
+assert catalog.count('class="scene"') == 6 and 'id="practice"' in catalog
 for scene in SCENES:
     path = f'/lessons/{scene["slug"]}/'
-    assert path in home and f"https://aktlanguages.com{path}" in sitemap
+    assert path in catalog and f"https://aktlanguages.com{path}" in sitemap
     text = (study / path.strip("/") / "index.html").read_text()
     assert f'rel="canonical" href="https://aktlanguages.com{path}"' in text
     assert text.count('class="phrase"') == (len(scene["lines"]) + 1) * 2

@@ -175,3 +175,31 @@ main .prem-notice{text-align:right;margin:16px 0;font-size:.88rem}
 .max-entry a{color:#b7f6df;font-weight:bold;font-size:14px}
 .max-entry a:first-child{background:#8aebce;color:#10323c;border-radius:12px;padding:12px 19px;text-decoration:none}
 @media(max-width:680px){.max-entry{display:grid;gap:15px}}
+
+/* Four study areas */
+.hub{max-width:940px;margin:auto;padding:clamp(32px,6vw,78px) 0 38px}
+.hub h1{font-size:clamp(1.65rem,4vw,2.55rem);letter-spacing:-.04em}
+.hub>p{color:#53676d;margin:7px 0 30px}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.subjects a{display:flex;align-items:center;gap:22px;background:var(--wash);padding:32px 25px;border-radius:22px;color:var(--tone);text-decoration:none;border:1px solid color-mix(in srgb,var(--tone) 14%,transparent)}
+.subjects a:hover,.subjects a:focus-visible{border-color:currentColor}
+.subjects img{border-radius:24%;flex:none}
+.subjects h2{font-size:1.45rem}
+.subjects p{font-weight:500;font-size:.93rem;color:#344956;line-height:1.65;margin-top:7px}
+.subjects a:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:auto;flex:none}
+.mix-link{display:table;margin:24px auto 0;padding:10px;font-size:.95rem}
+.crumbs{margin:12px 0}
+.crumbs+.opening{padding-top:16px}
+@media(max-width:930px){
+  .subjects a{padding:22px 16px;gap:14px}
+  .subjects img{width:54px;height:54px}
+}
+@media(max-width:760px){
+  .hub{max-width:500px;padding:26px 0 12px}
+  .hub>p{margin:4px 0 20px;font-size:.87rem}
+  .subjects{grid-template-columns:1fr;gap:12px}
+  .subjects a{padding:17px 18px 17px 15px;border-radius:17px}
+  .subjects h2{font-size:1.17rem}
+  .subjects p{font-size:.84rem;margin-top:3px}
+  .mix-link{margin-top:12px}
+}

@@ -39,7 +39,7 @@
   // No external assets, click tracking, or third-party scripts for house ads.
   const spots=[
     ["旅先のカフェで、どう頼む？","韓国語と英語の会話を、音声で練習。","カフェ","/lessons/cafe/"],
-    ["次の旅に、ひとこと。","電車からホテルまで、6つの場面で会話練習。","旅行","/#lessons"],
+    ["次の旅に、ひとこと。","電車からホテルまで、6つの場面で会話練習。","旅行","/lessons/"],
     ["耳で覚える、旅の会話。","韓国語と英語を切り替えて、聞き比べよう。","リスニング","/lessons/train/"]
   ];
   function house(){

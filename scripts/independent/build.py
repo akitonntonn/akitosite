@@ -78,23 +78,35 @@ def copy(path, dest=None):
     shutil.copyfile(ROOT / path, target)
 
 
-NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/#lessons", "場面別会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ"), ("/premium/", "料金")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
+NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/lessons/", "日常会話"), ("/meicho/", "名著クイズ"), ("/quiz/", "AKTクイズ"), ("/premium/", "料金")] if STUDY else [("/guide/", "使い方"), ("/recipes/", "レシピ"), ("/plans/", "Proを見る")]
 FOOT = [("/premium/", "プレミアム"), ("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー"), ("/sales/", "特商法表記")]
 FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://kondate.akitosite.com/move/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
 def navigation(path, footer=False):
+    compact = STUDY and not footer and (path in ("/", "/premium/") or path.startswith("/lessons/"))
+    items = FOOT if footer else NAV
+    if compact:
+        items = [(url,label) for url,label in items if url in ("/lessons/", "/premium/")]
     links = "".join('<a href="{}"{}>{}</a>'.format(url, ' aria-current="page"' if url == path else '', label)
-                    for url, label in (FOOT if footer else NAV))
+                    for url, label in items)
     tag, css, section = ("footer", "end", "links") if footer else ("header", "top", "nav")
     icon = "語" if STUDY else "食"
-    return f'''<{tag} class="sf-{css}"><div class="sf-in">
+    return f'''<{tag} class="sf-{css}"{' data-compact' if compact else ''}><div class="sf-in">
     <a class="sf-logo" href="/"><span aria-hidden="true">{icon}</span>{NAME}</a>
     <nav class="sf-{section}" aria-label="{'関連リンク' if footer else 'サイト内メニュー'}">{links}</nav>
     </div></{tag}>'''
 
 
 def page(path, title, description, content, noindex=False):
+    if STUDY and (path.startswith("/lessons/") or path == "/premium/"):
+        current = "料金" if path == "/premium/" else "日常会話"
+        parent = ""
+        if path.startswith("/lessons/") and path != "/lessons/":
+            current = re.search(r"<h1>(.*?)</h1>", content).group(1)
+            parent = '<li><a href="/lessons/">日常会話</a></li>'
+        content = (f'<nav class="crumbs" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li>'
+                   f'{parent}<li aria-current="page">{current}</li></ol></nav>' + content)
     image = "/assets/share/languages.png" if STUDY else "/og.png"
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     return f'''<!doctype html>
@@ -123,7 +135,7 @@ def app_html(src, path):
         html = html.replace("AKITO SAKAI | Creative Hub", "AKT語学")
         if src in ("korean/index.html", "english/index.html"):
             lang = "韓国語" if src.startswith("korean") else "英語"
-            help_text = f'<noscript><p>単語クイズにはJavaScriptが必要です。<a href="/#lessons">場面別会話</a>では{lang}の例文と日本語の解説をそのまま読めます。</p></noscript>'
+            help_text = f'<noscript><p>単語クイズにはJavaScriptが必要です。<a href="/lessons/">場面別会話</a>では{lang}の例文と日本語の解説をそのまま読めます。</p></noscript>'
             html = html.replace('<!-- /site-frame:header -->','<!-- /site-frame:header -->'+help_text)
         if src == "english/index.html":
             html = html.replace('<script src="membership.js" defer></script>', '')
@@ -188,6 +200,16 @@ if STUDY:
       .sf-top .sf-logo{font-size:.88rem;gap:6px}
 
     }
+    """
+    frame += """
+    .crumbs ol{list-style:none;display:flex;align-items:center;flex-wrap:wrap;padding:0;margin:0;font-size:.87rem;line-height:1.6}
+    .crumbs li{display:flex;align-items:center;color:#50616a;min-height:42px}
+    .crumbs li+li:before{content:"›";margin:0 .65em;color:#63777e}
+    .crumbs a{display:inline-flex;align-items:center;min-height:42px;color:#076757;text-underline-offset:3px}
+    .sf-top[data-compact] .sf-in{display:flex;align-items:center;justify-content:space-between;padding-block:7px}
+    .sf-top[data-compact] .sf-nav{width:auto;gap:0}
+    .sf-top[data-compact] .sf-nav a{font-size:.9rem;min-height:42px;padding:0 10px}
+    .sf-top[data-compact] .sf-nav a+a:before{content:"";border-left:1px solid #8ea5ac;margin-right:20px;height:1em}
     """
 write("assets/site-frame.css", frame if STUDY else frame + "\n" + read(HERE / "promo.css"))
 copy(HERE / "guide.css", "assets/guide.css")

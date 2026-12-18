@@ -1,4 +1,8 @@
 (() => {
+  if(location.pathname==="/" && ["#lessons","#practice"].includes(location.hash)){
+    location.replace("/lessons/"+location.search+location.hash);
+    return;
+  }
   const one = (selector, root=document) => root.querySelector(selector);
   const make = (tag, text, cls) => {
     const el = document.createElement(tag);

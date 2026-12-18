@@ -44,7 +44,7 @@ def dialogue(row):
 
 def lesson(i,s):
     nxt=SCENES[(i+1)%len(SCENES)]
-    return f"""<article class="lesson"><a href="/#lessons" class="back">← 場面別会話の一覧</a>
+    return f"""<article class="lesson">
     <div class="lessonhead" style="background:{s['color']}"><div><div class="eyebrow">LESSON {i+1:02} / {len(SCENES):02}</div>
     <h1>{s['title']}</h1></div>{icon(s)}</div>
     <p>{s['intro']}</p>
@@ -57,19 +57,20 @@ def lesson(i,s):
     <section><h2>条件を変えて言ってみよう</h2><p>{s['swap']}</p>
     <ul class="dialogue">{dialogue(('応用',*s['extra']))}</ul></section>
     {quiz([s])}
-    <div class="onward"><a href="/#lessons">一覧に戻る</a><a href="/lessons/{nxt['slug']}/">次は「{nxt['title']}」 →</a></div>
+    <div class="onward"><a href="/lessons/">一覧に戻る</a><a href="/lessons/{nxt['slug']}/">次は「{nxt['title']}」 →</a></div>
     <p class="note">例文の修正やご意見は<a href="/about/#contact">運営者へ</a>。教材更新日　2026年12月16日</p></article>"""
 
 
 def publish(page,write,read,here):
-    paths=["/about/"]
+    paths=["/about/", "/lessons/"]
     for file in ("talk.css","talk.js"):
         write("assets/"+file, read(here/file))
     def render(path,title,desc,body):
         html=page(path,title,desc,body)
         html=html.replace("</head>",'<link rel="stylesheet" href="/assets/talk.css"><script src="/assets/talk.js" defer></script></head>')
         write(path.lstrip("/")+"index.html",html)
-    render("/", "AKT語学｜韓国語・英語の会話練習、名著クイズと自作問題集", "旅先の6場面で韓国語と英語の会話を聞き比べ、表現の違いをクイズで練習。名著の4択クイズや、講義ノートの写真から自分で作れる問題集も。登録不要。",home(read(here/"language.inc")))
+    render("/", "AKT語学｜韓国語・英語・名著クイズ・AKTクイズ", "韓国語と英語の単語や会話、名著の4択クイズ、ノート写真から作る問題集。4つの分野から選んで無料で練習できます。", read(here/"language.inc"))
+    render("/lessons/", "韓国語と英語の日常会話｜AKT語学", "旅先の6場面で韓国語と英語の会話を聞き比べ、表現の違いをクイズで練習。登録不要。", home(read(here/"conversation.inc")))
     for i,s in enumerate(SCENES):
         path="/lessons/"+s["slug"]+"/"
         paths.append(path)
