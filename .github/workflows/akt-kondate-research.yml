@@ -1,0 +1,112 @@
+name: AKT Kondate reviewed research
+on:
+  schedule:
+    - cron: '30 21 * * *'
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/akt-kondate-research.yml]
+permissions:
+  contents: read
+concurrency:
+  group: akt-kondate-research
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      slug: ${{ steps.article.outputs.slug }}
+      revision: ${{ steps.article.outputs.revision }}
+      day: ${{ steps.article.outputs.day }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/independent-sites
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            kondate
+            assets
+            web
+            functions
+            about
+      - id: article
+        working-directory: scripts/independent
+        run: |
+          set -eu
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          import os, json, re
+          now = datetime.now(timezone(timedelta(hours=9)))
+          day = now.date().isoformat()
+          live = Path('kondate_research')
+          def matches(folder):
+              return [p for p in folder.glob('*.json') if json.loads(p.read_text())['date']==day]
+          if matches(live):
+              print('Today is already published', day)
+          elif os.environ['GITHUB_EVENT_NAME']=='push' or (now.hour,now.minute)<(6,30):
+              print('Validation only')
+          else:
+              pending = matches(Path('kondate_reviewed'))
+              if len(pending)!=1: raise SystemExit('Expected one reviewed article for '+day)
+              src = pending[0]
+              if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*',src.stem): raise ValueError('Invalid slug')
+              dest = live/src.name
+              if dest.exists(): raise ValueError('Slug already published')
+              src.rename(dest)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                  print('slug='+src.stem,file=f)
+                  print('day='+day,file=f)
+          PY
+          python3 build.py kondate
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          root=Path('dist/kondate')
+          index=(root/'articles/index.html').read_text()
+          sitemap=(root/'sitemap.xml').read_text()
+          for p in Path('kondate_research').glob('*.json'):
+              path='/articles/'+p.stem+'/'
+              html=(root/path.strip('/')/'index.html').read_text()
+              info=json.loads(p.read_text())
+              assert path in sitemap and path in index
+              assert 'https://doi.org/'+info['source']['doi'] in html
+              assert json.loads(re.search(r'application/ld\+json">(.*?)</script>',html)[1])['@graph'][1]['headline']==info['title']
+          PY
+  publish:
+    needs: validate
+    if: needs.validate.outputs.slug != '' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/independent-sites
+          sparse-checkout: scripts/independent/kondate_reviewed
+      - working-directory: scripts/independent
+        env:
+          SLUG: ${{ needs.validate.outputs.slug }}
+          DAY: ${{ needs.validate.outputs.day }}
+          REV: ${{ needs.validate.outputs.revision }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$REV"
+          test "$(TZ=Asia/Tokyo date +%F)" = "$DAY"
+          [[ "$SLUG" =~ ^[a-z0-9-]+$ ]]
+          git -C ../.. sparse-checkout add scripts/independent/kondate_research
+          git mv "kondate_reviewed/$SLUG.json" "kondate_research/$SLUG.json"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish reviewed AKT Kondate research for $DAY"
+          git push origin HEAD:release/independent-sites
+          for attempt in {1..24}; do
+            if curl --max-time 10 -fsS "https://aktkondate.com/articles/$SLUG/" -o /tmp/note && grep -q "$DAY" /tmp/note &&
+               curl --max-time 10 -fsS https://aktkondate.com/sitemap.xml -o /tmp/map && grep -q "/articles/$SLUG/" /tmp/map; then exit 0; fi
+            sleep 10
+          done
+          exit 1
