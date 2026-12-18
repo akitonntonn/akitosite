@@ -61,7 +61,7 @@ def write(path, text):
         text = text.replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099">\n</head>')
     if STUDY and str(path).endswith(".html") and path not in ("move/index.html", "transfer/index.html", "404.html"):
         text = text.replace("</body>", '<script src="/assets/move-link.js" defer></script></body>')
-    if not STUDY and str(path) in ("index.html", "pro/index.html", "plans/index.html", "recipes/index.html", "guide/index.html", "guide/eggs/index.html", "guide/chicken/index.html"):
+    if not STUDY and (str(path).startswith("articles/") or str(path) in ("index.html", "pro/index.html", "plans/index.html", "recipes/index.html", "guide/index.html", "guide/eggs/index.html", "guide/chicken/index.html")):
         text = text.replace("</head>", '<script src="/assets/kondate-metrics.js" defer></script></head>',1)
     dest = OUT / path
     dest.parent.mkdir(exist_ok=True, parents=True)
@@ -82,6 +82,8 @@ NAV = [("/korean/", "韓国語"), ("/english/", "英語"), ("/lessons/", "日常
 FOOT = [("/premium/", "プレミアム"), ("/korean/privacy", "プライバシー"), ("/korean/terms", "利用規約"), ("/korean/tokushoho", "特商法表記")] if STUDY else NAV + [("/privacy/", "プライバシー"), ("/sales/", "特商法表記")]
 if STUDY:
     FOOT = [("/articles/", "学習記事")] + FOOT
+if not STUDY:
+    FOOT = [("/articles/", "健康論文")] + FOOT
 FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://kondate.akitosite.com/move/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
@@ -314,9 +316,14 @@ if STUDY:
     write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*","/api/plans/*"], "exclude": []}))
 else:
     from meal_guides import GUIDES, shopping_article
+    from kondate_articles import publish as publish_research
     urls = ["/", "/guide/", "/recipes/", "/plans/"]
+    urls += publish_research(page, write, ORIGIN)
+    for asset in ("research.css", "research.js"):
+        copy(HERE / asset, "assets/" + asset)
     copy(HERE / "kondate-metrics.js", "assets/kondate-metrics.js")
-    tips = '<section class="band wrap"><h2>買い物前の早見表</h2>'
+    tips = '<section class="band wrap"><h2>健康論文を読む</h2><p><a href="/articles/">食事・運動・習慣づくりの研究をやさしく解説 →</a></p></section>'
+    tips += '<section class="band wrap"><h2>買い物前の早見表</h2>'
     for slug, (title, description, article) in GUIDES.items():
         path = f"/guide/{slug}/"
         urls.append(path)

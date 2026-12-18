@@ -12,7 +12,10 @@ async function main(){
  assert.equal(await hit('invalid','visit'),400);assert.equal(await hit('x','invalid'),400);
  assert.equal(db.prepare('select sum(hits) as hits from kondate_daily').get().hits,2);
  const urls=Array.from(fs.readFileSync(dist+'/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]);
- assert.equal(urls.length,6);
+ const base=['/','/guide/','/recipes/','/plans/','/guide/chicken/','/guide/eggs/','/articles/'];
+ const articles=fs.readdirSync(dist+'/articles',{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>'/articles/'+f.name+'/');
+ assert(articles.length>0);
+ assert.deepEqual([...urls].sort(),[...base,...articles].map(p=>origin+p).sort());
  for(const [engine,width] of [[require('playwright').webkit,320],[require('playwright').chromium,390]]){
   const browser=await engine.launch();
   try{
