@@ -55,7 +55,7 @@ qty.addEventListener('input',recalc);window.addEventListener('pageshow',recalc);
 <tbody>
 <tr><th scope="row">料金</th><td>0円</td><td><span>月額480円</span><span>（税込）</span></td></tr>
 <tr><th scope="row">食事</th><td><span>献立と</span><span>栄養の目安</span></td><td><span>食事記録と</span><span>目標との差</span></td></tr>
-<tr><th scope="row">買い物</th><td><span>手持ちの</span><span>食材を除外</span></td><td><span>在庫を引き</span><span>不足分を計算</span></td></tr>
+<tr><th scope="row">買い物</th><td><span>入力した量で</span><span>不足分を計算</span></td><td><span>保存した在庫で</span><span>不足分を計算</span></td></tr>
 <tr><th scope="row">運動</th><td>なし</td><td><span>筋トレと</span><span>ストレッチ</span></td></tr>
 <tr><th scope="row">保存先</th><td>このブラウザ</td><td><span>クラウドで</span><span>端末間同期</span></td></tr>
 <tr><th scope="row">広告</th><td><span>一部で</span><span>許可時のみ</span></td><td><span>ログイン中は</span><span>非表示</span></td></tr>

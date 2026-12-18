@@ -203,10 +203,10 @@ footer p{margin:0 0 6px;max-width:70ch}
     </div>
     <p id="weightError" role="alert" hidden></p><p class="lab">気になる症状（いくつでも）</p>
     <div class="chips" id="chips"></div>
-    <label>家にある・余っている食材（、で区切る）<input id="home" placeholder="例：キャベツ、卵、豆腐、鶏むね肉"></label>
+    <label>家にある・余っている食材（、で区切る）<input id="home" placeholder="例：卵1個、鶏むね肉150g、キャベツ"></label>
     <div class="chips hchips" id="hchips"></div>
     <div class="lefth" id="leftHint" hidden></div>
-    <p class="small">入れた食材を使う料理を優先して選び、買い物リストからは外します。</p>
+    <p class="small">量を入れると不足分だけを買い物リストに表示します。名前だけなら足りているものとして扱います。</p>
     <label>詳しい状態やメモ<textarea id="memo" rows="2" placeholder="例：あごに赤いニキビ、昨日は4時間しか寝てない"></textarea></label>
 
     <details class="box" id="prefBox"><summary>食事の好み</summary>
@@ -281,7 +281,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 
 <section class="band wrap">
   <div class="phead"><h2>買い物リスト</h2><button class="ghost" id="copy">リストをコピー</button></div>
-  <p class="small"><b id="shopInfo"></b> 調味料は家にあれば買わなくて大丈夫です。チェックは保存されます。</p>
+  <p class="small"><b id="shopInfo"></b> 調味料は家にあれば買わなくて大丈夫です。購入量が変わるとチェックが外れます。</p>
   <div class="shop" id="shop"></div>
 </section>
 
@@ -430,13 +430,44 @@ const SMALL=['オートミール','ギリシャヨーグルト（無糖）','冷
 const ALLING=(()=>{const m=new Map();for(const d of R)for(const [n,,c] of d.ing)if(c!=='S'&&!m.has(n))m.set(n,c);return[...m].map(([n,c])=>({n,c}))})();
 const hits=(d,W)=>d.t?d.t.split(' ').filter(x=>W.has(x)):[];
 const fitDish=(d,W,A)=>d.t?hits(d,W).length*3-d.av.split(' ').filter(x=>x&&A.has(x)).length*8:0;
-const HSYN={'鶏肉':'鶏(むね|ささみ|ひき)','とり肉':'鶏(むね|ささみ|ひき)','鶏むね':'鶏むね','ささみ':'ささみ','豚肉':'豚(ヒレ|ロース|もも)','牛肉':'牛もも','ひき肉':'ひき肉','卵':'^卵$','たまご':'^卵$','玉子':'^卵$','たまねぎ':'玉ねぎ','タマネギ':'玉ねぎ','玉葱':'玉ねぎ','ねぎ':'ねぎ','ネギ':'ねぎ','長ネギ':'長ねぎ','鮭':'鮭','さけ':'鮭','サーモン':'鮭','人参':'にんじん','ニンジン':'にんじん','きのこ':'しめじ|えのき|しいたけ','ほうれんそう':'ほうれん草','ご飯':'ごはん','米':'ごはん','魚':'鮭|さば|たら','ピーマン':'ピーマン','トマト':'トマト'};
+const HSYN={'鶏肉':'鶏(むね肉?|ささみ|ひき肉)','とり肉':'鶏(むね肉?|ささみ|ひき肉)','鶏むね':'鶏むね肉?','鶏胸肉':'鶏むね肉','ささみ':'(鶏)?ささみ','豚肉':'豚(ヒレ|ロース|もも)(肉|薄切り)?','牛肉':'牛もも(肉|薄切り)?','ひき肉':'(鶏|豚|牛)?ひき肉','卵':'^卵$','たまご':'^卵$','玉子':'^卵$','たまねぎ':'玉ねぎ','タマネギ':'玉ねぎ','玉葱':'玉ねぎ','ねぎ':'長?ねぎ','ネギ':'長?ねぎ','長葱':'長ねぎ','豆腐':'(木綿|絹ごし)?豆腐','ヨーグルト':'(ギリシャ)?ヨーグルト','長ネギ':'長ねぎ','鮭':'鮭','さけ':'鮭','サーモン':'鮭','人参':'にんじん','ニンジン':'にんじん','きのこ':'しめじ|えのき|しいたけ','ほうれんそう':'ほうれん草','ご飯':'ごはん','米':'ごはん','魚':'鮭|さば|たら','ピーマン':'ピーマン','トマト':'トマト'};
 const HQUICK=['キャベツ','卵','豆腐','玉ねぎ','にんじん','鶏むね','豚肉','納豆','もやし','ほうれん草','ブロッコリー','しめじ','ごはん'];
-function homeToks(){return String(S.pref.home||'').split(/[、,，\s]+/).map(t=>t.replace(/([0-9０-９].*|半分.*|少し.*|残り.*|余り.*)$/,'').trim()).filter(Boolean)}
-function homeRe(){return homeToks().map(t=>({t,re:new RegExp(HSYN[t]||t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))}))}
+function homeEntries(){
+  const raw=String(S.pref.home||'').normalize('NFKC').replace(/\s+(?=\d)/g,'').replace(/(\d)\s+(?=kg|g|ml|個|本|枚|cm)/gi,'$1');
+  return raw.split(/[、,\s]+/).filter(Boolean).map(text=>{
+    const m=text.match(/^(.+?)(\d.*|半分.*|少し.*|残り.*|余り.*)$/);
+    const t=m?m[1]:text, amount=m?pq(m[2]):null;
+    const pattern=Object.prototype.hasOwnProperty.call(HSYN,t)?HSYN[t]:t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return {text,t,amount,limited:!!m,re:new RegExp('^(?:'+pattern+')$')};
+  });
+}
+function homeRe(){return homeEntries().filter(h=>!h.amount||h.amount.n>0)}
+function homeToks(){return homeRe().map(h=>h.t)}
 const core=n=>String(n).replace(/（.*?）/g,'');
 function homeHits(d,H){const out=new Set();for(const [n,,c] of d.ing||[]){if(c==='S')continue;for(const h of H)if(h.re.test(core(n)))out.add(h.t)}return[...out]}
-const isHomeItem=(i,H)=>i.c!=='S'&&H.some(h=>h.re.test(core(i.n)));
+// Deduct each stock entry only once across all matching recipe rows.
+function applyStock(e,stock){
+  if(e.c==='S')return;
+  const matches=stock.filter(h=>h.re.test(core(e.n)));
+  if(!matches.length)return;
+  if(!matches.some(h=>h.limited)){e.covered=true;return}
+  for(const h of matches){
+    const a=h.amount;
+    if(!a||a.pre||!Number.isFinite(a.n)||a.n<=0)continue;
+    for(const part of e.parts.values()){
+      if(part.pre||!part.u)continue;
+      const unit=u=>u.toLowerCase().replace(/^グラム$/,'g').replace(/^キログラム$/,'kg');
+      const from=unit(a.u),to=unit(part.u);
+      const factor=from===to?1:from==='kg'&&to==='g'?1000:from==='g'&&to==='kg'?0.001:0;
+      if(!factor)continue;
+      if(core(e.n)==='ごはん'&&h.t==='米')continue;
+      const used=Math.min(a.n*factor,part.n);
+      part.n-=used;a.n-=used/factor;
+      if(used>0)e.deducted=true;
+    }
+  }
+  e.review=!e.deducted;
+}
 let HH=[],REC=new Map();
 /* パック売りで、1回の料理では使い切りにくい生鮮食材 */
 const PACK=new Set(['キャベツ','白菜キムチ','ブロッコリー','小松菜','ほうれん草','にら','もやし','長ねぎ','大根','にんじん','玉ねぎ','しめじ','えのき','しいたけ','かぼちゃ','ごぼう','絹ごし豆腐','木綿豆腐','豆腐','納豆','卵','油揚げ','ピーマン','パプリカ','きゅうり','トマト','ミニトマト','オクラ','キウイ','バナナ','ギリシャヨーグルト','無調整豆乳','しょうが','鶏むね肉','豚もも薄切り','牛もも薄切り']);
@@ -785,17 +816,26 @@ function shopItems(){
     const p=pq(q);if(p&&p.pre==='大さじ'&&!p.u){p.pre='小さじ';p.n*=3}
     if(p){const key=p.pre+'|'+p.u,o=e.parts.get(key)||{pre:p.pre,u:p.u,n:0};o.n+=p.n*P;e.parts.set(key,o)}else e.raw.add(String(q));
   }
-  return [...map.values()].map(e=>{const ps=[...e.parts.values()];let q=[...ps.map(o=>{if(o.pre==='小さじ'&&!o.u&&o.n>=3){const tb=Math.floor(o.n/3+1e-6),r=o.n-tb*3;return '大さじ'+tb+(r>.1?'と小さじ'+fq(r,''):'')}return o.pre+fq(o.n,o.u)+o.u}),...e.raw].join(' + ');
-    const g=ps.find(o=>o.u==='g');if(/ごはん/.test(e.n)&&g)q+=`（米 約${Math.max(.5,Math.round(g.n/330*2)/2)}合）`;return{n:e.n,c:e.c,q}});
+  const stock=homeRe();
+  return [...map.values()].map(e=>{
+    const total=[...e.parts.values()].map(o=>o.pre+fq(o.n,o.u)+o.u).concat([...e.raw]).join(' + ');
+    applyStock(e,stock);
+    const ps=[...e.parts.values()].filter(o=>o.n>1e-8);let q=[...ps.map(o=>{if(o.pre==='小さじ'&&!o.u&&o.n>=3){const tb=Math.floor(o.n/3+1e-6),r=o.n-tb*3;return '大さじ'+tb+(r>.1?'と小さじ'+fq(r,''):'')}return o.pre+fq(o.n,o.u)+o.u}),...e.raw].join(' + ');
+    const g=ps.find(o=>o.u==='g');if(/ごはん/.test(e.n)&&g)q+=`（米 約${Math.max(.5,Math.round(g.n/330*2)/2)}合）`;return{n:e.n,c:e.c,covered:e.covered||!q,q:e.covered||!q?total:q+(e.review?'（在庫の量を確認）':'')}});
 }
 function shopHead(){const plan=curPlan();if(!plan)return'';const c=costOf(plan);return `${c.days}日分・${c.P}人分${S.pref.store?`・${S.pref.store}で買う物`:''}${c.total?`・食材費の目安 約${yen(c.total)}円`:''}。`}
 function renderShop(){
   if(curPlan()&&conflicts(curPlan()))return;
   const items=shopItems(),box=$('#shop');$('#shopInfo').textContent=shopHead();
   if(!items){box.innerHTML='<p class="small">献立をつくると、必要な食材がここにまとまります。</p>';return}
-  const ck=S.checked[planDate()]||{},H=homeRe(),hm=items.filter(i=>isHomeItem(i,H));
-  box.innerHTML=Object.keys(CAT).map(c=>{const its=items.filter(i=>i.c===c&&!isHomeItem(i,H));if(!its.length)return'';
-    return `<div><h3>${CAT[c]}</h3>${its.map(i=>`<label class="${ck[i.n]?'done':''}"><input type="checkbox" data-n="${esc(i.n)}" ${ck[i.n]?'checked':''}>${esc(i.n)}<em>${esc(i.q)}</em></label>`).join('')}</div>`}).join('')+(hm.length?`<div><h3>家にある（買わなくてOK）</h3>${hm.map(i=>`<label class="hm">${esc(i.n)}<em>${esc(i.q)}</em></label>`).join('')}</div>`:'');
+  const ck=S.checked[planDate()]||{},hm=items.filter(i=>i.covered);
+  let reset=false;
+  for(const n of Object.keys(ck)){
+    if(!items.some(i=>!i.covered&&i.n===n&&i.q===ck[n])){delete ck[n];reset=true}
+  }
+  if(reset)save();
+  box.innerHTML=Object.keys(CAT).map(c=>{const its=items.filter(i=>i.c===c&&!i.covered);if(!its.length)return'';
+    return `<div><h3>${CAT[c]}</h3>${its.map(i=>`<label class="${ck[i.n]?'done':''}"><input type="checkbox" data-n="${esc(i.n)}" ${ck[i.n]?'checked':''}>${esc(i.n)}<em>${esc(i.q)}</em></label>`).join('')}</div>`}).join('')+(hm.length?`<div><h3>家にある食材（必要量）</h3>${hm.map(i=>`<label class="hm">${esc(i.n)}<em>${esc(i.q)}</em></label>`).join('')}</div>`:'');
 }
 function renderHist(){
   const ds=Object.keys(S.logs).filter(d=>S.logs[d].w||S.logs[d].sym.length||S.logs[d].plan).sort().reverse().slice(0,14);
@@ -814,9 +854,9 @@ $('#wt').addEventListener('input',e=>{const invalid=!e.target.validity.valid;
 $('#memo').addEventListener('change',e=>{log().memo=e.target.value;save()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const l=log(),id=b.dataset.id;l.sym=l.sym.includes(id)?l.sym.filter(x=>x!==id):[...l.sym,id];b.setAttribute('aria-pressed',l.sym.includes(id));save();renderHist()});
 for(const k of['sex','age','h','goal','act','pace'])$('#'+k).addEventListener('change',e=>{const v=e.target.value;if(v===''||!e.target.reportValidity())return;S.prof[k]=['age','h','goal'].includes(k)?+v:v;S.sample=false;$('#sampleTag').hidden=true;save();renderTargets()});
-for(const k of['staple','snack','ng','meals','days','people','store','budget','dishes','home'])$('#'+k).addEventListener('change',e=>{S.pref[k]=k==='people'?+e.target.value:e.target.value;save();if(k==='ng')renderPlan();else if(k==='store'||k==='home')renderShop()});
-$('#leftHint').addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-hall]');if(!b)return;const add=b.dataset.hall?leftHints():[b.dataset.h];S.pref.home=[...homeToks(),...add].join('、');$('#home').value=S.pref.home;renderHChips();save();renderShop()});
-$('#hchips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;let t=homeToks();const n=b.dataset.h;t=t.includes(n)?t.filter(x=>x!==n):[...t,n];S.pref.home=t.join('、');$('#home').value=S.pref.home;renderHChips();save();renderShop()});
+for(const k of['staple','snack','ng','meals','days','people','store','budget','dishes','home'])$('#'+k).addEventListener('change',e=>{S.pref[k]=k==='people'?+e.target.value:e.target.value;save();if(k==='ng')renderPlan();else if(k==='store'||k==='home'){if(k==='home')renderHChips();renderShop()}});
+$('#leftHint').addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-hall]');if(!b)return;const add=b.dataset.hall?leftHints():[b.dataset.h];S.pref.home=[...homeEntries().map(h=>h.text),...add].join('、');$('#home').value=S.pref.home;renderHChips();save();renderShop()});
+$('#hchips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const n=b.dataset.h,t=homeEntries().filter(h=>h.t!==n).map(h=>h.text);if(!homeToks().includes(n))t.push(n);S.pref.home=t.join('、');$('#home').value=S.pref.home;renderHChips();save();renderShop()});
 $('#home').addEventListener('input',renderHChips);
 $('#ingChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const un=new Set(S.pref.un||[]),n=b.dataset.ing;un.has(n)?un.delete(n):un.add(n);S.pref.un=[...un];renderPlan();b.setAttribute('aria-pressed',un.has(n));$('#unCount').textContent=`買えない食材 ${un.size}品`;$('#unCount').hidden=!un.size;save()});
 $('#stAll').addEventListener('click',()=>{S.pref.un=[];renderStore();save();renderPlan()});
@@ -827,10 +867,10 @@ $('#lock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.loc
 $('#unlock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.locked=false;delete pl.lockedAt;save(true);renderTargets();renderPlan();renderHist()});
 $('#again').addEventListener('click',make);
 $('#hist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.d;renderAll()}});
-$('#shop').addEventListener('change',e=>{const n=e.target.dataset.n;if(!n)return;const pk=planDate(),ck=S.checked[pk]||(S.checked[pk]={});ck[n]=e.target.checked;e.target.parentElement.classList.toggle('done',e.target.checked);save()});
+$('#shop').addEventListener('change',e=>{const n=e.target.dataset.n;if(!n)return;const pk=planDate(),ck=S.checked[pk]||(S.checked[pk]={});if(e.target.checked)ck[n]=e.target.parentElement.querySelector('em').textContent;else delete ck[n];e.target.parentElement.classList.toggle('done',e.target.checked);save()});
 $('#copy').addEventListener('click',async()=>{
   const items=shopItems();if(!items)return;
-  const txt=`買い物リスト（${md(cur)}から ${shopHead()}）\n`+Object.keys(CAT).map(c=>{const its=items.filter(i=>i.c===c&&!isHomeItem(i,homeRe()));return its.length?`■${CAT[c]}\n`+its.map(i=>`・${i.n} ${i.q}`).join('\n'):''}).filter(Boolean).join('\n');
+  const txt=`買い物リスト（${md(cur)}から ${shopHead()}）\n`+Object.keys(CAT).map(c=>{const its=items.filter(i=>i.c===c&&!i.covered);return its.length?`■${CAT[c]}\n`+its.map(i=>`・${i.n} ${i.q}`).join('\n'):''}).filter(Boolean).join('\n');
   try{await navigator.clipboard.writeText(txt);$('#copy').textContent='コピーしました'}catch(e){$('#copy').textContent='コピーできませんでした'}
   setTimeout(()=>$('#copy').textContent='リストをコピー',2000);
 });
@@ -879,7 +919,7 @@ $('#ai').addEventListener('click',async()=>{
 1日の食事: ${slots.join('・')}${S.pref.snack==='1'?'＋間食':''}
 食べる人数: ${P}人（栄養値と材料の分量は本人1人1食分で書く。人数分への換算はアプリが行う）
 苦手・アレルギー（絶対に使わない）: ${S.pref.ng||'なし'}
-家にある・余っている食材（できるだけ使い切る。買い物リストには入れなくてよい）: ${S.pref.home||'なし'}
+家にある・余っている食材（できるだけ使い切る。材料には必要な全量を記載）: ${S.pref.home||'なし'}
 昨日・おとといの料理（同じ料理は避ける）: ${[...recentIds(cur).keys()].map(k=>(R.find(r=>r.id===k)||{n:k}).n).join('、')||'なし'}
 よく行く店で買えない食材（使わない）: ${(S.pref.un||[]).join('、')||'なし'}。ふつうの日本のスーパーで買える食材だけを使う
 主食の好み: ${STAPLE[S.pref.staple].n}
