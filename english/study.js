@@ -438,6 +438,7 @@ function homeHTML(){
       <div class="stat weak"><b>${weak.length}</b><span>苦手</span></div>
       <div class="stat ok"><b>${masteredCount()}</b><span>定着 ★4+</span></div>
     </div>
+    <button class="btn alt" id="myPhrases">マイフレーズ・テーマ別練習 ${S.phrases?.length ? "（"+S.phrases.length+"）" : ""}</button>
     <button class="btn big" id="go">エンドレス学習スタート </button>
     <div class="btn-row">
       <button class="btn alt" id="goShuffle" ${learned.length?"":"disabled"}>学習済みを全部シャッフル（${learned.length}）</button>
