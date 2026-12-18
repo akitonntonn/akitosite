@@ -10,17 +10,19 @@
 <meta property="og:title" content="AKTクイズ｜写真やノートから問題を作る">
 <meta property="og:url" content="https://aktlanguages.com/quiz/">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/quiz/style.css">
+<link rel="stylesheet" href="/quiz/style.css?v=footer1">
 <script src="/assets/round-ads.js" defer></script>
 <script src="/quiz/ocr/tesseract.min.js" defer></script>
 <script src="/quiz/quiz.js" defer></script>
 <script src="/quiz/storage.js" defer></script>
-<script src="/quiz/app.js" defer></script>
+<script src="/quiz/app.js?v=footer1" defer></script>
+<link rel="stylesheet" href="/assets/study-footer.css">
 </head><body>
 {{SYMBOLS}}
 <header></header>
 <main><h1>AKTクイズ</h1><p>写真やテキストから作れる、自分だけの問題集。無料で50問まで保存できます。</p>
 <noscript>JavaScriptを有効にしてください。<a href="/">AKT語学へ</a></noscript></main>
+{{FOOTER}}
 <dialog id="modal"></dialog><div id="toast" role="status"></div>
 <input type="file" id="upload" accept="image/*" hidden>
 </body></html>

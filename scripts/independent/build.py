@@ -122,11 +122,23 @@ def page(path, title, description, content, noindex=False):
 </head><body>{navigation(path)}<main>{content}</main>{navigation(path, True)}</body></html>'''
 
 
+STUDY_AREAS = {"korean":"韓国語", "english":"英語", "meicho":"名著クイズ", "quiz":"AKTクイズ", "mix":"ミックス復習"}
+
+
+def study_footer(area):
+    subjects = "".join(f'<a href="/{slug}/">{name}</a>' for slug, name in STUDY_AREAS.items() if slug != area)
+    return (read(HERE/"study-footer.inc").replace("{{SUBJECTS}}", subjects)
+            .replace("{{PLAN}}", "max" if area == "mix" else area)
+            .replace("{{PLAN_ID}}", 'id="bookPlans" ' if area == "meicho" else ""))
+
+
 def app_html(src, path):
     html = read(src).replace("https://akitosite.com/", ORIGIN + "/")
+    area = src.split("/")[0]
+    learning = STUDY and area in STUDY_AREAS and src == f"{area}/index.html"
     for block in ("header", "footer"):
         html, count = re.subn(rf"<!-- site-frame:{block} -->.*?<!-- /site-frame:{block} -->",
-                              navigation(path, block == "footer"), html, flags=re.S)
+                              "" if learning else navigation(path, block == "footer"), html, flags=re.S)
         assert count == 1, src
     # Never load third-party ads on screens with personal inputs.
     html = re.sub(r'^<(?:meta name="google-adsense-account"|script async src="https://pagead2\.|script src="advertising.js").*\n', "", html, flags=re.M)
@@ -137,9 +149,31 @@ def app_html(src, path):
             lang = "韓国語" if src.startswith("korean") else "英語"
             help_text = f'<noscript><p>単語クイズにはJavaScriptが必要です。<a href="/lessons/">場面別会話</a>では{lang}の例文と日本語の解説をそのまま読めます。</p></noscript>'
             html = html.replace('<!-- /site-frame:header -->','<!-- /site-frame:header -->'+help_text)
+        if learning:
+            html = html.replace("</head>", '<link rel="stylesheet" href="/assets/study-footer.css"></head>')
+        if src == "korean/index.html":
+            # Move the two large home links into the same footer as the site menu.
+            html, count = re.subn(r'<div style="[^"]*"><a class="btn alt" href="/premium/\?app=korean">[^<]+</a><a class="btn alt" href="/mix/">ミックス復習</a></div>', '', html)
+            assert count == 1, src
+            # Keep a single, in-flow footer below the progress note, including the legal links.
+            html, count = re.subn(r'<nav class="legal" id="legal" hidden>.*?</nav>',
+                                  study_footer(area), html, flags=re.S)
+            assert count == 1, src
+        if src == "mix/index.html":
+            html, count = re.subn(r'<footer class="mix-links">.*?</footer>', study_footer(area), html, flags=re.S)
+            assert count == 1, src
+        if src == "meicho/index.html":
+            html = html.replace('<div class="right"><a class="back" href="/">← Hub</a></div>', '')
+            html, count = re.subn(r'<p><a [^>]+href="/mix/">[^<]+</a></p>\s*<a [^>]+id="bookPlans"[^>]+>[^<]+</a>', '', html)
+            assert count == 1, src
+            # The inline membership script updates bookPlans at startup.
+            html = html.replace('</div>\n<div class="toast" id="toast">', study_footer(area)+'</div>\n<div class="toast" id="toast">')
+            html = html.replace('max?"MAXの契約管理 →":active?"名著クイズの契約管理 →":"名著クイズのプレミアムを見る →"', 'max?"MAXの契約管理":"料金・契約管理"')
         if src == "english/index.html":
             html = html.replace('<script src="membership.js" defer></script>', '')
-            html = html.replace('<a href="premium.html">プレミアム</a>', '<a href="/premium/?app=english">プレミアム</a>')
+            html, count = re.subn(r'<footer class="study-footer">\s*(<p class="save-note">.*?</p>).*?</footer>',
+                                  lambda m: m[1]+study_footer(area), html, flags=re.S)
+            assert count == 1, src
         if src in ("korean/privacy.html","korean/terms.html","korean/tokushoho.html"):
             html = html.replace('最終更新日：2026年12月11日','最終更新日：2026年12月16日')
             html = html.replace('</h1>', '</h1><p>基本機能は無料です。有料プランはサービス別の個別契約と全4サービスを含むMAXから選べます。<a href="/premium/">料金と受付状況</a></p>',1)
@@ -245,7 +279,8 @@ if STUDY:
     for asset in quiz.rglob("*"):
         if asset.is_file() and asset.suffix in {".js", ".css", ".svg", ".txt", ".gz"}:
             copy(asset, "quiz/" + asset.relative_to(quiz).as_posix())
-    write("quiz/index.html", read(quiz/"page.inc").replace("{{SYMBOLS}}", read(quiz/"symbols.inc")))
+    copy(HERE/"study-footer.css", "assets/study-footer.css")
+    write("quiz/index.html", read(quiz/"page.inc").replace("{{SYMBOLS}}", read(quiz/"symbols.inc")).replace("{{FOOTER}}", study_footer("quiz")))
     copy("ads.txt")
     copy(HERE / "round-ads.js", "assets/round-ads.js")
     from lessons import publish
@@ -264,7 +299,8 @@ if STUDY:
                     html=re.sub(r'^.*https://fonts\.(?:googleapis|gstatic)\.com.*\n', '',html,flags=re.M)
                 write(dest,html)
             elif src.name == "study.js":
-                text = read(src).replace('<a href="premium.html">プレミアム</a>', '<a href="/premium/?app=english">プレミアム</a>')
+                text = read(src).replace('<a href="premium.html">プレミアム</a>', '')
+                text = re.sub(r'<div class="banner"><span>[^<]+</span><a [^>]+href="../mix/"[^>]*>開く</a></div>', '', text)
                 write(dest, text)
             elif src.name != "advertising.js" and src.suffix in (".js", ".json", ".png", ".css"):
                 copy(dest)

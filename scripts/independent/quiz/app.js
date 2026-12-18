@@ -37,7 +37,7 @@ function header(){
  $('header').innerHTML=`<div class="navwrap">
  ${btn('home',logo+'AKTクイズ','','brand')}
  <nav>${[['home','ホーム','House'],['review','復習'+(n?` <i>${n}</i>`:''),'RotateCcw'],['stats','学習記録','ChartNoAxesColumn']].map(([k,l,s])=>btn(k,l,'',current===k?'active':'',s)).join('')}</nav>
- <div class="tools"><a href="/" class="siteback">← AKT語学</a><span class="streak">${icon('Flame',21)}${streak()}日連続</span>${ib('settings','Settings','設定と使い方')}</div></div>`;
+ <div class="tools"><span class="streak">${icon('Flame',21)}${streak()}日連続</span>${ib('settings','Settings','設定と使い方')}</div></div>`;
 }
 function page(name,body){
  current=name;header();main.innerHTML=body;window.scrollTo(0,0);
@@ -54,7 +54,6 @@ function home(){
  <div class="tools"><label class="search">${icon('Search',19)}<input aria-label="問題集を検索" placeholder="問題集を検索" type="search"></label>
  <div class="switch">${ib('grid','LayoutGrid','グリッド表示','',state.list?'':'on')}${ib('list','List','リスト表示','',state.list?'on':'')}</div></div></div>
  <div id="decks"></div>
- <p><a class="mix-link" href="/mix/">ミックス復習でほかの分野と混ぜる →</a></p>
  <div class="quota">${icon('Layers',18)} ${tier()} <span>保存済み <b>${used()}${checking()?'':' / '+maxQuestions()}</b> 問</span><div class="track" ${checking()?'hidden':''}><i style="width:${Math.min(100,used()*100/maxQuestions())}%"></i></div>${ib('limits','CircleHelp','保存上限について')}${quotaLink()}</div>`);
  $('.search input').oninput=showDecks;showDecks();
 }
@@ -311,10 +310,10 @@ function settings(){
  <h3>${tier()}　${used()}${checking()?'':' / '+maxQuestions()}問</h3><p>サンプルは上限に含みません。無料版では誤答時にスキップ可能な自社広告が表示されます。<br>${quotaLink()}</p>${btn('restore','削除したサンプルを戻す','','btn','RotateCcw')}`);
 }
 document.addEventListener('click',async e=>{
- const link=e.target.closest('.siteback');
+ const link=e.target.closest('.study-foot a');
  if(link&&draft?.dirty){
   e.preventDefault();
-  if(!locked&&confirm('下書きをこのブラウザに残してAKT語学に戻りますか？')&&await flushDraft())location.assign(link.href);
+  if(!locked&&confirm('下書きをこのブラウザに残して移動しますか？')&&await flushDraft())location.assign(link.href);
   return;
  }
  const b=e.target.closest('[data-do]');if(!b||b.disabled||locked)return;

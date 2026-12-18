@@ -151,3 +151,17 @@ for app, (label, _) in APPS.items():
         if n != 180:
             assert any(x["src"]==start+name+"?v=2" and x["sizes"]==f"{n}x{n}" for x in info["icons"])
 print("Six independent home screen shortcuts and 18 PNGs OK")
+
+areas = {"korean", "english", "meicho", "quiz", "mix"}
+for area in areas:
+    html = (study / area / "index.html").read_text()
+    assert 'class="sf-top"' not in html and 'class="sf-end"' not in html
+    assert html.count('id="legal"') == html.count('<footer class="study-foot">') == 1
+    assert html.count('href="/assets/study-footer.css"') == 1
+    footer = html.split('<footer class="study-foot">')[1].split('</footer>')[0]
+    plan = "max" if area == "mix" else area
+    expected = {"/", "/lessons/", f"/premium/?app={plan}", "/transfer/", "/about/",
+                "/korean/terms", "/korean/privacy", "/korean/tokushoho"}
+    expected.update(f"/{other}/" for other in areas if other != area)
+    assert set(Links(footer).urls) == expected and len(Links(footer).urls) == len(expected), area
+print("Five study footers OK")
