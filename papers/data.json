@@ -1,6 +1,122 @@
 {
- "updated": "2026-12-17T02:47:07.423Z",
+ "updated": "2026-12-18T01:40:30.363Z",
  "items": [
+  {
+   "id": "doi:10.1007/s11357-026-02712-y",
+   "title": "Do sleep duration and insomnia increase the risk of impaired intrinsic capacity in older adults? findings from the ELSA study",
+   "authors": [
+    "Uribe AMM",
+    "Ramírez PC",
+    "Duque G",
+    "Steptoe A",
+    "de Oliveira C",
+    "da Silva Alexandre T"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "GeroScience",
+   "peer_reviewed": true,
+   "abstract": "Evidence on how sleep disorders affect the decline in intrinsic capacity (IC) in older adults is limited. The objective of this study is to analyse whether insomnia symptoms and short or long sleep duration are associated with a greater decline in IC. A total of 2002 individuals were included. All participants were from the English Longitudinal Study of Ageing (ELSA), aged 60 years or older, and without impaired IC at baseline. IC was defined according to the model proposed by the World Health Organization. Insomnia symptoms (IS) were assessed using a questionnaire adapted from Jenkins. Sleep duration (SD) was categorised as short (≤ 5 h), normal (> 5 and < 9 h), or long (≥ 9 h). Linear mixed models, adjusted for sociodemographic, behavioural, clinical, and anthropometric characteristics, were used to analyse IC trajectories as a function of IS and SD over an 8-year follow-up period. Over time, participants with IS had greater IC decline (-0.011 points/year; 95% CI = -0.020 to -0.002) than those without IS. Similarly, participants with short SD (-0.021 points/year; 95% CI = -0.037 to -0.005) and long SD (-0.037 points/year; 95% CI = -0.058 to -0.016) had greater IC decline than those with normal SD. Insomnia symptoms and short and long sleep duration are associated with greater decline in IC among older adults. Therefore, sleep health may play an important role in this decline and in healthy ageing.",
+   "url": "https://doi.org/10.1007/s11357-026-02712-y",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "doi:10.1111/hdi.70154",
+   "title": "Mindfulness Meditation and Sleep, Stress, and Symptom Burden in Patients Undergoing Hemodialysis: A Randomized Controlled Trial",
+   "authors": [
+    "Şahin S",
+    "Yildirim D"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-17",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Hemodialysis international. International Symposium on Home Hemodialysis",
+   "peer_reviewed": true,
+   "abstract": "Background This study aimed to examine the effect of a mindfulness meditation program on perceived stress, sleep quality, and symptom burden in patients receiving hemodialysis treatment. Methods This pretest-posttest randomized controlled experimental study was conducted between May and July 2026 in the dialysis units of four state hospitals located in the Turkish Republic of Northern Cyprus (TRNC). A total of 50 hemodialysis patients were enrolled and allocated to experimental (n = 25) and control (n = 25) groups through simple random allocation. The experimental group received a four-week structured mindfulness meditation program, while the control group continued routine care. Data were collected using a Personal Information Form, the 14-item Perceived Stress Scale (PSS-14), the Pittsburgh Sleep Quality Index (PSQI), and the Dialysis Symptom Index (DSI). Analysis of covariance (ANCOVA), controlling for baseline scores, was used to evaluate the between-group intervention effect. Following the intervention, the experimental group showed significant improvement in sleep quality and perceived stress. Results The total PSQI score decreased from 8.36 ± 2.68 to 7.09 ± 2.29 in the experimental group, with a significant group effect after controlling for baseline values (F = 35.6, p 2 = 0.442). The total PSS-14 score decreased from 23.1 ± 5.20 to 19.2 ± 4.37 in the experimental group, with a significant adjusted between-group difference (F = 56.4, p 2 = 0.556). Total symptom burden also decreased from 28.6 ± 18.1 to 21.9 ± 13.3 in the experimental group, with a significant group effect (F = 18.9, p 2 = 0.296). In contrast, no significant between-group difference was found for the number of symptoms (F = 2.34, p = 0.133, η 2 = 0.049). Conclusion The absence of a significant change in the number of symptoms, together with the reduction in symptom burden, suggests that the intervention may reduce the perceived impact of symptoms on patients rather than the presence of the symptoms themselves. Mindfulness meditation may be considered a complementary nursing intervention that supports the psychosocial well-being and symptom management of hemodialysis patients. Trial registration ClinicalTrials.gov identifier: NCT07620990.",
+   "url": "https://doi.org/10.1111/hdi.70154",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "doi:10.1016/j.actpsy.2026.108326",
+   "title": "Curiosity dimensions are associated with well-being across the adult lifespan",
+   "authors": [
+    "Hirsch ME",
+    "Chang C",
+    "Bellana B",
+    "Cyr AA"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-16",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Acta psychologica",
+   "peer_reviewed": true,
+   "abstract": "The expression of curiosity has been shown to benefit cognition and well-being across the adult lifespan. However, curiosity is a multidimensional construct, and it is unclear whether certain types of curiosity are more predictive of well-being. To explore this question, we measured five dimensions of curiosity (joyous exploration, deprivation sensitivity, stress tolerance, social curiosity, thrill seeking) alongside four measures of well-being (life satisfaction, flourishing, cognitive failure complaints, general health) in a sample of 316 healthy adults aged 18 to 81 years. Results from linear regressions revealed that among the five measured curiosity dimensions, greater joyous exploration and stress tolerance were associated with better well-being. Finally, as a secondary aim, we explored whether believing that curiosity declines with age predicted poorer well-being, finding that endorsing this belief was associated with lower reported flourishing. Taken together, the present work provides preliminary support for the idea that dimensionality matters: Individual differences in curiosity dimensions as well as age-related perceptions may have meaningful implications for well-being across adulthood.",
+   "url": "https://doi.org/10.1016/j.actpsy.2026.108326",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "doi:10.1177/15248399261510099",
+   "title": "A Mixed-Methods Study of Functional Social Support, Structural Social Support, and Social Influences in Relation to Tobacco Cessation Among Sexual and Gender Minoritized Adults",
+   "authors": [
+    "Ruiz RA",
+    "Stimatze T",
+    "Warling A",
+    "Palacios AT",
+    "Serfozo E",
+    "Garcia I"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-16",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Health promotion practice",
+   "peer_reviewed": true,
+   "abstract": "Tobacco use disparities among sexual and gender minoritized (SGM) people are attributed to minority stress stemming from prejudice and stigma. Social support may mitigate the effects of minority stress and its influence on tobacco use. Concomitantly, the relationships that offer social support are known to have a social influence on health behaviors, including tobacco use norms. The purpose of this study was to understand the relationship between social support and social influences with tobacco cessation among SGM adults. Data are from a mixed-methods pilot study of SGM adults living in New Mexico ( n = 271). Survey data were collected from October 2022 to January 2024, and qualitative interviews were conducted between April and July 2023. This study quantitatively assessed differences in functional social support, structural social support, and social influences by tobacco use status (current vs. former use). Then conducted thematic analysis of qualitative interviews ( n = 30) to explore how social support and social influences may be barriers to and facilitators of cessation. No significant differences were observed for functional or structural support mean scores. Participants with current tobacco use reported more social influences, including more close friends, hanging out with people, and living with others who smoke cigarettes and other types of tobacco. Key barriers to cessation included pro-tobacco social norms, intersectional stigma, and misaligned needs. Key facilitators to cessation included positive informational/emotional support and social safety. SGM people who use tobacco have varied cessation-specific social support needs. Future cessation interventions that leverage positive social support, while reducing social influences for tobacco use, may better assist SGM people seeking to quit.",
+   "url": "https://doi.org/10.1177/15248399261510099",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "doi:10.1037/rev0000658",
+   "title": "The temporal dynamics of work: A normative account of procrastination and its correlates, consequences, and the effects of interventions",
+   "authors": [
+    "Zhang PY",
+    "Ma WJ"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-17",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Psychological review",
+   "peer_reviewed": true,
+   "abstract": "Procrastination undermines goals that require consistent effort over extended periods. While existing theories explain isolated aspects of procrastination, the field lacks a unifying theory. We present such a theory: a normative account of the correlates and consequences of procrastination and the effects of interventions. Crucially, it describes procrastination in terms of the time course of work. In our theory, procrastination emerges from a sequential decision-making process: At each time point, an individual chooses between working and postponing. Using dynamic programming, we derive the time course of work: three temporal patterns in which procrastination appears under delayed reward, and additional patterns under two interventions. The theory formalizes two factors absent from existing accounts. The first is perfectionism: The theory predicts that its relationship with procrastination depends on moderating factors such as temporal discounting, explaining the mixed empirical findings. We validate this component empirically. The second is the shape of the effort-cost function, a previously underexplored factor that also lets the theory account for exhaustion as a consequence of procrastination. Beyond these, the theory reproduces established effects of temporal discounting, task aversiveness, the utility of alternative activities, and total time available, and consequences such as poorer performance and lower reward. Finally, it predicts the effects of immediate rewards (at graded levels of immediacy) and intermediate deadlines on both the severity of procrastination and its downstream consequences. Overall, our framework captures the multifaceted nature of procrastination, shows that it can emerge from utility maximization, and sets the stage for new experimental directions. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
+   "url": "https://doi.org/10.1037/rev0000658",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "doi:10.1177/08862605261509978",
+   "title": "Mental Health Symptoms and Adverse Life Experiences Associated With Sexual Violence in Sport and Physical Activity Settings: An Exploratory Cross-Sectional Study",
+   "authors": [
+    "Castro A",
+    "Sousa-Gomes V",
+    "Moreira D",
+    "Ferreira-Fernandes ME",
+    "Del Campo A",
+    "Fávero M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-17",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of interpersonal violence",
+   "peer_reviewed": true,
+   "abstract": "Sexual violence in sport has increasingly been recognized as a public health and safeguarding concern associated with psychological distress and adverse psychosocial outcomes. However, research examining mental health symptoms among adults reporting experiences of sexual violence in sport remains limited, particularly in Portugal. This exploratory cross-sectional study examined associations between experiences of sexual violence in sport and symptoms of depression, anxiety, stress, and selected adverse life experiences. The sample included 895 Portuguese adults involved in sport or physical activity contexts. Participants completed an online questionnaire assessing exposure to sexual violence in sport (direct or indirect), adverse life experiences, and symptoms of depression, anxiety, and stress using the Portuguese version of the Depression, Anxiety, and Stress Scale (DASS-21/EADS-21). Of the 894 participants included in the analyses, 47 (5.26%) reported direct, indirect, or both forms of sexual violence exposure. Participants reporting at least one form of sexual violence exposure in sport presented higher levels of depressive, anxious, and stress-related symptoms than participants reporting neither direct nor indirect sexual violence exposure. However, effect sizes were small, with exposure status explaining a limited proportion of variance in psychological outcomes. Reported sexual violence exposure was also associated with one adverse interpersonal outcome, namely hostility toward individuals of another gender. Findings suggest that self-reported sexual violence exposure in a sport context is associated with higher depressive, anxiety, and stress-related symptoms and with one adverse interpersonal outcome, although associations were modest.",
+   "url": "https://doi.org/10.1177/08862605261509978",
+   "added": "2026-12-18"
+  },
   {
    "id": "2612.25541",
    "title": "An information budget for neural decoding",
@@ -1047,227 +1163,6 @@
    "abstract": "Background Central adiposity and physical activity (PA) are both relevant to cognitive ageing, but their combined longitudinal patterns have not been well characterized. Whether concurrent trajectories of weight-adjusted waist index (WWI) and PA are associated with later cognitive impairment remains uncertain. Methods We included 3,773 participants from the English Longitudinal Study of Ageing who had repeated WWI and PA assessments at Waves 2, 4, and 6 and remained free of research-defined cognitive impairment during the trajectory assessment period. Group-based multi-trajectory modeling was used to derive joint WWI-PA trajectories. Participants were then followed for incident research-defined cognitive impairment. We quantified adjusted associations using multivariable Cox proportional hazards regression, reporting hazard ratios (HRs) with 95% CIs after accounting for sociodemographic factors, health behaviors, and clinical covariates. Results Four joint trajectories were identified: decreasing WWI with increasing PA (Group 1, 34.8%), modest WWI increase with pronounced PA decline (Group 2, 22.0%), pronounced WWI increase with modest PA decline (Group 3, 29.4%), and stable WWI and PA (Group 4, 13.9%). During a median follow-up of 9.42 years (IQR, 4.33-11.42), research-defined cognitive impairment occurred in 648 participants. Using Group 1 as the reference, the fully adjusted HRs were 1.45 (95% CI, 1.18-1.79) for Group 2, 1.24 (95% CI, 1.02-1.52) for Group 3, and 1.29 (95% CI, 1.00-1.66) for Group 4. Similar patterns were observed in sensitivity analyses. Conclusions Joint trajectories involving WWI increase and/or PA decline were associated with a higher subsequent risk of research-defined cognitive impairment. The strongest association was observed in participants with modest WWI increase accompanied by pronounced PA decline. These findings suggest that central adiposity and physical activity should be considered together as dynamic, interrelated exposures when evaluating cognitive health in later life.",
    "url": "https://doi.org/10.1007/s00406-026-02439-z",
    "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1126/science.1192439",
-   "classic": true,
-   "field": "名作",
-   "published": "2010-11-12",
-   "title": "A Wandering Mind Is an Unhappy Mind",
-   "authors": [
-    "Matthew A. Killingsworth",
-    "Daniel T. Gilbert"
-   ],
-   "more_authors": 0,
-   "source": "DOI",
-   "venue": "Science",
-   "peer_reviewed": true,
-   "url": "https://doi.org/10.1126/science.1192439",
-   "abstract": "",
-   "added": "2026-12-11",
-   "title_ja": "さまよう心は、しあわせじゃない心",
-   "oneliner": "「上の空」の時間が長いほど、人は幸せを感じにくい",
-   "dialogue": [
-    {
-     "face": "happy",
-     "text": "最初は「しあわせ」の名作研究だにゃ！キミ、いま目の前のことに集中してる？"
-    },
-    {
-     "face": "normal",
-     "text": "研究チームはスマホアプリで、約2,250人に一日のいろんなタイミングで質問を送ったんだ。"
-    },
-    {
-     "face": "normal",
-     "text": "「今なにしてる？」「今それ以外のことを考えてた？」「いまの気分は？」ってね。"
-    },
-    {
-     "face": "surprised",
-     "text": "すると、起きてる時間のおよそ半分（46.9%）は、心がよそに行ってたんだって！"
-    },
-    {
-     "face": "think",
-     "text": "しかも心がさまよってるときは、そうでないときより幸せ度が低かった。何をしてるかより、何を考えてるかの方が気分と関係してたんだ。"
-    },
-    {
-     "face": "happy",
-     "text": "ボクはひなたぼっこ中、ひなたのことしか考えてないから、たぶん幸せ上手だにゃ。"
-    }
-   ],
-   "points": [
-    "起きている時間の約半分は心がよそに",
-    "心がさまようと幸せ度が低め",
-    "「何を考えるか」が気分と強く関係"
-   ],
-   "life_tip": "ごはんや散歩のとき、ときどき「いま」に意識を戻してみるのもいいかも。気分の変化に気づくきっかけになるよ。",
-   "difficulty": 1
-  },
-  {
-   "id": "doi:10.1371/journal.pmed.1000316",
-   "classic": true,
-   "field": "名作",
-   "published": "2010-07-27",
-   "title": "Social Relationships and Mortality Risk: A Meta-analytic Review",
-   "authors": [
-    "Julianne Holt-Lunstad",
-    "Timothy B. Smith",
-    "J. Bradley Layton"
-   ],
-   "more_authors": 0,
-   "source": "DOI",
-   "venue": "PLOS Medicine",
-   "peer_reviewed": true,
-   "url": "https://doi.org/10.1371/journal.pmed.1000316",
-   "abstract": "",
-   "added": "2026-12-11",
-   "title_ja": "人間関係と長生きの関係：これまでの研究のまとめ",
-   "oneliner": "人とのつながりが強い人は、長生きしやすい傾向",
-   "dialogue": [
-    {
-     "face": "normal",
-     "text": "人とのつながりって、心だけじゃなくて体にも関係あるのかな？を調べた研究だよ。"
-    },
-    {
-     "face": "think",
-     "text": "この論文は新しく実験したんじゃなくて、148本の研究、のべ約30万人分のデータをまとめて分析したんだ。これを「メタ分析」っていうよ。"
-    },
-    {
-     "face": "surprised",
-     "text": "結果、人とのつながりが強い人は、弱い人より生存の見込みが約50%高かったんだって！"
-    },
-    {
-     "face": "normal",
-     "text": "その影響の大きさは、タバコをやめることと同じくらいだと論文は比べてるよ。"
-    },
-    {
-     "face": "think",
-     "text": "ただ「関係がある」研究のまとめだから、つながりだけが原因とは言い切れない点は気をつけてね。"
-    },
-    {
-     "face": "happy",
-     "text": "ボクも毎日なでてもらうのが元気の秘けつにゃ。"
-    }
-   ],
-   "points": [
-    "148研究・約30万人分をまとめて分析",
-    "つながりが強い人は生存の見込みが約50%高い",
-    "影響は禁煙と同じくらいの大きさ"
-   ],
-   "life_tip": "久しぶりの友達に一言メッセージを送ってみるのもいいかも。小さなつながりも大事にしたいね。",
-   "difficulty": 2
-  },
-  {
-   "id": "doi:10.1126/science.1241224",
-   "classic": true,
-   "field": "名作",
-   "published": "2013-10-18",
-   "title": "Sleep Drives Metabolite Clearance from the Adult Brain",
-   "authors": [
-    "Lulu Xie",
-    "Hongyi Kang",
-    "Qiwu Xu",
-    "Michael J. Chen",
-    "Yonghong Liao",
-    "Meenakshisundaram Thiyagarajan"
-   ],
-   "more_authors": 5,
-   "source": "DOI",
-   "venue": "Science",
-   "peer_reviewed": true,
-   "url": "https://doi.org/10.1126/science.1241224",
-   "abstract": "",
-   "added": "2026-12-11",
-   "title_ja": "眠っているあいだに、脳のゴミが流される",
-   "oneliner": "寝ている間、脳はお掃除モードになる",
-   "dialogue": [
-    {
-     "face": "surprised",
-     "text": "寝てる間、脳はお休みしてるだけじゃないんだって！"
-    },
-    {
-     "face": "normal",
-     "text": "この研究はマウスの脳を調べたものだよ。脳の細胞のすき間を流れる液体に注目したんだ。"
-    },
-    {
-     "face": "surprised",
-     "text": "眠っているときは、細胞のすき間が起きているときより約60%も広がってた！"
-    },
-    {
-     "face": "normal",
-     "text": "すき間が広がると液体が流れやすくなって、脳にたまる老廃物（いらないもの）が速く運び出されてたんだ。"
-    },
-    {
-     "face": "think",
-     "text": "ただしマウスの研究だから、人にそのまま当てはまるとは限らないよ。"
-    },
-    {
-     "face": "happy",
-     "text": "寝るのも大事な仕事なんだにゃ。ボクが一日14時間寝るのも仕方ないにゃ。"
-    }
-   ],
-   "points": [
-    "マウスの脳の「すき間」を調べた",
-    "睡眠中はすき間が約60%広がった",
-    "老廃物が速く運び出されていた"
-   ],
-   "life_tip": "眠る時間を「何もしていない時間」じゃなく、体と脳のメンテナンス時間だと考えてみるのもいいかも。",
-   "difficulty": 2
-  },
-  {
-   "id": "doi:10.1073/pnas.1015950108",
-   "classic": true,
-   "field": "名作",
-   "published": "2011-01-31",
-   "title": "Exercise training increases size of hippocampus and improves memory",
-   "authors": [
-    "Kirk I. Erickson",
-    "Michelle W. Voss",
-    "Ruchika Shaurya Prakash",
-    "Chandramallika Basak",
-    "Amanda Szabo",
-    "Laura Chaddock"
-   ],
-   "more_authors": 10,
-   "source": "DOI",
-   "venue": "PNAS",
-   "peer_reviewed": true,
-   "url": "https://doi.org/10.1073/pnas.1015950108",
-   "abstract": "",
-   "added": "2026-12-11",
-   "title_ja": "運動で記憶の脳が大きくなる",
-   "oneliner": "1年のウォーキングで、記憶にかかわる脳の部分が大きくなった",
-   "dialogue": [
-    {
-     "face": "happy",
-     "text": "運動と脳の名作研究だにゃ！記憶にかかわる「海馬（かいば）」っていう脳の部分が主役だよ。"
-    },
-    {
-     "face": "normal",
-     "text": "約120人の高齢者を2つのグループに分けて、1年間つづけてもらったんだ。"
-    },
-    {
-     "face": "normal",
-     "text": "片方は早歩きのような有酸素運動、もう片方はストレッチ中心の運動だよ。"
-    },
-    {
-     "face": "surprised",
-     "text": "すると有酸素運動のグループは、海馬が約2%大きくなってた！ストレッチのグループは少し小さくなってたんだ。"
-    },
-    {
-     "face": "think",
-     "text": "2%って小さく見えるけど、年をとって縮む分の1〜2年分を取りもどしたくらいだって。記憶のテストの成績もよくなってたよ。"
-    },
-    {
-     "face": "happy",
-     "text": "ボクも廊下ダッシュで脳をきたえるにゃ！"
-    }
-   ],
-   "points": [
-    "高齢者約120人が1年間運動",
-    "有酸素運動で海馬が約2%大きく",
-    "記憶テストの成績も向上"
-   ],
-   "life_tip": "エレベーターのかわりに階段、一駅歩くなど、続けられる早歩きを日常に入れてみるのもいいかも。",
-   "difficulty": 2
   }
  ],
  "skipped": []
