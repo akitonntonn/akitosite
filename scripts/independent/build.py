@@ -61,6 +61,8 @@ def write(path, text):
         text = text.replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099">\n</head>')
     if STUDY and str(path).endswith(".html") and path not in ("move/index.html", "transfer/index.html", "404.html"):
         text = text.replace("</body>", '<script src="/assets/move-link.js" defer></script></body>')
+    if not STUDY and str(path) in ("index.html", "pro/index.html", "plans/index.html", "recipes/index.html", "guide/index.html", "guide/eggs/index.html", "guide/chicken/index.html"):
+        text = text.replace("</head>", '<script src="/assets/kondate-metrics.js" defer></script></head>',1)
     dest = OUT / path
     dest.parent.mkdir(exist_ok=True, parents=True)
     dest.write_text(text, encoding="utf-8")
@@ -249,7 +251,18 @@ if STUDY:
     write("_worker.js", read(HERE / "invoice-payment.js") + "\n" + api + "\n" + read(paid / "api.js") + "\n" + read(paid / "events.js") + "\n" + read(HERE / "routes.inc"))
     write("_routes.json", json.dumps({"version": 1, "include": ["/api/korean/*","/api/plans/*"], "exclude": []}))
 else:
+    from meal_guides import GUIDES, shopping_article
     urls = ["/", "/guide/", "/recipes/", "/plans/"]
+    copy(HERE / "kondate-metrics.js", "assets/kondate-metrics.js")
+    tips = '<section class="band wrap"><h2>買い物前の早見表</h2>'
+    for slug, (title, description, article) in GUIDES.items():
+        path = f"/guide/{slug}/"
+        urls.append(path)
+        tips += f'<p><a href="{path}">{title} →</a></p>'
+        body = shopping_article(slug, article)
+        body += '<p><a class="button" href="/">家にある食材で献立を作る →</a></p><p><a href="/plans/#compare">在庫を保存して次回も使うなら、Proと無料版を比較</a></p>'
+        write(path.strip("/")+"/index.html",page(path,title+"｜AKT献立",description,body))
+    tips += '</section>'
     write("sales/index.html", page("/sales/", "特定商取引法に基づく表記｜AKT献立 Pro", "月額料金、支払い、解約方法と連絡先", read(HERE / "sales.inc")))
     write("plans/index.html", page("/plans/", "AKT献立 Pro｜無料版との違い・料金と機能", "月額480円（税込）で、食事・体重・筋トレ・冷蔵庫の在庫をまとめて管理。MacとiPhoneで記録を同期できます。無料版との違いを確認して申し込めます。", read(HERE / "plans.inc")))
 
@@ -264,9 +277,9 @@ else:
     write("pro/index.html", read(HERE / "pro/index.html"))
     for name in ("account.js", "diary.js", "dishes.js", "chains.js", "composition.js", "foods.js", "phase.js", "sync.js", "backup.js"):
         copy(HERE / "pro" / name, "pro/" + name)
-    write("_worker.js", read(HERE / "invoice-payment.js") + "\n" + read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "subscriptions.js") + "\n" + read(HERE / "credentials.js") + "\n" + read(HERE / "recovery.js") + "\n" + read(HERE / "pro-api.js"))
+    write("_worker.js", read(HERE / "invoice-payment.js") + "\n" + read(HERE / "pro/state-contract.mjs") + "\n" + read(HERE / "billing.js") + "\n" + read(HERE / "subscriptions.js") + "\n" + read(HERE / "credentials.js") + "\n" + read(HERE / "recovery.js") + "\n" + read(HERE / "kondate-counter.js") + "\n" + read(HERE / "pro-api.js"))
     write("_routes.json", json.dumps({"version":1,"include":["/pro/api/*"],"exclude":[]}))
-    write("recipes/index.html", page("/recipes/", "卵とほうれん草の献立3選｜AKT献立", "雑炊、混ぜごはん、豆腐の卵とじを1人分の材料で作ります。", read(HERE / "recipes.inc") + promotion("在庫の計算を試す", "#stock") + read(HERE / "ads.inc")))
+    write("recipes/index.html", page("/recipes/", "卵とほうれん草の献立3選｜AKT献立", "雑炊、混ぜごはん、豆腐の卵とじを1人分の材料で作ります。", read(HERE / "recipes.inc") + tips + promotion("在庫の計算を試す", "#stock") + read(HERE / "ads.inc")))
     html = app_html("kondate/index.html", "/").replace("</head>", '<meta name="google-adsense-account" content="ca-pub-7692472736078099"></head>')
     html = insert_after(html, "<main>", """
     <div class="wrap kp-intro">
@@ -275,18 +288,18 @@ else:
     html = insert_after(html, '<p class="locked" id="lockNote" hidden></p>',
                         promotion("食べた量を目標と比べる"))
     html = insert_after(html, '<div class="shop" id="shop"></div>',
-                        promotion("買い足す量を計算する", "#stock"))
+                        promotion("在庫を保存して次回も使う｜Proの無料デモ", "#stock"))
     html = insert_after(html, '<div class="hist" id="hist"></div>',
                         promotion("MacとiPhoneで記録を同期", "#compare"))
     html = insert_after(html, "<main>", """<aside class="wrap" id="domain-move" hidden>
     <a href="/move/">無料版の記録を新サイトへコピー</a> · <a href="https://aktkondate.com/">新サイトを開く</a></aside>
     <script>if(["https://kondate.akitosite.com","https://akt-kondate.pages.dev"].includes(location.origin))document.getElementById("domain-move").hidden=false;</script>""")
-    write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草の献立3選 →</a></p></section></main>'))
+    write("index.html", html.replace("</main>", '<section class="band wrap"><h2>献立のヒント</h2><p><a href="/recipes/">卵とほうれん草の献立3選 →</a></p></section>' + tips + '</main>'))
     for f in ("icon-192.png", "icon-512.png", "apple-touch-icon.png", "og.png"):
         copy("kondate/" + f, f)
     write("manifest.webmanifest", read("kondate/manifest.webmanifest").replace("/kondate/", "/"))
     copy(HERE / "offline.js", "sw.js")
-    write("guide/index.html", page("/guide/", "冷蔵庫の食材から人数分の献立と買い物リストを作る方法｜AKT献立", "卵とほうれん草を使った2人分の雑炊を例に、食材の入力から買い物リストのコピーまでを紹介。残量を引いて買い足す量を計算する無料デモも試せます。", read(HERE / "meal.inc") + promotion("食事記録と同期の機能を比較", "#compare") + read(HERE / "ads.inc")))
+    write("guide/index.html", page("/guide/", "冷蔵庫の食材から人数分の献立と買い物リストを作る方法｜AKT献立", "卵とほうれん草を使った2人分の雑炊を例に、食材の入力から買い物リストのコピーまでを紹介。残量を引いて買い足す量を計算する無料デモも試せます。", read(HERE / "meal.inc") + tips + promotion("食事記録と同期の機能を比較", "#compare") + read(HERE / "ads.inc")))
     write("privacy/index.html", page("/privacy/", "プライバシーポリシー｜AKT献立", "AKT献立の記録の保存と削除について。", read(HERE / "privacy.inc")))
     write("_redirects", "/kondate/ / 301\n")
 transfer = read(HERE / "receive.inc")

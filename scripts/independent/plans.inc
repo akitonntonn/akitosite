@@ -34,7 +34,9 @@ td span{display:inline-block}.pitch p,.notify p,.benefits p{line-break:strict;te
 <label for="qty">冷蔵庫にある量 <output id="have" for="qty">150 g</output></label>
 <input type="range" min="0" max="600" step="25" value="150" id="qty" aria-describedby="try">
 <div class="result">買い足す量 <output for="qty" id="need">300 g</output></div>
-<small id="try">在庫を動かして試せます。</small>
+<small id="try">在庫を動かすと、買い足す量が変わります。</small>
+<p style="color:#163c2d;font-size:14px">無料版でも数量を入力すれば不足分が分かります。Proなら在庫を保存して、買い物先のiPhoneでも確認できます。</p>
+<a href="#notice">在庫を保存する手順を見る ↓</a>
 </div></section>
 <script>
 const qty=document.getElementById('qty');

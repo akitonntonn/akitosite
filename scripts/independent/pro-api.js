@@ -12,6 +12,7 @@ export default {
     const reply = (status, data) => Response.json(data,{status,headers});
     const fail = (status,error) => reply(status,{error});
     const cookie = (value,age) => headers.set('Set-Cookie',session+'='+value+'; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age='+age);
+    if(url.origin===primaryOrigin && url.pathname==='/pro/api/count')return kondateCount(request,env.DB);
     const config=paymentConfig(env);
     const notification=request.method==='POST' && url.pathname==='/pro/api/stripe/webhook';
     if(url.origin !== origin || (!notification && request.method !== 'GET' && request.headers.get('Origin') !== origin))

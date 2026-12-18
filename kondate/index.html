@@ -861,7 +861,7 @@ $('#home').addEventListener('input',renderHChips);
 $('#ingChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const un=new Set(S.pref.un||[]),n=b.dataset.ing;un.has(n)?un.delete(n):un.add(n);S.pref.un=[...un];renderPlan();b.setAttribute('aria-pressed',un.has(n));$('#unCount').textContent=`買えない食材 ${un.size}品`;$('#unCount').hidden=!un.size;save()});
 $('#stAll').addEventListener('click',()=>{S.pref.un=[];renderStore();save();renderPlan()});
 $('#stSmall').addEventListener('click',()=>{S.pref.un=[...SMALL];renderStore();save();renderPlan()});
-const make=()=>{if(!$('#wt').reportValidity())return;if(curPlan()?.locked){$('#aiStat').textContent='決定した献立があります。作り直すときは、献立の「決定を取り消す」を押してください。';$('#planSec').scrollIntoView({behavior:'smooth'});return}const l=log();l.plan=gen((l.plan?.seed||0)+1+Math.floor(Math.random()*1000));save();renderTargets();renderPlan();renderHist();$('#planSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const make=()=>{if(!$('#wt').reportValidity())return;if(curPlan()?.locked){$('#aiStat').textContent='決定した献立があります。作り直すときは、献立の「決定を取り消す」を押してください。';$('#planSec').scrollIntoView({behavior:'smooth'});return}const l=log();l.plan=gen((l.plan?.seed||0)+1+Math.floor(Math.random()*1000));save();renderTargets();renderPlan();renderHist();window.dispatchEvent(new CustomEvent('akt:count',{detail:'generate'}));$('#planSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('#gen').addEventListener('click',make);
 $('#lock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.locked=true;pl.lockedAt=Date.now();$('#aiStat').textContent='';save(true);renderPlan();renderHist()});
 $('#unlock').addEventListener('click',()=>{const pl=curPlan();if(!pl)return;pl.locked=false;delete pl.lockedAt;save(true);renderTargets();renderPlan();renderHist()});
@@ -871,7 +871,7 @@ $('#shop').addEventListener('change',e=>{const n=e.target.dataset.n;if(!n)return
 $('#copy').addEventListener('click',async()=>{
   const items=shopItems();if(!items)return;
   const txt=`買い物リスト（${md(cur)}から ${shopHead()}）\n`+Object.keys(CAT).map(c=>{const its=items.filter(i=>i.c===c&&!i.covered);return its.length?`■${CAT[c]}\n`+its.map(i=>`・${i.n} ${i.q}`).join('\n'):''}).filter(Boolean).join('\n');
-  try{await navigator.clipboard.writeText(txt);$('#copy').textContent='コピーしました'}catch(e){$('#copy').textContent='コピーできませんでした'}
+  try{await navigator.clipboard.writeText(txt);window.dispatchEvent(new CustomEvent('akt:count',{detail:'copy'}));$('#copy').textContent='コピーしました'}catch(e){$('#copy').textContent='コピーできませんでした'}
   setTimeout(()=>$('#copy').textContent='リストをコピー',2000);
 });
 

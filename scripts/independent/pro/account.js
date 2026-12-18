@@ -278,6 +278,7 @@ window.KaradaAccount = (() => {
       };
       bindForm('signupForm','joinNote',async()=>{
         await request('register','POST',{key,remember:get('rememberSignup').checked,...await passwordFields('signup')});
+        window.dispatchEvent(new CustomEvent('akt:count',{detail:'register'}));
         location.replace('/pro/');
       });
       if(location.hash==='#join')get('join').open=true;
@@ -315,6 +316,7 @@ window.KaradaAccount = (() => {
         }
         const target=new URL(result.url);
         if(target.origin!==(action==='checkout'?'https://checkout.stripe.com':'https://billing.stripe.com'))throw Error('決済先を確認できません。');
+        if(action==='checkout'&&!m.test)window.dispatchEvent(new CustomEvent('akt:count',{detail:'checkout'}));
         location.assign(target.href);
       }catch(e){get('memberStatus').textContent=e.message}
       finally{button.disabled=false}
@@ -331,6 +333,7 @@ window.KaradaAccount = (() => {
       try{
         await request('membership/refresh','POST');
         account=await request('account');
+        if(success&&account.membership?.active&&!account.membership.test)window.dispatchEvent(new CustomEvent('akt:count',{detail:'active_return'}));
         account.awaitingBilling=success&&!account.membership?.active&&account.membership?.state!=='refunded';
       }catch{account.awaitingBilling=true}
       if(!account.awaitingBilling)history.replaceState(null,'',location.pathname);

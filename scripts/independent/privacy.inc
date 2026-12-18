@@ -1,7 +1,24 @@
 <h1>AKT献立のプライバシーポリシー</h1>
-<p>2026年12月16日</p>
+<p>2026年12月18日</p>
 <h2>端末に保存するもの</h2><p>プロフィール、体調や体重の記録、食材、献立、買い物リストは、このサイトを開いたブラウザに保存します。献立の計算はブラウザ内で行います。旧サイトからの引き継ぎを選ぶと、同じブラウザのタブ間で記録をコピーします。無料版の入力内容や引き継ぎデータは運営者のサーバーへ送信しません。</p>
 <h2>削除と共有</h2><p>ブラウザの設定からこのサイトのデータを消去すると、保存した記録とオフライン用のファイルが削除されます。旧サイト側の記録は別に管理されます。共用端末での利用や、リストをほかのアプリに貼り付ける際はご注意ください。</p>
+<h2>使いやすさを調べるための集計</h2>
+<p>流入元の区分と、ページの表示、献立作成、コピー、体験、登録、決済画面への移動や契約確認の回数を日別に集計します。集計表に食材・体重・連絡先・IPアドレス・個人を識別するIDは残しません。同じタブの重複を減らすためセッションストレージを使います。広告設定とは別に、このブラウザで集計を停止できます。</p>
+<button type="button" id="stats-choice" hidden></button>
+<script>
+(()=>{
+  const b=document.getElementById('stats-choice');
+  const label=()=>{b.textContent=localStorage.getItem('akt-stats-off')?'利用状況の集計を再開する':'利用状況の集計を停止する'};
+  try{
+    label();b.hidden=false;
+    b.onclick=()=>{
+      if(localStorage.getItem('akt-stats-off'))localStorage.removeItem('akt-stats-off');
+      else localStorage.setItem('akt-stats-off','1');
+      sessionStorage.removeItem('akt-meal-stats-v1');label();
+    };
+  }catch{}
+})();
+</script>
 <h2>配信とお問い合わせ</h2><p>ページの配信にはCloudflare Pagesを使用し、表示用のフォントをGoogle Fontsから読み込みます。通信時にIPアドレスなどの接続情報が各事業者に送られます。</p>
 <p>運営者　酒井明人（AKITO SAKAI）<br><a href="mailto:matudairakinomasa@gmail.com">メールで問い合わせる</a></p><a href="/">献立に戻る</a>
 <h2>Pro版の記録</h2>

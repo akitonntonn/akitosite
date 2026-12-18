@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS kondate_daily (
+ day TEXT NOT NULL, source TEXT NOT NULL, stage TEXT NOT NULL,
+ hits INTEGER NOT NULL DEFAULT 0,
+ PRIMARY KEY(day, source, stage)
+) WITHOUT ROWID;
