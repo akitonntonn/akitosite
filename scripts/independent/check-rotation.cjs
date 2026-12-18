@@ -110,3 +110,16 @@ assert.equal(h.plan(date(0),{...beginner,startMode:'small',experience:'advanced'
 assert.equal(context.KaradaSync.merge({},{workouts:[log[0]]},{workouts:[log[1]]}).workouts.length,2);
 assert.equal(context.KaradaSync.merge({},{workouts:[log[0]]},{workouts:[{...log[0],rating:'hard'}]}),null);
 console.log('Habit stages, rest, bounds, sync and conflict checks OK');
+const {guides,videos}=vm.runInNewContext(read('pro/form-guide.js')+';KaradaGuide');
+assert.equal(guides.size,100);
+for(const {name} of exercises){
+  assert(guides.has(name),name);
+  const steps=guides.get(name);
+  assert.equal(steps.length,3);
+  assert(steps.every(s=>s.length>=10),name);
+}
+for(const [name,path] of Object.entries(videos)){
+  assert(guides.has(name));
+  assert.match(path,/^[a-z-]+\/vid-\d+$/);
+}
+console.log(guides.size,'exercise guides and',Object.keys(videos).length,'video mappings OK');

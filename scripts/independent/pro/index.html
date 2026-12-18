@@ -139,6 +139,21 @@
     #habitActions button{white-space:normal;min-height:44px}
     #habitBox summary{cursor:pointer;padding:8px 0}
     #habitHistory{padding-left:18px;overflow-wrap:anywhere}
+    #guideDialog{width:min(490px,94vw);max-height:88dvh;overscroll-behavior:contain;border:0;border-radius:20px;padding:0 18px 18px;color:inherit;background:#fffef9;line-height:1.65;overflow-wrap:anywhere}
+    #guideDialog::backdrop{background:#10291c88}
+    #guideDialog header{position:sticky;top:0;background:#fffef9;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+    #guideTitle{font-size:19px;margin:0;outline:none}
+    #guideClose{flex:none;min-height:44px}
+    #guideSearch{width:100%;box-sizing:border-box;font-size:16px;border-radius:12px;padding:12px;border:1px solid var(--line);margin-top:12px}
+    #guideResults button,.guideLink{display:block;background:transparent;color:#164f39;text-align:left;border:0;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
+    .guideLink{font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:0}
+    #guideResults button{width:100%;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+    #guideDetail h4{margin:14px 0 3px;color:#18513d;font-size:14px}
+    #guideDetail p{margin:0 0 8px}
+    #guideMeta,#guideCount{font-size:13px;color:var(--muted);padding-top:10px}
+    #guideTip{background:var(--soft);border-radius:12px;padding:1px 12px 6px;margin:12px 0}
+    #guideSafety{font-size:13px;color:var(--muted)}
+    #guideVideo:not([hidden]){display:block;margin:14px 0;font-weight:700;color:#15543c}
   </style>
 </head>
 <body>
@@ -264,6 +279,7 @@
           <p id="exerciseHint" class="small"></p>
           <div id="exerciseList"></div>
           <button type="button" class="btn ghost" id="nextWorkout">別の種目に切り替える</button>
+          <button type="button" class="guideLink" id="openGuides" aria-haspopup="dialog">全100種目のやり方を見る</button>
           <div id="habitBox">
             <strong id="habitTitle"></strong><p id="habitCue"></p>
             <p id="habitStatus" aria-live="polite"></p>
@@ -482,6 +498,23 @@
       <p class="source">栄養の基準：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html" target="_blank" rel="noopener">厚生労働省「日本人の食事摂取基準（2025年版）」</a>。食事摂取基準は1食・1日を完全に採点するものではなく、習慣的な摂取の目安です。</p>
     </section>
   </main>
+  <dialog id="guideDialog" aria-labelledby="guideTitle">
+    <header><h3 id="guideTitle" tabindex="-1">筋トレのやり方</h3><button type="button" class="btn ghost" id="guideClose">閉じる</button></header>
+    <div id="guideBrowse">
+      <input type="search" id="guideSearch" aria-label="種目名・部位・器具で検索" placeholder="例　スクワット、胸、自重">
+      <div id="guideCount" role="status"></div>
+      <div id="guideResults"></div>
+    </div>
+    <div id="guideDetail" hidden>
+      <p id="guideMeta"></p><p id="guideDose"></p>
+      <h4>1　準備</h4><p id="guideStep0"></p>
+      <h4>2　動き方</h4><p id="guideStep1"></p>
+      <div id="guideTip"><h4>ここに注意</h4><p id="guideStep2"></p></div>
+      <p id="guideSafety"></p>
+      <a id="guideVideo" hidden target="_blank" rel="noopener noreferrer">▶ お手本動画を見る（Mayo Clinic・英語）↗</a>
+      <button type="button" class="guideLink" id="guideBack">種目一覧へ</button>
+    </div>
+  </dialog>
   <dialog id="foodCatalog" aria-labelledby="catalogTitle">
     <div class="custom-bar"><h3 id="catalogTitle">登録済み食品</h3><button class="btn ghost" id="catalogClose" type="button">閉じる</button></div>
     <div class="field">
@@ -520,6 +553,7 @@
 <script src="./composition.js"></script>
 <script src="./rotation.js"></script>
 <script src="./habit.js"></script>
+<script src="./form-guide.js"></script>
 <script src="./foods.js"></script>
 <script src="./diary.js"></script>
 <script src="./phase.js"></script>
@@ -530,6 +564,7 @@
   'use strict';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const nf = new Intl.NumberFormat('ja-JP');
+  KaradaGuide.init();
   const STORE = 'akt-karada-v1';
   const esc = value => String(value).replace(/[&<>"']/g, char => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -719,7 +754,15 @@
         $$('#exerciseList summary')[i].focus({preventScroll:true});
       };
       note.append(select);
-      row.children[1].append(note);
+      const guide=document.createElement('button');
+      guide.type='button';
+      guide.className='guideLink';
+      guide.dataset.guide=list[i][0];
+      guide.dataset.dose=list[i][1];
+      guide.setAttribute('aria-haspopup','dialog');
+      guide.setAttribute('aria-label',list[i][0]+'のやり方を見る');
+      guide.textContent=KaradaGuide.videos[list[i][0]]?'やり方・動画を見る':'やり方を見る';
+      row.children[1].append(guide,note);
     });
     const ss=stretches[recovery?'full':type];$('#stretchList').innerHTML=ss.map((s,i)=>`<label><input type="checkbox" data-stretch="${KaradaPhase.today()}|${s[0]}" ${state.stretchDone.includes(KaradaPhase.today()+'|'+s[0])?'checked':''}><span><b>${s[0]}</b><br><small>${s[1]}</small></span></label>`).join('');
     $('#calBadge').textContent = nf.format(m.kcal) + ' kcal目安';
