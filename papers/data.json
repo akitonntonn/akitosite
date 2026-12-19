@@ -1,6 +1,120 @@
 {
- "updated": "2026-12-18T01:40:30.363Z",
+ "updated": "2026-12-19T01:35:18.231Z",
  "items": [
+  {
+   "id": "doi:10.1002/fsn3.72650",
+   "title": "Matrix Type and Formulation on Dairy, Soy, and Oat-Based Yogurt Systems: Physicochemical Characterization and Sensory Profiling Using Napping",
+   "authors": [
+    "Guevara J",
+    "Cadwallader KR",
+    "Miller MJ",
+    "Torrico DD"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-10",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Food science & nutrition",
+   "peer_reviewed": true,
+   "abstract": "Plant-based yogurt alternatives have gained attention due to consumer interest in sustainability, health, and dairy-free products. However, plant-based matrices often exhibit weaker gel structures and distinct sensory properties compared with dairy yogurt. This study evaluated the physicochemical and sensory characteristics of dairy, soy, and oat-based yogurt systems. Eleven formulations differing in matrix composition, fermentation time, total solids, hydrocolloid addition, and protein supplementation were evaluated. Physicochemical analyses included pH, apparent viscosity, syneresis, water-holding capacity, color, water activity, and titratable acidity. Sensory perception was assessed using Napping combined with Multiple Factor Analysis (MFA), while Principal Component Analysis (PCA) was used to associate sensory and physicochemical variables. Under the experimental conditions, dairy formulations exhibited greater acidification, higher apparent viscosity, and greater water-holding capacity than unmodified oat-based systems, while soy formulations generally exhibited intermediate physicochemical characteristics. Oat-based formulations supplemented with hydrocolloids and additional solids exhibited improved water retention, with no measurable serum separation detected in the low-syneresis formulations. However, these modifications did not eliminate sensory differences between oat-based and dairy systems. MFA and PCA highlighted the importance of matrix composition and formulation in differentiating yogurt systems. Based on the tested conditions, these findings suggest that hydrocolloids and increased solids may improve the structural stability of oat-based yogurt alternatives, which could inform plant-based yogurt development.",
+   "url": "https://doi.org/10.1002/fsn3.72650",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "doi:10.1002/hsr2.73647",
+   "title": "The Impact of Virtual Exercise on Depression, Anxiety, and Stress in Older Adults During the COVID-19 Pandemic: A Randomized Controlled Trial",
+   "authors": [
+    "Ghadiri S",
+    "Shali M",
+    "Goudarzian AH",
+    "Navab E"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-15",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Health science reports",
+   "peer_reviewed": true,
+   "abstract": "Background and aims During the COVID-19 pandemic, older adults faced psychological and physical crises. Virtual seated exercise, due to its low physical demands and accessibility, can improve various dimensions of health in older adults. Methods The present study aimed to determine the impact of virtual exercise on depression, anxiety, and stress in older adults during the COVID-19 pandemic. This randomized controlled clinical trial was conducted in 2021 on 76 older adults. Participants were selected using convenience sampling and randomly assigned to control and intervention groups. In the intervention group, virtual exercise sessions were conducted via the Skype application for 12 weeks, 3 days a week, with each session lasting 45-60 min. Data were collected using a demographic questionnaire and the DASS-21. Data analysis was performed using descriptive and inferential statistics in SPSS v.26 software. Results Statistical results showed that the reduction in the mean scores of depression (2.612 vs. 2.967), anxiety (2.310 vs. 2.901), and stress (2.998 vs. 3.712) was greater in the intervention group compared to the control group. Statistical results indicated a significant difference in anxiety and stress scores in the intervention group after the intervention compared to before the intervention ( p p > 0.05). Conclusion According to the results, virtual seated exercise interventions reduced anxiety and stress in older adults during the COVID-19 pandemic. While a reduction in depression scores was observed, this effect was not statistically significant. Trial Registration: Iranian Registry of Clinical Trials (IRCT20220107053651N1).",
+   "url": "https://doi.org/10.1002/hsr2.73647",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "doi:10.1016/j.ridd.2026.105460",
+   "title": "Gratitude predicts well-being of Chinese parents and their children with autism spectrum disorders and other neurodevelopmental disabilities: A cross-lagged panel study",
+   "authors": [
+    "Pang F",
+    "Datu JAD"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-17",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Research in developmental disabilities",
+   "peer_reviewed": true,
+   "abstract": "This study investigated whether parents of children with autism and other neurodevelopmental conditions' gratitude motives (i.e., inclinations to endorse intrinsic or extrinsic reasons for expressing gratitude) are prospectively associated with their well-being and their children's well-being outcomes. 318 parents in China participated in a two-wave longitudinal survey with an interval of 6 months. Results of latent cross-lagged panel modeling revealed that parents' intrinsic gratitude prospectively and positively predicted meaning in life and negatively predicted parent-reported child conduct problems, after controlling for demographic covariates, child autistic traits, and auto-regressive effects. Parents' interpersonal gratitude prospectively and positively predicted perceived family support and negatively predicted parent-reported child peer problems. Interestingly, parents' obligatory gratitude prospectively and positively predicted more parent-reported child peer problems. Findings showed that intrinsic gratitude was linked to greater subsequent life satisfaction via greater meaning in life. This study suggests how different forms of gratitude contribute to diverse well-being experiences of parents of children with ASD and other neurodiverse conditions.",
+   "url": "https://doi.org/10.1016/j.ridd.2026.105460",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "doi:10.1080/07448481.2026.2778095",
+   "title": "Dimensions of perceived social support associated with recent alcohol and cannabis use among Black college students",
+   "authors": [
+    "McGill C",
+    "Kuno C",
+    "Morris A",
+    "Keen L"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-17",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Journal of American college health",
+   "peer_reviewed": true,
+   "abstract": "Objective: To examine associations between dimensions of social support and alcohol and cannabis use among Black undergraduates. Participants: The sample included 1,630 Black undergraduate students (77% female; M age = 20.05 years, SD = 1.69), attending a historically Black university in the southeastern United States; 913 comprised the analytic sample. Methods: A cross-sectional online survey assessed appraisal, belonging, tangible, and family forms of social support, along with past 30-day substance use. Results: Adjusting for age and sex, belonging support was associated with greater odds of cannabis use (AOR = 1.48, 95% CI = 1.10-1.98, p = .009), alcohol use (AOR = 1.54, 95% CI = 1.13-2.11, p = 0 .006), and combined use versus nonuse (AOR = 1.73, 95% CI = 1.21-2.47, p = 0 .002). Conclusions: Findings highlight distinct associations between social support and substance use among Black college students.",
+   "url": "https://doi.org/10.1080/07448481.2026.2778095",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "doi:10.1007/s12529-026-10507-w",
+   "title": "Relationships Between Screen Time and Loneliness: A Mendelian Randomization Study",
+   "authors": [
+    "Man M",
+    "Hu Z",
+    "Geng A",
+    "Ruan W",
+    "Liu Y",
+    "Huang L"
+   ],
+   "more_authors": 11,
+   "published": "2026-12-16",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "International journal of behavioral medicine",
+   "peer_reviewed": true,
+   "abstract": "Objective Observational studies have suggested a potential association between screen time and loneliness, but the causal relationship remains ambiguous. Our study aimed to explore it using Mendelian randomization (MR). Methods The published genome-wide association studies (GWAS) data for screen time (n = 360,895-437,887) were obtained from the UK Biobank, and the Neale Lab provided data for loneliness from 332,263 individuals (58,752 cases and 273,511 controls). Inverse variance weighted (IVW) was the primary method for MR analysis, with the other four MR approaches as supplementary. Results In the forward MR analysis, mobile phone usage time (OR, 1.06, 95% CI, 1.03 to 1.09; P Conclusions Our study provides genetic evidence for an association between screen time and loneliness under the assumptions of Mendelian randomization. Larger or longitudinal studies are needed for further validation.",
+   "url": "https://doi.org/10.1007/s12529-026-10507-w",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "doi:10.2196/110283",
+   "title": "Wearable-Derived Physical Activity Trajectories Around Musculoskeletal Pain-Related Diagnoses and Their Association With Depression or Anxiety: Retrospective Cohort Study",
+   "authors": [
+    "Jia Y",
+    "Sun H",
+    "Huang Y",
+    "Liang H"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-16",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of medical Internet research",
+   "peer_reviewed": true,
+   "abstract": "Background Wearable devices enable repeated assessment of activity around pain-related diagnoses. The relationship between these activity patterns and newly recorded depression or anxiety remains incompletely characterized. Objective This study aims to identify physical activity trajectories around musculoskeletal pain-related diagnoses and examine their associations with newly recorded depression or anxiety. Methods We analyzed linked Fitbit and electronic health record data from All of Us Controlled Tier version 8. Gaussian mixture models identified trajectories of monthly step-count changes from 6 months before to 12 months after the index diagnosis among 1843 adults with repeated qualifying records. Core-adjusted Cox models included demographic characteristics, baseline steps, prior visit frequency, and observation coverage. Primary follow-up began 30 days after index and overlapped trajectory ascertainment. A 12-month landmark analysis separated these periods. Sensitivity and supplementary analyses evaluated eligibility timing, trajectory specification, observation completeness, additional covariates, separate outcomes, and time-varying associations. Results The relatively stable, declining, and increasing groups included 1023 (55.5%), 538 (29.2%), and 282 (15.3%) participants. The primary adjusted sample included 1770 participants and 387 composite events. Compared with the relatively stable group, the declining group had a higher hazard of newly recorded depression or anxiety (hazard ratio [HR] 1.27, 95% CI 1.01-1.60; P =.04). The corresponding HR for the increasing group was 1.25 (95% CI 0.94-1.66; P =.12). The global 3-group test yielded a P value of .08. The combined dynamic-vs-stable HR was 1.26 (95% CI 1.03-1.55). At the 12-month landmark (1560 participants; 269 events), the declining-group HR was 1.09 (95% CI 0.82-1.45). Increasing-group pairwise associations were nominally significant in the restricted and delayed-entry landmark analyses, with corresponding global P values of .11 and .07. Direct declining-vs-increasing CIs included 1 in all 4 core models. Classification and outcome estimates varied across methods, and some associations changed over follow-up. Conclusions Wearable-derived trajectories characterized heterogeneous activity changes around pain-related diagnoses. The declining-group association with newly recorded depression or anxiety in the primary analysis attenuated after the 12-month landmark. Associations varied with activity pattern, trajectory method, and follow-up timing, supporting further prospective evaluation of their clinical relevance.",
+   "url": "https://doi.org/10.2196/110283",
+   "added": "2026-12-19"
+  },
   {
    "id": "doi:10.1007/s11357-026-02712-y",
    "title": "Do sleep duration and insomnia increase the risk of impaired intrinsic capacity in older adults? findings from the ELSA study",
@@ -1046,122 +1160,6 @@
    "peer_reviewed": true,
    "abstract": "Background The mild cognitive impairment (MCI) stage represents a critical window for dementia prevention and intervention. Traditional dietary interventions often face challenges, such as program homogeneity, insufficient individualized support, and temporal or spatial constraints. Mobile health (mHealth) technologies hold promise for addressing these limitations. The modified Mediterranean-DASH Intervention for Neurodegenerative Delay (MIND), designed to promote brain health and delay neurodegeneration, has demonstrated potential for slowing cognitive decline. However, its implementation via mHealth platforms in patients with MCI warrants further investigation. Objective This study evaluates the effectiveness, feasibility, and acceptability of the mHealth-based MIND intervention in improving cognitive function, emotional state, and functional capacity among older patients with MCI. Methods This single-blind, randomized controlled trial was conducted from May to October 2024 at a tertiary-level general hospital in Fuzhou, China. Eighty participants were randomly assigned in a 1:1 ratio to either the intervention group (mHealth MIND, based on the Fogg behavior model) or the control group (standard health education). Both groups underwent a 12-week intervention under the guidance of health care professionals. The primary outcome measure was the Montreal Cognitive Assessment (MoCA) score. Secondary outcome measures were cognitive function (Chinese Mini-Mental Status [CMMS], Auditory Verbal Learning Test [AVLT], Verbal Fluency Test [VFT], Boston Naming Test [BNT], and Shape Trail Test [STT]), emotional state (Hamilton Anxiety Rating Scale [HAM-A] and Hamilton Depression Rating Scale [HAM-D]), and activities of daily living (ADL). These outcomes were assessed at baseline and week 12. Feasibility and acceptability metrics were collected after the intervention. Data were analyzed using both intention-to-treat (ITT) and per-protocol (PP) approaches. Results Of the 80 participants, 75 (94%) completed the 12-week dietary intervention. ITT analysis revealed that the intervention group showed significant improvements in MoCA scores (t78=-3.68; P .05 in all cases). The PP analysis results were consistent with those of the ITT analysis. Additionally, the intervention group demonstrated a 95% retention rate, along with high compliance and satisfaction, and no adverse events were reported during the study. Conclusions The MIND diet delivered via mHealth effectively improves cognitive function in patients with MCI and demonstrates high feasibility and acceptability. These findings highlight the value of integrating digital tools into dietary management for cognitive health. However, further large-scale studies are warranted for a more comprehensive evaluation. Trial registration Chinese Clinical Trial Registry ChiCTR2400084001; https://www.chictr.org.cn/showproj.html?proj=228295.",
    "url": "https://doi.org/10.2196/98779",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1007/s00520-026-11591-0",
-   "title": "Daytime napping in adults with cancer: a scoping review of patterns, assessment methods, and sleep, symptom, and functional outcomes",
-   "authors": [
-    "Huang Y",
-    "Wang Y",
-    "Hu Y",
-    "Tan M"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Supportive care in cancer",
-   "peer_reviewed": true,
-   "abstract": "Purpose To characterize daytime napping patterns and assessment methods in adults with cancer and identify reported associations with sleep, symptoms, function, and cancer-related outcomes. Methods Following JBI guidance and PRISMA-ScR, five databases were searched from inception to July 26, 2026, with supplementary searches of ClinicalTrials.gov. Studies reporting napping or separately extractable daytime sleep were eligible. Two reviewers independently screened records; extracted data were verified by a second reviewer. Findings were synthesized narratively. Results We identified 5283 database records and 22 ClinicalTrials.gov records. After deduplication, 4154 records were screened, 35 full-text reports were assessed, and 20 studies were included. Napping was assessed using questionnaires, interviews, sleep diaries, actigraphy, sleep sensors, or polysomnography. Evidence suggested adaptive/compensatory, potentially disruptive, and pathology-associated patterns. Longer, later, frequent, or fragmented daytime sleep more often co-occurred with poorer nighttime sleep, insomnia, impaired cognition, or lower quality of life, whereas frequent or involuntary daytime sleep could reflect excessive sleepiness, treatment toxicity, medication effects, or greater disease and symptom burden. Causality remained uncertain. Conclusion Daytime napping in adults with cancer appears to be a context-dependent behavioral and symptom phenotype rather than uniformly beneficial or harmful. Clinical interpretation should consider intentionality, timing, duration, restorative effects, nighttime sleep, and potentially reversible causes. Standardized prospective studies are needed.",
-   "url": "https://doi.org/10.1007/s00520-026-11591-0",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1007/s00213-026-07226-1",
-   "title": "Social stress alters the efficacy of 8-OH-DPAT in zebrafish tests of anxiety-like behavior",
-   "authors": [
-    "Pantoja ARB",
-    "Rodrigues TRR",
-    "de Meneses AOS",
-    "da Costa BPD",
-    "Heymbeeck JA",
-    "de Sousa CLD"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-09",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Psychopharmacology",
-   "peer_reviewed": true,
-   "abstract": "Social hierarchy can lead to a series of distressing states and neurobehavioral adjustments that can result in symptoms of anxiety and depression. Social stress paradigms have been used to model anxiety and distress in non-human models, and have been shown to produce changes in the serotonergic system. Here, zebrafish (Danio rerio Hamilton 1822), a model teleost fish that enters dominance-subordinate hierarchies in the wild, were used to model the effects of these hierarchies on anxiety-like behavior and to investigate the roles of the 5-HT 1A receptor in these effects. 85 adult zebrafish were used, distributed into six groups formed by combining pharmacological treatment with 8-OH-DPAT (0.3 mg/kg) or vehicle and the experimental hierarchy condition. After status determination, the animals underwent behavioral assessments in the Novel Tank Test and Light/Dark Test. Subordinate animals exhibited greater geotaxis and scototaxis compared to the control and dominant groups, an effect that was reversed by the administration of 8-OH-DPAT. 8-OH-DPAT had no behavioral effect in control and dominant animals. Lipid peroxidation in brain tissue was higher in subordinate animals, an effect that was reversed by treatment with 8-OH-DPAT. The effects of 8-OH-DPAT on behavior and oxidative stress in zebrafish are modulated according to social position in the hierarchy, suggesting desensitization of autoreceptors and sensitization of heteroreceptors.",
-   "url": "https://doi.org/10.1007/s00213-026-07226-1",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1037/emo0001765",
-   "title": "The pursuit of children's happiness: Parental happiness goals and links to parent, child, and relationship well-being",
-   "authors": [
-    "Sisson NM",
-    "Zhao Y",
-    "Ford BQ",
-    "Nelson-Coffey SK",
-    "Coffey JK",
-    "Le BM"
-   ],
-   "more_authors": 1,
-   "published": "2026-12-07",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Emotion",
-   "peer_reviewed": true,
-   "abstract": "Parents often regard their children's happiness as a top priority, even placing their children's happiness above their own. Despite the ubiquity of parents' goals to promote their children's happiness, little is known about how these goals are associated with parents' and children's well-being and the quality of parent-child relationships. We examined these links across five studies with diverse methods, including daily diary data (Study 1, N = 238 parents; Study 3, N = 118 parents), twice-weekly diary data (Study 2, N = 130 parents), longitudinal data (Study 4, N = 203 parents), and triadic data with reports from both parents and their university-student children (Study 5, N = 183 triads). Participants included mothers and fathers from Canada and the United States and children ranging in age from infancy to young adulthood, with a broad range of racial/ethnic identities and socioeconomic backgrounds. Across studies, when parents placed greater importance on their children's happiness during everyday parenting experiences, parents reported more positive and less negative emotion and parent-child relationships that were more satisfying and lower in conflict and perceived more positive and less negative emotion in their children. However, parents who highly ranked the importance of their child's future happiness-relative to other important goals-did not experience these same benefits, suggesting that abstract pursuit of children's future happiness may function differently than contextualized goals to pursue children's happiness in daily life. This research suggests that parents' pursuit of their children's happiness may be an important process that is associated with the emotional and relational well-being of the family as a whole. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
-   "url": "https://doi.org/10.1037/emo0001765",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1093/acamed/wvag379",
-   "title": "Empathy in academic medicine in the age of artificial intelligence: a relational practice",
-   "authors": [
-    "Daly MJ"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Academic medicine",
-   "peer_reviewed": true,
-   "abstract": "Empathy is central to clinical care, yet its meaning and measurement remain contested. As artificial intelligence shapes communication and decisions, fluent expressions of concern may be mistaken for understanding or accountability. This commentary reframes empathy not as personal virtue or a machine's inner state, but as relational practice: attending to a patient's perspective, communicating understanding, and responding to what matters. Evidence links empathy with patient experience and outcomes, and shows it can be taught and shaped by educational and organizational conditions. Emerging studies suggest chatbots may receive higher empathy ratings than clinicians in text-based comparisons; these ratings do not establish patient benefit or care over time. Algorithmic systems may obscure inequity and displace attention. Here, the author argues that responsible integration requires patient-centered evaluation, transparent and contestable decisions, accountability, and conditions for teaching and practicing empathy. Technology may support care, but humane medicine depends on people and institutions remaining answerable to patients.",
-   "url": "https://doi.org/10.1093/acamed/wvag379",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1002/14651858.cd016428",
-   "title": "Parental interventions to reduce screen time in children below school age",
-   "authors": [
-    "Teoh MW",
-    "Tan ML",
-    "Liong SF",
-    "Rajasingam T",
-    "Shunmugam RH",
-    "Ho JJ"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-10",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "The Cochrane database of systematic reviews",
-   "peer_reviewed": true,
-   "abstract": "Objectives This is a protocol for a Cochrane review (intervention). The objectives are as follows: To evaluate the benefits and harms of different parental interventions to reduce screen time in children below school age.",
-   "url": "https://doi.org/10.1002/14651858.cd016428",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1007/s00406-026-02439-z",
-   "title": "Joint trajectories of weight-adjusted waist index and physical activity in relation to incident cognitive impairment",
-   "authors": [
-    "Jia T",
-    "Hao X",
-    "Xu S"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "European archives of psychiatry and clinical neuroscience",
-   "peer_reviewed": true,
-   "abstract": "Background Central adiposity and physical activity (PA) are both relevant to cognitive ageing, but their combined longitudinal patterns have not been well characterized. Whether concurrent trajectories of weight-adjusted waist index (WWI) and PA are associated with later cognitive impairment remains uncertain. Methods We included 3,773 participants from the English Longitudinal Study of Ageing who had repeated WWI and PA assessments at Waves 2, 4, and 6 and remained free of research-defined cognitive impairment during the trajectory assessment period. Group-based multi-trajectory modeling was used to derive joint WWI-PA trajectories. Participants were then followed for incident research-defined cognitive impairment. We quantified adjusted associations using multivariable Cox proportional hazards regression, reporting hazard ratios (HRs) with 95% CIs after accounting for sociodemographic factors, health behaviors, and clinical covariates. Results Four joint trajectories were identified: decreasing WWI with increasing PA (Group 1, 34.8%), modest WWI increase with pronounced PA decline (Group 2, 22.0%), pronounced WWI increase with modest PA decline (Group 3, 29.4%), and stable WWI and PA (Group 4, 13.9%). During a median follow-up of 9.42 years (IQR, 4.33-11.42), research-defined cognitive impairment occurred in 648 participants. Using Group 1 as the reference, the fully adjusted HRs were 1.45 (95% CI, 1.18-1.79) for Group 2, 1.24 (95% CI, 1.02-1.52) for Group 3, and 1.29 (95% CI, 1.00-1.66) for Group 4. Similar patterns were observed in sensitivity analyses. Conclusions Joint trajectories involving WWI increase and/or PA decline were associated with a higher subsequent risk of research-defined cognitive impairment. The strongest association was observed in participants with modest WWI increase accompanied by pronounced PA decline. These findings suggest that central adiposity and physical activity should be considered together as dynamic, interrelated exposures when evaluating cognitive health in later life.",
-   "url": "https://doi.org/10.1007/s00406-026-02439-z",
    "added": "2026-12-11"
   }
  ],
