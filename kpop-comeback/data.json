@@ -1,46 +1,6 @@
 {
- "updated": "2026-12-16T09:27:53.646Z",
+ "updated": "2026-12-19T00:11:25.572Z",
  "items": [
-  {
-   "date": "2026-10-19",
-   "artist": "Evnne",
-   "title": "On: Our Noise",
-   "type": "Other",
-   "src": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music"
-  },
-  {
-   "date": "2026-10-19",
-   "artist": "IVE",
-   "title": "Looks Can Kill",
-   "type": "Single",
-   "src": "musicbrainz",
-   "url": "https://musicbrainz.org/release-group/f96c5e2d-17d2-4498-b969-6892dbb11232"
-  },
-  {
-   "date": "2026-10-19",
-   "artist": "Jeonghan X Joshua",
-   "title": "Dreamscape",
-   "type": "Other",
-   "src": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music"
-  },
-  {
-   "date": "2026-10-19",
-   "artist": "Max Changmin",
-   "title": "All of My Life",
-   "type": "Other",
-   "src": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music"
-  },
-  {
-   "date": "2026-10-19",
-   "artist": "NMIXX",
-   "title": "Strange Muse",
-   "type": "EP",
-   "src": "musicbrainz",
-   "url": "https://musicbrainz.org/release-group/66aa4c51-797c-405d-bbb2-b116f4c91c93"
-  },
   {
    "date": "2026-10-23",
    "artist": "ATEEZ",
@@ -251,6 +211,14 @@
   },
   {
    "date": "2026-11-25",
+   "artist": "izna",
+   "title": "IWALY (Remain in Love)",
+   "type": "Single",
+   "src": "musicbrainz",
+   "url": "https://musicbrainz.org/release-group/ed712308-ba0a-4da8-9a47-4c171271a669"
+  },
+  {
+   "date": "2026-11-25",
    "artist": "KISS OF LIFE",
    "title": "Greedy",
    "type": "Single",
@@ -264,14 +232,6 @@
    "type": "EP",
    "src": "musicbrainz",
    "url": "https://musicbrainz.org/release-group/3323ec2c-da89-40f8-9b19-3208cb56cf5b"
-  },
-  {
-   "date": "2026-11-26",
-   "artist": "izna",
-   "title": "IWALY (Remain in Love)",
-   "type": "Single",
-   "src": "musicbrainz",
-   "url": "https://musicbrainz.org/release-group/ed712308-ba0a-4da8-9a47-4c171271a669"
   },
   {
    "date": "2026-11-27",
