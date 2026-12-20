@@ -1,6 +1,120 @@
 {
- "updated": "2026-12-19T01:35:18.231Z",
+ "updated": "2026-12-20T01:20:41.773Z",
  "items": [
+  {
+   "id": "doi:10.1007/s00520-026-11591-0",
+   "title": "Daytime napping in adults with cancer: a scoping review of patterns, assessment methods, and sleep, symptom, and functional outcomes",
+   "authors": [
+    "Huang Y",
+    "Wang Y",
+    "Hu Y",
+    "Tan M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-09",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Supportive care in cancer",
+   "peer_reviewed": true,
+   "abstract": "Purpose To characterize daytime napping patterns and assessment methods in adults with cancer and identify reported associations with sleep, symptoms, function, and cancer-related outcomes. Methods Following JBI guidance and PRISMA-ScR, five databases were searched from inception to July 26, 2026, with supplementary searches of ClinicalTrials.gov. Studies reporting napping or separately extractable daytime sleep were eligible. Two reviewers independently screened records; extracted data were verified by a second reviewer. Findings were synthesized narratively. Results We identified 5283 database records and 22 ClinicalTrials.gov records. After deduplication, 4154 records were screened, 35 full-text reports were assessed, and 20 studies were included. Napping was assessed using questionnaires, interviews, sleep diaries, actigraphy, sleep sensors, or polysomnography. Evidence suggested adaptive/compensatory, potentially disruptive, and pathology-associated patterns. Longer, later, frequent, or fragmented daytime sleep more often co-occurred with poorer nighttime sleep, insomnia, impaired cognition, or lower quality of life, whereas frequent or involuntary daytime sleep could reflect excessive sleepiness, treatment toxicity, medication effects, or greater disease and symptom burden. Causality remained uncertain. Conclusion Daytime napping in adults with cancer appears to be a context-dependent behavioral and symptom phenotype rather than uniformly beneficial or harmful. Clinical interpretation should consider intentionality, timing, duration, restorative effects, nighttime sleep, and potentially reversible causes. Standardized prospective studies are needed.",
+   "url": "https://doi.org/10.1007/s00520-026-11591-0",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "doi:10.1177/21650799261512338",
+   "title": "Relationship Between Sleep Quality, Sleep Hygiene, Sleepiness, and Levels of Depression, Anxiety, and Stress in Textile Workers",
+   "authors": [
+    "Kavici S",
+    "Okan F"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-19",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Workplace health & safety",
+   "peer_reviewed": true,
+   "abstract": "BackgroundInsufficient sleep negatively affects cognitive performance and brain plasticity, leading to increased stress, anxiety, and depression among workers. This study aims to assess sleep quality, sleep hygiene, sleepiness, and levels of depressive symptoms, anxiety symptoms, and stress in textile workers.MethodThis descriptive-exploratory study was conducted with 223 textile workers. The Personal Characteristics Information Form, Pittsburgh Sleep Quality Index, Sleep Hygiene Index, Sleepiness Scale, and DASS-21 were used to evaluate the data.ResultTextile workers' average nighttime sleep duration is 6.53 (SD = 1.51) hours, and the average PSQI score is 12.33 (SD = 2.23). Sleep quality was significantly poorer in university-educated workers (p = .048) and in those with chronic diseases (p = .019). Sleep hygiene was significantly poorer in low-income workers (p = .049), married workers (p = .032), smokers (p = .046), and alcohol consumers (p = .024). Poor sleep quality was positively correlated with depression (r = .434), anxiety (r = .444), and stress (r = .494), all p < .01. Inadequate sleep hygiene was positively correlated with depression (r = .382), anxiety (r = .337), and stress (r = .393), all p < .01.ConclusionPoorer sleep quality and hygiene, as well as higher daytime sleepiness, were associated with higher levels of psychological distress among workers. Regular mental health screenings should be conducted among textile workers; psycho-educational programs that support sleep health and stress management support should be provided. Considering the bidirectional relationship between sleep and depressive symptoms, anxiety symptoms, and stress, workloads, task distribution, and working conditions should be improved.",
+   "url": "https://doi.org/10.1177/21650799261512338",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "doi:10.1177/13591053261512552",
+   "title": "Well-being in high-risk pregnancy: Associations with intolerance of uncertainty, depression, anxiety, and stress",
+   "authors": [
+    "Ayasun E",
+    "Uslu-Sahan F",
+    "Ulusoy CO"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-18",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Journal of health psychology",
+   "peer_reviewed": true,
+   "abstract": "High-risk pregnancies may adversely affect maternal well-being through psychosocial vulnerability and pregnancy-related factors. This cross-sectional study examined the associations between sociodemographic, obstetric, and psychological factors, including intolerance of uncertainty, depression, anxiety, and stress, and well-being among 185 women with high-risk pregnancies attending perinatology clinics in Türkiye. Well-being differed significantly according to educational level, employment status, number of pregnancies, and pregnancy planning. Well-being was negatively correlated with intolerance of uncertainty, depression, anxiety, and stress. In multiple linear regression ( R 2 = 0.37), a higher educational level and greater intolerance of uncertainty and depressive symptoms were independently associated with lower well-being, whereas planned pregnancy was associated with higher well-being. Anxiety and stress were not significant after adjustment. These findings identify intolerance of uncertainty and depressive symptoms as independently associated psychological correlates of well-being in high-risk pregnancies, highlighting the potential value of psychosocial assessment that considers both uncertainty-related vulnerability and depressive symptoms.",
+   "url": "https://doi.org/10.1177/13591053261512552",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "doi:10.1017/s2045796026101255",
+   "title": "Associations between social connection and mental disorders in the 2020-2022 Australian National Study of Mental Health and Well-being",
+   "authors": [
+    "Bower M",
+    "Scott L",
+    "Smout S",
+    "Filia KM",
+    "Badcock JC",
+    "Sedgwick C"
+   ],
+   "more_authors": 9,
+   "published": "2026-12-18",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Epidemiology and psychiatric sciences",
+   "peer_reviewed": true,
+   "abstract": "Aims This study used nationally representative survey data to examine the prevalence and demographics of structural and functional dimensions of social connection in Australia, and their associations with population mental health. By identifying who is most affected, and how different dimensions of connection relate to mental health outcomes, findings can inform resource allocation, policy and targeted interventions. Methods The 2020-2022 National Study of Mental Health and Wellbeing surveyed a nationally representative sample of 15,893 Australian residents aged 16-85 years. Structural (living alone, marital status, social activity) and functional (perceived social support, loneliness) indicators of social connection were analysed. Linear and logistic regression models examined associations with psychological distress (10-item Kessler Psychological Distress Scale) and past-year anxiety, mood and substance use disorders (World Mental Health Survey Initiative Composite International Diagnostic Interview version 3.0, using Diagnostic and Statistical Manual of Mental Disorders, Fourth Edition criteria), adjusting for sex at birth, age, household location and financial hardship. Results Approximately 15% of Australians reported loneliness in the past month, 7% reported very low social activity and 6% reported low perceived support - equating to over 1 million people experiencing poor social connection nationally. Prevalence varied by sex, age and financial hardship. All social connection indicators were associated with psychological distress in univariable and fully-adjusted models. Loneliness and lower perceived support uniquely predicted higher odds of past-year anxiety, mood and substance use disorders, while being married predicted reduced odds of mood and substance use disorders. Functional measures were stronger and more consistent predictors of mental health than structural indicators. Conclusions Social connection is a key public health issue in Australia. Mental health depends less on the number of contacts than on the adequacy and emotional significance of relationships, supporting a policy focus on quality over quantity. Addressing financial and socioeconomic risk factors is also critical to reducing disconnection.",
+   "url": "https://doi.org/10.1017/s2045796026101255",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "doi:10.1590/1984-0462/2026/44/2026078",
+   "title": "Screen time and associated factors in the first two years of life in a Primary Health Care setting",
+   "authors": [
+    "Angelin K",
+    "Frossard IB",
+    "Boufleur J",
+    "Vilela NCS",
+    "Silva TNS",
+    "Borges DT"
+   ],
+   "more_authors": 3,
+   "published": "2026-12-18",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Revista paulista de pediatria",
+   "peer_reviewed": true,
+   "abstract": "Objective To investigate the prevalence and factors associated with screen exposure among infants. Methods A cross-sectional study was conducted between April and December 2024 using questionnaires administered to women aged 12 years or older with children up to 2 years of age attending Primary Health Care services through the Brazilian Unified Health System in Passo Fundo, Rio Grande do Sul. The outcome was screen exposure, defined as the use of television or devices. Sociodemographic and reproductive planning factors were assessed using Poisson regression with robust variance to estimate crude and adjusted prevalence ratios. Results A total of 128 mother-child dyads were included. The prevalence of screen exposure was 61.3% (95% confidence interval [CI] 53-70), with a daily exposure time of 88.9 minutes (standard deviation ±91.4) and onset at 4.4 months (SD 3.4). Infants older than 6 months (prevalence ratio [PR] 1.63; 95%CI 1.17-2.26) and children of mothers aged 21 years or older (PR 1.64; 95%CI 1.03- 2.61) had a higher prevalence of exposure. Lower prevalence was observed among children of mothers with higher education (PR 0.47; 95%CI 0.22-0.99), with family income above 1.5 minimum wages (PR 0.72; 95%CI 0.53-0.97), and living in households with more than four people (PR 0.65; 95%CI 0.43-0.98). Conclusions Screen exposure had a high prevalence and was associated with socioeconomic factors, highlighting social inequalities and reinforcing the need for Primary Health Care actions focused on family guidance and reducing screen exposure in the first years of life.",
+   "url": "https://doi.org/10.1590/1984-0462/2026/44/2026078",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "doi:10.1123/jpah.2026-0414",
+   "title": "\"It's All About Priority\": Implementing Tailored Group Exercise for Students Facing Mental Health Challenges-Experiences From Health Professionals and Exercise Instructors",
+   "authors": [
+    "Brandtzæg M",
+    "Sveaas SH",
+    "Danielsen KK"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-11",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of physical activity & health",
+   "peer_reviewed": true,
+   "abstract": "Background A growing number of university students are facing mental health challenges. Exercise can reduce depression and anxiety but is less prioritized than other treatments in student health services. The aim of this study was to explore health professionals' and exercise instructors' experiences with implementation of tailored exercise in group for students facing mental health challenges within the student health service. Methods Data were collected through in-depth interviews with 10 health professionals and 4 exercise instructors. Interviews were analyzed using systematic text condensation. Results The analysis resulted in 4 main themes, describing health professionals' and exercise instructors' experiences with implementation of tailored group exercise: (1) It's all about focus, commitment, and priority; (2) tailored exercise as a key component; (3) \"Kill two birds with one stone\"; and (4) the goal is for the students to become independent. Conclusion Successful implementation appears to depend on health professionals' knowledge and beliefs about exercise, collaboration with exercise instructors, and organizational prioritization within the student health service. Findings indicate that tailored group exercise may address multiple needs among students facing mental health challenges, including social exposure as well as feelings of mastery and belonging.",
+   "url": "https://doi.org/10.1123/jpah.2026-0414",
+   "added": "2026-12-20"
+  },
   {
    "id": "doi:10.1002/fsn3.72650",
    "title": "Matrix Type and Formulation on Dairy, Soy, and Oat-Based Yogurt Systems: Physicochemical Characterization and Sensory Profiling Using Napping",
@@ -1042,124 +1156,6 @@
    "peer_reviewed": false,
    "abstract": "Features obtained from electroencephalography (EEG) need to be reliable within participants and to discriminate between participants to qualify as clinically relevant predictors of neurodevelopmental outcomes. Little is currently known about how reliability differs between commonly used experimental paradigms, such as visual evoked potentials, auditory oddball tasks, or face perception tasks. Moreover, it is unknown whether amplitude-related features obtained from classical event-related potentials (ERPs) are outperformed in terms of reliability by features derived from resting-state recordings, including power spectra, microstate analyses, or canonical time-series characteristics (catch22). To close these research gaps, we analyzed EEG data sets of over one thousand participants from the Healthy Brain and Child Development (HBCD) cohort, with a focus on the first year of life. Specifically, we scrutinized split-half reliability, long-term stability, and discriminability of the different electrophysiological markers. Our results suggest that simple power-spectral features derived from a resting-state experiment outperformed classical ERPs and microstate features in terms of reliability, long-term stability, and discriminability, followed by catch22-derived features. However, long-term stability was low across features, indicating that stable electrophysiological traits have not yet formed in early life or are not identifiable in such short experimental sessions. Lastly, features closely related to data quality were among the most reliable features. Our work advocates for a reliability-based feature selection approach, offering a decision framework for selecting EEG measures to predict later typical and clinical outcomes.",
    "url": "https://arxiv.org/abs/2612.15354",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1093/sleep/zsag320",
-   "title": "Late-life trajectories of nighttime sleep and daytime napping duration in relation to neuropathologic findings at autopsy: the Honolulu-Asia Aging Study",
-   "authors": [
-    "Huang T",
-    "Redline S",
-    "Ragab A",
-    "Launer LJ"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Sleep",
-   "peer_reviewed": true,
-   "abstract": "Study objectives Prior studies on sleep duration and dementia-related neuropathology have primarily relied on self-reports from a single time point, and did not consider daytime napping, a common compensatory behavior in older adults. Methods Our study included 533 Japanese-American men from the Honolulu-Asia Aging Study who self-reported their nighttime sleep and daytime napping duration on at least two of the four exams between 1991-2000 and participated in an autopsy study before 2011. Group-based trajectory modeling was conducted to characterize trajectories of sleep and napping duration. Multivariable logistic regression was used to examine the associations between sleep/napping trajectories and neuropathologic lesions. Results The mean age (range) was 77 years (71-92) at baseline and 91 years (range: 76-106) at death. We identified three trajectory groups for both sleep duration and napping. Compared with the medium-stable nighttime sleep duration group, the long-increasing group had increased odds for autopsy-confirmed Lewy bodies (OR: 2.34; 95% CI: 1.35, 4.06) and high Braak stages (OR: 1.90; 95% CI: 1.09, 3.31); no significant associations were observed for the short-decreasing group. In contrast, compared with the minimal-increasing napping group, both short-increasing and long-increasing groups had lower odds for microinfarcts (p-trend=0.07), neurofibrillary tangles (p-trend=0.006), high Braak stages (p-trend=0.04), and a neuropathology-based diagnosis of Alzheimer's disease (p-trend=0.02). Conclusions In older Japanese-American men, late-life trajectories of nighttime sleep and daytime napping duration showed distinct associations with neuropathologic findings at death. The mechanisms underlying the adverse associations with long nighttime sleep and the favorable associations with daytime napping warrant further investigation.",
-   "url": "https://doi.org/10.1093/sleep/zsag320",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1093/jbcr/irag201",
-   "title": "Scoping Review of Screening Tools for Post-Traumatic Stress Disorder, Depression, and Anxiety Among Adult Burn Survivors",
-   "authors": [
-    "Boyle A",
-    "Musa E",
-    "Huang SJ",
-    "Bearinger M",
-    "Ziolkowski N",
-    "Shahrokhi S"
-   ],
-   "more_authors": 1,
-   "published": "2026-12-09",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Journal of burn care & research",
-   "peer_reviewed": true,
-   "abstract": "Burn injuries can result in psychological sequelae, including post-traumatic stress disorder (PTSD), depression, and anxiety. Early screening identifies high-risk patients and facilitates timely intervention; however, there is no consensus on optimal screening approaches. This scoping review synthesizes existing screening tools for psychological outcomes among burn survivors. This review followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses extension for Scoping Reviews. MEDLINE, PubMed and Cochrane were searched for studies measuring PTSD, depression, or anxiety symptoms in adult burn survivors with the help of a health sciences research librarian. 105 studies were included in this review, identifying 49 unique screening tools: 21 (43%) for PTSD, 18 (37%) for depression, 12 (24%) for anxiety, and 13 (26%) measuring multiple domains. On average, studies used 2.1 tools for 1.9 total measurements. Screening results served as an exposure in 23 studies (22%), an outcome in 81 (77%), and both in one bidirectional study (1%). Most studies were cross-sectional (n=50, 48%) or cohort (n=54, 51%). Additional tools not directly related to PTSD, depression, or anxiety were used to explore correlations in 81 studies (77%), for an average of 1.8 additional tools each. There is marked variability in the tools and methodologies employed to evaluate psychological outcomes in burn survivors. Numerous studies investigated correlations between PTSD, depression, and anxiety symptoms with other clinical or psychosocial factors, suggesting opportunities to strengthen future screening frameworks. These findings highlight the need for validated, suitable screening strategies and support future efforts to standardize mental health screening in burn care.",
-   "url": "https://doi.org/10.1093/jbcr/irag201",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1108/ijoph-08-2026-0134",
-   "title": "Ecological determinants of mental well-being among prisoners",
-   "authors": [
-    "Moreno-Lacalle RC",
-    "Elio EJN",
-    "Del-Ong KBW",
-    "Dulay DJL",
-    "Moog JFS",
-    "Castro JMS"
-   ],
-   "more_authors": 5,
-   "published": "2026-12-07",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "International journal of prison health",
-   "peer_reviewed": true,
-   "abstract": "Purpose This study aims to examine the association between ecological systems and prisoners' mental well-being using Bronfenbrenner's Ecological Systems Theory in jail settings. Design/methodology/approach The authors conducted a cross-sectional study with 129 prisoners (82.2% male, 65.12% single) at Baguio City Jail Dormitory, Philippines, who met inclusion criteria, excluding those in disciplinary isolation or with severe psychiatric conditions. They evaluated mental well-being using the 14-item Warwick-Edinburgh Mental Well-Being Scale (α = 0.89) and ecological determinants using an adapted Health Determinants Questionnaire (HD-Q; overall α = 0.71). Subscale reliabilities based on the main sample ranged from 0.59 to 0.81, with lower consistency for the Macrosystem (α = 0.59) and Chronosystem (α = 0.62). Data were analyzed using hierarchical multiple linear regression. Findings Incarceration caused severe economic disruption; participants reporting no income rose from 17.1% to 50.4%. In multivariable regression (n = 110), the full model accounted for 45.1% of the adjusted variance (Adjusted R2 = 0.451), with the Macrosystem showing the only statistically significant ecological association (B = 0.81, ß = 0.78, p Research limitations/implications This study's cross-sectional design precludes causal inferences. Data were collected from a single urban low- and middle-income country (LMIC) facility, limiting generalizability to maximum-security or regional penitentiaries. A notable \"healthy detainee effect\" selection bias exists, as individuals with severe psychiatric conditions or those in disciplinary isolation were excluded for ethical reasons. Furthermore, the proposed \"institutional flattening\" concept suggesting systemic facility-level deprivations create uniform baseline stress remains a theoretical hypothesis requiring multi-site, longitudinal validation. Future research should utilize diverse samples, confirmatory factor analysis for the adapted HD-Q and longitudinal designs to track ecological influences on prisoner mental well-being over time. Practical implications Correctional healthcare in LMICs must transition from security-centric models toward ecologically integrated, culturally responsive care paradigms. Frontline practitioners, including correctional nurses and social workers, should expand assessments beyond psychiatric symptom management to actively incorporate patients' cultural, moral and faith-based meaning-making as tools for psychological resilience. Facility administrators must prioritize resource allocation for spiritual programming and establish formal partnerships with community faith leaders. Additionally, maintaining visitation infrastructure and family support units remains foundational to humane custodial care, ensuring that institutional rehabilitation plans prioritize whole-person well-being alongside security. Social implications The findings demonstrate that broader societal structures and cultural identity strongly predict carceral mental well-being, highlighting the structural permeability of total institutions. Consequently, public health authorities and civil society must prioritize macro-level interventions to dismantle societal stigma against incarcerated individuals. Driving community anti-stigma initiatives, launching robust pre-release wellness programs and building inter-sectoral health networks are essential to reduce post-release discrimination. By fostering continuous social inclusion and shifting societal narratives away from pure punitiveness, communities can actively reduce institutional suffering, promote health equity and support more effective, humane paths to rehabilitation. Originality/value This study quantitatively tests Bronfenbrenner's framework within an LMIC prison. Results indicate that mental well-being correlates more strongly with broader cultural identity and faith than immediate facility conditions, underscoring the need for culturally responsive correctional healthcare and anti-stigma policies.",
-   "url": "https://doi.org/10.1108/ijoph-08-2026-0134",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1016/j.actpsy.2026.108292",
-   "title": "Parasocial friendship with AI influencers: Associations with source attributes, content value, and purchase intention",
-   "authors": [
-    "Guerrero-Salinas IL",
-    "Rios-Lama CA"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-08",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Acta psychologica",
-   "peer_reviewed": true,
-   "abstract": "Artificial intelligence (AI) influencers are increasingly used in marketing, yet the relationships linking their attributes, parasocial friendship, and purchase intention remain underexplored. This study examines the relationships among AI influencer credibility, attractiveness, informative value, entertainment value, parasocial friendship, and purchase intention. Parasocial friendship is conceptualized as a distinct form of parasocial relationship in which the influencer is perceived as a friend. Survey data from 330 participants were analyzed using partial least squares structural equation modeling (PLS-SEM), complemented by necessary condition analysis (NCA). Credibility, informative value, and entertainment value were positively associated with parasocial friendship, whereas attractiveness was not significantly associated with this bond in the specified PLS-SEM model. Parasocial friendship was strongly and positively associated with purchase intention. This association remained substantial in an alternative model that also included direct relationships between AI influencer attributes and purchase intention. Exploratory analysis provided no evidence that self-esteem moderated the relationships between AI influencer attributes and parasocial friendship. Within the observed data, NCA identified credibility, informative value, and entertainment value as potential necessary conditions for high levels of parasocial friendship. Parasocial friendship was likewise identified as a potential necessary condition for purchase intention. These findings support the relevance of examining friendship as a specific parasocial bond in AI influencer contexts.",
-   "url": "https://doi.org/10.1016/j.actpsy.2026.108292",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.1016/j.pedhc.2026.11.003",
-   "title": "Screen Time and Developmental Outcomes Among Children Aged 2-5 Years in Indonesia: A Cross-Sectional Study",
-   "authors": [
-    "Khatimah NFK",
-    "Jusriani",
-    "Wulandari D",
-    "Gima H"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-10",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Journal of pediatric health care",
-   "peer_reviewed": true,
-   "abstract": "Introduction Excessive screen time in early childhood is associated with adverse developmental outcomes. However, evidence from Southeast Asia, particularly Indonesia, remains limited. This study aimed to investigate the association between screen time and developmental outcomes across the communication, gross motor, fine motor, problem-solving, and personal-social domains among Indonesian children aged 2-5 years. Methods Cross-sectional study involved 171 caregivers of children recruited from February to July 2025. Data on screen time and developmental outcomes were collected using the Digital Screen Exposure Questionnaire and the Ages and Stages Questionnaire, Third Edition (ASQ-3), respectively. Results Increased screen time was significantly associated with decreased ASQ-3 scores in communication, fine motor, problem solving, and personal-social. Moreover, the association between screen time and gross motor was not significant. Discussion These findings highlight the importance of assessing screen time as part of routine pediatric care, together with developmental monitoring and caregiver counseling on age-appropriate screen use.",
-   "url": "https://doi.org/10.1016/j.pedhc.2026.11.003",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "doi:10.2196/98779",
-   "title": "Effects of the Mobile-Based Mediterranean-DASH Intervention for Neurodegenerative Delay Diet Intervention on Cognitive Function and Related Outcomes in Older Adults With Mild Cognitive Impairment: Randomized Controlled Trial",
-   "authors": [
-    "Wang L",
-    "Zhang P",
-    "Chen H",
-    "Cui H",
-    "Zhao Y",
-    "Huang N"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-07",
-   "field": "食と脳",
-   "source": "PubMed",
-   "venue": "JMIR mHealth and uHealth",
-   "peer_reviewed": true,
-   "abstract": "Background The mild cognitive impairment (MCI) stage represents a critical window for dementia prevention and intervention. Traditional dietary interventions often face challenges, such as program homogeneity, insufficient individualized support, and temporal or spatial constraints. Mobile health (mHealth) technologies hold promise for addressing these limitations. The modified Mediterranean-DASH Intervention for Neurodegenerative Delay (MIND), designed to promote brain health and delay neurodegeneration, has demonstrated potential for slowing cognitive decline. However, its implementation via mHealth platforms in patients with MCI warrants further investigation. Objective This study evaluates the effectiveness, feasibility, and acceptability of the mHealth-based MIND intervention in improving cognitive function, emotional state, and functional capacity among older patients with MCI. Methods This single-blind, randomized controlled trial was conducted from May to October 2024 at a tertiary-level general hospital in Fuzhou, China. Eighty participants were randomly assigned in a 1:1 ratio to either the intervention group (mHealth MIND, based on the Fogg behavior model) or the control group (standard health education). Both groups underwent a 12-week intervention under the guidance of health care professionals. The primary outcome measure was the Montreal Cognitive Assessment (MoCA) score. Secondary outcome measures were cognitive function (Chinese Mini-Mental Status [CMMS], Auditory Verbal Learning Test [AVLT], Verbal Fluency Test [VFT], Boston Naming Test [BNT], and Shape Trail Test [STT]), emotional state (Hamilton Anxiety Rating Scale [HAM-A] and Hamilton Depression Rating Scale [HAM-D]), and activities of daily living (ADL). These outcomes were assessed at baseline and week 12. Feasibility and acceptability metrics were collected after the intervention. Data were analyzed using both intention-to-treat (ITT) and per-protocol (PP) approaches. Results Of the 80 participants, 75 (94%) completed the 12-week dietary intervention. ITT analysis revealed that the intervention group showed significant improvements in MoCA scores (t78=-3.68; P .05 in all cases). The PP analysis results were consistent with those of the ITT analysis. Additionally, the intervention group demonstrated a 95% retention rate, along with high compliance and satisfaction, and no adverse events were reported during the study. Conclusions The MIND diet delivered via mHealth effectively improves cognitive function in patients with MCI and demonstrates high feasibility and acceptability. These findings highlight the value of integrating digital tools into dietary management for cognitive health. However, further large-scale studies are warranted for a more comprehensive evaluation. Trial registration Chinese Clinical Trial Registry ChiCTR2400084001; https://www.chictr.org.cn/showproj.html?proj=228295.",
-   "url": "https://doi.org/10.2196/98779",
    "added": "2026-12-11"
   }
  ],
