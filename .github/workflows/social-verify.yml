@@ -1,0 +1,27 @@
+name: Social offline verification
+on:
+  push:
+    branches: [verify/social-dry-run-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'akitonntonn/akitosite' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DRY_RUN: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix social_cloud --ignore-scripts --no-audit --no-fund
+      - name: Test mock providers and temporary database
+        run: node --test --test-reporter=tap social_cloud/test.mjs
+      - name: Check offline schedule
+        run: |
+          env -i DRY_RUN=true "$(command -v node)" social_cloud/run.mjs > "$RUNNER_TEMP/plan"
+          grep -q '^DRY_RUN JST' "$RUNNER_TEMP/plan"
