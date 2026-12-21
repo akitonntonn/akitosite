@@ -205,3 +205,9 @@ main .prem-notice{text-align:right;margin:16px 0;font-size:.88rem}
 }
 
 .hub-more{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:16px}.hub-more a{padding:10px 2px;font-size:.95rem}
+
+.study-links{display:grid;gap:6px;margin-top:18px;border-top:1px solid #d3dcd6;padding-top:10px}
+.study-links a{display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700;line-height:1.6;text-underline-offset:3px}
+.study-links .study-offer{display:grid;justify-items:start;text-align:left;color:#294a63;font-size:.94rem;font-weight:500}
+
+.study-offer span:last-child{font-weight:700;text-wrap:balance}

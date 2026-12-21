@@ -108,8 +108,37 @@
   const round={};
   let lang="ko", queue=all, index=0, missed=[], picked=null;
   const home=!!one(".opening");
+  const subject=()=>lang==="en"?"english":"korean";
+  const label=()=>lang==="en"?"英語":"韓国語";
+  const planUrl=()=>"/premium/?app="+subject();
+  function updatePlanLinks(){
+    if(home)return;
+    for(const link of document.querySelectorAll(".sf-nav a[href^='/premium/'], .sf-links a[href^='/premium/']")){
+      link.href=planUrl();
+      link.textContent=label()+"の料金";
+    }
+  }
+  function updateOffer(){
+    const links=one(".study-links",box);
+    if(!links)return;
+    const access=window.AKTAccess;
+    const offer=one(".study-offer",links);
+    if(!access || access.has(subject()) || access.uncertain(subject())){
+      offer?.remove();
+      return;
+    }
+    if(offer)return;
+    const benefit=lang==="en"?"テーマ別に英語を練習":"韓国語の上級単語・表現を練習";
+    const link=make("a","","study-offer");
+    link.append(make("span",benefit),make("span","個別プランを見る（月額480円・税込）"));
+    link.href=planUrl();
+    links.append(link);
+  }
+  window.addEventListener("akt-access",updateOffer);
+  updatePlanLinks();
   toggle(one(".drilltop .toggle"),btn=>{
     lang=btn.dataset.lang;
+    updatePlanLinks();
     if(index===queue.length) {queue=all;index=0;missed=[];picked=null;}
     render();
   });
@@ -124,7 +153,12 @@
       box.append(title,make("p",missed.length?"もう一度、言い方を選んでみましょう。":"今度はもう一つの言語でも挑戦してみましょう。"));
       const again=make("button",missed.length?"間違えた問題をやり直す":"もう一度練習する","next");
       again.onclick=()=>{queue=missed.length?missed:all; missed=[];index=0;picked=null;render(true);};
-      box.append(again);
+      const links=make("div","","study-links");
+      const basic=make("a",label()+"の基本単語を無料で練習する →");
+      basic.href="/"+subject()+"/";
+      links.append(basic);
+      box.append(again,links);
+      updateOffer();
       if(focus)title.focus();
       return;
     }
