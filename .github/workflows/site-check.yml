@@ -22,3 +22,15 @@ jobs:
       - run: python3 scripts/site-seo.py --check
       - run: python3 scripts/site-frame.py --check
       - run: node --test scripts/*.test.mjs
+
+  independent-seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check independent sites offline
+        working-directory: scripts/independent
+        run: |
+          python3 build.py kondate
+          python3 build.py languages
+          python3 seo_test.py

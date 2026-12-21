@@ -103,6 +103,8 @@ def navigation(path, footer=False):
 
 
 def page(path, title, description, content, noindex=False):
+    if not STUDY and path.startswith("/recipes/") and not noindex:
+        urls.append(path)
     if STUDY and (path.startswith("/lessons/") or path == "/premium/"):
         current = "料金" if path == "/premium/" else "日常会話"
         parent = ""
@@ -179,6 +181,8 @@ def app_html(src, path):
                                   lambda m: m[1]+study_footer(area), html, flags=re.S)
             assert count == 1, src
         if src in ("korean/privacy.html","korean/terms.html","korean/tokushoho.html"):
+            for slug in ("privacy", "terms", "tokushoho"):
+                html = html.replace(f'href="{slug}.html"', f'href="/korean/{slug}"')
             html = html.replace('最終更新日：2026年12月11日','最終更新日：2026年12月16日')
             html = html.replace('</h1>', '</h1><p>基本機能は無料です。有料プランはサービス別の個別契約と全4サービスを含むMAXから選べます。<a href="/premium/">料金と受付状況</a></p>',1)
             html = html.replace('Ten a Day のプレミアムに戻る','料金と契約管理').replace('href="/english/premium"', 'href="/premium/"')
@@ -317,7 +321,7 @@ if STUDY:
 else:
     from meal_guides import GUIDES, shopping_article
     from kondate_articles import publish as publish_research
-    urls = ["/", "/guide/", "/recipes/", "/plans/"]
+    urls = ["/", "/guide/", "/plans/"]
     urls += publish_research(page, write, ORIGIN)
     for asset in ("research.css", "research.js"):
         copy(HERE / asset, "assets/" + asset)
