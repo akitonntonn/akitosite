@@ -1,0 +1,17 @@
+body{margin:0;background:#090909;color:#18243a;font-family:system-ui,sans-serif}
+main{width:min(90%,820px);margin:clamp(22px,5vw,60px) auto 72px;line-height:1.9;overflow-wrap:anywhere}
+main nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin-bottom:18px;font-size:clamp(12px,2.9vw,16px)}
+main a{color:#4124ad;text-decoration:underline;text-underline-offset:.22em}
+main nav a{color:white;font-weight:bold}
+main nav [aria-current],main nav a:hover{color:#fdc800}
+article{background:#fbfbf9;border-radius:20px;overflow:hidden;box-shadow:5px 6px #5637d8;counter-reset:step}
+article>*{padding:clamp(20px,4vw,36px) clamp(18px,5vw,52px)}
+article header{background:#fdc800}
+article b{font-size:14px;letter-spacing:.05em}
+article h1,article h2{margin:0;line-height:1.45;text-wrap:balance;word-break:auto-phrase}
+article h1{font-size:clamp(21px,5vw,43px);margin-top:12px}
+article h2{font-size:clamp(18px,3vw,23px)}
+article h2:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:#5637d8;margin-right:.75em;font: bold .85em monospace}
+article p{margin:12px 0 0}
+article section,article aside{border-top:2px solid #18243a}
+article aside{background:#d9f1fb;font-size:14px}
