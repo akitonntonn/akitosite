@@ -1,0 +1,107 @@
+name: AKT social read-only integration
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: akt-social-read-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'akitonntonn/akitosite' &&
+      github.ref == 'refs/heads/main' && github.ref_type == 'branch' &&
+      github.event.repository.default_branch == 'main' &&
+      github.event.repository.visibility == 'public' && !github.event.repository.fork &&
+      github.actor == 'akitonntonn' && github.triggering_actor == 'akitonntonn'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [generate, buffer, meta, youtube]
+    environment:
+      name: social-${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      TARGET: ${{ matrix.target }}
+      DRY_RUN: 'true'
+    steps:
+      - name: Require GitHub-hosted Linux
+        if: runner.environment != 'github-hosted' || runner.os != 'Linux'
+        run: exit 1
+      - name: Verify Neon TLS, roles, both businesses and global pause
+        shell: python
+        env:
+          SOCIAL_DB_URL: ${{ secrets.SOCIAL_DB_URL }}
+        run: |
+          import hashlib, os, subprocess, sys
+          from urllib.parse import urlsplit
+          target = os.environ['TARGET']
+          try:
+              u = urlsplit(os.environ.pop('SOCIAL_DB_URL'))
+              valid = (u.scheme == 'postgresql' and u.username == 'akt_sns_' + target
+                       and u.password and u.port in (None, 5432) and u.path == '/akt_social'
+                       and u.query == 'sslmode=verify-full' and not u.fragment
+                       and hashlib.sha256(u.hostname.encode()).hexdigest() ==
+                       '3f641e82c803c77a8ca3a9acf25346a9b6edd90a66bf5b8f4cda588304e3335c')
+          except Exception:
+              valid = False
+          if not valid:
+              sys.exit('Unexpected database configuration')
+          role = 'social_generator' if target == 'generate' else 'social_sender'
+          env = dict(PATH=os.environ['PATH'], PGHOST=u.hostname, PGPORT='5432',
+                     PGDATABASE='akt_social', PGUSER=u.username, PGPASSWORD=u.password,
+                     PGSSLMODE='verify-full', PGSSLROOTCERT='/etc/ssl/certs/ca-certificates.crt',
+                     PGCONNECT_TIMEOUT='15', PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=10000')
+          sql = f"""BEGIN READ ONLY;
+          SET LOCAL ROLE {role};
+          SET LOCAL search_path = pg_catalog, social_ops;
+          SELECT current_database()='akt_social' AND current_user='{role}'
+            AND session_user='akt_sns_{target}' AND current_setting('transaction_read_only')='on'
+            AND business_access('meal') AND business_access('lang') AND NOT business_access('other')
+            AND NOT pg_has_role(session_user,'social_editor','member')
+            AND NOT has_schema_privilege(current_user,'social_ops','CREATE')
+            AND NOT EXISTS (SELECT FROM pg_roles WHERE rolname='neon_superuser' AND pg_has_role(session_user,oid,'member'))
+            AND (SELECT count(*) FROM pg_tables WHERE schemaname='social_ops' AND rowsecurity)=11
+            AND EXISTS (SELECT FROM pauses WHERE scope='all')
+            AND (SELECT count(*) FROM social_posts)=0;
+          ROLLBACK;"""
+          p = subprocess.run(['psql','-XAtqw','-v','ON_ERROR_STOP=1','-c',sql],
+                             env=env, capture_output=True, timeout=45)
+          if p.returncode:
+              sys.exit(next((x for x in ['certificate verify failed','authentication failed',
+                       'permission denied','timeout','syntax error','does not exist','connection refused']
+                       if x.encode() in p.stderr), 'Database check failed'))
+          if p.stdout.strip() != b't':
+              sys.exit('Database scope, isolation, pause or initial post count mismatch')
+          print('TLS verified. Read-only access for meal and lang. Global pause on. Zero posts.')
+      - name: Verify HTTPS and hashes of synthetic JPEG and MP4
+        if: matrix.target != 'generate'
+        shell: python
+        env:
+          MEDIA_ROOT: ${{ secrets.MEDIA_ROOT }}
+        run: |
+          import hashlib, http.client, os, sys
+          from urllib.parse import urlsplit
+          root = os.environ.pop('MEDIA_ROOT')
+          if hashlib.sha256(root.encode()).hexdigest() != '78ebc6b6e22f3cece8de02f9b03a82a72d4ee9d19a2815c906b930bd9063f5f0':
+              sys.exit('Unexpected media configuration')
+          u = urlsplit(root)
+          for ext, mime, size, digest in [
+              ('jpg','image/jpeg',111755,'a5c362c3d28fe3cc147a96fd91cf9f331301802ed7136e947c642df786dee665'),
+              ('mp4','video/mp4',121345,'37a2c7a2a1844667298ebd0d0975a76c80ec92c6a2facbc8cc015c99a19c931f')]:
+              c = http.client.HTTPSConnection(u.hostname, timeout=20)
+              try:
+                  c.request('GET', u.path + '/' + digest + '.' + ext)
+                  r = c.getresponse()
+                  if r.status != 200 or r.getheader('Content-Type') != mime:
+                      sys.exit(ext + ' status or media type mismatch')
+                  data = r.read(size+1)
+                  if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+                      sys.exit(ext + ' length or SHA-256 mismatch')
+                  print(ext, size, 'bytes, HTTP 200 and SHA-256 verified')
+              except Exception:
+                  sys.exit(ext + ' HTTPS check failed')
+              finally:
+                  c.close()
