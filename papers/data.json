@@ -1,6 +1,120 @@
 {
- "updated": "2026-12-22T03:28:07.647Z",
+ "updated": "2026-12-23T02:48:35.223Z",
  "items": [
+  {
+   "id": "doi:10.1093/sleep/zsag324",
+   "title": "NREM sleep depth and cyclic alternating pattern-defined instability in comorbid insomnia and obstructive sleep apnea",
+   "authors": [
+    "Jia Y",
+    "Li H",
+    "Xu M",
+    "Cui X",
+    "Sun S",
+    "Yin H"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-21",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Sleep",
+   "peer_reviewed": true,
+   "abstract": "Study objectives To compare comorbid insomnia and obstructive sleep apnea (COMISA) with isolated obstructive sleep apnea (OSA) and isolated insomnia in stage 3 sleep (N3) and cyclic alternating pattern (CAP)-defined non-rapid eye movement (NREM) instability and to explore diffusion-derived correlates. Methods This retrospective cross-sectional study included 269 adults with COMISA (n = 89), isolated OSA (n = 88), or isolated insomnia (n = 92); diffusion tensor image analysis along the perivascular space (DTI-ALPS) data were available for 183. N3 percentage and CAP rate were primary outcomes. Covariate-adjusted contrasts used heteroscedasticity-robust inference; imaging analyses were exploratory. Results COMISA had lower adjusted N3 percentage than OSA (difference, -2.61 percentage points; 95% confidence interval (CI), -3.69 to -1.54) and insomnia (-5.41; -6.65 to -4.18), and higher CAP rate (2.76; 1.38 to 4.14 and 4.68; 3.51 to 5.85, respectively; all q Conclusion COMISA showed lower N3 and greater CAP-defined NREM instability than either isolated disorder. The divergence between sleep continuity and NREM organization suggests complementary aspects of the phenotype and supports further evaluation of NREM organization as a candidate physiological endpoint. The CAP-DTI-ALPS association remains exploratory and nonmechanistic.",
+   "url": "https://doi.org/10.1093/sleep/zsag324",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "doi:10.1016/j.jpsychires.2026.12.049",
+   "title": "Emotion regulation usage during prolonged trauma exposure - longitudinal associations of rumination with traumatic stress symptoms and functional impairment",
+   "authors": [
+    "Kubichek S",
+    "Mor-Elzas Y",
+    "Gilam G"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-20",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Journal of psychiatric research",
+   "peer_reviewed": true,
+   "abstract": "Potential traumatic events often trigger traumatic stress symptoms (TSS) accompanied by daily functional impairments. To cope, a variety of emotion regulation (ER) strategies might be used. This longitudinal study examined self-reported usage of six ER strategies, and their associations with TSS and daily functioning, during prolonged trauma, in an Israeli sample following the October 7th attacks and subsequent war. We hypothesized changes in ER usage over time, positive cross-sectional and longitudinal associations of rumination and suppression with TSS and functional impairment, and that these strategies would statistically mediate the longitudinal association between TSS and functional impairment. Data were collected through online surveys at two timepoints: January 2024 (n = 1595; age = 38.6 ± 13.6 years; 57.6% female) and July 2024 (n = 524; age = 37.7 ± 12.7 years; 61.1% female). Measures included the PTSD-Checklist-5 (PCL-5), Regulation of Emotion Systems Survey (RESS), and Daily Functions Interference Scale (DFIS). PCL-5 scores strongly correlated with DFIS scores (r TP1 = 0.752; r TP2 = 0.764; r TP1→TP2 = 0.604; p-values TP1 = 0.367; r TP2 = 0.386; r TP1→TP2 = 0.319; p-values TP1 = 0.315; r TP2 = 0.376; r TP1→TP2 = 0.262; p-values TP2 partially mediated the longitudinal association between PCL-5 TP1 and DFIS TP2 (β = 0.066, 95%CI = 0.038-0.097), also when controlling for DFIS TP1 (β = 0.054, 95%CI = 0.027-0.087) and Rumination TP1 (β = 0.030, 95%CI = 0.010-0.054) separately, but not together (β = 0.020, 95%CI = -0.005-0.054). Findings evidence a potentially important indirect statistical role for distress-maintaining rumination in the relationship between TSS and functional impairment, warranting further investigation.",
+   "url": "https://doi.org/10.1016/j.jpsychires.2026.12.049",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "doi:10.1177/10778012261511615",
+   "title": "The Impact of Intimate Partner Violence on Well-Being and Anxiety Among Women Affected by the Türkiye Earthquake: Mediating Roles of Life Satisfaction and Hope",
+   "authors": [
+    "Kaya E",
+    "Kabakoğlu H",
+    "Onal EI"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-22",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Violence against women",
+   "peer_reviewed": true,
+   "abstract": "This cross-sectional study examined the associations between intimate partner violence (IPV), well-being, and anxiety, and the mediating roles of hope and life satisfaction among 303 women affected by the Kahramanmaraş earthquakes in Türkiye. IPV showed a significant negative association with well-being and a positive association with anxiety. Hope and life satisfaction partially mediated these relationships and also demonstrated sequential mediating roles. These findings suggest that IPV in post-disaster settings adversely affects women's psychological health, while hope and life satisfaction may act as protective resources. Strengthening these resources and incorporating IPV screening into post-disaster mental health interventions may improve outcomes.",
+   "url": "https://doi.org/10.1177/10778012261511615",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "doi:10.1017/s0007114526109775",
+   "title": "REMEDI: a protocol for randomised evaluation of a Mediterranean dietary intervention compared to social support for anxiety and depression in Australian adults",
+   "authors": [
+    "Gilmour A",
+    "Campbell S",
+    "Brotto G",
+    "Bayes J",
+    "Reidlinger DP",
+    "Cox A"
+   ],
+   "more_authors": 2,
+   "published": "2026-12-22",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "The British journal of nutrition",
+   "peer_reviewed": true,
+   "abstract": "Nutritional psychiatry research has shown that dietary improvement can reduce depressive symptoms, but anxiety outcomes remain under-represented despite high comorbidity between the two conditions. This protocol describes Randomised Evaluation of a Mediterranean Dietary Intervention (REMEDI), a 12-week, parallel-group, superiority randomised controlled trial evaluating whether a Mediterranean-style dietary intervention reduces anxiety symptoms in Australian adults, relative to a time- and attention-matched befriending social support control. Approximately 128 community-dwelling adults aged 18-65 years with elevated anxiety and/or depressive symptoms, a Generalised Anxiety Disorder-7 (GAD-7) score ≥8 and poor baseline diet quality will be randomised equally to a Mediterranean diet arm, receiving structured dietetic consultations, a dietary workbook, food hampers and a smartphone app for meal logging and plant-diversity tracking, or to a befriending control arm receiving equivalent contact time without dietary advice. The primary outcome is change in anxiety symptom severity (GAD-7) at 12 weeks; the trial is powered to detect a moderate between-group effect (Cohen's d 0·50). Secondary outcomes include depressive symptoms, social connectedness, quality of life and dietary adherence. Exploratory biomarkers, stool microbiome composition and skin carotenoid concentration will assess whether psychological change is accompanied by measurable biological shifts. By prioritising anxiety as the primary outcome, recruiting a broader community sample and incorporating objective biomarkers, REMEDI will provide evidence on whether a scalable, low-cost dietary intervention can complement standard mental health care.",
+   "url": "https://doi.org/10.1017/s0007114526109775",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "doi:10.1093/chidev/aacag228",
+   "title": "Examining the status of social category information in children's curiosity about people",
+   "authors": [
+    "Fukuda E",
+    "Fry O",
+    "Shutts K"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-22",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Child development",
+   "peer_reviewed": true,
+   "abstract": "Abundant research demonstrates that children notice and use social categories to guide their inferences about, and behavior toward, other people. However, developmental scientists have not directly examined children's interest in obtaining social category information when it is not presented to them. To address this gap, two studies investigated whether 4- to 8-year-old U.S. children (N = 255; 129 girls, 124 boys, 2 nonbinary; 58% White; data collected 2024-2025) seek social category information (gender, age, race, language, and nationality) over personal preference information (e.g., favorite food) to learn about a new person. Results revealed that children generally requested social category information over personal preference information. Thus, young children not only notice and use information about social categories to guide their thinking about others when such information is presented to them; they are also interested in obtaining that information when it is absent. The studies also shed light on exceptions and nuances to children's interest in social category information, including differences by social category type and participant gender. More broadly, the present research introduces a method for studying children's curiosity about new people, setting the stage for further research focused on children as active agents in their own learning about the social world.",
+   "url": "https://doi.org/10.1093/chidev/aacag228",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "doi:10.1093/joccuh/uiag089",
+   "title": "Work Stress and Relative Autonomous Exercise Motivation Among Public Health Nurses: The Parallel Indirect Associations of Perceived Physical and Mental Health",
+   "authors": [
+    "Lu HF",
+    "Lin TY",
+    "Yang CC"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-22",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of occupational health",
+   "peer_reviewed": true,
+   "abstract": "Objectives This study examined the association between total work stress as the explanatory variable and relative autonomous exercise motivation as the primary outcome among public health nurses. An exploratory model evaluated parallel indirect associations through perceived physical and mental health. Methods A cross-sectional survey included 183 public health nurses in district health centres in Tainan City. Self-administered questionnaires assessed work stress, perceived health, and exercise motivation. Relative autonomous exercise motivation was quantified using the Relative Autonomy Index. Pearson correlations and an unadjusted regression-based parallel indirect-association model were used. The 95% percentile bootstrap confidence intervals for indirect associations were estimated using 5,000 nonparametric resamples of participants. Results The mean Relative Autonomy Index was 10.26 ± 9.41. Total work stress was negatively correlated with perceived physical health (r = -0.406), perceived mental health (r = -0.557), and Relative Autonomy Index (r = -0.211). The total association with Relative Autonomy Index was significant (B = -3.088, 95% confidence interval: -5.192 to -0.985), whereas the direct association after including perceived health was not. The total indirect association was -2.230 (95% confidence interval: -3.804 to -0.699). The physical-health indirect interval excluded zero, whereas the mental-health interval included zero. Conclusions Total work stress and perceived physical health were associated with relative autonomous exercise motivation among public health nurses. Longitudinal studies should examine these relationships alongside actual exercise behaviour. Workplace health-promotion strategies require evaluation in intervention studies.",
+   "url": "https://doi.org/10.1093/joccuh/uiag089",
+   "added": "2026-12-23"
+  },
   {
    "id": "doi:10.1080/09273948.2026.2779728",
    "title": "Cytokines Eotaxin-2, NAP-2 and Apolipoproteins A-I and C-III in Patients with Ocular and Neurosyphilis with and Without HIV Co-Infection",
@@ -1031,129 +1145,6 @@
    "abstract": "ObjectiveTo explore the effects of varied physical and cognitive demands during active desk use on cognitive executive function and perceived workload.BackgroundActive desks have been widely studied for their effects on energy metabolism and cardiometabolic health. However, their cognitive implications remain largely underexplored.MethodsFifteen healthy young male participants (mean age: 23.4 ± 2.9 years) completed 4 randomized experimental sessions on separate days. Each session consisted of a dual task of 45 minutes involving walking on a treadmill while performing a cognitive task (CT). Two different levels of difficulty were implemented (CT1 and CT2), and two walking velocities (V1 and V2). Therefore, the 4 conditions were implemented as follows: V1 + CT1, V1 + CT2, V2 + CT1, and V2 + CT2. Before and after each condition, scales measuring subjective fatigue, mental, and physical workload were used. A battery of standardized tests was implemented to assess executive functions such as inhibition (Stroop Task), flexibility (Trail Making Test), or working memory.ResultsSubjective fatigue was equally affected after all conditions. While remaining low, perceived mental demand was higher for CT2 as compared to CT1, and physical demand higher in V2 as compared to V1, without interactions. Scores in mental calculus, inhibition, and selective attention were improved after all conditions, with greater effect for V1CT1. Other cognitive functions were not affected significantly.ConclusionWalking desks do not seem to impair subsequent cognitive performance, and in some case, even promote it.ApplicationWalking desk could be a strategy to reduce sedentary time without compromising cognitive efficiency.",
    "url": "https://doi.org/10.1177/00187208261515251",
    "added": "2026-12-14"
-  },
-  {
-   "id": "doi:10.1097/nnr.0000000000000967",
-   "title": "Characteristics, Symptoms, and Functional Performance in Comorbid Insomnia and Sleep- Disordered Breathing in Stable Heart Failure",
-   "authors": [
-    "LaFleur KA",
-    "Jeon S",
-    "Wang Z",
-    "Conley S",
-    "Redeker NS"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Nursing research",
-   "peer_reviewed": true,
-   "abstract": "Background Sleep-disordered breathing and insomnia are common among adults with heart failure (HF), and these conditions often co-occur. However, little is known about the characteristics of comorbid insomnia and sleep apnea (COMISA) among adults with chronic stable HF, a group at high risk for the adverse effects of poor sleep. Objectives We characterized COMISA among adults with HF, compared demographic and clinical characteristics, sleep characteristics, symptoms, and functional performance across groups with COMISA (apnea-hypopnea index ≥15 and chronic insomnia symptoms), insomnia, sleep-disordered breathing, and normal sleep, and examined the proportions of people with COMISA in the presence of these factors. Methods We conducted a secondary analysis of a cross-sectional observational study of adults with stable HF. We assessed sleep using unattended ambulatory polysomnography, self-reported insomnia symptoms (Sleep Heart Health Study Sleep Habits Questionnaire), and sleep quality (Pittsburgh Sleep Quality Index). We measured daytime symptoms, including daytime sleepiness (Epworth Sleepiness Scale), fatigue (Multi-Dimensional Assessment of Fatigue Scale/Global Fatigue Index), pain (Medical Outcomes Study 36-Item Short Form [SF-36] Bodily Pain Subscale), depression (Center for Epidemiologic Studies Depression Scale), and functional performance (Six-Minute Walk Test; Medical Outcomes Study SF-36 Physical Function Subscale). Results The sample included 170 adults with stable HF. Those with COMISA had the shortest total sleep time and the poorest sleep efficiency compared with those with no significant sleep disorders. Nearly three quarters of adults with sleep-disordered breathing and depression had COMISA compared with those with insomnia only. Although there were significant overall differences in symptom severity across the sleep groups, symptoms were not more severe in COMISA than in the others. Discussion About a quarter of adults with stable HF had COMISA. COMISA was associated with poor objectively measured sleep. Future larger studies are needed to better understand the predictors of COMISA and its negative consequences, and to develop interventions that address co-occurring sleep disorders in these patients.",
-   "url": "https://doi.org/10.1097/nnr.0000000000000967",
-   "added": "2026-12-13"
-  },
-  {
-   "id": "doi:10.1136/bmjopen-2026-128809",
-   "title": "Scaling mindfulness-based stress reduction for adults with stress-related difficulties through general practice: a protocol for a longitudinal programme theory evaluation",
-   "authors": [
-    "Juul L",
-    "Skovbjerg S",
-    "Jensen SL",
-    "Oestergaard LG",
-    "Prior A",
-    "Soendergaard A"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-11",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "BMJ open",
-   "peer_reviewed": true,
-   "abstract": "Introduction Stress-related mental health problems are a major public health challenge. Sustainable models for integrating evidence-based stress reduction interventions into routine healthcare early in the course of stress-related difficulties remain limited. Mindfulness-based stress reduction (MBSR) has demonstrated positive effects on mental health outcomes. However, less is known about how standardised MBSR can be scaled through routine healthcare and how implementation and outcomes unfold under real-world conditions. This research programme aims to evaluate a regional scaling strategy for MBSR delivered through general practice. The evaluation integrates implementation, hypothesised mechanisms of impact, mental health outcomes and register-based societal outcomes within a longitudinal programme theory approach. Methods and analysis This prospective longitudinal programme theory evaluation examines a horizontal scaling strategy implemented through a phased regional scale-up across all 19 municipalities in the Central Denmark Region, Denmark, between 2025 and 2026. The strategy establishes a referral pathway from routine general practice to standardised 8-week MBSR for adults experiencing stress-related difficulties. Approximately 1000 referrals are expected. Implementation is evaluated at general practice and individual levels. Hypothesised mechanisms of impact and mental health outcomes are assessed at baseline and 3, 6 and 12 months. Participant data will be linked to Danish national registers to assess sickness absence, labour-market participation and healthcare utilisation. Analyses will examine implementation, longitudinal changes, mechanism-outcome associations and associations of preceding changes in mechanisms and mental health with subsequent societal outcomes. Ethics and dissemination The Regional Committees on Health Research Ethics for the Central Denmark Region determined that the study does not require ethical approval under Danish legislation. The study is registered in Aarhus University's register of research projects in accordance with the General Data Protection Regulation. Findings will be disseminated through peer-reviewed publications and communication with healthcare and public health stakeholders. Trial registration details Not applicable.",
-   "url": "https://doi.org/10.1136/bmjopen-2026-128809",
-   "added": "2026-12-13"
-  },
-  {
-   "id": "doi:10.1016/j.actpsy.2026.108276",
-   "title": "Social support and subjective well-being among college students with and without sensory disabilities: Trait gratitude and group differences",
-   "authors": [
-    "Du Y",
-    "He J",
-    "Liu H",
-    "Wang Y",
-    "Su L"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Acta psychologica",
-   "peer_reviewed": true,
-   "abstract": "Drawing on the conservation of resources theory, this study examined the association between social support and subjective well-being, and the indirect association through trait gratitude, in university students without disabilities and those with hearing or visual impairments. Cross-sectional questionnaire data from 1923 students were analyzed using a unified regression framework adjusting for demographic characteristics. Social support was positively associated with subjective well-being. Conditional indirect associations through trait gratitude were positive in all three groups, with 95% bootstrap confidence intervals excluding zero. In this sample, the social support-trait gratitude association was weaker among students with hearing impairments than among the other two groups. Exploratory contrasts of conditional indirect associations showed the same pattern. Neither set of comparisons provides clear evidence of a difference between students without disabilities and those with visual impairments, suggesting that social support and appreciation for positive life experiences help explain university students' subjective well-being, with a shared positive indirect association pattern varying in strength across groups. These group contrasts should be interpreted cautiously because institutional and regional differences could not be separated from group membership.",
-   "url": "https://doi.org/10.1016/j.actpsy.2026.108276",
-   "added": "2026-12-13"
-  },
-  {
-   "id": "doi:10.1037/ser0001105",
-   "title": "Veteran identity disruption following transition to civilian life: Associations with relationship functioning, thriving, and health and the moderating role of social support",
-   "authors": [
-    "Watson JD",
-    "Bedrov A",
-    "Amuan M",
-    "Delgado RE",
-    "Bouldin ED",
-    "Pugh MJ"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-10",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Psychological services",
-   "peer_reviewed": true,
-   "abstract": "The transition from military to civilian life can disrupt a well-established sense of self, with potential consequences for psychological and relational functioning. This cross-sectional study examined associations between identity disruption and relationship functioning, thriving, and physical and mental health-related quality of life among post-9/11 veterans ( N = 190) with caregivers. Identity disruption was assessed using two items capturing perceived loss of self following military separation. Outcomes included dyadic relationship quality, psychological thriving, and physical and mental health-related quality of life. Blockwise linear regressions controlled for demographic, military, and health-related covariates. Greater identity disruption was significantly associated with poorer relationship functioning, lower thriving, and worse mental health-related quality of life. No significant association emerged for physical health-related quality of life. Moderation analyses indicated that neither resilience nor perceived social support significantly moderated the associations between identity disruption and relationship functioning or thriving. Perceived social support significantly moderated the association between identity disruption and mental health-related quality of life; however, the negative association remained significant across all levels of perceived social support and was stronger at higher levels of support. Findings underscore identity disruption as a salient factor in postservice adjustment and identify resilience and perceived social support as important correlates of veteran well-being. The unexpected moderation observed for mental health-related quality of life highlights the need for longitudinal research to better understand the interplay between identity disruption, perceived social support, and veteran reintegration. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
-   "url": "https://doi.org/10.1037/ser0001105",
-   "added": "2026-12-13"
-  },
-  {
-   "id": "doi:10.1007/s10548-026-01264-w",
-   "title": "Alpha Suppression is Associated with Curiosity",
-   "authors": [
-    "Julku H",
-    "Österman S",
-    "Dawson C",
-    "Elovaara K",
-    "Simola J"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-12",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Brain topography",
-   "peer_reviewed": true,
-   "abstract": "Curiosity is a fundamental driver of information-seeking, but its electrophysiological correlates are poorly understood. To investigate how information quality and curiosity affected neural activity during information-seeking, we recorded electroencephalography (EEG) while participants collected information in a multi-armed bandit. This addition is crucial for the task description. Participants (N = 60) read statements of varying scientific quality to decide their stance on health-related topics. After reading each statement, participants rated their state curiosity level, the usefulness and clarity of the statements, and their confidence of the usefulness rating. We also measured participants' trait curiosity (n = 53) with a questionnaire and asked whether they had searched for more information about the topics after the experiment. The EEG analyses included a cluster-based permutation analysis (N = 60), which indicated two clusters where alpha power differed between information quality categories: frontal and parietal. Then, by using generalized linear mixed effects modeling (n = 53), we tested whether information quality, trait and state curiosity, other statement related ratings, and thinking about or searching for more information about the topics after the laboratory experiment predicted alpha power in these clusters. A decrease in frontal alpha power was associated with an increase in state curiosity and deprivation sensitivity dimension of trait curiosity. A decrease in parietal alpha was related to an increase in deprivation sensitivity and searching for more information about the topics. These results show that lower alpha power is associated with higher curiosity and may reflect the strength of cognitive engagement during information-seeking.",
-   "url": "https://doi.org/10.1007/s10548-026-01264-w",
-   "added": "2026-12-13"
-  },
-  {
-   "id": "doi:10.1186/s42466-026-00561-w",
-   "title": "Investigating the association of physical activity and muscular fitness with structural brain changes and cognitive performance",
-   "authors": [
-    "Schellin J",
-    "Herden M",
-    "Neumann M",
-    "Petersen M",
-    "Nägele FL",
-    "Bischoff LL"
-   ],
-   "more_authors": 5,
-   "published": "2026-12-11",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Neurological research and practice",
-   "peer_reviewed": true,
-   "abstract": "Background Physical activity (PA) is a modifiable factor linked to cognitive decline, but its relationship with structural brain changes remains inconsistent. We studied associations of self-reported PA and handgrip strength with brain structure and cognition. Methods We examined middle-aged to elderly participants from the population-based Hamburg City Health Study, who underwent brain MRI and cognitive testing. PA was assessed via questionnaires (overall PA, sport participation, strength training frequency), and handgrip strength indexed muscular fitness. MRI markers included among others peak width of skeletonized mean diffusivity (PSMD), cortical thickness, and structural connectivity metrics. Cognition was assessed with CERAD-Plus subtests. Associations were examined using multivariable linear regression and mediation analysis. Results Among 2,618 participants (mean age 64 ± 8.3 years; 44% female), higher handgrip strength was associated with lower PSMD (β = -0.117, 95% CI [-0.194, -0.041]), greater cortical thickness (β = 0.100, 95% CI [0.019, 0.181]), and faster processing speed (β = -0.155, 95% CI [-0.234, -0.076]). Self-reported PA showed no associations with brain structure. Sport participation was associated with faster processing speed (β = -0.059, 95% CI [-0.105, -0.014]), better executive function (β = -0.045, 95% CI [-0.088, -0.002]), and better verbal memory (β = 0.052, 95% CI [0.007, 0.097]). PSMD partially mediated the association between handgrip strength and processing speed (ab = -0.008, 95% CI [-0.019, -0.001]). Conclusions Handgrip strength, unlike self-reported PA, was associated with brain structure and cognitive performance, highlighting the importance of PA assessment modality in brain health research. Mediation of associations between handgrip strength and cognition by PSMD suggests white matter microstructural injury as one pathway linking neuromuscular and cognitive function. Clinical trial registration ClinicalTrials.gov number, NCT03934957.",
-   "url": "https://doi.org/10.1186/s42466-026-00561-w",
-   "added": "2026-12-13"
   }
  ],
  "skipped": []
