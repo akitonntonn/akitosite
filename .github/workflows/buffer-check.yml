@@ -7,11 +7,14 @@ permissions: {}
 concurrency: buffer-check
 jobs:
   check:
-    if: github.repository == 'akitonntonn/akitosite' && github.actor == 'akitonntonn' && !github.event.repository.private && github.run_attempt == '1' && github.event.before == 'faa766819dcf560205945d01729d5ad3015dcbf2'
+    if: github.repository == 'akitonntonn/akitosite' && github.actor == 'akitonntonn' && github.event.repository.visibility == 'public' && !github.event.repository.fork && github.run_attempt == '1' && github.event.before == 'bfbfa60787ac949773e44020a12d105191308f0b'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     environment: buffer-check
     steps:
+      - name: Require standard hosted runner
+        if: runner.environment != 'github-hosted'
+        run: exit 1
       - name: Fetch only the read-only check at this commit
         run: |
           curl --fail --silent --show-error --max-time 30 "https://raw.githubusercontent.com/akitonntonn/akitosite/$GITHUB_SHA/social_cloud/buffer-check.mjs" -o check.mjs
