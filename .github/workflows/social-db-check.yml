@@ -1,4 +1,4 @@
-name: Social database read check
+name: Social draft rollback check
 on:
   push:
     branches: [verify/social-dry-run-20261221]
@@ -7,7 +7,7 @@ permissions: {}
 concurrency: social-db-check
 jobs:
   check:
-    if: github.repository == 'akitonntonn/akitosite' && github.actor == 'akitonntonn' && !github.event.repository.private && github.run_attempt == '1' && github.event.before == 'da873b02a9a5e98db7acd9e03e75910276805820'
+    if: github.repository == 'akitonntonn/akitosite' && github.actor == 'akitonntonn' && !github.event.repository.private && github.run_attempt == '1' && github.event.before == '5d043f24bb294749a5024ef3d10b99f8b8eaa9dd'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     environment: social-db-check
@@ -17,7 +17,7 @@ jobs:
           command -v psql
           curl --fail --silent --show-error --max-time 20 https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt -o root.crt
           echo "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7  root.crt" | sha256sum -c -
-      - name: Check read-only session and permissions
+      - name: Test draft-only write and rollback
         shell: python
         env:
           PROBE_URL: ${{ secrets.STAGE_PROBE_URL }}
@@ -30,16 +30,24 @@ jobs:
               sys.exit('configuration missing')
           env=dict(PGHOST=u.hostname,PGUSER=u.username,PGPASSWORD=u.password,PGDATABASE='postgres',PGPORT='5432',
                    PGSSLMODE='verify-full',PGSSLROOTCERT=os.path.abspath('root.crt'),PGCONNECT_TIMEOUT='15',PATH=os.environ['PATH'])
-          sql="""begin read only;
-          select current_user='social_probe' and current_setting('transaction_read_only')='on'
-           and not has_any_column_privilege('social_ops.social_posts','INSERT,UPDATE')
+          if os.environ.get('DRY_RUN')!='true':sys.exit('dry run required')
+          sql="""begin read write;
+          set local statement_timeout='10s';
+          select current_user='social_probe' and row_security_active('social_ops.social_posts')
+           and not has_column_privilege('social_ops.social_posts','status','INSERT')
+           and not has_any_column_privilege('social_ops.social_posts','UPDATE')
            and not has_column_privilege('social_ops.social_posts','content','SELECT')
            and not has_table_privilege('social_ops.social_posts','DELETE')
-           and count(status)>=0 from social_ops.social_posts;
-          rollback;"""
+           and pg_database_size(current_database())<475000000;
+          select count(status)=36 and bool_and(status='draft') from social_ops.social_posts;
+          insert into social_ops.social_posts(business_id,platform,account_id,content,title,media_url,scheduled_at)
+          values('meal','x','aktkondate','rollback check','dry run',repeat('0',64)||'.mp4',date_trunc('day',now())+interval '2 days 3 minutes');
+          select count(status)=37 and bool_and(status='draft') from social_ops.social_posts;
+          rollback;
+          select count(status)=36 and bool_and(status='draft') from social_ops.social_posts;"""
           p=subprocess.run(['psql','-XAtqw','-v','ON_ERROR_STOP=1','-c',sql],env=env,capture_output=True,timeout=35)
           if p.returncode:
               reason=next((s for s in ['certificate verify failed','authentication failed','Tenant or user not found','timeout','permission denied','syntax error','does not exist','connection refused'] if s.encode() in p.stderr),'connection check failed')
               sys.exit(reason)
-          if p.stdout.strip()!=b't':sys.exit('permissions mismatch')
-          print('TLS verified. Status read succeeded. No write or content access.')
+          if p.stdout.splitlines()!=[b't']*4:sys.exit('draft checks failed')
+          print('DRY_RUN passed. 36 drafts, zero eligible. Synthetic insert rolled back. No content read or updates.')
