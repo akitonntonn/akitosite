@@ -87,9 +87,12 @@ if not STUDY:
 FOOT = FOOT + [("/transfer/", "記録を引き継ぐ") if STUDY else ("https://kondate.akitosite.com/move/", "旧サイトから引き継ぐ"), ("/about/", "運営者・お問い合わせ") if STUDY else ("https://akitosite.com/about/", "運営者")]
 
 
-def navigation(path, footer=False):
+def navigation(path, footer=False, plan=None):
     compact = STUDY and not footer and (path in ("/", "/premium/") or path.startswith("/lessons/"))
     items = FOOT if footer else NAV
+    if STUDY and plan:
+        items = [(f"/premium/?app={plan}" if url == "/premium/" else url, label)
+                 for url, label in items]
     if compact:
         items = [(url,label) for url,label in items if url in ("/lessons/", "/premium/")]
     links = "".join('<a href="{}"{}>{}</a>'.format(url, ' aria-current="page"' if url == path else '', label)
@@ -102,7 +105,7 @@ def navigation(path, footer=False):
     </div></{tag}>'''
 
 
-def page(path, title, description, content, noindex=False):
+def page(path, title, description, content, noindex=False, *, plan=None):
     if not STUDY and path.startswith("/recipes/") and not noindex:
         urls.append(path)
     if STUDY and (path.startswith("/lessons/") or path == "/premium/"):
@@ -125,7 +128,7 @@ def page(path, title, description, content, noindex=False):
 <meta property="og:image" content="{ORIGIN}{image}">
 <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/site-frame.css">
 <link rel="stylesheet" href="/assets/guide.css">
-</head><body>{navigation(path)}<main>{content}</main>{navigation(path, True)}</body></html>'''
+</head><body>{navigation(path, plan=plan)}<main>{content}</main>{navigation(path, True, plan=plan)}</body></html>'''
 
 
 STUDY_AREAS = {"korean":"韓国語", "english":"英語", "meicho":"名著クイズ", "quiz":"AKTクイズ", "mix":"ミックス復習"}

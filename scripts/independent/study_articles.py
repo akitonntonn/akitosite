@@ -77,7 +77,17 @@ ARTICLES = [
      """<p>チャールズ・デュヒッグの『習慣の力』では、繰り返す行動を「きっかけ」「ルーチン」「報酬」の流れで捉えます。自分の一日から短い場面を切り取ると、それぞれの役割を考えやすくなります。</p>
 <h2>夕食後の1問を分解する</h2><ol><li>きっかけ　夕食の皿を流しに置いた。</li><li>ルーチン　スマホで昨日間違えた問題を1問解いた。</li><li>報酬　昨日は出てこなかった答えを思い出せて、達成感を得た。</li></ol>
 <p>ここでの報酬は正解の表示そのものにも、覚えていたという手応えにもなりえます。自分が何を心地よいと感じたかを言葉にしてみましょう。</p>
-<h2>自分の例で確認する</h2><details><summary>退屈すると動画を開き、気分が変わる。この場合のルーチンは？</summary><p>「動画を開いて見る」がルーチンです。退屈がきっかけ、気分が変わることが報酬に当たります。</p></details><p>出典　チャールズ・デュヒッグ『習慣の力』。夕食と動画の場面はAKT語学の練習例です。</p>""", "/meicho/", "名著クイズで自己啓発・習慣の問題を解く"),
+<section class="habit-trial" aria-labelledby="trial-title">
+<h2 id="trial-title">『習慣の力』を無料で1問体験</h2>
+<p>退屈すると、気分転換をしたくて動画を開きます。見終わると気持ちが軽くなりました。</p>
+<p><strong>この場面で「ルーチン」に当たるのはどれ？</strong></p>
+<p>選択肢を押すと解説が開きます。記事内の体験は名著クイズの無料50回答に含まれません。</p>
+<details name="habit"><summary>A　退屈を感じる</summary><p>惜しい！ 退屈は行動を始める「きっかけ」です。そのあと実際にしたことを探しましょう。</p></details>
+<details name="habit"><summary>B　気分を変えたいと思う</summary><p>惜しい！ これは行動の目的です。気分を変えるために何をしたでしょう？</p></details>
+<details name="habit"><summary>C　動画を開いて見る</summary><p><strong>正解！</strong> きっかけのあとに繰り返す行動がルーチンです。動画の代わりに散歩を始めたら、散歩が新しいルーチンになります。</p></details>
+<details name="habit"><summary>D　気持ちが軽くなる</summary><p>惜しい！ 気持ちが軽くなったことは行動の後に得た「報酬」です。その直前の行動を選んでみましょう。</p></details>
+</section>
+<p>出典　チャールズ・デュヒッグ『習慣の力』。夕食と動画の場面はAKT語学の練習例です。</p>""", "/meicho/", "名著クイズで自己啓発・習慣の問題を解く"),
     ("lecture-notes-cloze", "AKTクイズ", "講義ノートから穴埋め問題を作る方法｜板書写真を使った例",
      "板書の読み取りから、答えを一つに絞った問題の保存までを、実際に入力できる例文で紹介します。",
      """<p>板書を撮ったら、まず「あとで何を思い出せたら正解か」を一つ決めます。たとえば統計の授業で用語の意味を覚えたいなら、定義を残して用語だけを隠します。</p>
@@ -96,11 +106,12 @@ def publish(page, write):
         title = escape(title)
         section = {"韓国語":"korean", "英語":"english", "名著クイズ":"meicho", "AKTクイズ":"quiz"}[subject]
         practice = f'<a class="button" href="/{section}/">{subject}を開く →</a>'
+        pricing = f'<p><a href="/premium/?app={section}">{subject}の個別プランを見る（月額480円・税込）</a></p>'
         related = f'<p><a href="{target}">{action}</a></p>' if target != f"/{section}/" else ""
 
         trail = f'<nav class="crumbs" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li><a href="{index}">学習記事</a></li><li aria-current="page">{subject}</li></ol></nav>'
-        content = f'{trail}<article><h1>{title}</h1>{body}<section><h2>クイズで練習する</h2>{practice}{related}<p><a href="{index}">学習記事の一覧へ</a></p></section></article>'
-        write(path.strip("/")+"/index.html", page(path, title+"｜AKT語学", description, content))
+        content = f'{trail}<article><h1>{title}</h1>{body}<section><h2>クイズで練習する</h2>{practice}{related}{pricing}<p><a href="{index}">学習記事の一覧へ</a></p></section></article>'
+        write(path.strip("/")+"/index.html", page(path, title+"｜AKT語学", description, content, plan=section))
         cards.append(f'<li><h2><a href="{path}">{title}</a></h2><p>{description}</p></li>')
         paths.append(path)
     write("articles/index.html", page(index, "学習記事｜AKT語学", "韓国語、英語、名著、講義ノートの学習記事。具体例と練習問題から各分野のクイズに進めます。",
