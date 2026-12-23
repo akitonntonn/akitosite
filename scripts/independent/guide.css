@@ -26,8 +26,8 @@ button,.button{background:#116c58;border:none;border-radius:12px;color:white;fon
 [hidden]{display:none!important}
 @media(max-width:620px){main{padding:18px 16px}.hero p{font-size:.88rem}.pair{grid-template-columns:1fr;gap:14px}.course{padding:18px}.course span{font-size:1.32rem}.course h2{margin-top:4px}.course p{margin:4px 0 12px}.hero{margin-bottom:18px}}
 
-.habit-trial details { margin: 10px 0; border: 1px solid #b4cec6; border-radius: 12px; }
-.habit-trial summary { padding: 14px; }
-.habit-trial summary:focus-visible { outline: 3px solid #116c58; }
-.habit-trial details[open] { background: #edf8f4; border-color: #116c58; }
-.habit-trial details p { margin: 0; padding: 0 14px 14px; }
+.article-trial details { margin: 10px 0; border: 1px solid #b4cec6; border-radius: 12px; }
+.article-trial summary { padding: 14px; }
+.article-trial summary:focus-visible { outline: 3px solid #116c58; }
+.article-trial details[open] { background: #edf8f4; border-color: #116c58; }
+.article-trial details p { margin: 0; padding: 0 14px 14px; }

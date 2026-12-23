@@ -17,7 +17,15 @@ async function test(engine,width){
  });
  const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url());
  const slugs=fs.readdirSync(root+'/articles',{withFileTypes:true}).filter(x=>x.isDirectory());
- assert(slugs.some(x=>x.name==='habit-loop'));
+ const answers={
+  'habit-loop':'C　動画を開いて見る',
+  'english-speaking-practice':'B　Right at the library?',
+  'english-borrow-lend':'D　lent',
+  'korean-restaurant-count':'A　두 명이에요.',
+  'recall-after-correct':'C　빌리다',
+  'lecture-notes-cloze':'B　3つの数を小さい順に並べたとき、真ん中の値を【中央値】という。',
+ };
+ for(const slug of Object.keys(answers))assert(slugs.some(x=>x.name===slug),slug);
  for(const {name} of slugs){
   await p.goto(origin+'/articles/'+name+'/');
   await fit();
@@ -26,16 +34,18 @@ async function test(engine,width){
   const target='/premium/?app='+practice.split('/')[1];
   const links=p.locator('a[href^="/premium/"]');
   assert.deepEqual(await links.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),Array(3).fill(target));
-  if(name==='habit-loop'){
+  if(answers[name]){
+   assert.equal(await p.locator('.article-trial').count(),1);
    const before=await p.evaluate(()=>JSON.stringify(localStorage));
-   const choices=p.locator('.habit-trial summary');
+   const choices=p.locator('.article-trial summary');
    assert.equal(await choices.count(),4);
+   assert((await choices.allTextContents()).includes(answers[name]),name);
    for(let i=0;i<4;i++){
     await choices.nth(i).focus();
     if(i===0)await p.keyboard.press('Enter');else await choices.nth(i).click();
-    const feedback=p.locator('.habit-trial details[open] p');
+    const feedback=p.locator('.article-trial details[open] p');
     assert.equal(await feedback.count(),1);
-    assert((await feedback.innerText()).startsWith(i===2?'正解':'惜しい'));
+    assert((await feedback.innerText()).startsWith((await choices.nth(i).textContent())===answers[name]?'正解':'惜しい'));
     await fit();
    }
    assert.equal(await p.evaluate(()=>JSON.stringify(localStorage)),before);

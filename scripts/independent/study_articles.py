@@ -77,7 +77,7 @@ ARTICLES = [
      """<p>チャールズ・デュヒッグの『習慣の力』では、繰り返す行動を「きっかけ」「ルーチン」「報酬」の流れで捉えます。自分の一日から短い場面を切り取ると、それぞれの役割を考えやすくなります。</p>
 <h2>夕食後の1問を分解する</h2><ol><li>きっかけ　夕食の皿を流しに置いた。</li><li>ルーチン　スマホで昨日間違えた問題を1問解いた。</li><li>報酬　昨日は出てこなかった答えを思い出せて、達成感を得た。</li></ol>
 <p>ここでの報酬は正解の表示そのものにも、覚えていたという手応えにもなりえます。自分が何を心地よいと感じたかを言葉にしてみましょう。</p>
-<section class="habit-trial" aria-labelledby="trial-title">
+<section class="article-trial" aria-labelledby="trial-title">
 <h2 id="trial-title">『習慣の力』を無料で1問体験</h2>
 <p>退屈すると、気分転換をしたくて動画を開きます。見終わると気持ちが軽くなりました。</p>
 <p><strong>この場面で「ルーチン」に当たるのはどれ？</strong></p>
@@ -97,6 +97,72 @@ ARTICLES = [
 ]
 
 
+TRIALS = {
+    "english-speaking-practice": (
+        "道を聞いたら「Turn right at the library.」と返ってきました。場所と方向をそのまま確認するなら？",
+        "en", "B", [
+            ("Left at the library?", "図書館は合っています。left は左なので、曲がる方向が逆です。"),
+            ("Right at the library?", "right（右）と the library（図書館）を繰り返せば、短いひと言で確認できます。"),
+            ("Right at the bookstore?", "右は合っています。bookstore は本屋です。図書館は library です。"),
+            ("Straight past the library?", "これは「図書館を通り過ぎてまっすぐ？」。曲がる指示が抜けています。"),
+        ]),
+    "english-borrow-lend": (
+        "昨日、私が友達に自転車を貸しました。空欄に入るのはどれ？　I ___ my bike to a friend yesterday.",
+        "en", "D", [
+            ("borrowed", "borrowed は「借りた」。借りた友達を主語にすると My friend borrowed my bike. です。"),
+            ("lend", "貸す側の動詞は合っています。yesterday があるので過去形にしましょう。"),
+            ("borrow", "borrow は自分が借りるときに使います。今回は自転車を渡した側が主語です。"),
+            ("lent", "lend の過去形は lent。「誰に」は to a friend で表せます。"),
+        ]),
+    "korean-restaurant-count": (
+        "友達が先に1人で入店し、あなたも合流しました。店員さんにグループ全員の人数を伝えるなら？",
+        "ko", "A", [
+            ("두 명이에요.", "友達とあなたで2人。둘（2）は 명 の前で 두 に変わります。"),
+            ("둘 명이에요.", "人数は合っています。명 を続けるときは 둘 を 두 に変えます。"),
+            ("한 명이에요.", "これは「1人です」。先に入った友達も数えましょう。"),
+            ("세 명이에요.", "これは「3人です」。友達1人とあなたで合計2人です。"),
+        ]),
+    "recall-after-correct": (
+        "ホテルで傘を借ります。「우산을 빌릴 수 있을까요?」のうち、「借りる」に当たる部分を辞書で引くときの形は？",
+        "ko", "C", [
+            ("우산", "우산 は「傘」。借りたい物の名前です。"),
+            ("빌려주다", "こちらは「貸す」。傘を渡すホテルの人の側から見た動作です。"),
+            ("빌리다", "빌릴 の辞書形は 빌리다（借りる）です。画面を隠して「傘を借りる」ともう一度言ってみましょう。"),
+            ("있다", "ここでは 수 있다 で「〜できる」を表します。何をするかはその前にあります。"),
+        ]),
+    "lecture-notes-cloze": (
+        "「中央値」という用語を覚えたいとき、空欄の答えが一つに決まる講義ノートはどれ？",
+        "ja", "B", [
+            ("代表値の一つを【中央値】という。", "代表値には算術平均や最頻値もあります。値の選び方を残しましょう。"),
+            ("3つの数を小さい順に並べたとき、真ん中の値を【中央値】という。", "並べる順番と選ぶ位置が残るので、用語を隠しても定義から答えられます。"),
+            ("最も多く現れる値を【中央値】という。", "これは最頻値の定義です。出現回数と並べたときの位置を区別しましょう。"),
+            ("すべての値を足して個数で割った値を【中央値】という。", "この計算で求めるのは算術平均です。中央値は並べたときの位置で決まります。"),
+        ]),
+}
+
+
+def render_trial(slug, subject):
+    if slug not in TRIALS:
+        return ""
+    question, lang, answer, options = TRIALS[slug]
+    note = "本編の学習記録には残りません。"
+    if subject == "AKTクイズ":
+        note = "無料で保存できる50問の枠は使いません。"
+    parts = [
+        '<section class="article-trial" aria-labelledby="trial-title">',
+        f'<h2 id="trial-title">{escape(subject)}を無料で1問体験</h2>',
+        f'<p><strong>{escape(question)}</strong></p>',
+        f'<p>選択肢を押すと解説が開きます。{note}</p>',
+    ]
+    for letter, (choice, reason) in zip("ABCD", options):
+        result = "<strong>正解！</strong>" if letter == answer else "惜しい！"
+        parts.append(
+            f'<details name="trial"><summary>{letter}　<span lang="{lang}">{escape(choice)}</span></summary>'
+            f'<p>{result} {escape(reason)}</p></details>'
+        )
+    return "".join(parts) + "</section>"
+
+
 def publish(page, write):
     index = "/articles/"
     cards = []
@@ -110,7 +176,7 @@ def publish(page, write):
         related = f'<p><a href="{target}">{action}</a></p>' if target != f"/{section}/" else ""
 
         trail = f'<nav class="crumbs" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li><a href="{index}">学習記事</a></li><li aria-current="page">{subject}</li></ol></nav>'
-        content = f'{trail}<article><h1>{title}</h1>{body}<section><h2>クイズで練習する</h2>{practice}{related}{pricing}<p><a href="{index}">学習記事の一覧へ</a></p></section></article>'
+        content = f'{trail}<article><h1>{title}</h1>{body}{render_trial(slug, subject)}<section><h2>クイズで練習する</h2>{practice}{related}{pricing}<p><a href="{index}">学習記事の一覧へ</a></p></section></article>'
         write(path.strip("/")+"/index.html", page(path, title+"｜AKT語学", description, content, plan=section))
         cards.append(f'<li><h2><a href="{path}">{title}</a></h2><p>{description}</p></li>')
         paths.append(path)
