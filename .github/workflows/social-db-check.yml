@@ -1,0 +1,45 @@
+name: Social database read check
+on:
+  push:
+    branches: [verify/social-dry-run-20261221]
+    paths: [.github/workflows/social-db-check.yml]
+permissions: {}
+concurrency: social-db-check
+jobs:
+  check:
+    if: github.repository == 'akitonntonn/akitosite' && github.actor == 'akitonntonn' && !github.event.repository.private && github.run_attempt == '1' && github.event.before == 'da873b02a9a5e98db7acd9e03e75910276805820'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: social-db-check
+    steps:
+      - name: Validate public Supabase certificate
+        run: |
+          command -v psql
+          curl --fail --silent --show-error --max-time 20 https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt -o root.crt
+          echo "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7  root.crt" | sha256sum -c -
+      - name: Check read-only session and permissions
+        shell: python
+        env:
+          PROBE_URL: ${{ secrets.STAGE_PROBE_URL }}
+          DRY_RUN: 'true'
+        run: |
+          import os,re,subprocess,sys
+          from urllib.parse import urlsplit
+          u=urlsplit(os.environ.pop('PROBE_URL'))
+          if not (u.scheme=='postgresql' and re.fullmatch(r'social_probe\.[a-z]{20}',u.username or '') and u.hostname=='aws-1-ap-northeast-1.pooler.supabase.com' and u.port==5432 and u.path=='/postgres' and u.password):
+              sys.exit('configuration missing')
+          env=dict(PGHOST=u.hostname,PGUSER=u.username,PGPASSWORD=u.password,PGDATABASE='postgres',PGPORT='5432',
+                   PGSSLMODE='verify-full',PGSSLROOTCERT=os.path.abspath('root.crt'),PGCONNECT_TIMEOUT='15',PATH=os.environ['PATH'])
+          sql="""begin read only;
+          select current_user='social_probe' and current_setting('transaction_read_only')='on'
+           and not has_any_column_privilege('social_ops.social_posts','INSERT,UPDATE')
+           and not has_column_privilege('social_ops.social_posts','content','SELECT')
+           and not has_table_privilege('social_ops.social_posts','DELETE')
+           and count(status)>=0 from social_ops.social_posts;
+          rollback;"""
+          p=subprocess.run(['psql','-XAtqw','-v','ON_ERROR_STOP=1','-c',sql],env=env,capture_output=True,timeout=35)
+          if p.returncode:
+              reason=next((s for s in ['certificate verify failed','authentication failed','Tenant or user not found','timeout','permission denied','syntax error','does not exist','connection refused'] if s.encode() in p.stderr),'connection check failed')
+              sys.exit(reason)
+          if p.stdout.strip()!=b't':sys.exit('permissions mismatch')
+          print('TLS verified. Status read succeeded. No write or content access.')
