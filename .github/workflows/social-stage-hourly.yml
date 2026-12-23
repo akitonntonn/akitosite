@@ -1,0 +1,64 @@
+name: Social staging import DRY_RUN
+on:
+  push:
+    branches: [verify/social-dry-run-20261221]
+    paths: [.github/workflows/social-stage-hourly.yml]
+permissions: {}
+concurrency: social-db-check
+jobs:
+  check:
+    if: github.repository == 'akitonntonn/akitosite' && github.actor == 'akitonntonn' && !github.event.repository.private && github.run_attempt == '1' && github.event.before == 'bae31e1ba1868056be7f8122bb9c2066aa25023d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: social-db-check
+    steps:
+      - name: Require hosted Linux
+        if: runner.environment != 'github-hosted' || runner.os != 'Linux'
+        run: exit 1
+      - name: Validate public Supabase certificate
+        run: |
+          command -v psql
+          curl --fail --silent --show-error --max-time 20 https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt -o root.crt
+          echo "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7  root.crt" | sha256sum -c -
+      - name: Import cleared staging drafts only and check status
+        shell: python
+        env:
+          PROBE_URL: ${{ secrets.STAGE_PROBE_URL }}
+          DRY_RUN: 'true'
+        run: |
+          import os,re,subprocess,sys,datetime
+          from urllib.parse import urlsplit
+          u=urlsplit(os.environ.pop('PROBE_URL'))
+          if not (u.scheme=='postgresql' and re.fullmatch(r'social_probe\.[a-z]{20}',u.username or '') and u.hostname=='aws-1-ap-northeast-1.pooler.supabase.com' and u.port==5432 and u.path=='/postgres' and u.password):
+              sys.exit('configuration missing')
+          env=dict(PGHOST=u.hostname,PGUSER=u.username,PGPASSWORD=u.password,PGDATABASE='postgres',PGPORT='5432',
+                   PGSSLMODE='verify-full',PGSSLROOTCERT=os.path.abspath('root.crt'),PGCONNECT_TIMEOUT='15',PATH=os.environ['PATH'])
+          if os.environ.get('DRY_RUN')!='true':sys.exit('dry run required')
+          if datetime.date.today() >= datetime.date(2027,1,22):sys.exit('renew staging access')
+          sql="""begin read write;
+          set local statement_timeout='12s';
+          set local lock_timeout='2s';
+          do $$ begin
+            if current_user<>'social_probe' or not row_security_active('social_ops.social_posts')
+              or has_column_privilege('social_ops.social_posts','status','INSERT')
+              or has_any_column_privilege('social_ops.social_posts','UPDATE')
+              or has_column_privilege('social_ops.social_posts','content','SELECT')
+              or has_any_column_privilege('social_ops.draft_inbox','SELECT')
+              or has_table_privilege('social_ops.social_posts','DELETE')
+              or exists(select status from social_ops.social_posts where status<>'draft')
+              or pg_database_size(current_database())>=474000000
+              or not pg_try_advisory_xact_lock(7261223)
+            then raise exception 'guard'; end if;
+          end $$;
+          select pg_database_size(current_database())>=400000000;
+          select social_ops.ingest_drafts();
+          select count(status),count(status) filter(where status<>'draft') from social_ops.social_posts;
+          commit;"""
+          p=subprocess.run(['psql','-XAtqw','-v','ON_ERROR_STOP=1','-c',sql],env=env,capture_output=True,timeout=35)
+          if p.returncode:
+              reason=next((s for s in ['certificate verify failed','authentication failed','Tenant or user not found','timeout','permission denied','syntax error','does not exist','connection refused'] if s.encode() in p.stderr),'connection check failed')
+              sys.exit(reason)
+          if not re.fullmatch(rb'[tf]\n[0-9]+\n[0-9]+[|]0',p.stdout.strip()):sys.exit('verify database before retry')
+          warning,inserted,counts=p.stdout.decode().splitlines()
+          if warning=='t':print('::warning::Staging database is above 80 percent')
+          print('DRY_RUN passed. Draft-only import and state check complete. No publishing.')
