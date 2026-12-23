@@ -1,0 +1,78 @@
+name: AKT Meta and YouTube identity check
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Read one account
+        required: true
+        type: choice
+        options: [MEAL_INSTAGRAM, LANG_INSTAGRAM, LANG_THREADS, MEAL_YOUTUBE, LANG_YOUTUBE]
+permissions: {}
+concurrency:
+  group: akt-sns-identity
+  cancel-in-progress: false
+jobs:
+  identity:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'akitonntonn/akitosite' &&
+      github.ref == 'refs/heads/main' && github.ref_type == 'branch' &&
+      github.event.repository.visibility == 'public' && !github.event.repository.fork &&
+      github.actor == 'akitonntonn' && github.triggering_actor == 'akitonntonn' &&
+      github.run_attempt == '1' &&
+      contains(fromJSON('["MEAL_INSTAGRAM","LANG_INSTAGRAM","LANG_THREADS","MEAL_YOUTUBE","LANG_YOUTUBE"]'), inputs.target)
+    environment:
+      name: ${{ endsWith(inputs.target, '_YOUTUBE') && 'social-youtube' || 'social-meta' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require GitHub-hosted Linux
+        if: runner.environment != 'github-hosted' || runner.os != 'Linux'
+        run: exit 1
+      - name: Check owner using one GET
+        shell: python
+        env:
+          DRY_RUN: 'true'
+          TARGET: ${{ inputs.target }}
+          READ_TOKEN: ${{ secrets[format('{0}_READ_TOKEN', inputs.target)] }}
+          EXPECTED_ID: ${{ secrets[format('{0}_ID', inputs.target)] }}
+        run: |
+          import os, sys, re, json, http.client
+          target = os.environ['TARGET']
+          if target not in ["MEAL_INSTAGRAM","LANG_INSTAGRAM","LANG_THREADS","MEAL_YOUTUBE","LANG_YOUTUBE"]:
+              sys.exit('Invalid target')
+          token = os.environ.pop('READ_TOKEN', '')
+          expected = os.environ.pop('EXPECTED_ID', '')
+          business, service = target.split('_')
+          handle = {'MEAL':'aktkondate', 'LANG':'aktlanguages'}[business]
+          youtube = service == 'YOUTUBE'
+          if not token or not token.isascii() or not token.isprintable() or token.strip() != token:
+              sys.exit('Missing or invalid read token. No request sent.')
+          if not re.fullmatch(r'UC[A-Za-z0-9_-]{22}' if youtube else r'[0-9]+', expected):
+              sys.exit('Missing or invalid expected ID. No request sent.')
+          host, path = {
+              'INSTAGRAM': ('graph.instagram.com','/v24.0/me?fields=user_id,username'),
+              'THREADS': ('graph.threads.net','/v1.0/me?fields=id,username'),
+              'YOUTUBE': ('www.googleapis.com','/youtube/v3/channels?part=id&mine=true&fields=items(id),nextPageToken')
+          }[service]
+          c = http.client.HTTPSConnection(host, timeout=15)
+          try:
+              c.request('GET', path, headers={'Authorization':'Bearer ' + token})
+              r = c.getresponse()
+              if r.status != 200:
+                  sys.exit('Read failed, HTTP ' + str(r.status))
+              d = json.loads(r.read(65536))
+              if not isinstance(d,dict) or 'error' in d:
+                  sys.exit('Invalid API response')
+              if youtube:
+                  ok = not d.get('nextPageToken') and d.get('items') == [{'id':expected}]
+              else:
+                  key = 'user_id' if service == 'INSTAGRAM' else 'id'
+                  ok = str(d.get(key)) == expected and d.get('username','').lower() == handle
+              if not ok:
+                  sys.exit('Unexpected account')
+              print('Read access and account match verified')
+          except Exception:
+              sys.exit('Connection or response failed')
+          finally:
+              c.close()
