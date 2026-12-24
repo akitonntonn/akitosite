@@ -76,6 +76,8 @@
    get("monthly").textContent="1,280";get("yearly").textContent="9,800";
    get("discount").textContent="月払いより年5,560円お得";
  }
+ // Show amounts only after resolving individual vs MAX prices.
+ get("rates").hidden=false;
  get("bundle").innerHTML=max?'4分野の個別プランの合計と比べて、MAXなら月払いで<b>月640円</b>、年払いで<b>年5,400円</b>お得です。':'契約中の分野を組み合わせてミックス復習できます。<a href="?app=max">4分野をまとめるMAXを見る →</a>';
  if(location.hash==="#restore")get("restore").open=true;
  if(!max)get("restore").insertAdjacentHTML("beforeend",'<p><a href="?app=max#restore">MAXの会員キーをお持ちの方はこちら</a></p>');
