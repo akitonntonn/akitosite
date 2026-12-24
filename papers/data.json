@@ -1,6 +1,123 @@
 {
- "updated": "2026-12-23T02:48:35.223Z",
+ "updated": "2026-12-24T02:53:42.612Z",
  "items": [
+  {
+   "id": "doi:10.1007/s11325-026-03876-9",
+   "title": "Relative contributions of insomnia, depressive symptoms, and apnea severity to health-related quality of life in Japanese patients with obstructive sleep apnea",
+   "authors": [
+    "Mano M",
+    "Baku M",
+    "Kazama Y",
+    "Nomura A",
+    "Sasanabe R"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-22",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Sleep & breathing = Schlaf & Atmung",
+   "peer_reviewed": true,
+   "abstract": "Purpose Comorbid insomnia and obstructive sleep apnea (COMISA) is associated with substantial clinical burden; however, the factors associated with health-related quality of life (HRQOL) impairment in obstructive sleep apnea (OSA) remain unclear. We examined the relative contributions of apnea-hypopnea index (AHI) and psychological symptoms to HRQOL in Japanese patients with OSA. Methods A total of 551 patients with polysomnography-confirmed OSA completed the Athens Insomnia Scale (AIS), Self-rating Depression Scale (SDS), and 36-Item Short Form Health Survey, yielding Physical Component Summary (PCS) and Mental Component Summary (MCS) scores. Hierarchical multiple regression analyses were performed. Results PCS and MCS were significantly lower in COMISA than in OSA alone (both p Conclusion Cross-sectionally, HRQOL impairment, particularly in mental domains, was more strongly associated with psychological symptoms than with apnea severity. Comprehensive assessment of insomnia and depressive symptoms may help characterize patient-reported outcomes in OSA.",
+   "url": "https://doi.org/10.1007/s11325-026-03876-9",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "doi:10.5935/1518-0557.20260114",
+   "title": "Group Cognitive Behavioral Therapy for Women Undergoing Infertility Treatment: Effects on Anxiety and Stress",
+   "authors": [
+    "Laguna TFDS",
+    "Simões MEL",
+    "Santos AW",
+    "Durli ICLO",
+    "Wender MCO",
+    "Montenegro IS"
+   ],
+   "more_authors": 3,
+   "published": "2026-12-23",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "JBRA assisted reproduction",
+   "peer_reviewed": true,
+   "abstract": "Objective To evaluate anxiety and stress outcomes among women undergoing infertility treatment and to examine whether participation in a group-based Cognitive Behavioral Therapy (CBT) intervention was associated with changes in these outcomes compared with a control group. Methods This controlled, parallel, open-label quasi-experimental study was conducted at the Assisted Human Reproduction Outpatient Clinic of Hospital de Clínicas de Porto Alegre, Brazil. Forty-two women aged 20-40 years with a medical diagnosis of infertility were allocated using a non-randomized alternating 1:1 sequence to an intervention group (IG=22) or a control group (CG=20). The intervention group participated in eight weekly 90-minute online CBT group sessions, whereas the control group continued standard fertility care without additional psychological support. Results After adjustment for baseline scores, the intervention group showed lower post-intervention anxiety (F(1,39)=7.55; p=0.009; partial η2=0.162) and stress scores (F(1,39)=5.39; p=0.025; partial η2=0.122) than the control group. Categorical analyses also showed a higher proportion of improvement in anxiety symptoms in the intervention group (77.3%) than in the control group (35.0%) (p=0.022). Moderate-to-strong negative correlations were observed between quality of life and baseline anxiety and stress symptoms (ρ=-0.588 and ρ=-0.611, respectively; p Conclusion Participation in a brief, online, group-based CBT intervention was associated with lower anxiety and stress scores among women undergoing infertility treatment. These findings support further investigation of structured psychological interventions as supportive care within assisted reproduction settings, particularly in randomized controlled trials.",
+   "url": "https://doi.org/10.5935/1518-0557.20260114",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "doi:10.1177/10519815261516787",
+   "title": "Occupational well-being as a mediator between organizational health and burnout among English teachers",
+   "authors": [
+    "Şavran E",
+    "Çavuş MF"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-23",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Work",
+   "peer_reviewed": true,
+   "abstract": "BackgroundTeacher burnout may affect professional functioning and educational sustainability. Organizational health may serve as a workplace resource, whereas occupational well-being may be associated with lower burnout.ObjectiveThis study examined relationships among organizational health, occupational well-being, and burnout among English teachers, the indirect relationship between organizational health and burnout through occupational well-being, and whether gender moderated the occupational well-being-burnout relationship.MethodsThis cross-sectional study included 400 English teachers working in Turkish public schools and recruited through convenience sampling. Data were collected online using the Organizational Health Self-Assessment Questionnaire, Tripartite Occupational Well-Being Scale, and 12-item Burnout Assessment Tool. Observed-variable path analysis with 5000 bootstrap resamples estimated direct, indirect, and conditional indirect effects.ResultsOrganizational health was positively associated with occupational well-being (β = .437, p < .001) and negatively associated with burnout (β = -.329, p < .001). Occupational well-being was negatively associated with burnout (β = -.506, p < .001). A statistically significant indirect association was observed (b = -.188, 95% CI [-.254, -.130], β = -.221, p < .001). The Gender × Occupational Well-Being interaction was nonsignificant (β = -.102, p = .489). Conditional indirect effects were significant for female (β=-.212, p < .001) and male teachers (β=-.229, p < .001).ConclusionsOccupational well-being was statistically associated with the organizational health-burnout relationship, although the cross-sectional design and substantial overlap between occupational well-being and burnout require cautious interpretation of this indirect association. Occupational well-being differed by gender, but the nonsignificant moderation result provided no evidence that the occupational well-being-burnout association varied by gender.",
+   "url": "https://doi.org/10.1177/10519815261516787",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "doi:10.1016/j.chiabu.2026.108473",
+   "title": "Perceived social support amplifies the association between harsh parenting and children's externalizing symptoms",
+   "authors": [
+    "Alves F",
+    "Pinto TM",
+    "Antunes C",
+    "Costa R",
+    "Jongenelen I",
+    "Lamela D"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-22",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Child abuse & neglect",
+   "peer_reviewed": true,
+   "abstract": "Background In families exposed to intimate partner violence (IPV), harsh parenting occurs within contexts of chronic interpersonal threat and parenting stress, increasing children's risk for externalizing symptoms. Perceived social support is often conceptualized as protective, but stress-buffering and depleting models yield opposing predictions about whether it attenuates or amplifies the association between harsh parenting and children's externalizing symptoms. Objective To test whether maternal perceived social support moderated the association between harsh parenting and children's externalizing symptoms in IPV-exposed families. Participants and setting Participants were 159 Portuguese mothers and their children aged 4 to 10 years, recruited through Child Protective Services and domestic violence shelters. Methods Mothers reported harsh parenting, perceived social support, child externalizing symptoms, and IPV victimization chronicity. Moderation analyses controlled for IPV victimization chronicity, current living context, maternal unemployment, number of current formal interventions, and child age. Results The model explained 21.9% of the variance in child externalizing symptoms. The harsh parenting × perceived social support interaction was significant. Harsh parenting was positively associated with externalizing symptoms at moderate and high levels of perceived support, and this association was significant across most of the observed distribution of perceived support. The conditional association at low perceived support was not significant. Conclusions Higher perceived social support amplified rather than attenuated the association between harsh parenting and children's externalizing symptoms. This result was inconsistent with stress-buffering predictions and more consistent with depleting models. The findings caution against treating global support appraisals as sufficient indicators of protective contexts for children in IPV-exposed families.",
+   "url": "https://doi.org/10.1016/j.chiabu.2026.108473",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "doi:10.1177/08901171261520464",
+   "title": "Habit Cessation Smartphone Applications in India - Content Analysis and Quality Review",
+   "authors": [
+    "Jose M",
+    "Ramanarayanan S",
+    "James JM",
+    "Babu P",
+    "Kuruvilla S",
+    "Latti P"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-23",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "American journal of health promotion",
+   "peer_reviewed": true,
+   "abstract": "PurposeThe study was conducted to analyse the content and quality of habit cessation mobile apps available in India.DesignObservational study.SettingConducted in a Dental teaching Institution in India between November and December 2023.SampleA total of 80 mobile applications were evaluated. Twenty mobile applications each for tobacco and alcohol cessation from Google Play store and App Store.MeasuresThe assessment of quality was done using a tailored guideline for using the 5 As as in the Clinical Practice Guidelines. The functional quality of the apps was evaluated using the Mobile App Rating Scale (MARS).AnalysisEach dimension on MARS was analysed by Kruskal Wallis ANOVA, followed by Mann Whitney U test for pair-wise analysis.Results8 Android and 9 iOS tobacco cessation apps evaluated all 5A's. For alcohol cessation apps, the corresponding numbers were 9 and 20. The app subjective mean score was significantly lesser than the engagement, functionality, esthetic, and app quality mean score in Android tobacco cessation, iOS tobacco cessation, and android alcohol cessation category of apps.ConclusionThe study recommends revising the existing apps and developing new based on evidence-based guidelines and evaluating these apps to understand how smartphones can effectively help people quit habits.",
+   "url": "https://doi.org/10.1177/08901171261520464",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "doi:10.1177/07334648261517931",
+   "title": "Joint Association of Loneliness and Physical Activity Phenotypes With Cognitive Decline Among Adults Aged 45 and Older: 2024 Behavioral Risk Factor Surveillance System",
+   "authors": [
+    "Oh M",
+    "Bae S"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-22",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of applied gerontology",
+   "peer_reviewed": true,
+   "abstract": "BackgroundThe joint associations of physical activity (PA) and loneliness with cognitive decline are unclear.ObjectiveTo examine loneliness-PA phenotypes in relation to cognitive decline among adults aged ≥45 years.MethodsWe analyzed cross-sectional data from 42,295 adults in 2024 Behavioral Risk Factor Surveillance System (BRFSS). Participants were grouped: not lonely-active (reference), not lonely-inactive, lonely-active, or lonely-inactive. Weighted prevalence ratios (PRs) for self-reported memory loss/confusion and difficulty concentrating/deciding were estimated using modified Poisson regression.ResultsAll non-reference phenotypes showed higher likelihoods of both outcomes. The lonely-inactive group had the highest likelihood of memory loss/confusion (PR = 2.23, 95% CI: 1.97-2.52) and difficulty concentrating/deciding (PR = 2.33, 95% CI: 2.08-2.60). Lonely-active adults also had higher likelihoods (PR = 1.86 and 1.96) than not lonely-inactive adults (PR = 1.25 and 1.33). Loneliness and inactivity are independently and jointly associated with cognitive difficulties, with the greatest likelihood observed when both co-occur.",
+   "url": "https://doi.org/10.1177/07334648261517931",
+   "added": "2026-12-24"
+  },
   {
    "id": "doi:10.1093/sleep/zsag324",
    "title": "NREM sleep depth and cyclic alternating pattern-defined instability in comorbid insomnia and obstructive sleep apnea",
@@ -1024,127 +1141,6 @@
    "abstract": "Background Physical activity (PA) is a widely recognised modifiable risk factor for cognitive health. The role of diet and their combined associations on cognition in midlife remains unclear. We assessed the additive and interactive associations of moderate-to-vigorous PA (MVPA) and diet quality on cognition in midlife. Methods At age 46, participants from the 1970 British Cohort Study wore activPAL accelerometers for 1 week and completed the Oxford WebQ dietary questionnaire, from which the Pyramid-Based Mediterranean Diet Score (PyrMDS) was derived. Global cognitive z-scores were derived from standardised tests of processing speed, verbal memory and fluency at age 46 and 51. Multivariate linear regression examined independent and mutually adjusted associations between MVPA and PyrMDS at age 46 with cognitive z-scores at both timepoints. Combined MVPA-PyrMDS tertiles and interaction terms were also tested. Results In a sample of n=3028 (55% female), mean MVPA was 52±25 min/day and mean PyrMDS was 6.31±1.65. In mutually adjusted models at age 51, only PyrMDS was associated with global cognitive z-scores after covariate adjustment (per hour MVPA: β=0.228, 95% CI -0.026 to 0.481; per point PyrMDS: β=0.045, 95% CI 0.025 to 0.065). In combined analyses, PyrMDS was associated with better age 51 global cognitive z-scores irrespective of MVPA (high-PyrMDS:low-MVPA vs low-PyrMDS:low-MVPA: β=0.185, 95% CI 0.046 to 0.325). No interactions were observed. Conclusion Diet quality demonstrated prospective associations with better cognition independently of MVPA, with associations remaining more consistent than for PA after adjustment of confounders. Diet quality may represent an under-recognised lifestyle target for cognitive health.",
    "url": "https://doi.org/10.1136/jech-2025-225100",
    "added": "2026-12-15"
-  },
-  {
-   "id": "doi:10.1016/j.smrv.2026.102419",
-   "title": "How do pharmacotherapy and CBT-I affect REM sleep in insomnia? A systematic review and network meta-analysis",
-   "authors": [
-    "Palagini L",
-    "Caiazza C",
-    "Grenno G",
-    "Gambini M",
-    "Gemignani A",
-    "Ferini Strambi L"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-09",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Sleep medicine reviews",
-   "peer_reviewed": true,
-   "abstract": "Background Insomnia disorder is a major public health concern associated with severe nocturnal and diurnal impairments. Emerging neurobiological frameworks highlight rapid eye movement (REM) sleep instability and fragmentation as core mechanisms driving persistent multi-systemic hyperarousal. Treatments for insomnia, including pharmacotherapy and Cognitive Behavioral Therapy (CBT-I), target multiple neurotransmitter networks to modify sleep parameters. However, the comparative impact of these interventions on REM sleep architecture remains unestablished. Objectives To compare the effects of insomnia disorder interventions on polysomnographic REM sleep duration, proportion, and latency. Methods We systematically searched PubMed, EMBASE, CENTRAL, and ClinicalTrials.gov until 10/27/2026, for randomized controlled trials (RCTs) in adults with insomnia disorder reporting REM sleep outcomes. We conducted frequentist random-effects network meta-analyses of endpoint values, with separate treatment nodes for each drug and dose. We employed standardized mean differences (SMDs) with 95% confidence intervals (CIs), assessed risk of bias using RoB2, and evaluated confidence in evidence using CINeMA. Results The review included 52 studies from 50 publications. Compared with placebo, REM duration was significantly longer with daridorexant 25 mg (SMD = 0.31, 95%CI[0.02; 0.60]), daridorexant 50 mg (SMD = 0.65,95%CI[0.30; 1.01]), and lemborexant 10 mg (SMD = 0.67,95%CI[0.32; 1.02]). REM proportion was significantly higher with lemborexant 10 mg (SMD = 0.34,95%CI[0.10; 0.59]), suvorexant 20 mg (SMD = 0.21,95%CI[0.01; 0.42]), and suvorexant 40 mg (SMD = 0.30,95%CI[0.10; 0.50]), whereas daridorexant did not significantly differ from placebo on this outcome. REM latency was significantly shorter with suvorexant 40 mg, lemborexant 5 and 10 mg, suvorexant 20 mg, and ramelteon 8 mg. Flunitrazepam 2 mg was associated with shorter REM duration, lower REM proportion, and longer REM latency. Selected doses of other benzodiazepines, some Z-drugs, and low-dose doxepin were also associated with lower REM proportion. CBT-I showed a nonsignificant difference vs. placebo in REM proportion. Conclusions Insomnia interventions show different effects on REM sleep macroarchitecture according to the investigated molecule and dose. Dual orexin receptor antagonists were associated with preservation or increases in REM parameters, whereas several GABAergic modulators were associated with reduced REM proportion or delayed REM onset.",
-   "url": "https://doi.org/10.1016/j.smrv.2026.102419",
-   "added": "2026-12-14"
-  },
-  {
-   "id": "doi:10.1155/da/9120104",
-   "title": "Rumination, Anxiety, and Depressive Symptoms in Parents of Adolescents With Depression: A Comparative Mediation Analysis Between Mothers and Fathers",
-   "authors": [
-    "Wang Y",
-    "Wen Z",
-    "Li J",
-    "Huang B",
-    "Zhou Y",
-    "Zou X"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-11",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Depression and anxiety",
-   "peer_reviewed": true,
-   "abstract": "Parents of children with depression often experience heightened caregiving burden, while little attention has been paid to their increased depression risk and the mechanism underlying their depressive symptoms. Based on data collected from 1410 parents of adolescents diagnosed with major depressive disorder (MDD) across 9 different provinces in China, this study first used mediation analysis and the bootstrap method to examine the association between parental and adolescent depressive symptoms, and to test the mediating role of parental rumination and anxiety. Then, subgroup analysis was used to explore differences between mothers and fathers. Results show a significantly positive association between parental and adolescent depressive symptoms ( β = 0.037, p = 0.008), with parental rumination (estimated indirect effect = 0.005, 95% CI = [0.001, 0.010]) and parental anxiety (estimated indirect effect = 0.026, 95% CI = [0.008, 0.045]) serving as indirect pathways, suggesting that more severe adolescent depression is linked to more rumination, anxiety, and depressive symptoms in parents. Subgroup analysis further identified gender-specific indirect association patterns: for mothers, the positive association between maternal and adolescent depressive symptoms was mediated by maternal anxiety (estimated indirect effect = 0.026, 95% CI = [0.004, 0.048]) rather than rumination. In contrast, for fathers, paternal rumination (estimated indirect effect = 0.014, 95% CI = [0.004, 0.029]), rather than anxiety, mediated the association, suggesting that mothers and fathers may exhibit different patterns of psychological response in rearing adolescent offspring with depression. Findings of this study can provide new evidence for alleviating the psychological burden of caregivers and offer gender-specific insights for family-based intervention strategies in adolescent depression.",
-   "url": "https://doi.org/10.1155/da/9120104",
-   "added": "2026-12-14"
-  },
-  {
-   "id": "doi:10.1016/j.actpsy.2026.108296",
-   "title": "Ageing and food well-being: Insights from older adults in India",
-   "authors": [
-    "Prabha S",
-    "Kaladharan S",
-    "Rejikumar G",
-    "Manayath D"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Acta psychologica",
-   "peer_reviewed": true,
-   "abstract": "Food well-being (FWB) refers to a positive psychological, physical, emotional, and social relationship with food at both individual and societal levels. Existing FWB research largely treats the consumer as a stable subject and says little about how well-being is produced when sensory, physical, cognitive, and social capacities change with age. This study examines how older adults in urban India perceive, experience, and navigate contemporary commercial and digital food environments in relation to FWB. A qualitative research design was employed using semi-structured interviews with 19 adults aged 60 years and above who were familiar with restaurants and food delivery platforms. Data were analysed using deductive qualitative analysis guided by the FWB framework, particularly dimensions such as food literacy, food socialisation, food availability, food marketing, and food policy, while also allowing inductive themes to emerge. Findings support the continued relevance of five FWB domains but show that ageing changes in how they are experienced. Drawing on embodiment, adaptation, and socially distributed cognition, the study proposes two concepts: embodied food literacy, where bodily feedback and accumulated experience guide food decisions, and reverse socialisation, where younger family members help older adults navigate digital food practices. Convenience was valued, but digital reliance also brought dependency, affordability concerns, promotional pressure, and informational complexity, alongside strong concerns about safety, transparency, and age inclusivity. The study theorises later-life FWB as an adaptive, relational process shaped by person-food environment fit, contributing to the FWB and ageing literature.",
-   "url": "https://doi.org/10.1016/j.actpsy.2026.108296",
-   "added": "2026-12-14"
-  },
-  {
-   "id": "doi:10.1037/fam0001503",
-   "title": "Prenatal social support buffers the impact of posttraumatic stress disorder symptoms on parenting quality",
-   "authors": [
-    "Franz MR",
-    "Archibald EA",
-    "Nuttall AK",
-    "Bogat GA",
-    "Lonstein JS",
-    "Martinez-Torteya C"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-07",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Journal of family psychology",
-   "peer_reviewed": true,
-   "abstract": "Maternal perinatal posttraumatic stress disorder (PTSD) can negatively influence caregiving quality and the development of healthy parent-child attachment. Increasing awareness of the transmission of trauma across generations underscores the need for research identifying protective factors during the prenatal period that might mitigate these effects. We examined the extent to which perceived social support during early pregnancy buffers the effect of maternal PTSD severity on observed parenting 6 months postpartum. Participants were 446 at-risk pregnant women (i.e., exposure to past-year intimate partner violence, family conflict, neighborhood violence, or financial strain). PTSD symptoms and amount and type of social support were measured via questionnaire at 15 weeks of pregnancy. At 6 months postpartum, parents and children engaged in a free play task, which was coded for five distinct parenting domains, together constituting a latent variable representing positive parenting. Structural equation modeling revealed that number of social supports, b = -0.02, SE = 0.01, p b = -0.20, SE = 0.08, p < .05, moderated the effect of PTSD severity on positive parenting. Specifically, having six or more close supports and experiencing average or higher levels of emotional support buffered the risk to positive parenting posed by PTSD symptoms. Tangible support had no moderating effect. Findings suggest interventions focused on amplifying the amount and quality of social support during early pregnancy might promote positive parenting among mothers with symptoms of PTSD. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
-   "url": "https://doi.org/10.1037/fam0001503",
-   "added": "2026-12-14"
-  },
-  {
-   "id": "doi:10.1371/journal.pone.0362752",
-   "title": "Do Guinea baboons learn for the sake of it? Evidence consistent with curiosity driven by learning progress in Papio papio",
-   "authors": [
-    "Baudouin N",
-    "Ten A",
-    "Mercier H",
-    "Claidière N"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "PloS one",
-   "peer_reviewed": true,
-   "abstract": "Recent studies have highlighted the multifaceted nature of curiosity to explain a larger range of exploratory behaviors. In particular, learning-progress-driven curiosity has been proposed to account for situations in which individuals expose themselves to uncertainty in order to gain mastery over their environment. However, research on curiosity in non-human animals has never directly targeted this type of curiosity. To address this gap, we designed a novel task in which Guinea baboons (Papio papio) chose between five forced-choice memory tasks differing in difficulty, and thus in potential for improvement. We compared a baseline reinforcement learning model in which choices depended only on participants' history of rewards with a model in which successes are weighted by task complexity. Most participants were best fitted by the baseline reinforcement learning model, but two individuals' decisions were best accounted for by the complexity-weighted model. These results show that some non-human primates forgo immediate rewards to choose more complex tasks. Because task complexity is only an indirect proxy for learning progress, this pattern is consistent with, but does not directly demonstrate, learning-progress-driven curiosity.",
-   "url": "https://doi.org/10.1371/journal.pone.0362752",
-   "added": "2026-12-14"
-  },
-  {
-   "id": "doi:10.1177/00187208261515251",
-   "title": "Cognitive Performance and Subjective Fatigue Following Walking-Desk Use in Healthy Adults: Effects of Various Degrees of Cognitive Demand and Walking Speed",
-   "authors": [
-    "Grosprêtre S",
-    "Duclos M",
-    "Guirado T",
-    "Thivel D",
-    "Metz L"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-12",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Human factors",
-   "peer_reviewed": true,
-   "abstract": "ObjectiveTo explore the effects of varied physical and cognitive demands during active desk use on cognitive executive function and perceived workload.BackgroundActive desks have been widely studied for their effects on energy metabolism and cardiometabolic health. However, their cognitive implications remain largely underexplored.MethodsFifteen healthy young male participants (mean age: 23.4 ± 2.9 years) completed 4 randomized experimental sessions on separate days. Each session consisted of a dual task of 45 minutes involving walking on a treadmill while performing a cognitive task (CT). Two different levels of difficulty were implemented (CT1 and CT2), and two walking velocities (V1 and V2). Therefore, the 4 conditions were implemented as follows: V1 + CT1, V1 + CT2, V2 + CT1, and V2 + CT2. Before and after each condition, scales measuring subjective fatigue, mental, and physical workload were used. A battery of standardized tests was implemented to assess executive functions such as inhibition (Stroop Task), flexibility (Trail Making Test), or working memory.ResultsSubjective fatigue was equally affected after all conditions. While remaining low, perceived mental demand was higher for CT2 as compared to CT1, and physical demand higher in V2 as compared to V1, without interactions. Scores in mental calculus, inhibition, and selective attention were improved after all conditions, with greater effect for V1CT1. Other cognitive functions were not affected significantly.ConclusionWalking desks do not seem to impair subsequent cognitive performance, and in some case, even promote it.ApplicationWalking desk could be a strategy to reduce sedentary time without compromising cognitive efficiency.",
-   "url": "https://doi.org/10.1177/00187208261515251",
-   "added": "2026-12-14"
   }
  ],
  "skipped": []
