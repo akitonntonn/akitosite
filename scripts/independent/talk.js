@@ -105,7 +105,8 @@
   const root=one(".drill");
   if(!root)return;
   const all=JSON.parse(root.dataset.questions), box=one(".challenge",root), count=one(".count",root);
-  const round={};
+  let round={};
+  const progress=all.some(q=>q.english) ? new Map() : null;
   let lang="ko", queue=all, index=0, missed=[], picked=null;
   const home=!!one(".opening");
   const subject=()=>lang==="en"?"english":"korean";
@@ -137,6 +138,12 @@
   window.addEventListener("akt-access",updateOffer);
   updatePlanLinks();
   toggle(one(".drilltop .toggle"),btn=>{
+    // Different prompts must not share selected answers or retry queues.
+    if(progress){
+      progress.set(lang,{queue,index,missed,picked,round});
+      ({queue,index,missed,picked,round}=progress.get(btn.dataset.lang) ||
+        {queue:all,index:0,missed:[],picked:null,round:{}});
+    }
     lang=btn.dataset.lang;
     updatePlanLinks();
     if(index===queue.length) {queue=all;index=0;missed=[];picked=null;}
@@ -145,7 +152,8 @@
   function render(focus=false) {
     stop();
     box.replaceChildren();
-    const q=queue[index];
+    const entry=queue[index];
+    const q=lang==="en" && entry?.english ? {...entry,...entry.english} : entry;
     const title=make("h2",q ? q.prompt : queue.length+"問中 "+(queue.length-missed.length)+"問正解");
     title.tabIndex=-1;
     count.textContent=q ? (index+1)+" / "+queue.length : "結果";
@@ -178,7 +186,7 @@
         if(picked!==null)return;
         picked=i;
         if(i!==q.correct){
-          missed.push(q);
+          missed.push(entry);
           await window.AKTRoundAds?.miss(round,queue.length>=5);
         }
         render(true);

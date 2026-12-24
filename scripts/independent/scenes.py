@@ -16,6 +16,14 @@ SCENES = [
          en="Is that for here? に Yes. と答えると店内用になります。For here or to go? と二択で聞かれたときも、持ち帰りなら To go, please. の一言で答えられます。",
          swap="氷をまったく入れたくないときは、少量を表す 조금만 と less を使わず、次のように頼みましょう。",
          extra=("氷抜きでお願いします。","얼음은 빼 주세요.","No ice, please."),
+         english_first=dict(
+             prompt="あなたはカフェの店員です。お客様の注文が聞き取れません。もう一度言ってもらうには？",
+             choices=[
+                 ("ほかにご注文はありますか？", "Would you like anything else?"),
+                 ("もう一度おっしゃっていただけますか？", "Could you say that again, please?"),
+                 ("こちらでお召し上がりですか？", "Is that for here?")],
+             correct=1,
+             hint="Could you say that again, please? は「もう一度おっしゃっていただけますか？」。say that again で聞き返します。anything else は追加注文、for here は店内利用の確認です。"),
          quiz=[("持ち帰りでお願いします。",2,[0,2,5],"포장 は「包装」、to go は「持ち帰り用」。注文後にこの一言を添えます。"),
                ("まだ注文を終えずに、氷だけ減らしたい。",3,[3,5,2],"조금만 は「少しだけ」、less は「より少なく」。氷は少し入ります。")]),
     dict(slug="train", title="電車の行き先を聞く", color="#dceaff",

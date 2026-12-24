@@ -7,13 +7,27 @@ from art import icon
 def quiz(scenes, home=False):
     questions = []
     for scene in scenes:
-        for prompt, answer, choices, hint in scene["quiz"][:1 if home else 2]:
+        for i, (prompt, answer, choices, hint) in enumerate(scene["quiz"][:1 if home else 2]):
             assert len(set(choices)) == 3 and answer in choices
             questions.append(dict(prompt=prompt, options=[scene["lines"][i][1:] for i in choices],
                                   correct=choices.index(answer), hint=hint, slug=scene["slug"],
                                   title=scene["title"]))
+            if i == 0 and "english_first" in scene:
+                en = scene["english_first"]
+                assert 0 <= en["correct"] < len(en["choices"]) == 3
+                questions[-1]["english"] = dict(prompt=en["prompt"], correct=en["correct"],
+                    hint=en["hint"], options=[[ja, None, text] for ja, text in en["choices"]])
     data = esc(json.dumps(questions, ensure_ascii=False))
-    fallback = "".join(f'<details><summary>{q["prompt"]}</summary><p>{q["options"][q["correct"]][1]}<br>{q["options"][q["correct"]][2]}</p><p>{q["hint"]}</p></details>' for q in questions)
+    def details(q):
+        ko = q["options"][q["correct"]][1]
+        en = q.get("english", q)
+        answer = en["options"][en["correct"]][2]
+        if en is not q:
+            return (f'<details><summary>韓国語　{q["prompt"]}</summary><p>{ko}</p><p>{q["hint"]}</p></details>'
+                    f'<details><summary>英語　{en["prompt"]}</summary><p>{answer}</p><p>{en["hint"]}</p></details>')
+        return f'<details><summary>{q["prompt"]}</summary><p>{ko}<br>{answer}</p><p>{q["hint"]}</p></details>'
+
+    fallback = "".join(details(q) for q in questions)
     return f"""<div class="drill" data-questions="{data}" id="practice">
         <div class="drilltop"><strong>{'ひとことクイズ' if home else '確認クイズ'}</strong>
         <span class="count"></span><div class="toggle" role="group" aria-label="練習する言語" hidden>

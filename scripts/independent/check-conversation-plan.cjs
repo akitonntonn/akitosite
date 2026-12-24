@@ -19,7 +19,7 @@ async function test(engine,width){
    await p.goto(url+'/lessons/'+(scene?scene+'/':''));
    await p.evaluate(()=>{window.AKTRoundAds=null});
    await $('[data-lang="'+lang+'"]').click();
-   const answers=await $('.drill').evaluate(e=>JSON.parse(e.dataset.questions).map(q=>q.correct));
+   const answers=await $('.drill').evaluate((e,lang)=>JSON.parse(e.dataset.questions).map(q=>lang==='en'&&q.english?q.english.correct:q.correct),lang);
    assert(answers.length);
    for(const i of answers){await $('.challenge .option').nth(i).click();await $('.challenge .next').click()}
    const dest='/premium/?app='+app;
