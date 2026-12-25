@@ -1,6 +1,118 @@
 {
- "updated": "2026-12-24T02:53:42.612Z",
+ "updated": "2026-12-25T02:45:22.838Z",
  "items": [
+  {
+   "id": "doi:10.1080/15402002.2026.2779734",
+   "title": "Recovery Sleep After Intensive Sleep Retraining and Total Sleep Deprivation in Adults with Chronic Insomnia: Night-by-Night Analysis",
+   "authors": [
+    "Le Bouthillier J",
+    "Ivers H",
+    "Morin CM"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-23",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Behavioral sleep medicine",
+   "peer_reviewed": true,
+   "abstract": "Objectives The aim of the study was to compare recovery sleep over a 2-week period after undergoing intensive sleep retraining (ISR), total sleep deprivation (TSD), or a no-treatment control habitual sleep condition in adults with chronic insomnia. Method Thirty-four unmedicated adults with chronic sleep onset insomnia (with or without sleep maintenance difficulties) were randomized to ISR, TSD, or a control condition. Sleep parameters were assessed using both sleep diaries and actigraphy. The ISR condition consisted of a 38.5-hour period of sleep deprivation, the last 21 hours of which included 42 sleep onset trials, the TSD condition consisted of an equivalent 38.5-hour sleep deprivation period without any sleep onset trials, and the control condition consisted of one night of habitual sleep. Results Mixed model analyses on night-to-night data revealed significant increases in total sleep time from baseline to night 1 post-treatment recovery in ISR, TSD, and control conditions. The magnitude of sleep duration increase was significantly higher in the treatment conditions compared to the control condition. At night 2 post-treatment, total sleep time remained significantly improved for ISR, but not in the TSD or control conditions. Beginning at night 3 up to night 14 post-treatment, no notable changes were observed. Conclusions Sleep recovery following ISR and TSD was characterized by significant sleep improvements on the first night post-treatment, followed by a rapid decline on the second night. Although the initial rebound was larger following TSD, only ISR maintained elevated total sleep time on the second recovery night, suggesting more sustained recovery sleep.This study was registered at ClinicalTrials.gov ID: NCT06615336.",
+   "url": "https://doi.org/10.1080/15402002.2026.2779734",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "doi:10.3390/ejihpe16120194",
+   "title": "Test Anxiety as a Mediator of the Relationship Between Mindfulness and Academic Achievement",
+   "authors": [
+    "Van Emmerik AAP",
+    "Schoenmakers TM"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-21",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "European journal of investigation in health, psychology and education",
+   "peer_reviewed": true,
+   "abstract": "Academic achievement is associated with numerous positive life outcomes, making it important to identify modifiable determinants of academic performance. Mindfulness has been linked to lower test anxiety and better academic achievement, but the mechanisms underlying these associations remain unclear. This partially prospective observational study examined whether cognitive test anxiety mediates the relationship between trait mindfulness and academic achievement in 180 first-year psychology students (72% female). Participants completed measures of trait mindfulness and cognitive test anxiety at the end of the first semester. Grade point average across six second-semester courses served as the measure of subsequent academic achievement. Academic motivation and time management skills were included as covariates in additional analyses. Higher levels of mindfulness were associated with better subsequent academic achievement and lower cognitive test anxiety, whereas higher cognitive test anxiety was associated with lower academic achievement. Mediation analyses showed a significant indirect effect of mindfulness on academic achievement through reduced cognitive test anxiety. The findings were robust to the inclusion of academic motivation as a covariate in the total sample and, in a female subsample, also to the inclusion of time management skills. Although further research involving more non-female students is warranted, these findings suggest that reduced cognitive test anxiety may be an important mechanism through which mindfulness contributes to academic achievement.",
+   "url": "https://doi.org/10.3390/ejihpe16120194",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "doi:10.1016/j.actpsy.2026.108399",
+   "title": "Discrimination and its relationship to well-being in university students: The role of effort, rewards and overcommitment",
+   "authors": [
+    "Liga F",
+    "Gallo M",
+    "De Salvo E",
+    "Dahò M",
+    "Gugliandolo MC",
+    "Ingoglia S"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-23",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Acta psychologica",
+   "peer_reviewed": true,
+   "abstract": "The growing students' difficulties during their academic careers highlights the need to focus on all factors that can hinder students' well-being. Based on the effort-reward model, this study, conducted on 1451 university students, aimed to analyse the role of effort, reward and overcommitment as mediators between perceived discrimination and well-being. Forms of stress, such as discrimination, can undermine the perception of protective factors such as rewards, increasing the need to overcommit and ultimately undermining well-being. Significant direct associations were be found between discrimination, effort, rewards, overcommitment and well-being, as well as between effort, rewards, overcommitment and student well-being. Partial and full mediations were found between antecedents and outcomes. Results suggest the need to promote environments that can facilitate student well-being, ensuring them a fair workload and recognition of the effort they put in, in order to safeguard the effectiveness of their academic career and promote a better quality of life.",
+   "url": "https://doi.org/10.1016/j.actpsy.2026.108399",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "doi:10.1080/15374416.2026.2762738",
+   "title": "Trajectories of Social Functioning and Social Support in Adolescents With and Without ADHD",
+   "authors": [
+    "Smart I",
+    "Silk TJ",
+    "McKay E",
+    "Seymour M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-23",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Journal of clinical child and adolescent psychology",
+   "peer_reviewed": true,
+   "abstract": "Objective: Adolescents with attention-deficit/hyperactivity disorder (ADHD) commonly experience challenges with social functioning, including forming and maintaining relationships and disagreements with peers. It is unclear how social functioning and social support challenges change throughout early adolescence and how social support may influence social functioning in boys and girls with ADHD. This study aimed to explore trajectories of social functioning and social support in early adolescence for boys and girls with and without ADHD. It sought to identify and differentiate the relationship between social support and social functioning between groups. Method: Data from 487 adolescents with ADHD (132 girls) and 7,659 adolescents without ADHD (3,842 girls) who participated in the Growing Up in Australia: Longitudinal Study of Australian Children (LSAC) were used. Longitudinal data from ages 10 to 15 years were used to explore trajectories of social functioning and social support between sexes and those with/without ADHD through a series of linear mixed models. Results: A significant three-way interaction between age, sex, and ADHD indicated that girls with ADHD show an increase in social functioning over time, unlike their male peers. Another three-way interaction between age, sex, and ADHD was seen, with girls with ADHD showing a less steep decline in social support, a significantly different trajectory compared to other groups. Conclusions: Greater social support was seen to predict greater social functioning, especially for girls with ADHD, highlighting the importance of interventions targeting social support. These findings underscore the importance of longitudinal, sex-specific research in ADHD and may inform interventions to improve social functioning.",
+   "url": "https://doi.org/10.1080/15374416.2026.2762738",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "doi:10.1017/s0140525x26107766",
+   "title": "Cuteness, Curiosity, and Awe",
+   "authors": [
+    "Billet MI",
+    "Piff PK",
+    "Schaller M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-21",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "The Behavioral and brain sciences",
+   "peer_reviewed": true,
+   "abstract": "We apply the developmental investment theory of cuteness to two additional areas of inquiry. We first show how the theory helps to explain adults' interest in children's curiosity. We then discuss the effect of children's emotional expressions-especially awe-on perceptions of cuteness and consequent caregiver investment.",
+   "url": "https://doi.org/10.1017/s0140525x26107766",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "doi:10.1016/j.gerinurse.2026.104520",
+   "title": "The interplay of physical activity, depression, and cognitive function in older culturally and linguistically diverse (CALD) adults: a systematic review",
+   "authors": [
+    "Kim HM",
+    "Alsharaydeh E",
+    "Wong L",
+    "Chang HR"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-21",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Geriatric nursing",
+   "peer_reviewed": true,
+   "abstract": "Objective This systematic review aims to synthesise evidence on the relationships among physical activity, depression, and cognitive function in older adults from culturally and linguistically diverse (CALD) backgrounds, and to identify cultural and psychosocial factors relevant to these associations. Methods Following PRISMA guidelines, six databases (PubMed, MEDLINE, CINAHL, APA PsycINFO, Web of Science, and Scopus) were searched with no publication date restriction. Eligible studies included older adults from CALD backgrounds and examined physical activity or physical function in relation to depression or psychological well-being and/or cognitive function. Methodological quality was assessed using appropriate critical appraisal tools. Results Twelve studies involving 8940 participants were included, comprising cross-sectional, longitudinal, quasi-experimental, qualitative, and mixed-methods designs. Higher levels of physical activity and better physical function were generally associated with more favourable psychological and cognitive outcomes. Community-based physical activity programmes were associated with reduced depressive symptoms and improved cognitive function, while higher handgrip strength was associated with lower odds of cognitive impairment. Depressive symptoms were also associated with poorer cognitive outcomes. Evidence directly examining the integrated relationships among physical activity, depression, and cognitive function was limited. Cultural and contextual factors, including language needs, acculturation, social and family support, community-based delivery, and cultural relevance, were also identified. Conclusion Physical activity represents a flexible and culturally adaptable approach for supporting psychological and cognitive health among CALD older adults. Further rigorous longitudinal and intervention research is needed to establish causal relationships, intervention effectiveness, and the sustainability of culturally adapted approaches.",
+   "url": "https://doi.org/10.1016/j.gerinurse.2026.104520",
+   "added": "2026-12-25"
+  },
   {
    "id": "doi:10.1007/s11325-026-03876-9",
    "title": "Relative contributions of insomnia, depressive symptoms, and apnea severity to health-related quality of life in Japanese patients with obstructive sleep apnea",
@@ -1025,122 +1137,6 @@
    "abstract": "Background Physical inactivity is a widespread global public health concern, and the proportion of people failing to meet weekly moderate-intensity exercise recommendations continues to rise. Extended reality (XR) physical activity has become a popular exercise mode among adolescents and young adults, yet existing research has not systematically examined the differentiated physical, psychological, and cognitive effects of different XR exercise intensities. Objective This systematic review synthesizes randomized controlled trial (RCT) evidence on the effects of XR physical activity of varying intensities on 5 specific outcome domains: physiological outcomes (eg, body composition and VO ₂ max), mental health and mood outcomes (eg, stress and anxiety), cognitive outcomes (eg, working memory), behavioral and motivational outcomes (eg, adherence), and safety outcomes among individuals aged 10 to 24 years and aims to clarify domain-specific intensity-effect patterns. Methods We searched PubMed, Web of Science Core Collection, Scopus, Cochrane Library, and EBSCOhost (CINAHL Complete, APA PsycArticles, APA PsycInfo, and Psychology and Behavioral Sciences Collection) for RCTs published from January 2005 to December 2025. Eligibility required participants aged 10 to 24 years; quantifiable XR exercise intensity and at least 1 physiological, mental, cognitive, or behavioral health marker; and peer-reviewed English original RCTs. Exclusions included observational studies, reviews, non-English papers, trials lacking intensity indicators, and participants with severe chronic clinical illnesses. Substantial heterogeneity precluded meta-analysis; narrative synthesis therefore followed SWiM (Synthesis Without Meta-analysis) standards. Risk of bias was assessed with Cochrane RoB-2 (Revised Cochrane Risk of Bias Tool for Randomized Trials); certainty was assessed with GRADE (Grading of Recommendations, Assessment, Development, and Evaluations). The protocol was registered in PROSPERO. Results Twenty qualified RCTs with 1178 enrolled participants, of whom 1131 completed, were synthesized. Moderate- to high-intensity XR physical activity produced tentative improvements in body composition, cardiorespiratory fitness, and selective executive functions, including working memory and inhibitory control. In contrast, low to moderate intensity paired with high immersion generated more steady short-term mood relief, while high-intensity exercise failed to produce consistent extra mood benefits. Although nearly all programs boosted real-time enjoyment, existing evidence cannot support definite conclusions about sustained long-term adherence. Most evidence was rated low or very low certainty. Two separate constraints weakened reliability: widespread methodological flaws in primary trials (GRADE downgraded via RoB-2) and overrepresentation of statistically significant positive findings (an unmeasurable publication bias risk, as funnel plots were not possible). Conclusions The synthesized evidence suggests domain-specific intensity-effect patterns: moderate to high intensity XR physical activity improved physical fitness and cognition, whereas low to moderate, high-immersion schemes produced short-term mood regulation. The evidence pool is heavily dominated by young adults, with limited adolescent trial data and weak overall certainty. Future rigorous long-term randomized trials with unified intensity measures are required to build standardized dose-response references for youth XR physical activity design.",
    "url": "https://doi.org/10.2196/99665",
    "added": "2026-12-16"
-  },
-  {
-   "id": "doi:10.1080/07420528.2026.2768331",
-   "title": "Trait anxiety and insomnia severity in college students: A moderated mediation model of sleep reactivity and chronotype",
-   "authors": [
-    "Lu YA",
-    "Apriliyasari RW",
-    "Yeh YH",
-    "Tsai PS"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-13",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Chronobiology international",
-   "peer_reviewed": true,
-   "abstract": "Insomnia is common among college students, and trait anxiety is a vulnerability factor for sleep disturbance. Sleep reactivity, the tendency for sleep to be disrupted by stress, may help explain this association, while chronotype may influence its strength. This exploratory cross-sectional study included 90 college students. Covariate-adjusted multiple linear regression and moderated mediation analyses (PROCESS Model 8) assessed sleep reactivity as a mediator and chronotype as a moderator. Chronotype was independently associated with trait anxiety ( p = 0.023), sleep reactivity ( p p = 0.003). Sleep reactivity partially mediated the association between trait anxiety and insomnia severity (B = 0.10, 95% confidence interval [CI]: 0.04, 0.18). Chronotype significantly moderated both the direct (B = -0.02, 95% CI: -0.03, -0.001) and indirect effects (B = -0.005, 95% CI: -0.011, -0.001) of trait anxiety on insomnia severity. These preliminary findings suggest that psychological and circadian factors may jointly contribute to individual vulnerability to insomnia. The cross-sectional design precludes conclusions about temporal ordering or causality. Further longitudinal studies are warranted to clarify the temporal relationships among these factors and assess their relevance for early identification of students at risk for insomnia.",
-   "url": "https://doi.org/10.1080/07420528.2026.2768331",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "doi:10.1037/apl0001431",
-   "title": "Beyond destructive rumination: Unpacking the role of constructive rumination in shaping employee performance following customer mistreatment",
-   "authors": [
-    "Li CJ",
-    "Xu E",
-    "Huang X",
-    "Ma L",
-    "Zhou Y"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-14",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "The Journal of applied psychology",
-   "peer_reviewed": true,
-   "abstract": "This research challenges the prevailing view that employees respond to customer mistreatment exclusively with destructive rumination. Drawing on cognitive theories of rumination and the action-state orientation framework of self-regulation, we propose that customer mistreatment elicits both destructive and constructive forms of rumination: state-oriented rumination and action-oriented rumination, leading to maladaptive and adaptive performance outcomes, respectively. We further identify employees' temporal focus (past and future focus) as critical boundary conditions. Using experience-sampling surveys across two independent studies, we found that (a) daily customer mistreatment induced both nighttime state-oriented and action-oriented rumination; (b) unexpectedly, it did not influence next-day job performance via state-oriented rumination; (c) as expected, it positively influenced next-day job performance via action-oriented rumination; and (d) future focus strengthened this positive indirect effect of customer mistreatment on job performance via action-oriented rumination, whereas past focus showed no significant moderating effect on the state-oriented rumination pathway. These findings offer new insights into how employees cognitively adapt to interpersonal adversity and suggest that action-oriented rumination can serve a functional, performance-enhancing role. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
-   "url": "https://doi.org/10.1037/apl0001431",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "doi:10.1007/s11606-026-11048-4",
-   "title": "Creating a Well-Being Ecosystem for the Health Care Workforce",
-   "authors": [
-    "Agarwal AK",
-    "Bellini L",
-    "Gonzales R",
-    "Southwick L",
-    "Merchant RM"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-14",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Journal of general internal medicine",
-   "peer_reviewed": true,
-   "abstract": "Burnout in health care affects nearly half of US physicians and contributes to attrition, medical errors, and diminished patient satisfaction. Health systems continue to address workforce well-being through isolated, episodic interventions. This perspective argues that a piecemeal approach is structurally insufficient given the dynamic, heterogeneous nature of clinical work and the workforce itself. Drawing on a decade of experience at a large academic health system, we describe the case for a multi-modal well-being ecosystem, an integrated set of measurement, support, cultural, and operational programs that function as an adaptive organizational capability rather than a fixed intervention. We outline the components of this model, the rationale for integration, and the leadership and policy conditions required for success. We call on health system leaders, accrediting bodies, and policymakers to treat workforce well-being infrastructure as a quality and patient safety imperative.",
-   "url": "https://doi.org/10.1007/s11606-026-11048-4",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "doi:10.1038/s41583-026-01108-3",
-   "title": "A conceptual framework for empathy",
-   "authors": [
-    "Hong W",
-    "Smith ML"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-14",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Nature reviews. Neuroscience",
-   "peer_reviewed": true,
-   "abstract": "Empathy - the capacity to share another individual's affective, sensory or physiological state or to understand another's experience or perspective - encompasses multiple processes that shape social interactions. Advances in rodent behavioural paradigms and circuit-level tools have enabled mechanistic investigation of specific components of empathy, particularly affective state sharing. However, interpreting these findings requires distinguishing the processes under study from the measures used to infer them. Here we propose a framework that distinguishes three levels of analysis: what is shared or represented (form), how it is expressed and measured (manifestation) and how it is implemented (mechanism). Form encompasses motor, physiological and emotional states, as well as cognitive representations, with potential overlap among these domains. Manifestations include neural activity, bodily changes, behaviour and task performance. Mechanism comprises the supporting circuits and neuromodulatory processes. These distinctions clarify what each paradigm measures, whether its findings support state correspondence rather than other socially regulated responses and how evidence can be compared across paradigms. We review neural circuits and neuromodulatory systems implicated in state sharing and prosocial behaviour, examining both overlapping involvement and specificity across tasks. The conceptual framework also distinguishes state sharing from prosocial action and highlights priorities for testing when shared states contribute to helping; how motor, physiological, emotional and cognitive domains interact; and how sharing extends from negative to positive affect.",
-   "url": "https://doi.org/10.1038/s41583-026-01108-3",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "doi:10.1037/pag0001053",
-   "title": "The role of prior knowledge in epistemic curiosity across adulthood",
-   "authors": [
-    "Abrahamse M",
-    "Murayama K",
-    "Ten A",
-    "Sakaki M"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-14",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Psychology and aging",
-   "peer_reviewed": true,
-   "abstract": "Recent studies suggest that older adults maintain high levels of state curiosity when presented with epistemic materials, despite age-related declines in personality traits related to curiosity. We hypothesized that this age-related preservation in state curiosity is explained by older adults' rich prior knowledge, given that knowledge acts as a key driver of state curiosity across the adult lifespan. To test this idea, we conducted two experiments that examined older and younger adults' curiosity to learn the answers to questions in low- and high-knowledge domains. Experiment 1 (N = 216) used learning materials characterized by large population-level differences in prior knowledge, but limited variation across age groups. The results showed that prior knowledge substantially affects state curiosity, irrespective of age, while the effect of age on state curiosity was minimal. Experiment 2 (N = 216) explicitly accounted for age differences in knowledge by orthogonalizing the effects of knowledge and age. We found that relative to younger adults, older adults experienced stronger curiosity for high-knowledge domains, whereas in other domains where younger adults were more knowledgeable, older adults experienced weaker curiosity relative to younger adults. Such age-related differences in curiosity were mediated by age-related differences in knowledge. These findings point to the important role of prior knowledge in curiosity across younger and older adults, extending theoretical notions on curiosity. Our results also suggest that previously observed age differences in state curiosity might be partly attributable to age-related differences in knowledge. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
-   "url": "https://doi.org/10.1037/pag0001053",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "doi:10.1136/jech-2025-225100",
-   "title": "Prospective associations of diet quality and device-measured physical activity with midlife cognitive function: evidence from the 1970 British cohort study",
-   "authors": [
-    "Atkinson RW",
-    "Blodgett JM",
-    "Hamer M",
-    "Maddock J",
-    "Winpenny EM",
-    "Mitchell JJ"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-12",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Journal of epidemiology and community health",
-   "peer_reviewed": true,
-   "abstract": "Background Physical activity (PA) is a widely recognised modifiable risk factor for cognitive health. The role of diet and their combined associations on cognition in midlife remains unclear. We assessed the additive and interactive associations of moderate-to-vigorous PA (MVPA) and diet quality on cognition in midlife. Methods At age 46, participants from the 1970 British Cohort Study wore activPAL accelerometers for 1 week and completed the Oxford WebQ dietary questionnaire, from which the Pyramid-Based Mediterranean Diet Score (PyrMDS) was derived. Global cognitive z-scores were derived from standardised tests of processing speed, verbal memory and fluency at age 46 and 51. Multivariate linear regression examined independent and mutually adjusted associations between MVPA and PyrMDS at age 46 with cognitive z-scores at both timepoints. Combined MVPA-PyrMDS tertiles and interaction terms were also tested. Results In a sample of n=3028 (55% female), mean MVPA was 52±25 min/day and mean PyrMDS was 6.31±1.65. In mutually adjusted models at age 51, only PyrMDS was associated with global cognitive z-scores after covariate adjustment (per hour MVPA: β=0.228, 95% CI -0.026 to 0.481; per point PyrMDS: β=0.045, 95% CI 0.025 to 0.065). In combined analyses, PyrMDS was associated with better age 51 global cognitive z-scores irrespective of MVPA (high-PyrMDS:low-MVPA vs low-PyrMDS:low-MVPA: β=0.185, 95% CI 0.046 to 0.325). No interactions were observed. Conclusion Diet quality demonstrated prospective associations with better cognition independently of MVPA, with associations remaining more consistent than for PA after adjustment of confounders. Diet quality may represent an under-recognised lifestyle target for cognitive health.",
-   "url": "https://doi.org/10.1136/jech-2025-225100",
-   "added": "2026-12-15"
   }
  ],
  "skipped": []
