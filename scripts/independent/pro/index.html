@@ -901,11 +901,11 @@
     }
     return value;
   }
-  function updateQty(input, value) {
+  function updateQty(input, value, relative = false) {
     const item=state.inventory[input.dataset.qty];
     input.value=value ?? item.qty;
     if(value===null || item.qty===value)return;
-    item.qty=value;
+    KaradaSync.setQuantity(item,value,relative);
     renderToday();
     save();
   }
@@ -928,7 +928,7 @@
     const input=button.closest('.qty').querySelector('input');
     const current=Number(state.inventory[input.dataset.qty].qty);
     const next=Math.round((current+(button.hasAttribute('data-inc')?1:-1))*100)/100;
-    updateQty(input,Math.min(maxQty,Math.max(0,next)));
+    updateQty(input,Math.min(maxQty,Math.max(0,next)),true);
   });
   document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)switchView(v.dataset.view);const j=e.target.closest('[data-jump]');if(j)$('#'+j.dataset.jump).scrollIntoView({behavior:'smooth'});if(e.target.dataset.del!=null){
     const i=Number(e.target.dataset.del), item=state.inventory[i];
@@ -1027,7 +1027,7 @@
         renderProfile();
       }
     },
-    clean: () => !inventoryBody.contains(document.activeElement) && !profileDirty && !KaradaDiary.hasDraft()
+    clean: () => !inventoryBody.querySelector('[data-qty]:focus') && !profileDirty && !KaradaDiary.hasDraft()
   });
 })();
 </script>

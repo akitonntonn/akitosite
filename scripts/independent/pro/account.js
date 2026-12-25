@@ -6,6 +6,7 @@ window.KaradaAccount = (() => {
   let pending = null;
   let writing = null;
   let conflict = false;
+  let conflictStock = null;
   let startApp;
   let applyRemote;
   let canRefresh;
@@ -420,6 +421,7 @@ window.KaradaAccount = (() => {
     refreshing = true;
     try {
       const latest = await request('state');
+      if (latest.revision > revision) await finishQuantityEdit();
       if (latest.revision > revision && !writing && !pending && canRefresh()) {
         revision = latest.revision;
         baseState = structuredClone(latest.data);
@@ -467,6 +469,30 @@ window.KaradaAccount = (() => {
     }
   }
 
+  // A 409 can arrive between keystrokes. Replacing the inventory DOM dispatches
+  // change inconsistently across browsers. Wait for the real commit or Escape,
+  // then merge the newest pending snapshot, including edits made during the GET.
+  async function finishQuantityEdit() {
+    while (document.activeElement?.matches('#inventoryBody [data-qty]')) {
+      await new Promise(resolve => {
+        document.activeElement.addEventListener('blur', () => setTimeout(resolve, 0), {once:true});
+      });
+    }
+  }
+
+  function renderSyncWarning() {
+    const lines = ['未保存 · ' + get('saveStatus').textContent];
+    if (conflictStock) {
+      for (const item of pending.inventory) {
+        const saved = conflictStock.get(item.id);
+        if (!saved || item.qty === saved.before || item.qty === saved.qty) continue;
+        const remote = saved.qty == null ? '削除済み' : saved.qty + saved.unit;
+        lines.push(item.name + '　入力 ' + item.qty + item.unit + ' ／ 保存済み ' + remote);
+      }
+    }
+    get('syncReason').textContent = lines.join('\n');
+  }
+
   function flush() {
     if (writing) return writing;
     if (conflict) return Promise.resolve(false);
@@ -480,22 +506,24 @@ window.KaradaAccount = (() => {
           baseState = data;
           if (pending === data) pending = null;
         } catch (error) {
-          let differences=[];
+          conflictStock = null;
           if (error.status === 409 && retries < 3) {
             retries += 1;
             try {
               const latest = await request('state');
+              await finishQuantityEdit();
               const merged = KaradaSync.merge(baseState, pending, latest.data);
-              if(!merged){
-                for(const item of pending.inventory){
-                  const before=baseState.inventory.find(x=>x.id===item.id);
-                  const other=latest.data.inventory.find(x=>x.id===item.id);
-                  if(before&&item.qty!==before.qty&&other?.qty!==before.qty&&item.qty!==other?.qty){
-                    differences.push(item.name+'　入力 '+item.qty+item.unit+' ／ 保存済み '+(other?other.qty+other.unit:'削除済み'));
+              if (!merged) {
+                // Keep only remote changes. Local quantities can still change while saving is blocked.
+                const remote = new Map(latest.data.inventory.map(row => [row.id, row]));
+                conflictStock = new Map();
+                for (const before of baseState.inventory) {
+                  const other = remote.get(before.id);
+                  if (other?.qty !== before.qty) {
+                    conflictStock.set(before.id, { before: before.qty, qty: other?.qty, unit: other?.unit });
                   }
                 }
-              }
-              if (merged) {
+              } else {
                 revision = latest.revision;
                 baseState = latest.data;
                 pending = merged;
@@ -512,7 +540,7 @@ window.KaradaAccount = (() => {
             : error.status === 409
               ? 'ほかの端末で同じ項目が更新されました。入力を控え、最新データを取り込んでから再入力してください。'
               : error.status ? error.message : '保存できませんでした。接続を確認して再試行してください。';
-          get('syncReason').textContent=['未保存 · '+get('saveStatus').textContent,...differences].join('\n');
+          renderSyncWarning();
           get('syncAction').textContent=conflict?'最新データを取り込む':'保存を再試行';
           get('syncAction').onclick=()=>conflict?get('syncReload').click():flush();
           get('syncWarning').hidden=false;
@@ -581,6 +609,7 @@ window.KaradaAccount = (() => {
 
   function save(data) {
     pending = structuredClone(data);
+    if (conflictStock) renderSyncWarning();
     if (!conflict) get('saveStatus').textContent = '保存中…';
     return flush();
   }
