@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-24T01:15:04.254Z",
+ "updated": "2026-12-25T01:09:30.015Z",
  "items": [
-  {
-   "date": "2026-10-25",
-   "artist": "RIIZE",
-   "title": "Insomnia",
-   "type": "Single",
-   "src": "musicbrainz",
-   "url": "https://musicbrainz.org/release-group/a53a1b79-37f4-4d74-ae64-f0d91a8deeec"
-  },
   {
    "date": "2026-10-26",
    "artist": "ILLIT",
@@ -196,7 +188,7 @@
   {
    "date": "2026-11-25",
    "artist": "izna",
-   "title": "IWALY (Remain in Love)",
+   "title": "IWALY",
    "type": "Single",
    "src": "musicbrainz",
    "url": "https://musicbrainz.org/release-group/ed712308-ba0a-4da8-9a47-4c171271a669"
