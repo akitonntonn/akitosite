@@ -1,30 +1,6 @@
 {
- "updated": "2026-12-25T01:09:30.015Z",
+ "updated": "2026-12-26T00:59:21.992Z",
  "items": [
-  {
-   "date": "2026-10-26",
-   "artist": "ILLIT",
-   "title": "BREAK EVEN",
-   "type": "EP",
-   "src": "musicbrainz",
-   "url": "https://musicbrainz.org/release-group/d28fb951-c9bf-4992-be95-7de15110250e"
-  },
-  {
-   "date": "2026-10-26",
-   "artist": "IVE",
-   "title": "Looks Can Kill",
-   "type": "EP",
-   "src": "musicbrainz",
-   "url": "https://musicbrainz.org/release-group/01ac39b1-0fd9-4878-9fdf-f5949bf11e2c"
-  },
-  {
-   "date": "2026-10-26",
-   "artist": "Xiaojun",
-   "title": "Hey, Somebody",
-   "type": "Other",
-   "src": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music"
-  },
   {
    "date": "2026-10-28",
    "artist": "NMIXX",
@@ -288,6 +264,14 @@
    "type": "Single",
    "src": "musicbrainz",
    "url": "https://musicbrainz.org/release-group/2722e7fd-7e74-4fc3-a913-b4364e192473"
+  },
+  {
+   "date": "2026-12-18",
+   "artist": "ILLIT",
+   "title": "Pop (Holiday Ver.)",
+   "type": "Single",
+   "src": "musicbrainz",
+   "url": "https://musicbrainz.org/release-group/a764ceb4-6f72-43d0-90c4-49c65f515c5b"
   }
  ]
 }
