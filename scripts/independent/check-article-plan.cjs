@@ -18,6 +18,7 @@ async function test(engine,width){
  const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url());
  const slugs=fs.readdirSync(root+'/articles',{withFileTypes:true}).filter(x=>x.isDirectory());
  const answers={
+  'english-rl-listening':'B　初めて聞く人の声で一語だけ聞き、二択で答える',
   'english-gestures':'B　見本の傘を開く動きを自分でもまねて単語を言う',
   'english-subtitles-listening':'B　同じ係員の新しいセリフを音声だけで聞く',
   'habit-loop':'C　動画を開いて見る',
