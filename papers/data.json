@@ -1,6 +1,118 @@
 {
- "updated": "2026-12-26T02:33:24.116Z",
+ "updated": "2026-12-27T01:49:08.945Z",
  "items": [
+  {
+   "id": "doi:10.1136/spcare-2025-006011",
+   "title": "Association between insomnia and prognosis in patients with cancer: a prospective cohort study",
+   "authors": [
+    "Ben Kridis W",
+    "Dhouibi L",
+    "Khanfir A"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-24",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "BMJ supportive & palliative care",
+   "peer_reviewed": true,
+   "abstract": "Objectives This study aims to assess the prevalence of insomnia in patients with cancer and evaluate its association with overall survival, considering related symptoms such as anxiety and pain. Methods A prospective cohort study was conducted at Habib Bourguiba University Hospital in Sfax, Tunisia, involving adult patients with cancer. Data were collected through validated sleep assessment tools (Insomnia Symptom Questionnaire and Insomnia Severity Index). The impact of insomnia, alongside associated symptoms, on survival was assessed using Kaplan-Meier analysis and Cox regression. Results Among 100 patients, 78% reported insomnia, with pain and anxiety being the most common triggers. Insomnia was significantly associated with poorer overall survival (p Conclusions Insomnia, along with related symptoms like anxiety and pain, is highly prevalent among patients with cancer and significantly associated with worse survival outcomes. This highlights the need for systematic screening and management of sleep disturbances, as well as a broader focus on symptom clusters in oncology care.",
+   "url": "https://doi.org/10.1136/spcare-2025-006011",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "doi:10.1080/08870446.2026.2782115",
+   "title": "The effect of visualisation and mindfulness-based decentering on cigarette craving",
+   "authors": [
+    "Pankhurst H",
+    "Kale D",
+    "Noonan-Gunning S",
+    "Tapper K"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-26",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Psychology & health",
+   "peer_reviewed": true,
+   "abstract": "Objectives Cravings may be initially triggered by intrusive thoughts, and further developed as mental imagery when elaborated upon in working memory. Strategies enabling individuals to disengage from craving thoughts as they arise, such as mindfulness-based decentering, or that compete for working memory resources, such as visualisation, may therefore help reduce cravings. This study compared decentering and visualisation strategies for reducing cigarette cravings in adult smokers. Methods Eighty-six participants (≥10 cigarettes/day for ≥6 months; mean age = 30.9, 50% females) were randomly assigned to decentering ( n = 30), visualisation ( n = 26), or mind wandering control ( n = 30) conditions. Participants completed two condition-specific 4-min audio exercises. The strength of craving-related thoughts was measured at baseline (T1), after cue exposure and first audio (T2), following craving induction (T3), and after second audio (T4). Results For craving development (T1-T2), there was no significant condition × time interaction ( p = .083). For craving reduction (T3-T4), all conditions showed decreased cravings ( p = .006), with no significant condition × time interaction ( p = .896). Craving frequency did not differ between conditions ( p = .161). Conclusions Neither decentering nor visualisation strategies were superior to mind wandering control for preventing cigarette craving development or reducing craving strength.",
+   "url": "https://doi.org/10.1080/08870446.2026.2782115",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "doi:10.1136/spcare-2024-005288",
+   "title": "Art therapy and caregiver anxiety, distress and well-being",
+   "authors": [
+    "Uysal N",
+    "Doğan N",
+    "Topbaş E",
+    "Çayır Yılmaz M",
+    "Eskiyurt R",
+    "Nalinci GZ"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-24",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "BMJ supportive & palliative care",
+   "peer_reviewed": true,
+   "abstract": "Aim The aim of this study was to evaluate the effects of art therapy activities applied to caregivers of patients in a palliative care unit on distress, anxiety and well-being. Method This study used a quasi-experimental, control group pre-post test design. The research was conducted in the palliative care unit of a training and research hospital. Among the primary caregivers of patients admitted to the palliative care unit, those with a distress score of 4 or higher were included in the sample. Caregivers were given art therapy activities (painting, colouring, clay, collage work) to control stress and anxiety. Data were collected using the Information Form, Distress Thermometer, State Anxiety Inventory and Personal Well-Being Index. The forms were administered twice, at the beginning of the study and the end of the art therapy activities. Results The distress scores of the caregivers in the art therapy group were significantly lower than the control group in the post-test. The anxiety scores of the caregivers in the control group did not show a significant change in the pre-post test, while the anxiety scores of the caregivers in the art therapy group decreased significantly in the post-test (p 0.05). Conclusions This study has demonstrated the positive impact of art therapy in reducing caregivers' anxiety. It is recommended to develop structured art therapy interventions and models for caregivers.",
+   "url": "https://doi.org/10.1136/spcare-2024-005288",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "doi:10.1177/00207640261517738",
+   "title": "Psychosocial Correlates of Suicidal Ideation and Behavior in Adults With Schizophrenia: The Role of Perceived Social Support",
+   "authors": [
+    "Sawaed Y",
+    "Abu-Akel A"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-26",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "The International journal of social psychiatry",
+   "peer_reviewed": true,
+   "abstract": "Background Individuals with schizophrenia are at elevated risk for suicidal ideation and behavior. Psychosocial factors such as self-stigma, loneliness, and perceived social support are thought to play key roles in influencing suicide risk. However, their interactions, especially in culturally specific contexts, remain underexplored. Aims This study aimed to examine the associations between self-stigma, loneliness, perceived social support, and suicidal ideation and behavior among individuals with schizophrenia, and to test indirect pathways linking these variables. Methods This cross-sectional study included Palestinian-Arab adults who met DSM-5 diagnostic criteria for schizophrenia. Participants completed validated measures of self-stigma using the Internalized Stigma of Mental Illness Inventory (ISMI), loneliness using the University of California, Los Angeles Loneliness Scale (UCLA), perceived social support using the Multidimensional Scale of Perceived Social Support (MSPSS), and suicidality using the Columbia-Suicide Severity Rating Scale (C-SSRS). Logistic regression and path analysis were employed to examine associations between psychosocial factors and suicidal ideation and behavior. Results The final sample comprised 62 participants. Perceived social support was the only significant factor associated with suicidal ideation ( OR = 0.93, p = .003; McFadden's pseudo- R 2 = .339). Path analysis showed a significant indirect association between social support and suicidal behavior through suicidal ideation (β = -.37, p = .001). Self-stigma and loneliness were interrelated and associated with lower perceived social support but were not independently associated with suicidality. Female sex was associated with greater suicidal behavior (β = .19, p = .018). The model accounted for 38% of ideation and 58% of behavior variance. Conclusions Higher perceived social support was associated with lower suicidality, including an indirect association with suicidal behavior through suicidal ideation. Self-stigma and loneliness were associated with lower perceived support. These findings highlight perceived social support as a potentially important psychosocial correlate of suicidality in this population.",
+   "url": "https://doi.org/10.1177/00207640261517738",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "doi:10.1017/s1368980026104054",
+   "title": "Associations of chronotype and daily screen time with eating behaviours in adult women: a cross-sectional study",
+   "authors": [
+    "Otay Lule N",
+    "Erbağci MA",
+    "Dişbudak KM",
+    "Alakuş Ü",
+    "Gürsoy AN",
+    "Güner M"
+   ],
+   "more_authors": 9,
+   "published": "2026-12-21",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Public health nutrition",
+   "peer_reviewed": true,
+   "abstract": "Objective To evaluate the mutually adjusted associations of chronotype and daily smartphone screen time with eating behaviour dimensions in adult women. Design Cross-sectional study. Chronotype was assessed using the Morningness-Eveningness Questionnaire, eating behaviours were evaluated using the Three-Factor Eating Questionnaire-Revised 21 and daily smartphone screen time was obtained from device-based monitoring systems. Hierarchical multiple regression analyses were performed to examine independent associations of chronotype and screen time with restrained and uncontrolled eating and emotional eating after controlling for age and BMI. Setting Hasan Kalyoncu University, Gaziantep, Turkey. Subjects Nine hundred adult female participants. Results Evening chronotype was significantly associated with higher uncontrolled eating scores and longer daily screen time. Morning chronotype was independently and positively associated with restrained eating. Screen time showed a significant positive association with uncontrolled eating but was not associated with restrained eating. The regression models explained approximately 7-12 % of the variance across eating behaviour outcomes. Emotional eating was not associated with chronotype but was independently and positively associated with daily smartphone screen time ( β = 0·087, p = 0·010), with BMI as the strongest correlate. Conclusions In this sample of university-affiliated adult women, chronotype and screen time were differentially associated with eating behaviour dimensions. Evening chronotype and greater screen exposure were independently associated with uncontrolled eating, whereas morning chronotype was associated with greater dietary restraint. These findings highlight the potential relevance of circadian and digital lifestyle factors in nutritional counselling and eating behaviour research and should be confirmed in more representative female populations.",
+   "url": "https://doi.org/10.1017/s1368980026104054",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "doi:10.1111/camh.70153",
+   "title": "Letter to the Editor: Re - prospective association of device-based physical activity and sedentary time during childhood with mental health outcomes during adolescence",
+   "authors": [
+    "Malik MMUD"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-26",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Child and adolescent mental health",
+   "peer_reviewed": true,
+   "abstract": "Werneck et al. (2026) utilised the Millennium Cohort Study to investigate whether device-measured physical activity and sedentary time at 7 years predict mental health outcomes across adolescence. This letter raises four methodological concerns that qualify the practitioner-level conclusions drawn by the authors. First, the authors ran over 100 coefficients over exposures, outcomes, follow-up waves and sexes without familywise or false-discovery correction, which makes it difficult to separate some borderline associations from chance. Second, exposure was assessed at a single age, which cannot differentiate a critical-period mechanism from a persistent behavioural disposition of which early activity is only an index; this calls into question the assertion that early-childhood intervention will decrease later risk. Third, reverse causation is a potential confounder for the positive association between childhood physical activity and later hyperactivity since more active temperaments at baseline are imperfectly captured. Fourth, the 2-day minimum wear criterion and small effect sizes limit both reliability and clinical relevance. To draw firm conclusions, one needs trajectory data, prespecified primary outcomes and explicit multiple testing adjustments.",
+   "url": "https://doi.org/10.1111/camh.70153",
+   "added": "2026-12-27"
+  },
   {
    "id": "doi:10.1016/j.ctim.2026.103532",
    "title": "Acupuncture for Improving Autonomic Nervous Function and Sleep Quality in Patients with Insomnia Disorder: A Systematic Review and Meta-Analysis",
@@ -1036,118 +1148,6 @@
    "abstract": "Sexual violence in sport has increasingly been recognized as a public health and safeguarding concern associated with psychological distress and adverse psychosocial outcomes. However, research examining mental health symptoms among adults reporting experiences of sexual violence in sport remains limited, particularly in Portugal. This exploratory cross-sectional study examined associations between experiences of sexual violence in sport and symptoms of depression, anxiety, stress, and selected adverse life experiences. The sample included 895 Portuguese adults involved in sport or physical activity contexts. Participants completed an online questionnaire assessing exposure to sexual violence in sport (direct or indirect), adverse life experiences, and symptoms of depression, anxiety, and stress using the Portuguese version of the Depression, Anxiety, and Stress Scale (DASS-21/EADS-21). Of the 894 participants included in the analyses, 47 (5.26%) reported direct, indirect, or both forms of sexual violence exposure. Participants reporting at least one form of sexual violence exposure in sport presented higher levels of depressive, anxious, and stress-related symptoms than participants reporting neither direct nor indirect sexual violence exposure. However, effect sizes were small, with exposure status explaining a limited proportion of variance in psychological outcomes. Reported sexual violence exposure was also associated with one adverse interpersonal outcome, namely hostility toward individuals of another gender. Findings suggest that self-reported sexual violence exposure in a sport context is associated with higher depressive, anxiety, and stress-related symptoms and with one adverse interpersonal outcome, although associations were modest.",
    "url": "https://doi.org/10.1177/08862605261509978",
    "added": "2026-12-18"
-  },
-  {
-   "id": "2612.25541",
-   "title": "An information budget for neural decoding",
-   "authors": [
-    "Michael X Cohen"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-15",
-   "field": "脳科学",
-   "source": "arXiv",
-   "venue": "arXiv",
-   "peer_reviewed": false,
-   "abstract": "Decoding accuracy is used as evidence for neural representations, as the objective of brain-computer interfaces, and as the premise of neural-data regulation, yet it confounds how much information a recording contains with how well a decoder extracts it. We present a decoding information budget that follows an explicit neural code from spikes to electrodes, and computes the information available to an ideal observer at each stage. The budget separates the losses due to the physics of the measurement, instrument noise, code-unrelated brain and body activity, decoders and training data, and differences between people, and converts information into the recording time needed for a given accuracy. Simulations combine biophysical transfer kernels with a realistic head model for EEG and near-field models for ECoG and intracortical recordings. The framework provides a ceiling against which empirical decoding results can be interpreted, and it is implemented as a Python package in which every assumption is an explicit parameter.",
-   "url": "https://arxiv.org/abs/2612.25541",
-   "added": "2026-12-17"
-  },
-  {
-   "id": "2612.24909",
-   "title": "A foundation model of visual brain activity across modalities and species",
-   "authors": [
-    "Dongyang Li",
-    "Fan Ye",
-    "Liyuan Wang",
-    "Xiaoxuan Jia"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-15",
-   "field": "脳科学",
-   "source": "arXiv",
-   "venue": "arXiv",
-   "peer_reviewed": false,
-   "abstract": "Most brain foundation models are specific to a single recording modality or species. Here we introduce NeuroPlato, a model that maps between visual stimuli and neural recordings by aligning them in a shared representation space. Our training and evaluation corpus comprises 4.4 million human and macaque trials. We jointly pretrain the neural backbone from scratch on electroencephalography, magnetoencephalography, functional magnetic resonance imaging, multi-unit activity and local field potentials. With repetition-averaged embeddings, top-1 image retrieval accuracy among 200 candidates reaches 96.3% on THINGS-EEG2 and 81.2% on THINGS-MEG. Under a common linear read-out protocol, NeuroPlato achieves the highest encoding scores among the models tested on six benchmarks. Both decoding and encoding improve as the training corpus grows. NeuroPlato also predicts neuronal responses in each of two held-out macaques from human recordings, electrode descriptors and unlabelled target responses without fitting a read-out to the target animal. An earlier version adapted to mice improves image and video decoding across five datasets, including our chronic Neuropixels recordings. Object representations align across humans and macaques. Dimensions preferentially represented in higher macaque visual areas tend to peak later in human electroencephalography and magnetoencephalography.",
-   "url": "https://arxiv.org/abs/2612.24909",
-   "added": "2026-12-17"
-  },
-  {
-   "id": "2612.24853",
-   "title": "How recurrent networks learn from many patterns: a forward-backward dynamical mean-field theory",
-   "authors": [
-    "Mauricio Diaz-Ortiz",
-    "Christian Keup",
-    "Pietro Rotondo",
-    "Alessandro Ingrosso"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-15",
-   "field": "脳科学",
-   "source": "arXiv",
-   "venue": "arXiv",
-   "peer_reviewed": false,
-   "abstract": "Recurrent networks learn by reshaping the weights that govern their dynamics, and how they do so, when the number of training patterns is comparable to the number of neurons, has remained beyond the reach of existing theories. In this work, we develop a dynamical mean-field theory of Bayesian learning in this regime. For linear networks trained on sequences of T steps, learning is described by a single T x T matrix, the covariance of the readout weights carried backward through the dynamics, whose size does not depend on the number of patterns. This matrix is determined by a forward-backward self-consistency that balances the fit to the targets against the cost of generating these back-propagated readouts with the same recurrent weights at every step. Our theory explains how learning imprints a low-rank structure on the full-rank recurrent weights, predicts this structure together with the generalization error, and for linear units gives the exact distribution of this covariance at any finite number of neurons. Good generalization does not require outliers in the spectrum of the recurrent weights, since the learned time scales can also stay hidden in its random bulk. Further, through a Gaussian equivalence on the given training data, we extend the theory to nonlinear networks. Several earlier approaches to linear recurrent networks and to deep feedforward networks are recovered as special cases.",
-   "url": "https://arxiv.org/abs/2612.24853",
-   "added": "2026-12-17"
-  },
-  {
-   "id": "2612.24729",
-   "title": "Neural Decoding for Brain-Machine Interfaces: A Review and Roadmap via the Lens of Signal Separation",
-   "authors": [
-    "Yangang Li",
-    "Yueming Wang"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-15",
-   "field": "脳科学",
-   "source": "arXiv",
-   "venue": "arXiv",
-   "peer_reviewed": false,
-   "abstract": "Neural decoding for intracortical brain-machine interfaces (BMIs) faces two persistent challenges: achieving high within-domain accuracy and maintaining cross-domain robustness. Substantial trial-to-trial variability and limited understanding of complex neural structures and their behavioral roles complicate decoder design, while cross-session nonstationarity undermines robustness. We classify and analyze existing decoders through two complementary lenses: neural signal separation and the model-objective-algorithm triad. The former considers an idealized additive decomposition of neural observations in which the relevant component retains all information about the target behavior in the observations, whereas the irrelevant component carries none. Although the components are generally unknown, these conditions provide a conceptual reference for analyzing how decoders may exploit relevant information and handle irrelevant variability. The latter examines how modeling assumptions, objectives, and algorithms facilitate or limit these processes. Our analyses show why accurate modeling of marginal neural distributions need not yield accurate decoding and why cross-domain marginal alignment need not recover correct neural-behavioral correspondence. For empirical investigation, we propose the Separation-Diagnosis-Design (SDD) loop as a research roadmap. Guided by empirical criteria informed by the ideal conditions, we advocate estimating both components using expressive models without overly restrictive structural assumptions. Subsequent diagnosis characterizes their structures, investigates potential explanatory factors, and examines cross-domain changes to inform faithful neural modeling and principled decoder design. Evaluations of separation quality and decoding performance guide iterative refinement toward a deeper understanding of neural encoding and more accurate and robust decoders.",
-   "url": "https://arxiv.org/abs/2612.24729",
-   "added": "2026-12-17"
-  },
-  {
-   "id": "2612.24200",
-   "title": "Developmental Reorganization of Neuronal Activity from One-Mode to Many-Mode Criticality",
-   "authors": [
-    "Gustavo Menesse",
-    "Joaquín J. Torres",
-    "Enrique G. Toribio",
-    "Ana P. Millán",
-    "Serena Di Santo"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-15",
-   "field": "脳科学",
-   "source": "arXiv",
-   "venue": "arXiv",
-   "peer_reviewed": false,
-   "abstract": "In the developing brain, spontaneous activity guides circuit formation, with highly synchronized bursts progressively giving way to weakly correlated, sparse activity as inhibition matures. How this transition reshapes the collective and informational organization of neural activity beyond the reduction in mean pairwise correlations, and which circuit changes underlie it, remain unclear. Combining longitudinal two-photon calcium imaging of developing mouse somatosensory cortex, adult recordings and a minimal model of a sparse excitatory-inhibitory network, we show that the collective structure of cortical activity reorganizes in a coordinated way, consistent with a transition between two forms of criticality: from one-mode criticality, in which a single collective mode dominates, to many-mode criticality, in which multiple, more localized modes approach instability. This transition emerges from circuit maturation: increasing inhibition progressively weakens the dominant collective mode and brings multiple modes closer to instability, while changes in synaptic density maintain network stability. Finally, incorporating early spatially structured inputs that weaken with age allows the model to reproduce key features of the informational organization observed in the data, linking synergistic information across neuronal groups in adulthood to many-mode criticality.",
-   "url": "https://arxiv.org/abs/2612.24200",
-   "added": "2026-12-17"
-  },
-  {
-   "id": "2612.24080",
-   "title": "Stimulus-Evoked Network Dynamics in Human Cortical Organoids: An Invariant Synchronous Response, Frequency-Dependent Bidirectional Plasticity, and the Reproducibility of Organoid Intelligence",
-   "authors": [
-    "Esmaeil S. Nadimi",
-    "Anne W. Mikkelsen",
-    "Vinay C. Gogineni",
-    "Jan-Matthias Braun",
-    "Sissel I. Schmidt",
-    "Victoria Blanes-Vidal"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-15",
-   "field": "脳科学",
-   "source": "arXiv",
-   "venue": "arXiv",
-   "peer_reviewed": false,
-   "abstract": "Human cortical organoids are increasingly used as computational substrates in organoid intelligence, where patterned electrical stimulation is used to train networks, and their evoked responses are read out to classify inputs or drive behaviour. This premise assumes that stimulus-evoked plasticity is a stable, reliable property of the tissue. We tested this assumption directly by characterizing stimulus-evoked network dynamics in human cortical organoids on high-density microelectrode arrays under two stimulation regimes differing in their intra-burst frequency. We first developed a graph-computational framework to quantify stimulus-evoked signal propagation. Applied across both regimes, this framework revealed that the evoked response was a fast, near-synchronous, network-wide burst with no measurable outward propagation. Against this invariant backdrop, the direction of stimulation-induced plasticity was regime-dependent. Under a high-frequency burst regime (ten pulses at 1 kHz), repeated stimulation progressively depressed and spatially contracted the evoked response. Under a low-frequency burst regime (ten pulses at 20 Hz), the same measures instead showed facilitation. The evoked response grew across stimuli with the response starting weaker and building. Our results highlight the importance of characterizing activity-dependent changes in network responsiveness when using human cortical organoids to investigate neuronal function and biological computing.",
-   "url": "https://arxiv.org/abs/2612.24080",
-   "added": "2026-12-17"
   }
  ],
  "skipped": []
