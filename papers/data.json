@@ -1,6 +1,128 @@
 {
- "updated": "2026-12-27T01:49:08.945Z",
+ "updated": "2026-12-28T02:19:12.034Z",
  "items": [
+  {
+   "id": "doi:10.1080/10903127.2026.2783653",
+   "title": "Effect of vibrotactile stimulation on sleep and blood pressure during on-shift nap opportunities and post-night shift recovery sleep: A randomized proof-of-concept crossover trial",
+   "authors": [
+    "Patterson PD",
+    "Denton NE",
+    "Weaver MD",
+    "Jain D",
+    "Navani VS",
+    "Case N"
+   ],
+   "more_authors": 8,
+   "published": "2026-12-23",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Prehospital emergency care",
+   "peer_reviewed": true,
+   "abstract": "Objectives Night shift workers, like emergency medical services clinicians, are at greater risk of poor sleep, abnormal blood pressure (BP), and cardiovascular disease (CVD) than non-shift workers. We tested the impact of vibrotactile stimulation (VTS) on sleep duration and BP during a simulated night shift and recovery. Methods We used a laboratory-based experimental, two-condition, randomized crossover study design with a 30-minute nap and 5-hour recovery sleep opportunity. Eligible participants were ≥18 years of age and working shifts in a public safety or health care setting. Participants completed two 58-hour conditions, each comprised of 24 hours at-home, a 24-hour in-lab shift, and 10-hour in-lab recovery. Wrist-worn VTS was activated during the intervention condition and was inactive during the control condition. Non-invasive beat-to-beat BP was assessed during wake and sleep to determine VTS impact on BP dipping. Lapses in attention (performance) were assessed with psychomotor vigilance testing (PVT). Sleep duration was our primary outcome. Secondary outcomes included BP dipping, PVT lapses, and heart rate. Goal enrollment was 20 participants with complete sleep duration data derived from non-invasive electroencephalogram. Results Of the 44 screened, 26 consented, and 21 completed both conditions. Complete data were available for 17-21 participants depending on comparison. Most participants were female (52%) and 48% were certified as an emergency medical technician or paramedic. Sleep duration in minutes did not differ by condition (30-minute nap: VTS 16.3 (SD5.6) vs. control 15.9 (SD6.7) p = 0.79; 5-hour recovery: VTS 293.0 (SD8.8) vs. control 295.1 (SD6.1) p = 0.35). Mean dip in SBP during the nap was greater for the VTS condition (15.4%, 95% CI 14.1-16.8) vs. control (95% CI 10.5-13.0; p Conclusions In a laboratory setting, with a proof-of-concept simulated shift work study design, VTS is a potentially impactful non-invasive intervention for enhancing the dip often seen in BP during sleep periods. Our findings also suggest that VTS may have limited impact on sleep duration in this setting under these conditions.",
+   "url": "https://doi.org/10.1080/10903127.2026.2783653",
+   "added": "2026-12-28"
+  },
+  {
+   "id": "doi:10.1136/spcare-2026-006295",
+   "title": "Malnutrition risk in patients with lung cancer and its association with depression, anxiety and stress",
+   "authors": [
+    "Arslan S",
+    "Dağci Günal B",
+    "Bulut H"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-24",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "BMJ supportive & palliative care",
+   "peer_reviewed": true,
+   "abstract": "Objectives This study aimed to examine malnutrition risk and its association with depression, anxiety and stress levels in hospitalised patients with lung cancer. Methods This correlational study included 456 individuals aged over 18 years who were diagnosed with lung cancer and hospitalised in a chest diseases hospital. Data were collected using an Introductory Information Form, the Nutritional Risk Screening-2002 and the Depression Anxiety Stress Scale-21. Results Malnutrition risk was detected in 92.5% of the patients. This high prevalence should be interpreted in light of the clinical characteristics of the sample, which predominantly consisted of patients with advanced-stage and metastatic lung cancer. Factors associated with malnutrition risk included cancer stage, metastasis status, number of meals, skipping meals, age and body mass index. Depression, anxiety and stress were associated with malnutrition risk in bivariate analyses; however, only stress remained independently associated after multivariable adjustment. Conclusions Malnutrition risk was highly prevalent among hospitalised patients with lung cancer. Psychological symptoms were associated with malnutrition risk in bivariate analyses; however, only stress remained independently associated with malnutrition risk in multivariable analysis. These findings support the integration of nutritional risk screening and psychological assessment in hospitalised patients with lung cancer.",
+   "url": "https://doi.org/10.1136/spcare-2026-006295",
+   "added": "2026-12-28"
+  },
+  {
+   "id": "doi:10.1093/geronb/gbag239",
+   "title": "Daily solitude among dementia caregivers: Implications for daily emotional and cardiovascular well-being",
+   "authors": [
+    "Birditt KS",
+    "Doroshewitz A",
+    "Gao S",
+    "Turkelson A",
+    "Ng YT",
+    "Monin JK"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-23",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "The journals of gerontology. Series B, Psychological sciences and social sciences",
+   "peer_reviewed": true,
+   "abstract": "Objectives Caregivers for individuals with Alzheimer's disease and related dementias (ADRD) often report high stress, caregiving burden, and poor cardiovascular health. Time spent alone (i.e., solitude) may represent an effective coping strategy for ADRD caregivers, especially when experiencing greater stress. This study examined solitude among ADRD caregivers, its associations with daily emotional and cardiovascular well-being, and whether these associations vary as a function of daily caregiving stress (caregiver burden, dementia-related symptoms, caregiving intensity). Methods ADRD caregivers in the SWEL-Care study (N = 223) completed baseline interviews and five days of ecological momentary assessments every 3 hours and wore ECG monitors for 24 hours a day (measuring heart rate and heart rate variability). Caregivers reported how long they were alone every 3 hours, their positive and negative affect every 3 hours, and care recipients' symptoms of dementia, caregiver burden, and care intensity (i.e., number of care tasks) each night. Results Caregivers were alone for an average of 49 minutes during each 3-hour period (SD = 63 minutes; range: 0-180 minutes). More time alone was associated with lower negative affect, lower heart rate, and higher heart rate variability. Associations between time alone and emotional well-being varied by care recipients' dementia symptoms, caregiver burden, and caregiving intensity such that time alone was associated with better emotional well-being when caregivers reported more behavioral symptoms, greater burden, and greater care intensity. Discussion In sum, solitude may be effective for ADRD caregivers especially during periods of heightened stress.",
+   "url": "https://doi.org/10.1093/geronb/gbag239",
+   "added": "2026-12-28"
+  },
+  {
+   "id": "doi:10.1016/j.jad.2026.122903",
+   "title": "Bidirectional associations between perceived social support and stressor reactivity derived from depression and anxiety in youth",
+   "authors": [
+    "Metts A",
+    "Creech SK",
+    "Leri J",
+    "Shahidullah JD",
+    "Pinciotti CM",
+    "Richmond RE"
+   ],
+   "more_authors": 6,
+   "published": "2026-12-21",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Journal of affective disorders",
+   "peer_reviewed": true,
+   "abstract": "Whereas social support is an established protective factor against adversity-related psychopathology, risk and resilience processes may also interact bidirectionally, such that psychopathology in reaction to adversity (stressor reactivity; SR) may erode social support over time. Few studies have examined reciprocal associations between SR and perceived social support longitudinally in youth. The present study examined longitudinal associations between perceived social support and SR derived from depression and anxiety. Participants were 2633 adversity-exposed youth enrolled in the Texas Child Trauma Research Network, an ongoing 2-year longitudinal study with repeated assessments. SR reflected depressive or anxiety symptoms accounting for levels of interpersonal adversity, with higher SR indicating lower resilience. Lagged linear mixed-effects models separated within-person from between-person effects to test reciprocal associations. Higher levels of perceived social support were associated with lower subsequent SR at the between-person level. Conversely, higher SR was associated with lower subsequent perceived social support across family, friend, and peer domains at the between-person level. There was no support for within-person associations. Findings support bidirectional associations between perceived social support and SR. Relationships appeared to operate primarily through stable between-person differences rather than changes in the short term, highlighting the importance of enduring interpersonal environments for resilience to stressors.",
+   "url": "https://doi.org/10.1016/j.jad.2026.122903",
+   "added": "2026-12-28"
+  },
+  {
+   "id": "doi:10.1073/pnas.2521804123",
+   "title": "Costly curiosity: Children and adults resolve explore-exploit conflicts differently",
+   "authors": [
+    "Dahmani A",
+    "Krieger J",
+    "Keene G",
+    "Gopnik A",
+    "Amir D"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-21",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+   "peer_reviewed": true,
+   "abstract": "A key instance of diverse intelligences appears in development. A common picture in the past saw development as a simple progression from a less intelligent to more intelligent state. However, recent research suggests that childhood has its own distinctive intelligence: one oriented toward exploration, which trades off against the exploitation-focused intelligence of adulthood. How do learners navigate this tradeoff across development? Across six preregistered studies, we used a simple explore-exploit paradigm in which participants chose between a guaranteed reward (exploit) and an uncertain reward (explore). An exploit strategy would consistently choose the guaranteed reward and do so more when the reward was greater. An explore strategy would choose the uncertain reward more often. Across studies, we manipulated the expected value costs of exploring, goal framing, social context, and information value to assess how these parameters influenced decision-making across development. We found that children explored at significantly higher rates than adults regardless of condition. Adults, but not children, also dramatically reduced exploration as costs increased, consistent with expected-value maximization. Making information value salient did not significantly change exploration in either children (Study 5) or adults (Study 6), though children explored far more than adults. Control trials where outcomes were certain confirmed task comprehension and reward maximization when there was no countervailing motivation to explore. Together, these results demonstrate a shift in how humans navigate the explore-exploit tradeoff. Children may be treating exploration as intrinsically rewarding and forgoing material rewards in search of information while adults focus on exploitation and maximizing rewards.",
+   "url": "https://doi.org/10.1073/pnas.2521804123",
+   "added": "2026-12-28"
+  },
+  {
+   "id": "doi:10.1016/j.dcn.2026.101878",
+   "title": "Exercise intensity and brain health in youth: A multilevel framework from molecular signaling to brain structure and function, cognition, and mental health",
+   "authors": [
+    "Chaabene H",
+    "Alissa S",
+    "Habacha H",
+    "Taubert M",
+    "Markov A",
+    "Braun-Dullaeus RC"
+   ],
+   "more_authors": 3,
+   "published": "2026-12-16",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Developmental cognitive neuroscience",
+   "peer_reviewed": true,
+   "abstract": "Physical exercise (PE) is considered a key determinant of youth brain health, yet the role of PE intensity in this context remains poorly specified in current guidelines and research. This narrative review synthesizes evidence on how different PE intensities may relate to brain health in youth across three interconnected levels: (1) cellular- and molecular-signaling, (2) structural and functional brain characteristics, and (3) behavioral outcomes, comprising cognitive task performance, academic outcomes, and mental health. In an attempt to summarize the existing evidence and to facilitate future research on this topic, we propose a theoretical and hypothesis-generating multilevel intensity-response framework in which the optimal PE intensity depends on the target level of brain health. In this framework, PE intensity is hypothesized to act as a biological amplifier at the molecular (level 1) and structural and functional levels (level 2), and as a behavioral regulator at level 3, with distinct acute and training-related pathways and explicit, testable predictions. However, current evidence on the role of PE intensity in youth for brain health adaptations remains limited to the assessment of changes in single surrogate markers. Future research should aim to comprehensively characterize surrogate markers across all levels of the proposed intensity-response framework for brain health and examine how changes at each level relate to cognitive, academic, and mental health outcomes.",
+   "url": "https://doi.org/10.1016/j.dcn.2026.101878",
+   "added": "2026-12-28"
+  },
   {
    "id": "doi:10.1136/spcare-2025-006011",
    "title": "Association between insomnia and prognosis in patients with cancer: a prospective cohort study",
@@ -1032,122 +1154,6 @@
    "abstract": "Background Wearable devices enable repeated assessment of activity around pain-related diagnoses. The relationship between these activity patterns and newly recorded depression or anxiety remains incompletely characterized. Objective This study aims to identify physical activity trajectories around musculoskeletal pain-related diagnoses and examine their associations with newly recorded depression or anxiety. Methods We analyzed linked Fitbit and electronic health record data from All of Us Controlled Tier version 8. Gaussian mixture models identified trajectories of monthly step-count changes from 6 months before to 12 months after the index diagnosis among 1843 adults with repeated qualifying records. Core-adjusted Cox models included demographic characteristics, baseline steps, prior visit frequency, and observation coverage. Primary follow-up began 30 days after index and overlapped trajectory ascertainment. A 12-month landmark analysis separated these periods. Sensitivity and supplementary analyses evaluated eligibility timing, trajectory specification, observation completeness, additional covariates, separate outcomes, and time-varying associations. Results The relatively stable, declining, and increasing groups included 1023 (55.5%), 538 (29.2%), and 282 (15.3%) participants. The primary adjusted sample included 1770 participants and 387 composite events. Compared with the relatively stable group, the declining group had a higher hazard of newly recorded depression or anxiety (hazard ratio [HR] 1.27, 95% CI 1.01-1.60; P =.04). The corresponding HR for the increasing group was 1.25 (95% CI 0.94-1.66; P =.12). The global 3-group test yielded a P value of .08. The combined dynamic-vs-stable HR was 1.26 (95% CI 1.03-1.55). At the 12-month landmark (1560 participants; 269 events), the declining-group HR was 1.09 (95% CI 0.82-1.45). Increasing-group pairwise associations were nominally significant in the restricted and delayed-entry landmark analyses, with corresponding global P values of .11 and .07. Direct declining-vs-increasing CIs included 1 in all 4 core models. Classification and outcome estimates varied across methods, and some associations changed over follow-up. Conclusions Wearable-derived trajectories characterized heterogeneous activity changes around pain-related diagnoses. The declining-group association with newly recorded depression or anxiety in the primary analysis attenuated after the 12-month landmark. Associations varied with activity pattern, trajectory method, and follow-up timing, supporting further prospective evaluation of their clinical relevance.",
    "url": "https://doi.org/10.2196/110283",
    "added": "2026-12-19"
-  },
-  {
-   "id": "doi:10.1007/s11357-026-02712-y",
-   "title": "Do sleep duration and insomnia increase the risk of impaired intrinsic capacity in older adults? findings from the ELSA study",
-   "authors": [
-    "Uribe AMM",
-    "Ramírez PC",
-    "Duque G",
-    "Steptoe A",
-    "de Oliveira C",
-    "da Silva Alexandre T"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-15",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "GeroScience",
-   "peer_reviewed": true,
-   "abstract": "Evidence on how sleep disorders affect the decline in intrinsic capacity (IC) in older adults is limited. The objective of this study is to analyse whether insomnia symptoms and short or long sleep duration are associated with a greater decline in IC. A total of 2002 individuals were included. All participants were from the English Longitudinal Study of Ageing (ELSA), aged 60 years or older, and without impaired IC at baseline. IC was defined according to the model proposed by the World Health Organization. Insomnia symptoms (IS) were assessed using a questionnaire adapted from Jenkins. Sleep duration (SD) was categorised as short (≤ 5 h), normal (> 5 and < 9 h), or long (≥ 9 h). Linear mixed models, adjusted for sociodemographic, behavioural, clinical, and anthropometric characteristics, were used to analyse IC trajectories as a function of IS and SD over an 8-year follow-up period. Over time, participants with IS had greater IC decline (-0.011 points/year; 95% CI = -0.020 to -0.002) than those without IS. Similarly, participants with short SD (-0.021 points/year; 95% CI = -0.037 to -0.005) and long SD (-0.037 points/year; 95% CI = -0.058 to -0.016) had greater IC decline than those with normal SD. Insomnia symptoms and short and long sleep duration are associated with greater decline in IC among older adults. Therefore, sleep health may play an important role in this decline and in healthy ageing.",
-   "url": "https://doi.org/10.1007/s11357-026-02712-y",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "doi:10.1111/hdi.70154",
-   "title": "Mindfulness Meditation and Sleep, Stress, and Symptom Burden in Patients Undergoing Hemodialysis: A Randomized Controlled Trial",
-   "authors": [
-    "Şahin S",
-    "Yildirim D"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-17",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Hemodialysis international. International Symposium on Home Hemodialysis",
-   "peer_reviewed": true,
-   "abstract": "Background This study aimed to examine the effect of a mindfulness meditation program on perceived stress, sleep quality, and symptom burden in patients receiving hemodialysis treatment. Methods This pretest-posttest randomized controlled experimental study was conducted between May and July 2026 in the dialysis units of four state hospitals located in the Turkish Republic of Northern Cyprus (TRNC). A total of 50 hemodialysis patients were enrolled and allocated to experimental (n = 25) and control (n = 25) groups through simple random allocation. The experimental group received a four-week structured mindfulness meditation program, while the control group continued routine care. Data were collected using a Personal Information Form, the 14-item Perceived Stress Scale (PSS-14), the Pittsburgh Sleep Quality Index (PSQI), and the Dialysis Symptom Index (DSI). Analysis of covariance (ANCOVA), controlling for baseline scores, was used to evaluate the between-group intervention effect. Following the intervention, the experimental group showed significant improvement in sleep quality and perceived stress. Results The total PSQI score decreased from 8.36 ± 2.68 to 7.09 ± 2.29 in the experimental group, with a significant group effect after controlling for baseline values (F = 35.6, p 2 = 0.442). The total PSS-14 score decreased from 23.1 ± 5.20 to 19.2 ± 4.37 in the experimental group, with a significant adjusted between-group difference (F = 56.4, p 2 = 0.556). Total symptom burden also decreased from 28.6 ± 18.1 to 21.9 ± 13.3 in the experimental group, with a significant group effect (F = 18.9, p 2 = 0.296). In contrast, no significant between-group difference was found for the number of symptoms (F = 2.34, p = 0.133, η 2 = 0.049). Conclusion The absence of a significant change in the number of symptoms, together with the reduction in symptom burden, suggests that the intervention may reduce the perceived impact of symptoms on patients rather than the presence of the symptoms themselves. Mindfulness meditation may be considered a complementary nursing intervention that supports the psychosocial well-being and symptom management of hemodialysis patients. Trial registration ClinicalTrials.gov identifier: NCT07620990.",
-   "url": "https://doi.org/10.1111/hdi.70154",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "doi:10.1016/j.actpsy.2026.108326",
-   "title": "Curiosity dimensions are associated with well-being across the adult lifespan",
-   "authors": [
-    "Hirsch ME",
-    "Chang C",
-    "Bellana B",
-    "Cyr AA"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-16",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Acta psychologica",
-   "peer_reviewed": true,
-   "abstract": "The expression of curiosity has been shown to benefit cognition and well-being across the adult lifespan. However, curiosity is a multidimensional construct, and it is unclear whether certain types of curiosity are more predictive of well-being. To explore this question, we measured five dimensions of curiosity (joyous exploration, deprivation sensitivity, stress tolerance, social curiosity, thrill seeking) alongside four measures of well-being (life satisfaction, flourishing, cognitive failure complaints, general health) in a sample of 316 healthy adults aged 18 to 81 years. Results from linear regressions revealed that among the five measured curiosity dimensions, greater joyous exploration and stress tolerance were associated with better well-being. Finally, as a secondary aim, we explored whether believing that curiosity declines with age predicted poorer well-being, finding that endorsing this belief was associated with lower reported flourishing. Taken together, the present work provides preliminary support for the idea that dimensionality matters: Individual differences in curiosity dimensions as well as age-related perceptions may have meaningful implications for well-being across adulthood.",
-   "url": "https://doi.org/10.1016/j.actpsy.2026.108326",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "doi:10.1177/15248399261510099",
-   "title": "A Mixed-Methods Study of Functional Social Support, Structural Social Support, and Social Influences in Relation to Tobacco Cessation Among Sexual and Gender Minoritized Adults",
-   "authors": [
-    "Ruiz RA",
-    "Stimatze T",
-    "Warling A",
-    "Palacios AT",
-    "Serfozo E",
-    "Garcia I"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-16",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Health promotion practice",
-   "peer_reviewed": true,
-   "abstract": "Tobacco use disparities among sexual and gender minoritized (SGM) people are attributed to minority stress stemming from prejudice and stigma. Social support may mitigate the effects of minority stress and its influence on tobacco use. Concomitantly, the relationships that offer social support are known to have a social influence on health behaviors, including tobacco use norms. The purpose of this study was to understand the relationship between social support and social influences with tobacco cessation among SGM adults. Data are from a mixed-methods pilot study of SGM adults living in New Mexico ( n = 271). Survey data were collected from October 2022 to January 2024, and qualitative interviews were conducted between April and July 2023. This study quantitatively assessed differences in functional social support, structural social support, and social influences by tobacco use status (current vs. former use). Then conducted thematic analysis of qualitative interviews ( n = 30) to explore how social support and social influences may be barriers to and facilitators of cessation. No significant differences were observed for functional or structural support mean scores. Participants with current tobacco use reported more social influences, including more close friends, hanging out with people, and living with others who smoke cigarettes and other types of tobacco. Key barriers to cessation included pro-tobacco social norms, intersectional stigma, and misaligned needs. Key facilitators to cessation included positive informational/emotional support and social safety. SGM people who use tobacco have varied cessation-specific social support needs. Future cessation interventions that leverage positive social support, while reducing social influences for tobacco use, may better assist SGM people seeking to quit.",
-   "url": "https://doi.org/10.1177/15248399261510099",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "doi:10.1037/rev0000658",
-   "title": "The temporal dynamics of work: A normative account of procrastination and its correlates, consequences, and the effects of interventions",
-   "authors": [
-    "Zhang PY",
-    "Ma WJ"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-17",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Psychological review",
-   "peer_reviewed": true,
-   "abstract": "Procrastination undermines goals that require consistent effort over extended periods. While existing theories explain isolated aspects of procrastination, the field lacks a unifying theory. We present such a theory: a normative account of the correlates and consequences of procrastination and the effects of interventions. Crucially, it describes procrastination in terms of the time course of work. In our theory, procrastination emerges from a sequential decision-making process: At each time point, an individual chooses between working and postponing. Using dynamic programming, we derive the time course of work: three temporal patterns in which procrastination appears under delayed reward, and additional patterns under two interventions. The theory formalizes two factors absent from existing accounts. The first is perfectionism: The theory predicts that its relationship with procrastination depends on moderating factors such as temporal discounting, explaining the mixed empirical findings. We validate this component empirically. The second is the shape of the effort-cost function, a previously underexplored factor that also lets the theory account for exhaustion as a consequence of procrastination. Beyond these, the theory reproduces established effects of temporal discounting, task aversiveness, the utility of alternative activities, and total time available, and consequences such as poorer performance and lower reward. Finally, it predicts the effects of immediate rewards (at graded levels of immediacy) and intermediate deadlines on both the severity of procrastination and its downstream consequences. Overall, our framework captures the multifaceted nature of procrastination, shows that it can emerge from utility maximization, and sets the stage for new experimental directions. (PsycInfo Database Record (c) 2026 APA, all rights reserved).",
-   "url": "https://doi.org/10.1037/rev0000658",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "doi:10.1177/08862605261509978",
-   "title": "Mental Health Symptoms and Adverse Life Experiences Associated With Sexual Violence in Sport and Physical Activity Settings: An Exploratory Cross-Sectional Study",
-   "authors": [
-    "Castro A",
-    "Sousa-Gomes V",
-    "Moreira D",
-    "Ferreira-Fernandes ME",
-    "Del Campo A",
-    "Fávero M"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-17",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Journal of interpersonal violence",
-   "peer_reviewed": true,
-   "abstract": "Sexual violence in sport has increasingly been recognized as a public health and safeguarding concern associated with psychological distress and adverse psychosocial outcomes. However, research examining mental health symptoms among adults reporting experiences of sexual violence in sport remains limited, particularly in Portugal. This exploratory cross-sectional study examined associations between experiences of sexual violence in sport and symptoms of depression, anxiety, stress, and selected adverse life experiences. The sample included 895 Portuguese adults involved in sport or physical activity contexts. Participants completed an online questionnaire assessing exposure to sexual violence in sport (direct or indirect), adverse life experiences, and symptoms of depression, anxiety, and stress using the Portuguese version of the Depression, Anxiety, and Stress Scale (DASS-21/EADS-21). Of the 894 participants included in the analyses, 47 (5.26%) reported direct, indirect, or both forms of sexual violence exposure. Participants reporting at least one form of sexual violence exposure in sport presented higher levels of depressive, anxious, and stress-related symptoms than participants reporting neither direct nor indirect sexual violence exposure. However, effect sizes were small, with exposure status explaining a limited proportion of variance in psychological outcomes. Reported sexual violence exposure was also associated with one adverse interpersonal outcome, namely hostility toward individuals of another gender. Findings suggest that self-reported sexual violence exposure in a sport context is associated with higher depressive, anxiety, and stress-related symptoms and with one adverse interpersonal outcome, although associations were modest.",
-   "url": "https://doi.org/10.1177/08862605261509978",
-   "added": "2026-12-18"
   }
  ],
  "skipped": []
