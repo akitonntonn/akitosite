@@ -1,6 +1,117 @@
 {
- "updated": "2026-12-28T02:19:12.034Z",
+ "updated": "2026-12-29T04:22:10.401Z",
  "items": [
+  {
+   "id": "doi:10.1093/annalsats/aaoag392",
+   "title": "Interactions between Insomnia symptoms and Obstructive Sleep Apnea",
+   "authors": [
+    "Dai Y",
+    "Li Y",
+    "Heremans E",
+    "Gimenez U",
+    "Hanif U",
+    "Mignot E"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-28",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Annals of the American Thoracic Society",
+   "peer_reviewed": true,
+   "abstract": "Study objectives Co-morbid insomnia and sleep apnea (COMISA) is challenging clinically and difficult to treat. However, it remains unclear whether its clinical characteristics reflect the additive effects of insomnia and obstructive sleep apnea (OSA) or whether their coexistence involves a genuine interaction that distinguishes COMISA from the two disorders individually. Our goal was to assess how much COMISA is the mere addition of two phenotypes or display features indicative of genuine statistical interactions. Methods A total of 152,487 patients from 240 sleep centers across 30 US states were included. Insomnia symptoms was defined as difficulty initiating/maintaining sleep with daytime fatigue/sleepiness occurring \"often\"/\"always\". OSA was defined as having an Apnea Hypopnea Index (AHI) more than 15 events/h. Modified Poisson regression was conducted to evaluate multiplicative interactions between insomnia symptoms and OSA on common comorbidities and sleep symptoms. Additive interactions were also examined. Linear regression models were used to evaluate additive interactions for PSG parameters. The false discovery rate was controlled using the Benjamini-Hochberg procedure. Results After adjustment for confounders, insomnia symptoms and OSA demonstrated positive multiplicative interactions for depression, chronic muscular pain, headache, subjective excessive daytime sleepiness (EDS), naps, and pre-sleep anxious, depressed and muscular tension (adjusted p Conclusions COMISA is not merely the coexistence of insomnia and OSA, but may represent a distinct clinical phenotype in which these conditions interact to contribute to selected adverse clinical outcomes.",
+   "url": "https://doi.org/10.1093/annalsats/aaoag392",
+   "added": "2026-12-29"
+  },
+  {
+   "id": "doi:10.1177/08903344261506575",
+   "title": "Efficacy of Digital Mindfulness-Based Stress Reduction on Breastfeeding Cognitions and Postpartum Mental Health: A Randomized Controlled Trial",
+   "authors": [
+    "Kaya L",
+    "Keles E",
+    "Baydili KN"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-27",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Journal of human lactation",
+   "peer_reviewed": true,
+   "abstract": "Background Postpartum psychological distress and low breastfeeding self-efficacy may hinder optimal breastfeeding practices among primiparous mothers. Objective To assess the efficacy of a digitally delivered Mindfulness-Based Stress Reduction (MBSR) program in improving breastfeeding-related cognitions and postpartum mental health among primiparous mothers. Methods This prospective, single-blind, parallel-group randomized controlled trial conducted from November 2024 to May 2025 randomized 128 primiparous mothers (1:1) to an MBSR or a usual-care arm; 100 mothers (50 per arm) completed all assessments and were analyzed per protocol. The intervention group completed an eight-session, 4-week live, group-based online Mindfulness-Based Stress Reduction (MBSR) program delivered twice weekly from Day 1 postpartum by a single MBSR-trained midwife, with sessions lasting approximately 30 minutes each and daily guided home practice supported through WhatsApp. Both arms received identical routine postpartum care. Primary outcomes were perceived insufficient milk (Insufficient Milk Perception Scale [IMPS]) and breastfeeding self-efficacy (Breastfeeding Self-Efficacy Scale-Short Form [BSES-SF]); secondary outcomes were perceived social support (MSPSS), mindful breastfeeding (MIND-BFS) and depression, anxiety and stress symptoms (DASS-21), assessed on Day 1, Day 7 and Day 30 postpartum. All repeated outcomes were analyzed with 2 × 3 mixed-design repeated-measures ANOVA. Results Baseline demographic and clinical characteristics were comparable between groups. Adherence was high: participants attended a mean of 7.2 ± 0.9 of eight sessions (94% attended ≥ 6) and performed formal home practice on 22.4 ± 4.6 of 28 days. The MBSR group reported more favorable breastfeeding practices, including greater skin-to-skin contact ( p = 0.036), earlier initiation of breastfeeding ( p = 0.005), and lower formula use at Day 7 ( p = 0.001) and 1 month postpartum ( p F = 14.74, p 2 p = 0.233), breastfeeding self-efficacy ( F = 3.64, p = 0.030, η 2 p = 0.070), perceived social support ( F = 17.84, p 2 p = 0.269), anxiety ( p = 0.001), depression ( p = 0.007), and stress ( p p = 0.424). Conclusion Adding a brief, digitally delivered MBSR program to routine postpartum care reduced maternal depression, anxiety, and stress symptoms and improved breastfeeding self-efficacy, perceived milk sufficiency and perceived social support in primiparous mothers. Findings rest on self-reported outcomes in an unblinded, per-protocol sample and require confirmation against attention-controlled comparators and objective endpoints.",
+   "url": "https://doi.org/10.1177/08903344261506575",
+   "added": "2026-12-29"
+  },
+  {
+   "id": "doi:10.1016/j.ajpe.2026.102428",
+   "title": "Perceptions and Barriers of Well-Being Assessments and Programs at Pharmacy Institutions",
+   "authors": [
+    "Lee KC",
+    "Park S",
+    "Jefferson CG",
+    "Wu S",
+    "Birnie CR",
+    "Haines S"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-27",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "American journal of pharmaceutical education",
+   "peer_reviewed": true,
+   "abstract": "Objective The purpose of this study was to characterize current workforce well-being efforts among U.S. colleges/schools of pharmacy and to support the need for the development of a standardized workforce well-being assessment for faculty and staff across academic pharmacy. Methods A 15-item cross-sectional survey was developed to collect data about institutional efforts in measuring well-being and implementing faculty and staff well-being programs. The survey was distributed electronically through Qualtrics® to members of the American Association of Colleges of Pharmacy Council of Deans. Descriptive statistics for quantitative data were conducted using IBM SPSS v. 28 and inductive thematic analysis for qualitative data was conducted using Braun and Clarke methods and Claude Sonnet 4.6. Results Ninety-one of 147 institutions (62%) responded with viable responses to the survey. Of the respondents, 45 (49.5%) institutions reported having an existing measure for faculty and staff well-being and 35 (38.5%) institutions had a measure in development. Nearly half of respondents reported that committees were responsible for leading well-being initiatives. Major obstacles for measuring well-being were 1) competing school/college priorities, 2) selection of an appropriate measurement tool, and 3) buy-in from faculty; main obstacles for implementing initiatives were 1) faculty workload, 2)) engagement by faculty and 3) staff workload. Conclusion Variability exists in well-being leadership, funding, and the implementation of efforts. Reducing workload emerged as a key theme for improving faculty and staff well-being, with workload burden being a barrier to implementation of initiatives. A standardized well-being assessment tool may address barriers associated with measuring well-being.",
+   "url": "https://doi.org/10.1016/j.ajpe.2026.102428",
+   "added": "2026-12-29"
+  },
+  {
+   "id": "doi:10.2147/prbm.s655061",
+   "title": "Social Support, Self-Esteem, and Life Satisfaction Among College Students with and without Sensory Impairments",
+   "authors": [
+    "Yu Y",
+    "Wu Q"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-20",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Psychology research and behavior management",
+   "peer_reviewed": true,
+   "abstract": "Perceived social support is associated with life satisfaction. It is unclear whether the pathway through self-esteem operates similarly for college students with and without sensory impairments. This cross-sectional study was conducted between October 2021 and March 2022. Whole cluster sampling was used at a special education college and a comprehensive university in Beijing. The sample included 881 students. Of these, 540 had sensory impairments and 341 were hearing and sighted. There were 335 male and 546 female participants. The mean age was 20.83 years. All participants completed measures of perceived social support, self-esteem, life satisfaction, depression, well-being, and psychological strain. Path analysis was used to test mediation. Latent variable modeling was used as a sensitivity analysis. Network analysis was used as an exploratory step. Students with sensory impairments reported lower social support, self-esteem, and life satisfaction than their hearing and sighted peers, as well as higher depression (d = 0.50) and psychological strain (d = 0.69), both p < 0.001. Self-esteem mediated the association between social support and life satisfaction in both groups. The indirect effect was 0.091, 95% CI [0.052, 0.138], in the sensory impairment group. It was 0.161, 95% CI [0.107, 0.222], in the hearing and sighted group. In the observed variable model, the difference was -0.075 and the bootstrap p value ranged from 0.04 to 0.06. A permutation test yielded p = 0.051. In the latent variable model, the difference was -0.043 and was not significant. Network comparison showed no difference in global strength, p = 0.69. The pathway through self-esteem was present in both groups. The group difference sat at the significance boundary. Interventions should combine practical support with efforts to strengthen self-esteem.",
+   "url": "https://doi.org/10.2147/prbm.s655061",
+   "added": "2026-12-29"
+  },
+  {
+   "id": "doi:10.1002/arj.70962",
+   "title": "Editorial Commentary: Capsular Closure: Habit, Hype, or Healthier Hips?",
+   "authors": [
+    "Matsuda DK"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-28",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Arthroscopy",
+   "peer_reviewed": true,
+   "abstract": "Capsular management after hip arthroscopy remains controversial, with recent literature reporting conflicting findings regarding the benefits of routine capsular repair. Although closure may improve selected clinical outcomes and reduce revision risk, its benefits appear to vary according to capsulotomy type and patient characteristics. This commentary examines the evolving evidence and presents an individualized approach to capsular management based on surgical technique, hip stability, acetabular morphology, and ligamentous laxity. Technical considerations include capsulotomy size and orientation, femoroplasty through limited capsular windows, and selective capsular closure versus plication. Ultimately, the objective should not be routine closure or indiscriminate tightening but the preservation and restoration of hip stability while maintaining appropriate mobility.",
+   "url": "https://doi.org/10.1002/arj.70962",
+   "added": "2026-12-29"
+  },
+  {
+   "id": "doi:10.2147/jir.s640489",
+   "title": "A Review on the Mechanisms of Exercise-Induced Improvement in Cognitive Impairment: A Gut-Brain Axis Perspective",
+   "authors": [
+    "Cheng S",
+    "Wang D",
+    "Wang Y"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-23",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of inflammation research",
+   "peer_reviewed": true,
+   "abstract": "This narrative review synthesizes how exercise-induced remodeling of the gut microbiota improves cognitive impairment. Cognitive impairment affects ~57.4 million people globally, with limited drug efficacy. Exercise reduces dementia risk and delays cognitive decline, but its peripherally mediated mechanisms remain unclear. The microbiota-gut-brain axis offers a novel perspective: exercise remodels gut microbiota, alters metabolites like short-chain fatty acids (SCFAs), lipopolysaccharide (LPS), and trimethylamine N-oxide (TMAO), and influences cognition via neuroinflammation, barrier integrity, and synaptic plasticity. This review covers Alzheimer's disease, post-stroke cognitive impairment, Parkinson's disease, and aging-related decline. In the SCFA axis, exercise enriches butyrate-producing bacteria; butyrate promotes BDNF and synaptic plasticity via GPR/HDAC pathways while maintaining intestinal and blood-brain barrier integrity. In the LPS axis, exercise reduces LPS-producing pathogens, restores barriers, enhances hepatic clearance, and inhibits TLR4/MyD88/NF-κB-driven neuroinflammation. In the TMAO axis, exercise lowers TMAO, blocks TXNIP-NLRP3-Caspase-1, and attenuates Aβ/tau pathology and synaptic damage. Fecal microbiota transplantation partially recapitulates exercise-induced cognitive improvement in Alzheimer's and stroke models, providing preliminary mechanistic support for the involvement of gut microbiota. Exercise intensity matters: moderate continuous training appears beneficial, while a single animal study suggests that HIIT may adversely affect cognition via gut-derived LPS, though this finding requires replication. Most evidence comes from animal studies; human randomized controlled trials are scarce, and the optimal regimen remains undefined. Future efforts should prioritize multi-center human studies and standardized fecal transplantation experiments to provide theoretical and clinical evidence for non-pharmacological interventions in cognitive impairment.",
+   "url": "https://doi.org/10.2147/jir.s640489",
+   "added": "2026-12-29"
+  },
   {
    "id": "doi:10.1080/10903127.2026.2783653",
    "title": "Effect of vibrotactile stimulation on sleep and blood pressure during on-shift nap opportunities and post-night shift recovery sleep: A randomized proof-of-concept crossover trial",
@@ -1040,120 +1151,6 @@
    "abstract": "Background A growing number of university students are facing mental health challenges. Exercise can reduce depression and anxiety but is less prioritized than other treatments in student health services. The aim of this study was to explore health professionals' and exercise instructors' experiences with implementation of tailored exercise in group for students facing mental health challenges within the student health service. Methods Data were collected through in-depth interviews with 10 health professionals and 4 exercise instructors. Interviews were analyzed using systematic text condensation. Results The analysis resulted in 4 main themes, describing health professionals' and exercise instructors' experiences with implementation of tailored group exercise: (1) It's all about focus, commitment, and priority; (2) tailored exercise as a key component; (3) \"Kill two birds with one stone\"; and (4) the goal is for the students to become independent. Conclusion Successful implementation appears to depend on health professionals' knowledge and beliefs about exercise, collaboration with exercise instructors, and organizational prioritization within the student health service. Findings indicate that tailored group exercise may address multiple needs among students facing mental health challenges, including social exposure as well as feelings of mastery and belonging.",
    "url": "https://doi.org/10.1123/jpah.2026-0414",
    "added": "2026-12-20"
-  },
-  {
-   "id": "doi:10.1002/fsn3.72650",
-   "title": "Matrix Type and Formulation on Dairy, Soy, and Oat-Based Yogurt Systems: Physicochemical Characterization and Sensory Profiling Using Napping",
-   "authors": [
-    "Guevara J",
-    "Cadwallader KR",
-    "Miller MJ",
-    "Torrico DD"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-10",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Food science & nutrition",
-   "peer_reviewed": true,
-   "abstract": "Plant-based yogurt alternatives have gained attention due to consumer interest in sustainability, health, and dairy-free products. However, plant-based matrices often exhibit weaker gel structures and distinct sensory properties compared with dairy yogurt. This study evaluated the physicochemical and sensory characteristics of dairy, soy, and oat-based yogurt systems. Eleven formulations differing in matrix composition, fermentation time, total solids, hydrocolloid addition, and protein supplementation were evaluated. Physicochemical analyses included pH, apparent viscosity, syneresis, water-holding capacity, color, water activity, and titratable acidity. Sensory perception was assessed using Napping combined with Multiple Factor Analysis (MFA), while Principal Component Analysis (PCA) was used to associate sensory and physicochemical variables. Under the experimental conditions, dairy formulations exhibited greater acidification, higher apparent viscosity, and greater water-holding capacity than unmodified oat-based systems, while soy formulations generally exhibited intermediate physicochemical characteristics. Oat-based formulations supplemented with hydrocolloids and additional solids exhibited improved water retention, with no measurable serum separation detected in the low-syneresis formulations. However, these modifications did not eliminate sensory differences between oat-based and dairy systems. MFA and PCA highlighted the importance of matrix composition and formulation in differentiating yogurt systems. Based on the tested conditions, these findings suggest that hydrocolloids and increased solids may improve the structural stability of oat-based yogurt alternatives, which could inform plant-based yogurt development.",
-   "url": "https://doi.org/10.1002/fsn3.72650",
-   "added": "2026-12-19"
-  },
-  {
-   "id": "doi:10.1002/hsr2.73647",
-   "title": "The Impact of Virtual Exercise on Depression, Anxiety, and Stress in Older Adults During the COVID-19 Pandemic: A Randomized Controlled Trial",
-   "authors": [
-    "Ghadiri S",
-    "Shali M",
-    "Goudarzian AH",
-    "Navab E"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-15",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Health science reports",
-   "peer_reviewed": true,
-   "abstract": "Background and aims During the COVID-19 pandemic, older adults faced psychological and physical crises. Virtual seated exercise, due to its low physical demands and accessibility, can improve various dimensions of health in older adults. Methods The present study aimed to determine the impact of virtual exercise on depression, anxiety, and stress in older adults during the COVID-19 pandemic. This randomized controlled clinical trial was conducted in 2021 on 76 older adults. Participants were selected using convenience sampling and randomly assigned to control and intervention groups. In the intervention group, virtual exercise sessions were conducted via the Skype application for 12 weeks, 3 days a week, with each session lasting 45-60 min. Data were collected using a demographic questionnaire and the DASS-21. Data analysis was performed using descriptive and inferential statistics in SPSS v.26 software. Results Statistical results showed that the reduction in the mean scores of depression (2.612 vs. 2.967), anxiety (2.310 vs. 2.901), and stress (2.998 vs. 3.712) was greater in the intervention group compared to the control group. Statistical results indicated a significant difference in anxiety and stress scores in the intervention group after the intervention compared to before the intervention ( p p > 0.05). Conclusion According to the results, virtual seated exercise interventions reduced anxiety and stress in older adults during the COVID-19 pandemic. While a reduction in depression scores was observed, this effect was not statistically significant. Trial Registration: Iranian Registry of Clinical Trials (IRCT20220107053651N1).",
-   "url": "https://doi.org/10.1002/hsr2.73647",
-   "added": "2026-12-19"
-  },
-  {
-   "id": "doi:10.1016/j.ridd.2026.105460",
-   "title": "Gratitude predicts well-being of Chinese parents and their children with autism spectrum disorders and other neurodevelopmental disabilities: A cross-lagged panel study",
-   "authors": [
-    "Pang F",
-    "Datu JAD"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-17",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Research in developmental disabilities",
-   "peer_reviewed": true,
-   "abstract": "This study investigated whether parents of children with autism and other neurodevelopmental conditions' gratitude motives (i.e., inclinations to endorse intrinsic or extrinsic reasons for expressing gratitude) are prospectively associated with their well-being and their children's well-being outcomes. 318 parents in China participated in a two-wave longitudinal survey with an interval of 6 months. Results of latent cross-lagged panel modeling revealed that parents' intrinsic gratitude prospectively and positively predicted meaning in life and negatively predicted parent-reported child conduct problems, after controlling for demographic covariates, child autistic traits, and auto-regressive effects. Parents' interpersonal gratitude prospectively and positively predicted perceived family support and negatively predicted parent-reported child peer problems. Interestingly, parents' obligatory gratitude prospectively and positively predicted more parent-reported child peer problems. Findings showed that intrinsic gratitude was linked to greater subsequent life satisfaction via greater meaning in life. This study suggests how different forms of gratitude contribute to diverse well-being experiences of parents of children with ASD and other neurodiverse conditions.",
-   "url": "https://doi.org/10.1016/j.ridd.2026.105460",
-   "added": "2026-12-19"
-  },
-  {
-   "id": "doi:10.1080/07448481.2026.2778095",
-   "title": "Dimensions of perceived social support associated with recent alcohol and cannabis use among Black college students",
-   "authors": [
-    "McGill C",
-    "Kuno C",
-    "Morris A",
-    "Keen L"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-17",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Journal of American college health",
-   "peer_reviewed": true,
-   "abstract": "Objective: To examine associations between dimensions of social support and alcohol and cannabis use among Black undergraduates. Participants: The sample included 1,630 Black undergraduate students (77% female; M age = 20.05 years, SD = 1.69), attending a historically Black university in the southeastern United States; 913 comprised the analytic sample. Methods: A cross-sectional online survey assessed appraisal, belonging, tangible, and family forms of social support, along with past 30-day substance use. Results: Adjusting for age and sex, belonging support was associated with greater odds of cannabis use (AOR = 1.48, 95% CI = 1.10-1.98, p = .009), alcohol use (AOR = 1.54, 95% CI = 1.13-2.11, p = 0 .006), and combined use versus nonuse (AOR = 1.73, 95% CI = 1.21-2.47, p = 0 .002). Conclusions: Findings highlight distinct associations between social support and substance use among Black college students.",
-   "url": "https://doi.org/10.1080/07448481.2026.2778095",
-   "added": "2026-12-19"
-  },
-  {
-   "id": "doi:10.1007/s12529-026-10507-w",
-   "title": "Relationships Between Screen Time and Loneliness: A Mendelian Randomization Study",
-   "authors": [
-    "Man M",
-    "Hu Z",
-    "Geng A",
-    "Ruan W",
-    "Liu Y",
-    "Huang L"
-   ],
-   "more_authors": 11,
-   "published": "2026-12-16",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "International journal of behavioral medicine",
-   "peer_reviewed": true,
-   "abstract": "Objective Observational studies have suggested a potential association between screen time and loneliness, but the causal relationship remains ambiguous. Our study aimed to explore it using Mendelian randomization (MR). Methods The published genome-wide association studies (GWAS) data for screen time (n = 360,895-437,887) were obtained from the UK Biobank, and the Neale Lab provided data for loneliness from 332,263 individuals (58,752 cases and 273,511 controls). Inverse variance weighted (IVW) was the primary method for MR analysis, with the other four MR approaches as supplementary. Results In the forward MR analysis, mobile phone usage time (OR, 1.06, 95% CI, 1.03 to 1.09; P Conclusions Our study provides genetic evidence for an association between screen time and loneliness under the assumptions of Mendelian randomization. Larger or longitudinal studies are needed for further validation.",
-   "url": "https://doi.org/10.1007/s12529-026-10507-w",
-   "added": "2026-12-19"
-  },
-  {
-   "id": "doi:10.2196/110283",
-   "title": "Wearable-Derived Physical Activity Trajectories Around Musculoskeletal Pain-Related Diagnoses and Their Association With Depression or Anxiety: Retrospective Cohort Study",
-   "authors": [
-    "Jia Y",
-    "Sun H",
-    "Huang Y",
-    "Liang H"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-16",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Journal of medical Internet research",
-   "peer_reviewed": true,
-   "abstract": "Background Wearable devices enable repeated assessment of activity around pain-related diagnoses. The relationship between these activity patterns and newly recorded depression or anxiety remains incompletely characterized. Objective This study aims to identify physical activity trajectories around musculoskeletal pain-related diagnoses and examine their associations with newly recorded depression or anxiety. Methods We analyzed linked Fitbit and electronic health record data from All of Us Controlled Tier version 8. Gaussian mixture models identified trajectories of monthly step-count changes from 6 months before to 12 months after the index diagnosis among 1843 adults with repeated qualifying records. Core-adjusted Cox models included demographic characteristics, baseline steps, prior visit frequency, and observation coverage. Primary follow-up began 30 days after index and overlapped trajectory ascertainment. A 12-month landmark analysis separated these periods. Sensitivity and supplementary analyses evaluated eligibility timing, trajectory specification, observation completeness, additional covariates, separate outcomes, and time-varying associations. Results The relatively stable, declining, and increasing groups included 1023 (55.5%), 538 (29.2%), and 282 (15.3%) participants. The primary adjusted sample included 1770 participants and 387 composite events. Compared with the relatively stable group, the declining group had a higher hazard of newly recorded depression or anxiety (hazard ratio [HR] 1.27, 95% CI 1.01-1.60; P =.04). The corresponding HR for the increasing group was 1.25 (95% CI 0.94-1.66; P =.12). The global 3-group test yielded a P value of .08. The combined dynamic-vs-stable HR was 1.26 (95% CI 1.03-1.55). At the 12-month landmark (1560 participants; 269 events), the declining-group HR was 1.09 (95% CI 0.82-1.45). Increasing-group pairwise associations were nominally significant in the restricted and delayed-entry landmark analyses, with corresponding global P values of .11 and .07. Direct declining-vs-increasing CIs included 1 in all 4 core models. Classification and outcome estimates varied across methods, and some associations changed over follow-up. Conclusions Wearable-derived trajectories characterized heterogeneous activity changes around pain-related diagnoses. The declining-group association with newly recorded depression or anxiety in the primary analysis attenuated after the 12-month landmark. Associations varied with activity pattern, trajectory method, and follow-up timing, supporting further prospective evaluation of their clinical relevance.",
-   "url": "https://doi.org/10.2196/110283",
-   "added": "2026-12-19"
   }
  ],
  "skipped": []
