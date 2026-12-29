@@ -18,6 +18,7 @@ async function test(engine,width){
  const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url());
  const slugs=fs.readdirSync(root+'/articles',{withFileTypes:true}).filter(x=>x.isDirectory());
  const answers={
+  'english-review-intervals':'B　今日、1時間後、1週間後、3週間後',
   'english-flashcard-direction':'B　傘の絵だけを見て、英語で名前を言う',
   'english-speaking-pauses':'C　見本を閉じ、枕をもう一つ頼んでみる',
   'english-rl-listening':'B　初めて聞く人の声で一語だけ聞き、二択で答える',
