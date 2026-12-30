@@ -1,6 +1,131 @@
 {
- "updated": "2026-12-29T04:22:10.401Z",
+ "updated": "2026-12-30T02:56:30.887Z",
  "items": [
+  {
+   "id": "doi:10.1097/dbp.0000000000001553",
+   "title": "Insomnia Symptoms at 6 and 12 Months Predict Persistent Sleep Problems in Toddlers",
+   "authors": [
+    "Virta M",
+    "Autere TA",
+    "Härkänen T",
+    "Karlsson H",
+    "Paavonen EJ",
+    "Karlsson L"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-29",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Journal of developmental and behavioral pediatrics",
+   "peer_reviewed": true,
+   "abstract": "Objective The aim of our study was to identify a combination of sleep problems and risk factors that best predicts persistent sleep problems and thereby a subgroup of infants who might benefit from further assessment. Method This study is part of the FinnBrain cohort study. We included infants whose parents completed sleep questionnaires at 6, 12, and 24 months. We focused on the stability of 4 sleep variables: (1) short total sleep, (2) long daytime sleep, (3) frequent signaled night awakenings, and (4) long sleep-onset latency. At 24 months, we assessed parent-reported sleep problems with the insomnia severity score calculated from the Sleep Disturbance Scale for Children. Results Frequent signaled night awakenings and long sleep-onset latency at both 6 and 12 months were associated with parent-reported sleep problems at 24 months. The highest odds were observed in infants with frequent signaled night awakenings at 6 and 12 months and long sleep-onset latency at 12 months (odds ratio 16). In addition, maternal depressive symptoms at 6 months postnatally were associated with persistent sleep problems at 24 months. Conclusion Children with frequent signaled night awakenings at 6 and 12 months and long sleep-onset latency at 12 months may be at increased risk of parent-reported sleep problems at 24 months. Given the association between maternal depressive symptoms and child sleep problems, clinicians should assess child sleep when parental depressive symptoms are identified and, conversely, evaluate parental psychological well-being when families seek help for child sleep problems, guiding parents to treatment when needed.",
+   "url": "https://doi.org/10.1097/dbp.0000000000001553",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "doi:10.1016/j.jad.2026.122918",
+   "title": "Indirect associations of insomnia and sleep problems with depression through anxiety and rumination/repetitive negative thinking: A systematic review and meta-analytic structural equation modeling study",
+   "authors": [
+    "Wang Y",
+    "Liu T",
+    "Ni N",
+    "Zhang F",
+    "Zhao B"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-28",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Journal of affective disorders",
+   "peer_reviewed": true,
+   "abstract": "Background Insomnia and other sleep problems are associated with depression. Anxiety and rumination/repetitive negative thinking (RNT) are candidate pathways, but their specific indirect associations when modeled together remain unclear. Methods PubMed, Web of Science, Embase, PsycINFO, and reference lists were searched. Studies with zero-order correlations among insomnia/sleep problems, rumination/RNT, and anxiety and/or depression were included. Random-effects two-stage structural equation modeling fitted a partial parallel mediation model. The anxiety-minus-rumination/RNT contrast was tested using likelihood-based 95% confidence intervals (CIs). Results Forty-three studies contributed 44 independent matrices (N = 36,911). All six pooled correlations were positive, with substantial heterogeneity (I 2 = 88.5%-96.5%). The indirect associations through anxiety and rumination/RNT were 0.297 (95% CI [0.256, 0.342]) and 0.033 (95% CI [0.002, 0.062]), respectively; the contrast was 0.264 (95% CI [0.204, 0.330]). It remained positive across subset and leave-one-out analyses but ranged from 0.093 to 0.302 depending on how shared variance was assigned. The indirect association through rumination/RNT was small and not robust. A one-factor model also reproduced the pooled correlations closely. Limitations Thirty-seven matrices were cross-sectional, precluding conclusions about temporal order or causal mediation. Only eight came from clinical or special populations, so the findings say little about patients with insomnia disorder or major depressive disorder. High heterogeneity, construct and measurement overlap, and uneven evidence coverage limited interpretation. Conclusions Within the specified model, the statistical indirect association through anxiety was larger than the small, non-robust one through rumination/RNT. This difference does not establish distinct psychological pathways, causal ordering, or a treatment priority.",
+   "url": "https://doi.org/10.1016/j.jad.2026.122918",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "doi:10.12659/msm.954523",
+   "title": "Physician Burnout and Well-Being in Repeated Cross-Sectional Surveys During War in Ukraine",
+   "authors": [
+    "Owoc J",
+    "Mańczak M",
+    "Olszewski R",
+    "Shevchuk O",
+    "Zaporozhan S",
+    "Korda M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-23",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Medical science monitor",
+   "peer_reviewed": true,
+   "abstract": "BACKGROUND Evidence on physician burnout during war is scarce. In Ukraine, the full-scale invasion has exposed physicians to prolonged occupational and psychological stress, but changes in burnout and well-being over time remain poorly understood. MATERIAL AND METHODS A 2-wave survey was conducted in 6 hospitals across 4 western regions of Ukraine (Lviv, Ternopil, Vinnytsia, and Zhytomyr) in February to March 2023 (first wave) and February 2024 (second wave), approximately 1 and 2 years after the full-scale invasion. All physicians were invited, with 386 and participating in the first wave, 521 participating in the second wave, and 164 participating in both waves. Burnout was assessed with the Maslach Burnout Inventory-Human Services Survey (MBI-HSS), and well-being with the World Health Organization-Five Well-Being Index (WHO-5). Separate multivariable logistic regression models were fitted for burnout and well-being. RESULTS Burnout prevalence as measured with the MBI-HSS did not differ materially between the 2023 and 2024 survey waves (44% vs 43%), nor did WHO-5 scores (median of 60 in both waves). The pattern of associations was also similar across waves: frequency of assisting war victims was not associated with burnout or well-being, whereas higher psychological well-being was consistently associated with lower odds of burnout in both waves. CONCLUSIONS In repeated cross-sectional samples of physicians from western Ukrainian hospitals, burnout and well-being did not differ meaningfully between the 2023 and 2024 survey waves. Self-reported frequency of assisting war victims was not associated with either outcome, whereas higher well-being was associated with lower odds of burnout.",
+   "url": "https://doi.org/10.12659/msm.954523",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "doi:10.1080/10826084.2026.2780775",
+   "title": "Farmers' Occupational Stress and Alcohol Consumption: Is Social Support a Resource?",
+   "authors": [
+    "Ratliff HC",
+    "Dierickx CK",
+    "Carson A",
+    "Cuthbertson C",
+    "Iwinski S",
+    "Barnett K"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-28",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Substance use & misuse",
+   "peer_reviewed": true,
+   "abstract": "Background People who work in agriculture report high rates of substance use, which is hypothesized to be a means of coping with occupational stressors. While social support can buffer against occupational stress, few studies have investigated this association among people who work in agriculture. The current study aims to understand whether (1) there is an association between farmers' occupational stress and alcohol consumption frequency, (2) social support moderates this association, and (3) the moderating effect of social support changes based on the type of social support received. Methods Cross-sectional survey data ( N = 594) were collected from agricultural workers in Illinois. The MSPSS was used to assess overall social support as well as social support from a significant other, family, or friends. One item from the Brief ASSIST was used to assess alcohol consumption frequency during the past three months. Data were analyzed using descriptive statistics and path modeling in R. Results There was a positive association between occupational stress and alcohol consumption frequency in the current sample. Neither overall, family, nor significant other social support moderated the relationship between occupational stress and alcohol consumption frequency. However, friend social support strengthened this association. Conclusions Alcohol consumption may be normalized within agricultural communities or may serve as an activity through which to cultivate or maintain relationships with friends among people who work in agriculture.",
+   "url": "https://doi.org/10.1080/10826084.2026.2780775",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "doi:10.1371/journal.pone.0363557",
+   "title": "Reducing screen time in 3- to 4-year-old children through pediatric primary care: Protocol for a cluster-randomized controlled trial",
+   "authors": [
+    "Schemmer J",
+    "Schwarz S",
+    "Beckmann C",
+    "Ahmetovic M",
+    "Streit B",
+    "Maurer T"
+   ],
+   "more_authors": 11,
+   "published": "2026-12-21",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "PloS one",
+   "peer_reviewed": true,
+   "abstract": "Background Studies show that excessive screen time can have negative effects on child development. The German media guideline provides pediatricians and parents with important recommendations to raise awareness about age-appropriate screen media use. The aim of this study is to evaluate the effectiveness of an intervention being implemented as part of an early regular health examination. Methods Pediatric practices are cluster-randomized 1:1 into an intervention group and a control group. The estimated number of parent-child dyads to be recruited is 14,320 (7,160 IG; 7,160 KG). The baseline assessment takes place in a mobile app. Based on the child's screen time reported in the survey, participants in the intervention group are assigned to two subgroups: Parent-child dyads with Discussion The study evaluates the effect of sticker-based parent education, both on its own and in combination with media coaching provided by pediatricians during a regular health examination at the age of three. In addition, the diagnoses and costs covered by statutory health insurance that are associated with high screen time are identified. Trial registration German Clinical Trials Register DRKS00038600. Registered on 22 December 2025. https://drks.de/search/en/trial/DRKS00038600.",
+   "url": "https://doi.org/10.1371/journal.pone.0363557",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "doi:10.1177/08862605261509978",
+   "title": "Mental Health Symptoms and Adverse Life Experiences Associated With Sexual Violence in Sport and Physical Activity Settings: An Exploratory Cross-Sectional Study",
+   "authors": [
+    "Castro A",
+    "Sousa-Gomes V",
+    "Moreira D",
+    "Ferreira-Fernandes ME",
+    "Del Campo A",
+    "Fávero M"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-17",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Journal of interpersonal violence",
+   "peer_reviewed": true,
+   "abstract": "Sexual violence in sport has increasingly been recognized as a public health and safeguarding concern associated with psychological distress and adverse psychosocial outcomes. However, research examining mental health symptoms among adults reporting experiences of sexual violence in sport remains limited, particularly in Portugal. This exploratory cross-sectional study examined associations between experiences of sexual violence in sport and symptoms of depression, anxiety, stress, and selected adverse life experiences. The sample included 895 Portuguese adults involved in sport or physical activity contexts. Participants completed an online questionnaire assessing exposure to sexual violence in sport (direct or indirect), adverse life experiences, and symptoms of depression, anxiety, and stress using the Portuguese version of the Depression, Anxiety, and Stress Scale (DASS-21/EADS-21). Of the 894 participants included in the analyses, 47 (5.26%) reported direct, indirect, or both forms of sexual violence exposure. Participants reporting at least one form of sexual violence exposure in sport presented higher levels of depressive, anxious, and stress-related symptoms than participants reporting neither direct nor indirect sexual violence exposure. However, effect sizes were small, with exposure status explaining a limited proportion of variance in psychological outcomes. Reported sexual violence exposure was also associated with one adverse interpersonal outcome, namely hostility toward individuals of another gender. Findings suggest that self-reported sexual violence exposure in a sport context is associated with higher depressive, anxiety, and stress-related symptoms and with one adverse interpersonal outcome, although associations were modest.",
+   "url": "https://doi.org/10.1177/08862605261509978",
+   "added": "2026-12-30"
+  },
   {
    "id": "doi:10.1093/annalsats/aaoag392",
    "title": "Interactions between Insomnia symptoms and Obstructive Sleep Apnea",
@@ -1037,120 +1162,6 @@
    "abstract": "Background Central adiposity and physical activity (PA) are both relevant to cognitive ageing, but their combined longitudinal patterns have not been well characterized. Whether concurrent trajectories of weight-adjusted waist index (WWI) and PA are associated with later cognitive impairment remains uncertain. Methods We included 3,773 participants from the English Longitudinal Study of Ageing who had repeated WWI and PA assessments at Waves 2, 4, and 6 and remained free of research-defined cognitive impairment during the trajectory assessment period. Group-based multi-trajectory modeling was used to derive joint WWI-PA trajectories. Participants were then followed for incident research-defined cognitive impairment. We quantified adjusted associations using multivariable Cox proportional hazards regression, reporting hazard ratios (HRs) with 95% CIs after accounting for sociodemographic factors, health behaviors, and clinical covariates. Results Four joint trajectories were identified: decreasing WWI with increasing PA (Group 1, 34.8%), modest WWI increase with pronounced PA decline (Group 2, 22.0%), pronounced WWI increase with modest PA decline (Group 3, 29.4%), and stable WWI and PA (Group 4, 13.9%). During a median follow-up of 9.42 years (IQR, 4.33-11.42), research-defined cognitive impairment occurred in 648 participants. Using Group 1 as the reference, the fully adjusted HRs were 1.45 (95% CI, 1.18-1.79) for Group 2, 1.24 (95% CI, 1.02-1.52) for Group 3, and 1.29 (95% CI, 1.00-1.66) for Group 4. Similar patterns were observed in sensitivity analyses. Conclusions Joint trajectories involving WWI increase and/or PA decline were associated with a higher subsequent risk of research-defined cognitive impairment. The strongest association was observed in participants with modest WWI increase accompanied by pronounced PA decline. These findings suggest that central adiposity and physical activity should be considered together as dynamic, interrelated exposures when evaluating cognitive health in later life.",
    "url": "https://doi.org/10.1007/s00406-026-02439-z",
    "added": "2026-12-21"
-  },
-  {
-   "id": "doi:10.1007/s00520-026-11591-0",
-   "title": "Daytime napping in adults with cancer: a scoping review of patterns, assessment methods, and sleep, symptom, and functional outcomes",
-   "authors": [
-    "Huang Y",
-    "Wang Y",
-    "Hu Y",
-    "Tan M"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Supportive care in cancer",
-   "peer_reviewed": true,
-   "abstract": "Purpose To characterize daytime napping patterns and assessment methods in adults with cancer and identify reported associations with sleep, symptoms, function, and cancer-related outcomes. Methods Following JBI guidance and PRISMA-ScR, five databases were searched from inception to July 26, 2026, with supplementary searches of ClinicalTrials.gov. Studies reporting napping or separately extractable daytime sleep were eligible. Two reviewers independently screened records; extracted data were verified by a second reviewer. Findings were synthesized narratively. Results We identified 5283 database records and 22 ClinicalTrials.gov records. After deduplication, 4154 records were screened, 35 full-text reports were assessed, and 20 studies were included. Napping was assessed using questionnaires, interviews, sleep diaries, actigraphy, sleep sensors, or polysomnography. Evidence suggested adaptive/compensatory, potentially disruptive, and pathology-associated patterns. Longer, later, frequent, or fragmented daytime sleep more often co-occurred with poorer nighttime sleep, insomnia, impaired cognition, or lower quality of life, whereas frequent or involuntary daytime sleep could reflect excessive sleepiness, treatment toxicity, medication effects, or greater disease and symptom burden. Causality remained uncertain. Conclusion Daytime napping in adults with cancer appears to be a context-dependent behavioral and symptom phenotype rather than uniformly beneficial or harmful. Clinical interpretation should consider intentionality, timing, duration, restorative effects, nighttime sleep, and potentially reversible causes. Standardized prospective studies are needed.",
-   "url": "https://doi.org/10.1007/s00520-026-11591-0",
-   "added": "2026-12-20"
-  },
-  {
-   "id": "doi:10.1177/21650799261512338",
-   "title": "Relationship Between Sleep Quality, Sleep Hygiene, Sleepiness, and Levels of Depression, Anxiety, and Stress in Textile Workers",
-   "authors": [
-    "Kavici S",
-    "Okan F"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-19",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Workplace health & safety",
-   "peer_reviewed": true,
-   "abstract": "BackgroundInsufficient sleep negatively affects cognitive performance and brain plasticity, leading to increased stress, anxiety, and depression among workers. This study aims to assess sleep quality, sleep hygiene, sleepiness, and levels of depressive symptoms, anxiety symptoms, and stress in textile workers.MethodThis descriptive-exploratory study was conducted with 223 textile workers. The Personal Characteristics Information Form, Pittsburgh Sleep Quality Index, Sleep Hygiene Index, Sleepiness Scale, and DASS-21 were used to evaluate the data.ResultTextile workers' average nighttime sleep duration is 6.53 (SD = 1.51) hours, and the average PSQI score is 12.33 (SD = 2.23). Sleep quality was significantly poorer in university-educated workers (p = .048) and in those with chronic diseases (p = .019). Sleep hygiene was significantly poorer in low-income workers (p = .049), married workers (p = .032), smokers (p = .046), and alcohol consumers (p = .024). Poor sleep quality was positively correlated with depression (r = .434), anxiety (r = .444), and stress (r = .494), all p < .01. Inadequate sleep hygiene was positively correlated with depression (r = .382), anxiety (r = .337), and stress (r = .393), all p < .01.ConclusionPoorer sleep quality and hygiene, as well as higher daytime sleepiness, were associated with higher levels of psychological distress among workers. Regular mental health screenings should be conducted among textile workers; psycho-educational programs that support sleep health and stress management support should be provided. Considering the bidirectional relationship between sleep and depressive symptoms, anxiety symptoms, and stress, workloads, task distribution, and working conditions should be improved.",
-   "url": "https://doi.org/10.1177/21650799261512338",
-   "added": "2026-12-20"
-  },
-  {
-   "id": "doi:10.1177/13591053261512552",
-   "title": "Well-being in high-risk pregnancy: Associations with intolerance of uncertainty, depression, anxiety, and stress",
-   "authors": [
-    "Ayasun E",
-    "Uslu-Sahan F",
-    "Ulusoy CO"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-18",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Journal of health psychology",
-   "peer_reviewed": true,
-   "abstract": "High-risk pregnancies may adversely affect maternal well-being through psychosocial vulnerability and pregnancy-related factors. This cross-sectional study examined the associations between sociodemographic, obstetric, and psychological factors, including intolerance of uncertainty, depression, anxiety, and stress, and well-being among 185 women with high-risk pregnancies attending perinatology clinics in Türkiye. Well-being differed significantly according to educational level, employment status, number of pregnancies, and pregnancy planning. Well-being was negatively correlated with intolerance of uncertainty, depression, anxiety, and stress. In multiple linear regression ( R 2 = 0.37), a higher educational level and greater intolerance of uncertainty and depressive symptoms were independently associated with lower well-being, whereas planned pregnancy was associated with higher well-being. Anxiety and stress were not significant after adjustment. These findings identify intolerance of uncertainty and depressive symptoms as independently associated psychological correlates of well-being in high-risk pregnancies, highlighting the potential value of psychosocial assessment that considers both uncertainty-related vulnerability and depressive symptoms.",
-   "url": "https://doi.org/10.1177/13591053261512552",
-   "added": "2026-12-20"
-  },
-  {
-   "id": "doi:10.1017/s2045796026101255",
-   "title": "Associations between social connection and mental disorders in the 2020-2022 Australian National Study of Mental Health and Well-being",
-   "authors": [
-    "Bower M",
-    "Scott L",
-    "Smout S",
-    "Filia KM",
-    "Badcock JC",
-    "Sedgwick C"
-   ],
-   "more_authors": 9,
-   "published": "2026-12-18",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Epidemiology and psychiatric sciences",
-   "peer_reviewed": true,
-   "abstract": "Aims This study used nationally representative survey data to examine the prevalence and demographics of structural and functional dimensions of social connection in Australia, and their associations with population mental health. By identifying who is most affected, and how different dimensions of connection relate to mental health outcomes, findings can inform resource allocation, policy and targeted interventions. Methods The 2020-2022 National Study of Mental Health and Wellbeing surveyed a nationally representative sample of 15,893 Australian residents aged 16-85 years. Structural (living alone, marital status, social activity) and functional (perceived social support, loneliness) indicators of social connection were analysed. Linear and logistic regression models examined associations with psychological distress (10-item Kessler Psychological Distress Scale) and past-year anxiety, mood and substance use disorders (World Mental Health Survey Initiative Composite International Diagnostic Interview version 3.0, using Diagnostic and Statistical Manual of Mental Disorders, Fourth Edition criteria), adjusting for sex at birth, age, household location and financial hardship. Results Approximately 15% of Australians reported loneliness in the past month, 7% reported very low social activity and 6% reported low perceived support - equating to over 1 million people experiencing poor social connection nationally. Prevalence varied by sex, age and financial hardship. All social connection indicators were associated with psychological distress in univariable and fully-adjusted models. Loneliness and lower perceived support uniquely predicted higher odds of past-year anxiety, mood and substance use disorders, while being married predicted reduced odds of mood and substance use disorders. Functional measures were stronger and more consistent predictors of mental health than structural indicators. Conclusions Social connection is a key public health issue in Australia. Mental health depends less on the number of contacts than on the adequacy and emotional significance of relationships, supporting a policy focus on quality over quantity. Addressing financial and socioeconomic risk factors is also critical to reducing disconnection.",
-   "url": "https://doi.org/10.1017/s2045796026101255",
-   "added": "2026-12-20"
-  },
-  {
-   "id": "doi:10.1590/1984-0462/2026/44/2026078",
-   "title": "Screen time and associated factors in the first two years of life in a Primary Health Care setting",
-   "authors": [
-    "Angelin K",
-    "Frossard IB",
-    "Boufleur J",
-    "Vilela NCS",
-    "Silva TNS",
-    "Borges DT"
-   ],
-   "more_authors": 3,
-   "published": "2026-12-18",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Revista paulista de pediatria",
-   "peer_reviewed": true,
-   "abstract": "Objective To investigate the prevalence and factors associated with screen exposure among infants. Methods A cross-sectional study was conducted between April and December 2024 using questionnaires administered to women aged 12 years or older with children up to 2 years of age attending Primary Health Care services through the Brazilian Unified Health System in Passo Fundo, Rio Grande do Sul. The outcome was screen exposure, defined as the use of television or devices. Sociodemographic and reproductive planning factors were assessed using Poisson regression with robust variance to estimate crude and adjusted prevalence ratios. Results A total of 128 mother-child dyads were included. The prevalence of screen exposure was 61.3% (95% confidence interval [CI] 53-70), with a daily exposure time of 88.9 minutes (standard deviation ±91.4) and onset at 4.4 months (SD 3.4). Infants older than 6 months (prevalence ratio [PR] 1.63; 95%CI 1.17-2.26) and children of mothers aged 21 years or older (PR 1.64; 95%CI 1.03- 2.61) had a higher prevalence of exposure. Lower prevalence was observed among children of mothers with higher education (PR 0.47; 95%CI 0.22-0.99), with family income above 1.5 minimum wages (PR 0.72; 95%CI 0.53-0.97), and living in households with more than four people (PR 0.65; 95%CI 0.43-0.98). Conclusions Screen exposure had a high prevalence and was associated with socioeconomic factors, highlighting social inequalities and reinforcing the need for Primary Health Care actions focused on family guidance and reducing screen exposure in the first years of life.",
-   "url": "https://doi.org/10.1590/1984-0462/2026/44/2026078",
-   "added": "2026-12-20"
-  },
-  {
-   "id": "doi:10.1123/jpah.2026-0414",
-   "title": "\"It's All About Priority\": Implementing Tailored Group Exercise for Students Facing Mental Health Challenges-Experiences From Health Professionals and Exercise Instructors",
-   "authors": [
-    "Brandtzæg M",
-    "Sveaas SH",
-    "Danielsen KK"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-11",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Journal of physical activity & health",
-   "peer_reviewed": true,
-   "abstract": "Background A growing number of university students are facing mental health challenges. Exercise can reduce depression and anxiety but is less prioritized than other treatments in student health services. The aim of this study was to explore health professionals' and exercise instructors' experiences with implementation of tailored exercise in group for students facing mental health challenges within the student health service. Methods Data were collected through in-depth interviews with 10 health professionals and 4 exercise instructors. Interviews were analyzed using systematic text condensation. Results The analysis resulted in 4 main themes, describing health professionals' and exercise instructors' experiences with implementation of tailored group exercise: (1) It's all about focus, commitment, and priority; (2) tailored exercise as a key component; (3) \"Kill two birds with one stone\"; and (4) the goal is for the students to become independent. Conclusion Successful implementation appears to depend on health professionals' knowledge and beliefs about exercise, collaboration with exercise instructors, and organizational prioritization within the student health service. Findings indicate that tailored group exercise may address multiple needs among students facing mental health challenges, including social exposure as well as feelings of mastery and belonging.",
-   "url": "https://doi.org/10.1123/jpah.2026-0414",
-   "added": "2026-12-20"
   }
  ],
  "skipped": []
