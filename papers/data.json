@@ -1,6 +1,125 @@
 {
- "updated": "2026-12-30T02:56:30.887Z",
+ "updated": "2026-12-31T02:58:16.027Z",
  "items": [
+  {
+   "id": "doi:10.1111/jsr.70560",
+   "title": "Increased Neural Activity Underlying Cognitive Control in Patients With Chronic Insomnia Disorder After Cognitive-Behavioural Therapy for Insomnia",
+   "authors": [
+    "Kim SY",
+    "Jeon JE",
+    "Lee HY",
+    "You JH",
+    "Kim MA",
+    "Kim SH"
+   ],
+   "more_authors": 3,
+   "published": "2026-12-29",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Journal of sleep research",
+   "peer_reviewed": true,
+   "abstract": "This study investigated whether cognitive behavioural therapy for insomnia (CBT-I) modulates the neural activation underlying cognitive control during emotional and sleep-related interference in patients with chronic insomnia disorder (CID), and whether these neural changes are associated with insomnia symptom improvement. CID patients attended five face-to-face CBT-I sessions over 5 weeks. They completed the Insomnia Severity Index (ISI) and Dysfunctional Beliefs and Attitudes about Sleep (DBAS) questionnaires as the principal clinical measures of interest. They also underwent functional magnetic resonance imaging (fMRI) during an emotional Stroop task (negative emotional, sleep-related, and neutral words) before (at baseline) and after CBT-I (at week 5). Good sleepers (GSs) completed the same questionnaires and an fMRI scan twice (at baseline and week 5). Twenty-six CID patients and 22 GSs were eligible for the final statistical analyses, including analysis of covariance (group × time interaction, controlling for age and sex) and correlation analyses. Following CBT-I, patients with CID showed significant improvements in both principal clinical measures of interest (ISI and DBAS scores). Compared with GSs, patients with CID exhibited increased neural activation (negative vs. neutral words) after CBT-I in the bilateral supramarginal gyrus (extending to the right superior temporal gyrus and left inferior parietal lobule). Notably, these increases in bilateral activation at week 5 were significantly correlated with the improvements in the clinical outcomes. This study provides neuroscientific evidence that CBT-I may contribute to the increased neural activity involved in cognitive control, which could be associated with improvements in insomnia symptoms in patients with CID.",
+   "url": "https://doi.org/10.1111/jsr.70560",
+   "added": "2026-12-31"
+  },
+  {
+   "id": "doi:10.1016/j.schres.2026.12.003",
+   "title": "Depressive symptoms, rumination, and stigma in chronic schizophrenia: A symptom network analysis",
+   "authors": [
+    "Kong L",
+    "Lu W",
+    "Ma X",
+    "Yang C",
+    "Hou X",
+    "Wang Y"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-28",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Schizophrenia research",
+   "peer_reviewed": true,
+   "abstract": "Background Depression and stigma are closely linked in schizophrenia, but their symptom-level relationships with rumination remain unclear. Guided by the Perseverative Cognition Hypothesis and Response Styles Theory, this study examined item-level networks of depression, rumination, and stigma in chronic schizophrenia to identify central and bridge symptoms. Study design In this cross-sectional study, 482 hospitalized patients with chronic schizophrenia completed the SDS, RRS, and SSMI. We used psychological network analysis to estimate the symptom-level network and identify central and bridge symptoms. Robustness was assessed using Goldbricker analysis for semantic redundancy, sensitivity analyses across multiple EBIC γ values, R1/S10 removal tests, and covariate-adjusted network estimation controlling for illness duration and PANSS subscales. Results Ruminating on loneliness (R1) was the strongest bridge between rumination and stigma (bridge EI = 0.455), while D3 (\"I have crying spells or feel like it\") remained robust across all sensitivity analyses. The most central symptoms were perceived social avoidance (S20), illness concealment (S27), somatic rumination (R3), and rumination on sadness (R17). Although Goldbricker analysis indicated partial semantic overlap between R1 and S10, their edge and the overall bridge structure remained stable across EBIC γ values and after covariate adjustment. SDS reliability was acceptable for α and ω_t but low for ω_h. Conclusion In chronic schizophrenia with predominantly subthreshold depressive symptoms, rumination and stigma were more central than depression. Although partly influenced by semantic overlap, loneliness emerged as a potential intervention target. Interventions addressing rumination and loneliness-related cognitions may benefit long-term hospitalized patients, but these findings require validation in early-course and community-based populations.",
+   "url": "https://doi.org/10.1016/j.schres.2026.12.003",
+   "added": "2026-12-31"
+  },
+  {
+   "id": "doi:10.1371/journal.pone.0358621",
+   "title": "The association between career decisiveness and happiness: The mediating role of mental well-being among sport sciences students",
+   "authors": [
+    "Dursun M",
+    "Ulun C",
+    "Can HC",
+    "Aktaş Üstün N"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-29",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "PloS one",
+   "peer_reviewed": true,
+   "abstract": "Background While career development is crucial for students' future success, the psychological mechanisms linking career choices to subjective and sustainable well-being remain underexplored within sports sciences. This study examines the mediating role of mental well-being in the relationship between career decisiveness and happiness among sports science students. Methods Adopting a quantitative research design within a relational framework, data were collected from 311 undergraduate students enrolled in a faculty of sports sciences at Kütahya Dumlupınar University during the 2024-2025 academic year. Career decisiveness was assessed using the Career Decisiveness Scale, mental well-being was measured with the Warwick-Edinburgh Mental Well-Being Scale Short Form, and happiness was evaluated through the Oxford Happiness Questionnaire Short Form. Confirmatory factor analyses were conducted to validate the measurement models, followed by Structural Equation Modeling to test the hypothesized relationships. Results The results revealed that career decisiveness was significantly and positively associated with both mental well-being (standardized β = 0.752, p .05), indicating a full statistical mediation pattern (standardized indirect effect β = 0.311, 95% CI [0.141, 0.531]). Conclusions These findings suggest that career decisiveness is indirectly associated with happiness primarily through mental well-being, highlighting mental well-being as a key statistical mechanism for fostering sustainable well-being among sports science students, although the cross-sectional design precludes causal inferences. The study offers important theoretical and practical implications by emphasizing the integration of psychological health promotion into career counseling and educational interventions within sports science programs.",
+   "url": "https://doi.org/10.1371/journal.pone.0358621",
+   "added": "2026-12-31"
+  },
+  {
+   "id": "doi:10.1080/28322134.2026.2751788",
+   "title": "The EHRsupport score, an electronic health record-based social support measure",
+   "authors": [
+    "Kroenke CH",
+    "Aoki R",
+    "Liang JW",
+    "Cronkite D",
+    "Jones SMW",
+    "Mogk J"
+   ],
+   "more_authors": 5,
+   "published": "2026-12-19",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Preventive oncology & epidemiology",
+   "peer_reviewed": true,
+   "abstract": "Background We developed an electronic health record (EHR)-based algorithm from social support data documented within Kaiser Permanente Northern California. Methods This study included 4,127 women diagnosed with invasive breast cancer (BC) from the Pathways Study, who had social support data in the EHR and Medical Outcomes Study social support (MOS-SS) survey data. We used a split sample design to generate random training (N=2,059) and validation (N=2,068) datasets. We generated a score (EHRsupport) by fitting LASSO models to the MOS-SS score. In the validation dataset, we evaluated the correlation of EHRsupport and MOS-SS and compared associations of scores with BC treatment and survival. Results Our LASSO model selected all candidate social support variables and eight interactions by age and/or stage. Scores were correlated (r=0.25, p 30 days (OR=1.59, 95% confidence interval (CI):1.15-2.18), adjuvant endocrine therapy discontinuation (hazard ratio (HR)=1.35, 95% CI:1.05-1.75), and overall mortality (HR=1.30, 95% confidence interval (CI):1.01-1.66); MOS-SS was associated with treatment delays only. Neither was associated with recurrence or cancer-specific mortality. Discussion EHRsupport was correlated with MOS-SS and was related to outcomes in BC patients supporting its use in research and as a clinical tool.",
+   "url": "https://doi.org/10.1080/28322134.2026.2751788",
+   "added": "2026-12-31"
+  },
+  {
+   "id": "doi:10.3791/75555",
+   "title": "A Cross-Sectional Survey and Mediation Analysis of Future Anxiety and Bedtime Procrastination in Chinese Young Adults",
+   "authors": [
+    "Hu Y"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-22",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Journal of visualized experiments",
+   "peer_reviewed": true,
+   "abstract": "Bedtime procrastination is commonly understood as a failure of self-regulation, but intolerance of uncertainty and anxiety about the future may also be associated with delayed bedtime. This cross-sectional study examined the associations among intolerance of uncertainty, future anxiety, and bedtime procrastination in Chinese university students and recent graduates. Participants completed a bilingual online questionnaire containing the 12-item Intolerance of Uncertainty Scale, the Dark Future Scale, and the Bedtime Procrastination Scale. After screening, 227 participants were retained, with 197 complete cases included in a statistical mediation model adjusted for gender, study status, and family status. Confirmatory factor analyses examined the internal structure of the Dark Future Scale and the distinction between intolerance of uncertainty and future anxiety. Indirect associations were estimated using PROCESS Model 4 with 5,000 bootstrap samples. All three variables were positively correlated. The correlated two-factor measurement model fitted better than the combined one-factor model, although the latent factors remained strongly correlated. Intolerance of uncertainty was indirectly associated with bedtime procrastination through future anxiety (B = 0.283, 95% bootstrap confidence interval [0.108, 0.443]). This association remained positive in sensitivity analyses adding age or omitting study status. A reverse-order model also yielded a significant indirect association, underscoring the uncertainty of temporal ordering. The findings identify future anxiety as a correlate warranting further investigation. The cross-sectional design precludes causal conclusions, and the measurement analyses provide preliminary within-sample evidence without establishing the linguistic or cultural validity of the Chinese Dark Future Scale translation.",
+   "url": "https://doi.org/10.3791/75555",
+   "added": "2026-12-31"
+  },
+  {
+   "id": "doi:10.1177/15459683261511632",
+   "title": "Cognitive Rehabilitation and Exercise Modulate Insular Functional Connectivity in Progressive Multiple Sclerosis: Insights From the CogEx Trial",
+   "authors": [
+    "Albergoni M",
+    "Romanò F",
+    "Valsasina P",
+    "Amato MP",
+    "Brichetto G",
+    "Chataway J"
+   ],
+   "more_authors": 16,
+   "published": "2026-12-30",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Neurorehabilitation and neural repair",
+   "peer_reviewed": true,
+   "abstract": "Introduction The anterior insula (AI) supports cognition, whereas the posterior insula (PI) supports somatosensory integration. The CogEx trial investigated the effects of aerobic exercise (EX) and cognitive rehabilitation (CR) on cognitive impairment in progressive multiple sclerosis (PMS), using stretching and balance training for the sham-EX group (EX-S). Here, we examined how these interventions modulated resting-state functional connectivity (RS FC) of the AI and PI. Methods Eighty-seven patients were randomized into 4 groups receiving a combination of CR and EX or their sham versions: 'CR + EX', 'CR + EX-S', 'EX + CR-sham' (CR-S) and 'CR-S + EX-S'. All patients completed a 12-week intervention. Assessments were performed at baseline and after 12 weeks post-baseline. RS FC of the bilateral AI and PI was evaluated using a seed-based approach. Results No between-group differences were found for longitudinal changes in cognitive outcomes; with within-group improvements at week-12 in the California Verbal Learning Test-II (CVLT-II). Distinct within-group longitudinal RS FC changes also emerged. At week-12 versus baseline, patients performing CR showed increased AI RS FC with the left temporal pole ( P P r = .42, P = .06, p false discovery rate [FDR] = 0.41). 'CR-S + EX-S' patients exhibited reduced RS FC of AI and PI with cingulate and frontoparietal cortices; reduced RS FC between AI and left middle frontal gyrus correlated with CVLT-II variation ( r = -.48, P = .03, pFDR = 0.35). Conclusions Both CR and exercise modulated AI and PI RS FC in progressive MS, with connectivity changes partially associated with verbal memory performance. Clinicaltrials gov:NCT03679468 (https://clinicaltrials.gov/study/NCT03679468).",
+   "url": "https://doi.org/10.1177/15459683261511632",
+   "added": "2026-12-31"
+  },
   {
    "id": "doi:10.1097/dbp.0000000000001553",
    "title": "Insomnia Symptoms at 6 and 12 Months Predict Persistent Sleep Problems in Toddlers",
@@ -1047,121 +1166,6 @@
    "abstract": "Physical activity (PA) relates to risk of some psychiatric disorders and is potentially modifiable. We investigated its relationship with multiple psychiatric disorders, phenotypically and genetically. We included multi-ancestry phenotypic analysis, and using European ancestry data we performed a phenome-wide association analysis focused on psychiatric traits, global and local genetic correlations, polygenic risk score, and multi-trait colocalization analyses. We tested bidirectional causality with Mendelian Randomization analyses. For genetic analyses, we used summary data from a GWAS meta-analysis of leisure-time PA (N = 511,310), which included self-reported data from the Million Veteran Program (MVP) and UK Biobank (UKB). In nearly every case, PA had a negative association with respect to the psychiatric traits analyzed and supported protective effects on most psychiatric traits, including attention-deficit/hyperactivity disorder, anxiety, major depressive disorder (MDD), post-traumatic stress disorder, cannabis and opioid use disorders, and smoking traits. Inferring possible causal variants, multi-trait colocalization analyses identified 18 loci where PA colocalized with psychiatric traits, with the highest posterior probability represented by variant PDIA6*rs1734338, where PA colocalized with MDD. This work supports pervasive protective effects of exercise and, potentially, exercise-focused treatment modalities for a broad range of psychiatric disorders.",
    "url": "https://doi.org/10.1038/s41380-026-03942-4",
    "added": "2026-12-22"
-  },
-  {
-   "id": "doi:10.1093/sleep/zsag320",
-   "title": "Late-life trajectories of nighttime sleep and daytime napping duration in relation to neuropathologic findings at autopsy: the Honolulu-Asia Aging Study",
-   "authors": [
-    "Huang T",
-    "Redline S",
-    "Ragab A",
-    "Launer LJ"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Sleep",
-   "peer_reviewed": true,
-   "abstract": "Study objectives Prior studies on sleep duration and dementia-related neuropathology have primarily relied on self-reports from a single time point, and did not consider daytime napping, a common compensatory behavior in older adults. Methods Our study included 533 Japanese-American men from the Honolulu-Asia Aging Study who self-reported their nighttime sleep and daytime napping duration on at least two of the four exams between 1991-2000 and participated in an autopsy study before 2011. Group-based trajectory modeling was conducted to characterize trajectories of sleep and napping duration. Multivariable logistic regression was used to examine the associations between sleep/napping trajectories and neuropathologic lesions. Results The mean age (range) was 77 years (71-92) at baseline and 91 years (range: 76-106) at death. We identified three trajectory groups for both sleep duration and napping. Compared with the medium-stable nighttime sleep duration group, the long-increasing group had increased odds for autopsy-confirmed Lewy bodies (OR: 2.34; 95% CI: 1.35, 4.06) and high Braak stages (OR: 1.90; 95% CI: 1.09, 3.31); no significant associations were observed for the short-decreasing group. In contrast, compared with the minimal-increasing napping group, both short-increasing and long-increasing groups had lower odds for microinfarcts (p-trend=0.07), neurofibrillary tangles (p-trend=0.006), high Braak stages (p-trend=0.04), and a neuropathology-based diagnosis of Alzheimer's disease (p-trend=0.02). Conclusions In older Japanese-American men, late-life trajectories of nighttime sleep and daytime napping duration showed distinct associations with neuropathologic findings at death. The mechanisms underlying the adverse associations with long nighttime sleep and the favorable associations with daytime napping warrant further investigation.",
-   "url": "https://doi.org/10.1093/sleep/zsag320",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "doi:10.1158/1940-6207.capr-26-0228",
-   "title": "A Hybrid Mindfulness Intervention is Acceptable and Shows Decreases in Stress and Systolic Blood Pressure Among Black Women at Elevated Risk of Colon Cancer",
-   "authors": [
-    "Quadri A",
-    "Hamm A",
-    "Renaud G",
-    "Buitrago D",
-    "Searcy J",
-    "Womack V"
-   ],
-   "more_authors": 11,
-   "published": "2026-12-18",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Cancer prevention research",
-   "peer_reviewed": true,
-   "abstract": "Black women experience a disproportionate burden of colorectal cancer (CRC), and chronic stress may contribute to CRC risk through neuroendocrine, inflammatory, metabolic, and microbial pathways. Mindfulness is a promising stress-reduction strategy, but its feasibility in Black women at elevated CRC risk is understudied. We evaluated the feasibility and acceptability of an 8-week hybrid mindfulness intervention and explored changes in stress-related, cardiometabolic, lifestyle, and gut microbiome outcomes. This single-arm feasibility pilot enrolled Black women aged 45-65 years with a recent colorectal adenoma, moderate-to-high perceived stress, and residence in a high-stress Chicago community. The intervention combined weekly synchronous mindfulness sessions with asynchronous web-based content. Feasibility outcomes included recruitment, retention, attendance, engagement, and acceptability. Of 101 women assessed through electronic health record screening, 24 consented, 22 completed baseline assessments, and 20 completed post-intervention assessments, yielding 83% retention. Among women who completed screening and were confirmed eligible, 63% enrolled. Synchronous attendance averaged 69.7%; mean asynchronous engagement was 29.27 minutes per participant-week, with 48.8% meeting the weekly engagement threshold. Acceptability was high (89.3%-100%). Perceived stress decreased significantly (22.55±5.29 to 14.10±6.24; mean change, -8.45±5.50; p<0.001; Cohen's d=-1.54), as did systolic blood pressure (-9.28 mmHg; p=0.004). No significant changes were observed in other biomarkers, diet, physical activity, or gut microbiome outcomes. The intervention was acceptable with high retention, although recruitment and sustained engagement were challenging. Larger controlled trials with refined recruitment and engagement strategies are warranted.",
-   "url": "https://doi.org/10.1158/1940-6207.capr-26-0228",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "doi:10.1093/eurjpc/zwag623",
-   "title": "Positive Psychological Well-Being and Cardiovascular Health: Prospective Evidence, Interventions, and Clinical Implications",
-   "authors": [
-    "Zuccarella-Hackl C",
-    "Celano C",
-    "von Känel R"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-16",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "European journal of preventive cardiology",
-   "peer_reviewed": true,
-   "abstract": "This review examined prospective associations between positive psychological well-being (PPWB) and cardiovascular outcomes, the effects of positive psychology interventions (PPIs) in cardiovascular populations, and potential mechanisms and clinical implications. Structured systematic searches identified 47 prospective publications examining five PPWB constructs and 25 intervention publications representing 23 independent controlled trials or studies in adults with established cardiovascular or cerebrovascular disease. Optimism showed the most consistent prospective associations with cardiovascular health, although findings varied by construct, population, outcome, and covariate adjustment. Intervention studies indicate that selected PPWB dimensions are modifiable, with less consistent effects against active comparators. Some interventions improved physical activity or medication adherence, but trials remain inadequately powered to establish effects on clinical cardiovascular outcomes. Behavioural, stress-regulatory, and biological pathways are plausible, yet direct evidence of mediation is limited. Current evidence supports PPWB as a prognostically relevant and potentially modifiable psychological resource, without establishing that increasing PPWB reduces cardiovascular events. PPIs may complement cardiovascular and psychosocial care when well-being or health behaviours are treatment targets. Future trials should test whether sustained PPWB changes influence cardiovascular outcomes through behavioural or biological mechanisms.",
-   "url": "https://doi.org/10.1093/eurjpc/zwag623",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "doi:10.1016/j.jecp.2026.106726",
-   "title": "Changes in friendship across middle childhood: longitudinal association with theory of mind",
-   "authors": [
-    "Manzi A",
-    "Ronchi L",
-    "Devine RT",
-    "Lecce S"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-18",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Journal of experimental child psychology",
-   "peer_reviewed": true,
-   "abstract": "The present study investigates the direction of developmental relations between advanced Theory of Mind (ToM) and friendships across middle childhood. While friendship is often measured as a static construct, we focused on fluctuations in the number of reciprocated friendships and on the dynamics of friendship formation, maintenance, and dissolution. A sample of 194 Italian primary school children (Mage = 9.4 years at Time 1; 52% girls) was assessed four times over two years. ToM was measured using a multi-modal battery, and reciprocated friendships were measured through friendship nominations. Latent profile analyses identified three distinct groups of children: those with \"Consistently-Low\", \"High-Declining\", and \"Increasing\" numbers of friendships over time. Children in the \"Increasing\" profile had higher initial ToM levels than children in the \"Consistently-Low\" profile, whereas children in the \"High-Declining\" profile did not differ significantly from those in the \"Consistently-Low\" profile. Profile membership was unrelated to growth in ToM. Latent Growth Curve Models revealed that having more reciprocated friends at Time 1 enhanced ToM development, while higher initial ToM promoted friendship maintenance, controlling for verbal ability, peer acceptance, and gender. These findings highlight the reciprocal influence between socio-cognitive abilities and friendship development.",
-   "url": "https://doi.org/10.1016/j.jecp.2026.106726",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "doi:10.1007/s10964-026-02450-6",
-   "title": "Developmental Trajectories of Epistemic Curiosity in Adolescence: Predictors and Links to Academic Engagement and Subjective Well-Being",
-   "authors": [
-    "Zhao Y",
-    "Wang Z",
-    "Zheng W",
-    "Li X",
-    "Cui L"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-18",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Journal of youth and adolescence",
-   "peer_reviewed": true,
-   "abstract": "Epistemic curiosity is a central motivational resource for adolescent learning and well-being, yet its developmental patterns, predictors, and associations with later academic and psychological adjustment remain unclear. The present study identified co-developmental trajectories of interest-type (I-type) and deprivation-type (D-type) epistemic curiosity, examined baseline predictors of trajectory membership, and compared the trajectories on distal academic engagement and subjective well-being. A total of 1,374 Chinese adolescents in Grade 10 (Mean age = 15.40 years, SD = 0.63; 52.6% girls) were assessed on four occasions at six-month intervals. Parallel-process latent class growth modeling revealed four distinct trajectories: congruently high-increasing (13.0%), congruently moderate-increasing (67.4%), congruently low-stable (14.6%), and high I-type with low-stable D-type curiosity (5.0%). Multinomial logistic regression indicated that higher core self-evaluations and higher friendship quality predicted membership in higher-curiosity groups, tracking the level of I-type rather than D-type curiosity, whereas early life environmental unpredictability did not differentiate the groups. After adjustment for demographic covariates and baseline outcomes, the congruently high-increasing class reported the highest academic engagement and life satisfaction. The class with high-increasing I-type and low-stable D-type curiosity reported lower engagement and life satisfaction but did not differ significantly in positive or negative affect. These findings advance understanding of adolescent epistemic curiosity by revealing how its two subtypes develop together, identifying personal and relational resources associated with their joint trajectories, and clarifying how these trajectories relate differently to academic engagement and the cognitive and affective components of subjective well-being.",
-   "url": "https://doi.org/10.1007/s10964-026-02450-6",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "doi:10.1007/s00406-026-02439-z",
-   "title": "Joint trajectories of weight-adjusted waist index and physical activity in relation to incident cognitive impairment",
-   "authors": [
-    "Jia T",
-    "Hao X",
-    "Xu S"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-09",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "European archives of psychiatry and clinical neuroscience",
-   "peer_reviewed": true,
-   "abstract": "Background Central adiposity and physical activity (PA) are both relevant to cognitive ageing, but their combined longitudinal patterns have not been well characterized. Whether concurrent trajectories of weight-adjusted waist index (WWI) and PA are associated with later cognitive impairment remains uncertain. Methods We included 3,773 participants from the English Longitudinal Study of Ageing who had repeated WWI and PA assessments at Waves 2, 4, and 6 and remained free of research-defined cognitive impairment during the trajectory assessment period. Group-based multi-trajectory modeling was used to derive joint WWI-PA trajectories. Participants were then followed for incident research-defined cognitive impairment. We quantified adjusted associations using multivariable Cox proportional hazards regression, reporting hazard ratios (HRs) with 95% CIs after accounting for sociodemographic factors, health behaviors, and clinical covariates. Results Four joint trajectories were identified: decreasing WWI with increasing PA (Group 1, 34.8%), modest WWI increase with pronounced PA decline (Group 2, 22.0%), pronounced WWI increase with modest PA decline (Group 3, 29.4%), and stable WWI and PA (Group 4, 13.9%). During a median follow-up of 9.42 years (IQR, 4.33-11.42), research-defined cognitive impairment occurred in 648 participants. Using Group 1 as the reference, the fully adjusted HRs were 1.45 (95% CI, 1.18-1.79) for Group 2, 1.24 (95% CI, 1.02-1.52) for Group 3, and 1.29 (95% CI, 1.00-1.66) for Group 4. Similar patterns were observed in sensitivity analyses. Conclusions Joint trajectories involving WWI increase and/or PA decline were associated with a higher subsequent risk of research-defined cognitive impairment. The strongest association was observed in participants with modest WWI increase accompanied by pronounced PA decline. These findings suggest that central adiposity and physical activity should be considered together as dynamic, interrelated exposures when evaluating cognitive health in later life.",
-   "url": "https://doi.org/10.1007/s00406-026-02439-z",
-   "added": "2026-12-21"
   }
  ],
  "skipped": []
