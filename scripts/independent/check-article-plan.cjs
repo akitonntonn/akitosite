@@ -18,6 +18,7 @@ async function test(engine,width){
  const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url());
  const slugs=fs.readdirSync(root+'/articles',{withFileTypes:true}).filter(x=>x.isDirectory());
  const answers={
+  'korean-sound-relearning':'B　実際は 팔、聞こえたのは 발',
   'english-choice-recall':'B　傘の絵だけを見て英語で名前を言う',
   'english-review-intervals':'B　今日、1時間後、1週間後、3週間後',
   'english-flashcard-direction':'B　傘の絵だけを見て、英語で名前を言う',
