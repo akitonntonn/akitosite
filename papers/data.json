@@ -1,6 +1,122 @@
 {
- "updated": "2026-12-31T02:58:16.027Z",
+ "updated": "2027-01-01T03:04:48.351Z",
  "items": [
+  {
+   "id": "doi:10.1111/nicc.70814",
+   "title": "Negotiating Trust and Vigilance: ICU Families' Views on Nurses' Night-Shift Napping in an Egyptian ICU",
+   "authors": [
+    "Mahran GSK",
+    "Aldalaeen M",
+    "Mohamed NA",
+    "Hussien RH",
+    "Abdelwahab O",
+    "Mohamed S"
+   ],
+   "more_authors": 2,
+   "published": "2027-01-01",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "Nursing in critical care",
+   "peer_reviewed": true,
+   "abstract": "Background Nurse fatigue during night shifts in the Intensive Care Unit (ICU) poses a significant risk to patient safety. While short, strategic naps can mitigate this risk, the practice remains controversial, and the perspectives of patients' families-key stakeholders in the ICU care ecosystem-remain largely unexplored. Aim To explore and interpret how family members of ICU patients perceive and make sense of nurses' napping during night shifts. Study design A qualitative study employing reflexive thematic analysis was conducted from the first of January 2024 to the last of October 2024. Semi-structured interviews were performed with 30 family members of patients admitted to a university hospital ICU in Upper Egypt. Participants were purposively sampled to maximize variation in age, gender, educational attainment and relationship to the patient. Data were analysed using the six-phase reflexive thematic analysis framework described by Braun and Clarke. Findings Analysis revealed a dynamic, three-phase process of 'negotiating trust and vigilance'. Initially, families experienced an 'expectancy violation'. When provided with a rationale-either by staff or through reflective discussion during the interview-families moved towards 'cognitive reframing', understanding the nap as a tool for sustained vigilance. This reframing was conditional upon the presence of 'systemic safeguards', including transparent communication and observable coverage protocols. A minority (n = 3) remained unconvinced regardless of explanation, underscoring the limits of reframing. The qualitative interview process itself served as a catalyst for reframing in some participants; this is acknowledged as an inherent feature of reflexive qualitative inquiry. Conclusion Families' perceptions of nurse napping are dynamic and negotiated through communication and trust. An unexplained nap may erode trust, whereas one framed proactively as a fatigue-management strategy can reinforce confidence in the care system. Findings should be interpreted within this study's single-site, predominantly male-respondent context pending replication in more diverse samples. Relevance to clinical practice Preliminary considerations include facilitating cognitive reframing through brief scripted dialogues, making coverage plans visible to families and developing transparent institutional policies that frame rest as a proactive safety measure.",
+   "url": "https://doi.org/10.1111/nicc.70814",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "doi:10.1111/fcp.70124",
+   "title": "Effects of Ganaxolone on Anxiety-Like Behaviors in Single Prolonged Stress-Exposed Mice",
+   "authors": [
+    "Bal K",
+    "Avkıran M",
+    "Topuz RD"
+   ],
+   "more_authors": 0,
+   "published": "2027-01-01",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Fundamental & clinical pharmacology",
+   "peer_reviewed": true,
+   "abstract": "Background Current post-traumatic stress disorder treatments, primarily selective serotonin reuptake inhibitors, show suboptimal efficacy. Ganaxolone, a synthetic neurosteroid and positive allosteric modulator of GABA A receptors, may offer a novel therapeutic approach by enhancing both synaptic and extrasynaptic GABAergic inhibition. Objectives This study investigated the effects of ganaxolone on anxiety-like behaviors and late post-stress corticolimbic allopregnanolone and corticosterone levels in a mouse model of single prolonged stress. Methods Male BALB/c mice underwent single prolonged stress. After a 14-day incubation period, ganaxolone (3.75, 7.5, or 15 mg/kg, i.p.) or vehicle was administered daily for five consecutive days (Days 15-19). The rotarod, open field, elevated plus maze, forced swim, and social interaction tests were performed. Allopregnanolone and corticosterone levels in the prefrontal cortex and amygdala were assessed using ELISA. Results Single prolonged stress induced a distinct anxiety-like phenotype in open field and elevated plus maze tests. Ganaxolone treatment significantly attenuated anxiety-like behaviors. Ganaxolone at 7.5 mg/kg significantly increased open field center time, while all three ganaxolone doses significantly increased elevated plus maze open-arm time. No statistically significant differences were observed in locomotor activity, social interaction, forced swim test immobility, or corticolimbic allopregnanolone and corticosterone levels. Conclusion Ganaxolone showed anxiolytic-like effects in single prolonged stress-exposed mice, particularly in the elevated plus maze. These findings suggest that ganaxolone may be further investigated as a potential non-benzodiazepine treatment approach for anxiety-dominant symptoms in post-traumatic stress disorder.",
+   "url": "https://doi.org/10.1111/fcp.70124",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "doi:10.1002/hpja.70271",
+   "title": "Characteristics of the Volunteer Environment and Their Associations With Well-Being in Older Adulthood",
+   "authors": [
+    "Harvey A",
+    "Galanis CR",
+    "Windsor TD"
+   ],
+   "more_authors": 0,
+   "published": "2027-01-01",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Health promotion journal of Australia",
+   "peer_reviewed": true,
+   "abstract": "Issue addressed Although volunteering has been linked to well-being, little is known about the mechanisms underpinning these associations. This study sought to understand the conditions under which benefits occur for older adults who volunteer. Methods A community-based sample of 458 participants was recruited for this cross-sectional survey through online study advertisements via social media, email and newsletters. The primary predictor variables were the 21 domains of Work Design Characteristics, and the secondary predictor was Physical Functioning. Outcomes included the Scale of Positive and Negative Experiences, the Satisfaction with Life Scale and the Flourishing Scale. Results Findings showed social support and favourable work conditions were associated with higher life satisfaction and psychological flourishing, while interactions outside the organization were linked to negative affect. Task characteristics (e.g., variety of tasks) and knowledge characteristics (e.g., skills required) were more strongly associated with higher well-being among volunteers with poorer physical functioning. Conclusions This study extends current understanding of the contextual, psychological and subjective factors influencing the relationship between volunteering and well-being in later life. The findings highlight that specific aspects of the volunteer experience are differentially associated with well-being, especially for those with poorer functional health. SO WHAT?: These findings have direct implications for volunteer organizations seeking to design roles that maximize well-being benefits for older adults. Given the rapid ageing of the global population and increasing reliance on volunteer contributions, this research area is essential for informing policies and practices that support older adults' engagement in fulfilling and sustainable volunteer roles.",
+   "url": "https://doi.org/10.1002/hpja.70271",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "doi:10.1109/cvpr54509.2026.03737",
+   "title": "WalkGPT: Grounded Vision-Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation",
+   "authors": [
+    "Ibn Sultan R",
+    "Zhu H",
+    "Zhou X",
+    "Li C",
+    "Khanduri P",
+    "Brocanelli M"
+   ],
+   "more_authors": 1,
+   "published": "2026-12-19",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Proceedings. IEEE Computer Society Conference on Computer Vision and Pattern Recognition",
+   "peer_reviewed": true,
+   "abstract": "Ensuring accessible pedestrian navigation requires reasoning about both semantic and spatial aspects of complex urban scenes, a challenge that existing Large Vision-Language Models (LVLMs) struggle to meet. Although these models can describe visual content, their lack of explicit grounding leads to object hallucinations and unreliable depth reasoning, limiting their usefulness for accessibility guidance. We introduce WalkGPT , a pixel-grounded LVLM for the new task of Grounded Navigation Guide, unifying language reasoning and segmentation within a single architecture for depth-aware accessibility guidance. Given a pedestrian-view image and a navigation query, WalkGPT generates a conversational response with segmentation masks that delineate accessible and harmful features, along with relative depth estimation. The model incorporates a Multi-Scale Query Projector (MSQP) that shapes the final image tokens by aggregating them along text tokens across spatial hierarchies, and a Calibrated Text Projector (CTP), guided by a proposed Region Alignment Loss, that maps language embeddings into segmentation-aware representations. These components enable fine-grained grounding and depth inference without user-provided cues or anchor points, allowing the model to generate complete and realistic navigation guidance. We also introduce PAVE , a large-scale benchmark of 41k pedestrian-view images paired with accessibility-aware questions and depth-grounded answers. Experiments show that WalkGPT achieves strong grounded reasoning and segmentation performance. The source code and dataset are available on the project website.",
+   "url": "https://doi.org/10.1109/cvpr54509.2026.03737",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "doi:10.2147/prbm.s653110",
+   "title": "The Association Between Emotional Intelligence and Academic Procrastination: The Serial Mediating Roles of Perceived Stress and Ego Depletion",
+   "authors": [
+    "Wang Y",
+    "Shi L"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-19",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Psychology research and behavior management",
+   "peer_reviewed": true,
+   "abstract": "Purpose Academic procrastination is a common phenomenon among university students, but the psychological processes linking emotion-related capacities to procrastination remain insufficiently understood. Guided by self-regulation theory, cognitive appraisal theory, the strength model of self-control, and conservation of resources theory, this study examined the association between emotional intelligence and academic procrastination, and tested the independent and sequential mediating roles of perceived stress and ego depletion. Methods This cross-sectional study utilized a convenience sampling method to collect data via an online survey platform between April and May 2026. A total of 1700 Chinese undergraduates (639 men, 1061 women; mean age = 20.16 y, SD = 1.73) were recruited from eight universities across central and western China, representing diverse institutional tiers and academic disciplines. Participants completed self-report measures assessing emotional intelligence, perceived stress, ego depletion, and academic procrastination. Descriptive statistics, Pearson correlation analyses, regression analyses, and bias-corrected bootstrap tests were conducted using SPSS 22.0. Results Emotional intelligence was negatively associated with academic procrastination, perceived stress, and ego depletion. Perceived stress and ego depletion were positively associated with academic procrastination. Bootstrap analyses indicated that perceived stress (B = -0.02, 95% CI [-0.03, -0.01]) and ego depletion (B = 0.02, 95% CI [0.01, 0.03]) each mediated the relationship between emotional intelligence and academic procrastination, and also operated as a serial mediation pathway (B = -0.04, 95% CI [-0.06, -0.03]). Conclusion These findings suggest that emotional intelligence may reduce academic procrastination by lowering students' perceived stress and preserving self-regulatory resources. University mental health services could focus on enhancing students' emotion regulation, stress appraisal, and resource restoration, which may help mitigate academic procrastination.",
+   "url": "https://doi.org/10.2147/prbm.s653110",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "doi:10.1002/hpja.70274",
+   "title": "Mental Health Staff Capability and Practice for Promoting Physical Activity: Evidence From a Mental Health Community-Managed Organisation",
+   "authors": [
+    "Lamble R",
+    "Wirtu G",
+    "Watkins A",
+    "Orr M",
+    "Curtis J",
+    "Gagnon L"
+   ],
+   "more_authors": 9,
+   "published": "2027-01-01",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Health promotion journal of Australia",
+   "peer_reviewed": true,
+   "abstract": "Issue addressed People with complex mental health conditions experience substantial reductions in life expectancy, largely due to preventable chronic disease. Mental health community-managed organisations (CMOs) are well placed to support physical health, yet little is known about staff capability to promote physical activity (PA). Methods A cross-sectional survey was administered to staff at a CMO in Sydney. Staff barriers, attitudes, confidence and knowledge relating to PA and physical health were assessed using the Physical Activity Attitudes Confidence Knowledge (PACK) and modified Metabolic Barriers Attitudes Confidence Knowledge (mM-BACK) questionnaires. PA promotional practices and personal PA behaviours were also assessed and relationships between these factors explored. Results Fifty-six of 78 eligible staff (72%) completed the survey. Mean scores were 34.8/45 (SD = 3.6) on PACK and 43.8/65 (SD = 6.7) on mM-BACK. Perceived barriers were generally low; workload was among those most commonly identified. Across both tools, attitudes scored highest, while confidence and knowledge scored lower. Only 23% reported familiarity with PA guidelines. Although 82% discussed PA with clients in the previous five workdays, 63% made no formal referrals. In correlation analyses, PA conversations were associated with mM-BACK attitudes (ρ = 0.43, p Conclusions CMO staff held positive attitudes towards PA promotion and commonly discussed PA with clients, but gaps remain in confidence, knowledge and referral practices. SO WHAT?: Building workforce capability, clarifying referral pathways and embedding organisational support for PA promotion within mental health CMOs may help reduce preventable health inequities in this population.",
+   "url": "https://doi.org/10.1002/hpja.70274",
+   "added": "2027-01-01"
+  },
   {
    "id": "doi:10.1111/jsr.70560",
    "title": "Increased Neural Activity Underlying Cognitive Control in Patients With Chronic Insomnia Disorder After Cognitive-Behavioural Therapy for Insomnia",
@@ -1053,119 +1169,6 @@
    "abstract": "Objectives This study examined the association between total work stress as the explanatory variable and relative autonomous exercise motivation as the primary outcome among public health nurses. An exploratory model evaluated parallel indirect associations through perceived physical and mental health. Methods A cross-sectional survey included 183 public health nurses in district health centres in Tainan City. Self-administered questionnaires assessed work stress, perceived health, and exercise motivation. Relative autonomous exercise motivation was quantified using the Relative Autonomy Index. Pearson correlations and an unadjusted regression-based parallel indirect-association model were used. The 95% percentile bootstrap confidence intervals for indirect associations were estimated using 5,000 nonparametric resamples of participants. Results The mean Relative Autonomy Index was 10.26 ± 9.41. Total work stress was negatively correlated with perceived physical health (r = -0.406), perceived mental health (r = -0.557), and Relative Autonomy Index (r = -0.211). The total association with Relative Autonomy Index was significant (B = -3.088, 95% confidence interval: -5.192 to -0.985), whereas the direct association after including perceived health was not. The total indirect association was -2.230 (95% confidence interval: -3.804 to -0.699). The physical-health indirect interval excluded zero, whereas the mental-health interval included zero. Conclusions Total work stress and perceived physical health were associated with relative autonomous exercise motivation among public health nurses. Longitudinal studies should examine these relationships alongside actual exercise behaviour. Workplace health-promotion strategies require evaluation in intervention studies.",
    "url": "https://doi.org/10.1093/joccuh/uiag089",
    "added": "2026-12-23"
-  },
-  {
-   "id": "doi:10.1080/09273948.2026.2779728",
-   "title": "Cytokines Eotaxin-2, NAP-2 and Apolipoproteins A-I and C-III in Patients with Ocular and Neurosyphilis with and Without HIV Co-Infection",
-   "authors": [
-    "Dawood T",
-    "van der Merwe LW",
-    "Snyders CI",
-    "Kidd M",
-    "Walzl G",
-    "Chegou NN"
-   ],
-   "more_authors": 1,
-   "published": "2026-12-15",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Ocular immunology and inflammation",
-   "peer_reviewed": true,
-   "abstract": "Purpose To evaluate concentrations of eotaxin-2 (CCL24), NAP-2 (CXCL7), apolipoprotein A-I (Apo A-I) and apolipoprotein C-III (Apo C-III) in aqueous humor (AH), serum and cerebrospinal fluid (CSF) of patients with ocular and neurosyphilis with and without HIV co-infection. Methods A prospective observational pilot study was conducted between February 2018 and January 2021. Adults with ocular syphilis were included if they had positive Treponemal serology, rapid plasma reagin titre ≥ 8 and confirmed ocular inflammation. AH, CSF and serum samples were collected from all patients and Eotaxin-2, NAP-2, Apo A-I and Apo C-III concentrations were measured. ANOVA models were used to evaluate associations between analyte concentration, biological compartment (bloodstream, eye and central nervous system), neurosyphilis and HIV status. No formal adjustment was made for multiple comparisons. Results Twenty-three patients were included (13 with neurosyphilis [4 confirmed, 9 probable]; 15 with HIV co-infection). Concentrations of eotaxin-2, NAP-2, Apo A-I and Apo C-III differed between serum, AH and CSF. Across all analytes, serum concentrations were highest. No analyte showed an overall difference between patients with ocular and neurosyphilis. Serum Apo A-I showed higher concentrations in patients with neurosyphilis than without ( p p = 0.04). Conclusion None of the analytes could reliably distinguish ocular syphilis from neurosyphilis. Serum concentrations of all analytes were higher than in AH and CSF. Higher serum Apo A-I in patients with neurosyphilis and lower serum eotaxin-2 in HIV-positive patients are hypothesis generating findings that require confirmation in larger, controlled studies.",
-   "url": "https://doi.org/10.1080/09273948.2026.2779728",
-   "added": "2026-12-22"
-  },
-  {
-   "id": "doi:10.1016/j.actpsy.2026.108323",
-   "title": "Internet addiction and mindfulness as parallel pathways to academic stress and sleep quality in first-semester college students",
-   "authors": [
-    "Huang CC",
-    "Tian R",
-    "Mertz J"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-19",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Acta psychologica",
-   "peer_reviewed": true,
-   "abstract": "The first semester of college life serves as a pivotal phase in the transition to emerging adulthood, a period frequently marked by heightened academic stress and impaired sleep quality. As digital immersion increases, internet addiction has emerged as a significant risk factor. This study evaluates whether a mindfulness intervention can bolster self-regulation to mitigate these challenges among first-semester undergraduates. A cluster randomized controlled trial (cRCT) was conducted with 218 first-semester students at a university in China. The intervention group completed an eight-session mindfulness program. Pretest and posttest data were analyzed using multivariate residualized regression analyses, controlling baseline metrics and demographics. Internet addiction scores rose significantly over the first semester. The results showed post-test addiction was associated with post-test academic stress (β = 0.38) and poorer sleep (β = 0.36). Conversely, the intervention significantly enhanced mindfulness, which was associated with lower post-test academic stress (β = -0.41) and sleep disturbances (β = -0.26). The findings identify internet addiction and mindfulness as parallel pathways during the transition to college. Strengthening internal regulatory resources through mindfulness is a critical protective factor for student well-being. Universities should prioritize self-regulation training to help students navigate the unique stressors of emerging adulthood.",
-   "url": "https://doi.org/10.1016/j.actpsy.2026.108323",
-   "added": "2026-12-22"
-  },
-  {
-   "id": "doi:10.1177/13591053261516251",
-   "title": "Maternal well-being in first-time mothers with probable Developmental Coordination Disorder",
-   "authors": [
-    "Zaguri-Vittenberg S",
-    "Budman J",
-    "Kahalon R"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-19",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Journal of health psychology",
-   "peer_reviewed": true,
-   "abstract": "Developmental Coordination Disorder (DCD) is a prevalent condition characterized by motor and executive function difficulties, with well-recognized ramifications for daily functioning and well-being. Yet maternal well-being among individuals with DCD transitioning to motherhood remains understudied. Using a community sample of 297 first-time mothers with and without probable DCD (pDCD), this study examined group differences in postpartum maternal well-being, focusing on satisfaction with motherhood and depressive symptoms, and the mediating role of depressive symptoms in the relationship between pDCD and satisfaction with motherhood. Compared to non-pDCD mothers, those with pDCD reported significantly higher depressive symptoms and lower satisfaction with motherhood, with medium and small-medium effect size, respectively. The relationship between pDCD status and satisfaction with motherhood was fully mediated by postpartum depressive symptoms. Findings highlight the postpartum period as a vulnerable time for mothers with neurodivergence, such as pDCD, underscoring the need for increased awareness, screening, and psychosocial support.",
-   "url": "https://doi.org/10.1177/13591053261516251",
-   "added": "2026-12-22"
-  },
-  {
-   "id": "doi:10.1007/s10508-026-03624-w",
-   "title": "The Transformative Effects of Friendship on Positive Health Outcomes for Sex Workers in Montréal and Southern Ontario",
-   "authors": [
-    "Colledge B",
-    "Khawaja M",
-    "Tremblay F"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-18",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "Archives of sexual behavior",
-   "peer_reviewed": true,
-   "abstract": "Sex workers experience disproportionately higher rates of violence, stigma, and poorer mental and sexual health compared to non-sex-working populations. Drawing on interviews with nine sex workers in Canada, this study examines friendship and peer support as social determinants of health, focusing on how these relationships between sex workers can buffer harms produced by criminalization, social isolation, and stigma. These interviews reveal that friendships between sex workers can mitigate social isolation and poor mental health, as well as reduce the risk of violence, but they also show that trust, or lack thereof, due to lateral discrimination and whorearchy between workers can prevent these important connections from forming. Our findings show that sex workers create positive outcomes for their peers by giving health-related advice and support, but due to the stigmatizing effects of criminalization, these valuable networks become inaccessible for workers placed lower on the hierarchy.",
-   "url": "https://doi.org/10.1007/s10508-026-03624-w",
-   "added": "2026-12-22"
-  },
-  {
-   "id": "doi:10.1136/tc-2025-059949",
-   "title": "Philip Morris International's youth-appealing 'Curiosity' IQOS advertising campaign",
-   "authors": [
-    "Yin TH",
-    "Jackler RK"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-19",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Tobacco control",
-   "peer_reviewed": true,
-   "abstract": "Background Philip Morris International's (PMI) heated tobacco brand IQOS has long been advertised as a fashionable lifestyle product and as a supposedly safer alternative to cigarettes. PMI's new campaign for IQOS, focused on 'Curiosity', was launched in 2024 and is ongoing in 2026. Methods The IQOS Curiosity advertising campaign sources included 20 company-controlled, country-specific Instagram accounts, 2 Facebook accounts and 10 'X' (formerly Twitter) accounts and videos from YouTube (14), Vimeo (7), and TikTok (4). Results The principal brand descriptors were all variations on the central theme of curiosity: Stay Curious, Forever Curious, Curious? and Curious X. Key advertising words included: Discover, innovation, explorations, creativity, inspires and trailblazing. Key campaign slogans included: New experience, new possibilities, open your mind, next adventure, unexpected adventures, your passion, drives confidence and let life surprise you. Social media advertising was supplemented by sponsored events, partnerships with popular media such as Rolling Stone and Vogue , and use of influencers. The campaign consistently portrays IQOS as a highly desirable, novel experience that stimulates adventure seeking, enhances self-confidence, promotes romantic success and helps users unwind. These messages are disseminated primarily through social media platforms that are heavily frequented by youth. Conclusions Marketers know that curiosity is at its peak during youth. The IQOS Curiosity campaign appears designed to appeal to impulsive and sensation-seeking youth who are drawn to novel experiences. In its new 'Curiosity' campaign PMI has transitioned its IQOS advertising strategy from one focused on recruiting adults who smoke to differentially targeting youth and young adults.",
-   "url": "https://doi.org/10.1136/tc-2025-059949",
-   "added": "2026-12-22"
-  },
-  {
-   "id": "doi:10.1038/s41380-026-03942-4",
-   "title": "Multi-ancestry phenotypic and genetic analyses demonstrate a pervasive role of physical activity in mental health",
-   "authors": [
-    "Galimberti M",
-    "Gupta P",
-    "Deak JD",
-    "Dao C",
-    "Bright U",
-    "Nitin R"
-   ],
-   "more_authors": 11,
-   "published": "2026-12-08",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Molecular psychiatry",
-   "peer_reviewed": true,
-   "abstract": "Physical activity (PA) relates to risk of some psychiatric disorders and is potentially modifiable. We investigated its relationship with multiple psychiatric disorders, phenotypically and genetically. We included multi-ancestry phenotypic analysis, and using European ancestry data we performed a phenome-wide association analysis focused on psychiatric traits, global and local genetic correlations, polygenic risk score, and multi-trait colocalization analyses. We tested bidirectional causality with Mendelian Randomization analyses. For genetic analyses, we used summary data from a GWAS meta-analysis of leisure-time PA (N = 511,310), which included self-reported data from the Million Veteran Program (MVP) and UK Biobank (UKB). In nearly every case, PA had a negative association with respect to the psychiatric traits analyzed and supported protective effects on most psychiatric traits, including attention-deficit/hyperactivity disorder, anxiety, major depressive disorder (MDD), post-traumatic stress disorder, cannabis and opioid use disorders, and smoking traits. Inferring possible causal variants, multi-trait colocalization analyses identified 18 loci where PA colocalized with psychiatric traits, with the highest posterior probability represented by variant PDIA6*rs1734338, where PA colocalized with MDD. This work supports pervasive protective effects of exercise and, potentially, exercise-focused treatment modalities for a broad range of psychiatric disorders.",
-   "url": "https://doi.org/10.1038/s41380-026-03942-4",
-   "added": "2026-12-22"
   }
  ],
  "skipped": []
