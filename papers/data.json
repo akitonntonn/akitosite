@@ -1,6 +1,121 @@
 {
- "updated": "2027-01-01T03:04:48.351Z",
+ "updated": "2027-01-02T02:51:53.387Z",
  "items": [
+  {
+   "id": "doi:10.1002/ejp.70476",
+   "title": "Digital Cognitive Behavioural Therapy for Insomnia in Fibromyalgia: A Randomized Controlled Trial",
+   "authors": [
+    "Kelleher EM",
+    "Wall A",
+    "Wanigasekera V",
+    "Kounali D",
+    "Sharman R",
+    "Kyle SD"
+   ],
+   "more_authors": 3,
+   "published": "2027-01-01",
+   "field": "睡眠",
+   "source": "PubMed",
+   "venue": "European journal of pain",
+   "peer_reviewed": true,
+   "abstract": "Background Sleep disturbance is common in fibromyalgia, yet accessible sleep treatments remain lacking. Digital cognitive behavioural therapy for insomnia (dCBT-I) offers a scalable alternative to face-to-face therapy, but whether an unmodified programme benefits fibromyalgia is unknown. Methods In this single-blind, parallel-group randomized controlled trial, adults with fibromyalgia and insomnia symptoms in Oxford, UK, were randomized 1:1 to dCBT-I (Sleepio; six self-directed sessions, unadapted for fibromyalgia) or control. All participants received sleep hygiene advice and continued usual care. The primary outcome was fibromyalgia-related quality of life at 3 months (Revised Fibromyalgia Impact Questionnaire, FIQR); secondary outcomes included FIQR at 6 and 12 months, and insomnia severity, sleep quality, pain, cognition and kinesiophobia at 3, 6 and 12 months. Analyses used constrained longitudinal data analysis (intention-to-treat). A nested focus group explored participants' experiences. Results Eighty participants were randomized (42 dCBT-I, 38 control); mean age 46.6 (SD 14.5) years, 93.8% female. There was no between-group difference in FIQR at 3 months (adjusted mean difference -3.33, 95% CI -8.62 to 1.96, p = 0.22), 6 months (-3.80, -9.15 to 1.55, p = 0.16) or 12 months (-1.96, -8.10 to 4.17, p = 0.53). dCBT-I did not improve insomnia severity or sleep quality at any timepoint. Focus group participants described difficulty engaging with the programme and a mismatch between their pain-focused priorities and its sleep-specific content. Conclusions Unmodified dCBT-I did not improve quality of life, insomnia severity or sleep quality in fibromyalgia over 12 months. Poor engagement may limit the utility of unadapted dCBT-I in this population. Significance statement In this randomized controlled trial, a standard unadapted digital CBT for insomnia did not improve quality of life, insomnia severity or sleep quality in fibromyalgia over 12 months, and fewer than half of participants completed the programme. A nested qualitative study linked poor engagement to a mismatch between patients' pain-focused priorities and the intervention's sleep focus. Off-the-shelf digital CBT-I, deployed without tailoring or human support, is unlikely to benefit this population in routine care. Trial registration ClinicalTrials.gov identifier: NCT05962138.",
+   "url": "https://doi.org/10.1002/ejp.70476",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "doi:10.1016/j.actpsy.2026.108323",
+   "title": "Internet addiction and mindfulness as parallel pathways to academic stress and sleep quality in first-semester college students",
+   "authors": [
+    "Huang CC",
+    "Tian R",
+    "Mertz J"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-19",
+   "field": "こころ・ストレス",
+   "source": "PubMed",
+   "venue": "Acta psychologica",
+   "peer_reviewed": true,
+   "abstract": "The first semester of college life serves as a pivotal phase in the transition to emerging adulthood, a period frequently marked by heightened academic stress and impaired sleep quality. As digital immersion increases, internet addiction has emerged as a significant risk factor. This study evaluates whether a mindfulness intervention can bolster self-regulation to mitigate these challenges among first-semester undergraduates. A cluster randomized controlled trial (cRCT) was conducted with 218 first-semester students at a university in China. The intervention group completed an eight-session mindfulness program. Pretest and posttest data were analyzed using multivariate residualized regression analyses, controlling baseline metrics and demographics. Internet addiction scores rose significantly over the first semester. The results showed post-test addiction was associated with post-test academic stress (β = 0.38) and poorer sleep (β = 0.36). Conversely, the intervention significantly enhanced mindfulness, which was associated with lower post-test academic stress (β = -0.41) and sleep disturbances (β = -0.26). The findings identify internet addiction and mindfulness as parallel pathways during the transition to college. Strengthening internal regulatory resources through mindfulness is a critical protective factor for student well-being. Universities should prioritize self-regulation training to help students navigate the unique stressors of emerging adulthood.",
+   "url": "https://doi.org/10.1016/j.actpsy.2026.108323",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "doi:10.1002/hpja.70286",
+   "title": "Social Determinants of Subjective Well-Being Among Men in Vietnam: A Multilevel Analysis",
+   "authors": [
+    "Ho DM",
+    "Tran HK",
+    "Osei KM",
+    "Xayavong H",
+    "NyamJav T",
+    "Kang S"
+   ],
+   "more_authors": 2,
+   "published": "2027-01-01",
+   "field": "しあわせ",
+   "source": "PubMed",
+   "venue": "Health promotion journal of Australia",
+   "peer_reviewed": true,
+   "abstract": "Issue addressed Subjective well-being (SWB) is increasingly used alongside economic and health indicators to capture how populations experience their lives, yet evidence on its social patterning among adult men in low- and middle-income settings such as Vietnam is scarce. We examined the social determinants of high SWB among adult Vietnamese men. Methods We analysed 4470 men aged 18-49 years from the nationally representative Vietnam Multiple Indicator Cluster Survey (2020-2021). Four indicators (happiness, life satisfaction, perceived change in life satisfaction, and optimism) were combined using multiple correspondence analysis into a binary SWB measure. Associations with social determinants were assessed using random-effects multilevel logistic regression with a random intercept for primary sampling units. Results Overall, 2042 men (45.7%) had high SWB. In the fully adjusted model, high SWB was less likely among men aged 35-49 years (OR 0.65), formerly married (OR 0.04) and never-married men (OR 0.27), uninsured men (OR 0.77), and those from other ethnic-headed households (OR 0.63). Higher education (college and higher, OR 3.27) and average or higher household living standards (OR 1.74) were associated with higher odds. Community-level clustering remained significant (22.39%, p Conclusions The findings suggest that the SWB of Vietnamese men is strongly associated with social conditions at the individual, household, and community levels. SO WHAT?: Health promotion in Vietnam and comparable Asia-Pacific settings should look beyond individual behaviour and address the structural conditions (education, income security, health insurance, social connection, and ethnic and regional equity) that are relevant to how men experience their lives.",
+   "url": "https://doi.org/10.1002/hpja.70286",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "doi:10.1016/j.neubiorev.2026.107173",
+   "title": "The Role of Sex Hormones in Empathy: A Systematic Review",
+   "authors": [
+    "O'Malley B",
+    "Zsido R",
+    "Sacher J",
+    "Engert V",
+    "Wesarg-Menzel C"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-31",
+   "field": "人間関係",
+   "source": "PubMed",
+   "venue": "Neuroscience and biobehavioral reviews",
+   "peer_reviewed": true,
+   "abstract": "Empathy is crucial for healthy social and emotional development, and its cultivation benefits societies, enabling them to function and flourish. Yet, the biological mechanisms contributing to individual and sex-related differences in empathic processing remain poorly understood. A substantial body of research reports sex differences in empathic abilities, suggesting that women have higher empathic abilities. However, such differences may partly reflect sociocultural expectations rather than inherent biological variation. In particular, the role of sex hormones in shaping empathic processes has produced inconsistent and fragmented findings across behavioural, neuroendocrine, and neuroimaging research. This systematic review is the first to summarize evidence on the three primary sex hormones-testosterone, progesterone and estrogen-in relation to empathic processing. In accordance with PRISMA guidelines, we synthesized evidence across a broad range of methodological approaches which examined endogenous hormones, exogenous hormone administration, oral contraceptive use, gender-affirming hormone therapy, and menstrual cycle fluctuations. We included studies which assessed constructs under the umbrella of affective and cognitive empathy through self-reported, behavioural, physiological and neuroscientific measures. Our results highlight several important key findings. Overall, evidence for an association between testosterone and empathy remains mixed, with studies reporting negative associations more frequently than positive ones, while many found no significant association. Testosterone administration studies suggest potential neural effects, although these do not consistently translate into behavioural changes. Oral contraceptive (OC) use tended to dampen empathic processing, with emerging evidence suggesting that these effects may be context- and valence-dependent. An association between estrogen levels or progesterone levels and empathy was generally not stipulated, although there was some evidence to suggest that different menstrual phases were associated with altered empathic processing in a context- or valence-dependent manner. Inconsistencies prevailed across the literature, which are likely due to the high methodological variance across research, as well as limited standardization of applied methods. Overall, this review culminates in essential insights across a large breadth of literature, suggesting that although sex hormones may contribute to variability in empathic processing, there is a complex interaction between biological, psychological, and social influences which remain to be clearly elucidated. We highlight the need for more standardized, hormone-sensitive methodologies to better understand these associations and discuss how sex hormones may contribute to sex differences in empathic processing.",
+   "url": "https://doi.org/10.1016/j.neubiorev.2026.107173",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "doi:10.1097/dbp.0000000000001555",
+   "title": "Screen Time, Digital Game Exposure, Problematic Gaming, and Parental Internet Literacy in Children Aged 6 to 12 Years With Attention-Deficit Hyperactivity Disorder",
+   "authors": [
+    "Biçer BB",
+    "Çıkılı Uytun M",
+    "Ulukol B"
+   ],
+   "more_authors": 0,
+   "published": "2026-12-29",
+   "field": "学び・習慣",
+   "source": "PubMed",
+   "venue": "Journal of developmental and behavioral pediatrics",
+   "peer_reviewed": true,
+   "abstract": "Objective We compared screen time, early digital media exposure, gaming behaviors, problematic digital media use, parental Internet-related practices, and shared parent-child activities between treatment-naive children with attention-deficit hyperactivity disorder (ADHD) and controls. Methods This case-control study included 84 children aged 6 to 12 years (42 with newly diagnosed, treatment-naive ADHD and 42 controls). Questionnaires and validated scales assessed screen exposure, gaming habits, problematic gaming, shared activities, and parental Internet-related knowledge and practices. Analyses included group comparisons, multivariable linear regression, ANCOVA, and Bonferroni correction. Results After Bonferroni correction, violent game use was more frequent and family Internet-use agreements were less frequent in the ADHD group. Shared book reading was less frequent at ages 0 to 2 and 6 to 12 years in the ADHD group. Parental Internet safety knowledge was similar. Differences in Digital Game Addiction Scale-Short Form scores and continuous gaming duration did not remain significant after Bonferroni correction but were significant in separate age-adjusted analyses. Group status was associated with daily screen time in multivariable regression (p = 0.046), but not in ANCOVA adjusting for age alone (p = 0.062). Conclusion Children with ADHD differed from controls in gaming content and family practices, including more frequent violent game use, fewer family Internet-use agreements, and less shared book reading. These differences survived Bonferroni correction. The association between ADHD status and daily screen time varied according to the covariates included in the statistical models. These prepandemic data suggest gaming content, and family media practices warrant further investigation alongside screen duration.",
+   "url": "https://doi.org/10.1097/dbp.0000000000001555",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "doi:10.1002/pri.70379",
+   "title": "Physiotherapy and Exercise-Based Rehabilitation for Mental Health: A Two-Decade Bibliometric Analysis of Global Trends, Thematic Evolution, and the Socioeconomic Vulnerability Gap (2006-2025)",
+   "authors": [
+    "Deyu K",
+    "Minghao H"
+   ],
+   "more_authors": 0,
+   "published": "2027-01-01",
+   "field": "運動と脳",
+   "source": "PubMed",
+   "venue": "Physiotherapy research international",
+   "peer_reviewed": true,
+   "abstract": "Background Physical rehabilitation approaches-including exercise therapy, physiotherapy, and multidisciplinary rehabilitation-are increasingly recognized for their role in mental health care. To our knowledge, this is an early bibliometric effort that systematically maps the intersection of exercise-based interventions and mental health outcomes with particular attention to socioeconomic vulnerability, a dimension that remains under-researched, using a dual-database approach across 2 decades. Methods A systematic search was conducted in PubMed (via E-utilities) and OpenAlex (public REST API) on 10 July 2026, with a publication-date window of 2006-2025. After four-step deduplication (exact DOI, normalized-title, Jaccard ≥ 0.85, manual) and exclusion of the 96 records dated 2026, 5223 publications were retained. Bibliometric indicators were extracted using bibliometrix (v4.3.0) in R (v4.4.0) and VOSviewer (v1.6.20). Results Annual publications grew from 36 (2006) to 815 (2025), representing a 22.6-fold increase (CAGR ≈ 17.8%). Country of origin was attributable for 4238 records (81.1%); the most productive countries were the United States (608, 11.6% of all records; 14.3% of attributable), the United Kingdom (393, 7.5%; 9.3%), and Australia (341, 6.5%; 8.1%). Among attributable records, high-income countries contributed 75.9% versus 24.1% from middle-income economies-a pronounced representational inequality. Publications were distributed across a broad range of journals, with the most productive journal accounting for only 1.7% of the corpus. Three developmental phases emerged: Foundation (2006-2011), Expansion (2012-2018), and Acceleration (2019-2025). Keyword analysis revealed a shift toward telehealth, community-based rehabilitation, and implementation science. A keyword-based assessment identified that 242 publications (4.6%) explicitly referenced socioeconomic vulnerability, revealing it as an emergent but under-researched thematic cluster. This keyword-derived count is a sensitive upper-bound estimate; a manual 100-record audit indicated a 62.5% false-positive rate among flagged records (5 of 8 flagged records were false positives; 37.5% precision; see Supplementary S2). Conclusions Research at the intersection of physical rehabilitation and mental health has grown substantially but remains concentrated in high-income countries. Socioeconomic vulnerability represents a critically underexplored dimension. The identification of socioeconomic vulnerability as a fragmented and under-researched thematic cluster provides clear direction for future work. Future research should prioritize low-resource settings, cost-effectiveness evaluations, and implementation science to translate evidence into equitable, policy-relevant interventions. Building on the descriptive patterns reported here, future research-beyond the scope of the present bibliometric study-could explore innovative global-health financing mechanisms such as Debt-to-Health swaps to address the socioeconomic vulnerability gap; these are hypotheses for future inquiry rather than conclusions supported by the present data.",
+   "url": "https://doi.org/10.1002/pri.70379",
+   "added": "2027-01-02"
+  },
   {
    "id": "doi:10.1111/nicc.70814",
    "title": "Negotiating Trust and Vigilance: ICU Families' Views on Nurses' Night-Shift Napping in an Egyptian ICU",
@@ -1055,120 +1170,6 @@
    "abstract": "BackgroundThe joint associations of physical activity (PA) and loneliness with cognitive decline are unclear.ObjectiveTo examine loneliness-PA phenotypes in relation to cognitive decline among adults aged ≥45 years.MethodsWe analyzed cross-sectional data from 42,295 adults in 2024 Behavioral Risk Factor Surveillance System (BRFSS). Participants were grouped: not lonely-active (reference), not lonely-inactive, lonely-active, or lonely-inactive. Weighted prevalence ratios (PRs) for self-reported memory loss/confusion and difficulty concentrating/deciding were estimated using modified Poisson regression.ResultsAll non-reference phenotypes showed higher likelihoods of both outcomes. The lonely-inactive group had the highest likelihood of memory loss/confusion (PR = 2.23, 95% CI: 1.97-2.52) and difficulty concentrating/deciding (PR = 2.33, 95% CI: 2.08-2.60). Lonely-active adults also had higher likelihoods (PR = 1.86 and 1.96) than not lonely-inactive adults (PR = 1.25 and 1.33). Loneliness and inactivity are independently and jointly associated with cognitive difficulties, with the greatest likelihood observed when both co-occur.",
    "url": "https://doi.org/10.1177/07334648261517931",
    "added": "2026-12-24"
-  },
-  {
-   "id": "doi:10.1093/sleep/zsag324",
-   "title": "NREM sleep depth and cyclic alternating pattern-defined instability in comorbid insomnia and obstructive sleep apnea",
-   "authors": [
-    "Jia Y",
-    "Li H",
-    "Xu M",
-    "Cui X",
-    "Sun S",
-    "Yin H"
-   ],
-   "more_authors": 1,
-   "published": "2026-12-21",
-   "field": "睡眠",
-   "source": "PubMed",
-   "venue": "Sleep",
-   "peer_reviewed": true,
-   "abstract": "Study objectives To compare comorbid insomnia and obstructive sleep apnea (COMISA) with isolated obstructive sleep apnea (OSA) and isolated insomnia in stage 3 sleep (N3) and cyclic alternating pattern (CAP)-defined non-rapid eye movement (NREM) instability and to explore diffusion-derived correlates. Methods This retrospective cross-sectional study included 269 adults with COMISA (n = 89), isolated OSA (n = 88), or isolated insomnia (n = 92); diffusion tensor image analysis along the perivascular space (DTI-ALPS) data were available for 183. N3 percentage and CAP rate were primary outcomes. Covariate-adjusted contrasts used heteroscedasticity-robust inference; imaging analyses were exploratory. Results COMISA had lower adjusted N3 percentage than OSA (difference, -2.61 percentage points; 95% confidence interval (CI), -3.69 to -1.54) and insomnia (-5.41; -6.65 to -4.18), and higher CAP rate (2.76; 1.38 to 4.14 and 4.68; 3.51 to 5.85, respectively; all q Conclusion COMISA showed lower N3 and greater CAP-defined NREM instability than either isolated disorder. The divergence between sleep continuity and NREM organization suggests complementary aspects of the phenotype and supports further evaluation of NREM organization as a candidate physiological endpoint. The CAP-DTI-ALPS association remains exploratory and nonmechanistic.",
-   "url": "https://doi.org/10.1093/sleep/zsag324",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "doi:10.1016/j.jpsychires.2026.12.049",
-   "title": "Emotion regulation usage during prolonged trauma exposure - longitudinal associations of rumination with traumatic stress symptoms and functional impairment",
-   "authors": [
-    "Kubichek S",
-    "Mor-Elzas Y",
-    "Gilam G"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-20",
-   "field": "こころ・ストレス",
-   "source": "PubMed",
-   "venue": "Journal of psychiatric research",
-   "peer_reviewed": true,
-   "abstract": "Potential traumatic events often trigger traumatic stress symptoms (TSS) accompanied by daily functional impairments. To cope, a variety of emotion regulation (ER) strategies might be used. This longitudinal study examined self-reported usage of six ER strategies, and their associations with TSS and daily functioning, during prolonged trauma, in an Israeli sample following the October 7th attacks and subsequent war. We hypothesized changes in ER usage over time, positive cross-sectional and longitudinal associations of rumination and suppression with TSS and functional impairment, and that these strategies would statistically mediate the longitudinal association between TSS and functional impairment. Data were collected through online surveys at two timepoints: January 2024 (n = 1595; age = 38.6 ± 13.6 years; 57.6% female) and July 2024 (n = 524; age = 37.7 ± 12.7 years; 61.1% female). Measures included the PTSD-Checklist-5 (PCL-5), Regulation of Emotion Systems Survey (RESS), and Daily Functions Interference Scale (DFIS). PCL-5 scores strongly correlated with DFIS scores (r TP1 = 0.752; r TP2 = 0.764; r TP1→TP2 = 0.604; p-values TP1 = 0.367; r TP2 = 0.386; r TP1→TP2 = 0.319; p-values TP1 = 0.315; r TP2 = 0.376; r TP1→TP2 = 0.262; p-values TP2 partially mediated the longitudinal association between PCL-5 TP1 and DFIS TP2 (β = 0.066, 95%CI = 0.038-0.097), also when controlling for DFIS TP1 (β = 0.054, 95%CI = 0.027-0.087) and Rumination TP1 (β = 0.030, 95%CI = 0.010-0.054) separately, but not together (β = 0.020, 95%CI = -0.005-0.054). Findings evidence a potentially important indirect statistical role for distress-maintaining rumination in the relationship between TSS and functional impairment, warranting further investigation.",
-   "url": "https://doi.org/10.1016/j.jpsychires.2026.12.049",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "doi:10.1177/10778012261511615",
-   "title": "The Impact of Intimate Partner Violence on Well-Being and Anxiety Among Women Affected by the Türkiye Earthquake: Mediating Roles of Life Satisfaction and Hope",
-   "authors": [
-    "Kaya E",
-    "Kabakoğlu H",
-    "Onal EI"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-22",
-   "field": "しあわせ",
-   "source": "PubMed",
-   "venue": "Violence against women",
-   "peer_reviewed": true,
-   "abstract": "This cross-sectional study examined the associations between intimate partner violence (IPV), well-being, and anxiety, and the mediating roles of hope and life satisfaction among 303 women affected by the Kahramanmaraş earthquakes in Türkiye. IPV showed a significant negative association with well-being and a positive association with anxiety. Hope and life satisfaction partially mediated these relationships and also demonstrated sequential mediating roles. These findings suggest that IPV in post-disaster settings adversely affects women's psychological health, while hope and life satisfaction may act as protective resources. Strengthening these resources and incorporating IPV screening into post-disaster mental health interventions may improve outcomes.",
-   "url": "https://doi.org/10.1177/10778012261511615",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "doi:10.1017/s0007114526109775",
-   "title": "REMEDI: a protocol for randomised evaluation of a Mediterranean dietary intervention compared to social support for anxiety and depression in Australian adults",
-   "authors": [
-    "Gilmour A",
-    "Campbell S",
-    "Brotto G",
-    "Bayes J",
-    "Reidlinger DP",
-    "Cox A"
-   ],
-   "more_authors": 2,
-   "published": "2026-12-22",
-   "field": "人間関係",
-   "source": "PubMed",
-   "venue": "The British journal of nutrition",
-   "peer_reviewed": true,
-   "abstract": "Nutritional psychiatry research has shown that dietary improvement can reduce depressive symptoms, but anxiety outcomes remain under-represented despite high comorbidity between the two conditions. This protocol describes Randomised Evaluation of a Mediterranean Dietary Intervention (REMEDI), a 12-week, parallel-group, superiority randomised controlled trial evaluating whether a Mediterranean-style dietary intervention reduces anxiety symptoms in Australian adults, relative to a time- and attention-matched befriending social support control. Approximately 128 community-dwelling adults aged 18-65 years with elevated anxiety and/or depressive symptoms, a Generalised Anxiety Disorder-7 (GAD-7) score ≥8 and poor baseline diet quality will be randomised equally to a Mediterranean diet arm, receiving structured dietetic consultations, a dietary workbook, food hampers and a smartphone app for meal logging and plant-diversity tracking, or to a befriending control arm receiving equivalent contact time without dietary advice. The primary outcome is change in anxiety symptom severity (GAD-7) at 12 weeks; the trial is powered to detect a moderate between-group effect (Cohen's d 0·50). Secondary outcomes include depressive symptoms, social connectedness, quality of life and dietary adherence. Exploratory biomarkers, stool microbiome composition and skin carotenoid concentration will assess whether psychological change is accompanied by measurable biological shifts. By prioritising anxiety as the primary outcome, recruiting a broader community sample and incorporating objective biomarkers, REMEDI will provide evidence on whether a scalable, low-cost dietary intervention can complement standard mental health care.",
-   "url": "https://doi.org/10.1017/s0007114526109775",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "doi:10.1093/chidev/aacag228",
-   "title": "Examining the status of social category information in children's curiosity about people",
-   "authors": [
-    "Fukuda E",
-    "Fry O",
-    "Shutts K"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-22",
-   "field": "学び・習慣",
-   "source": "PubMed",
-   "venue": "Child development",
-   "peer_reviewed": true,
-   "abstract": "Abundant research demonstrates that children notice and use social categories to guide their inferences about, and behavior toward, other people. However, developmental scientists have not directly examined children's interest in obtaining social category information when it is not presented to them. To address this gap, two studies investigated whether 4- to 8-year-old U.S. children (N = 255; 129 girls, 124 boys, 2 nonbinary; 58% White; data collected 2024-2025) seek social category information (gender, age, race, language, and nationality) over personal preference information (e.g., favorite food) to learn about a new person. Results revealed that children generally requested social category information over personal preference information. Thus, young children not only notice and use information about social categories to guide their thinking about others when such information is presented to them; they are also interested in obtaining that information when it is absent. The studies also shed light on exceptions and nuances to children's interest in social category information, including differences by social category type and participant gender. More broadly, the present research introduces a method for studying children's curiosity about new people, setting the stage for further research focused on children as active agents in their own learning about the social world.",
-   "url": "https://doi.org/10.1093/chidev/aacag228",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "doi:10.1093/joccuh/uiag089",
-   "title": "Work Stress and Relative Autonomous Exercise Motivation Among Public Health Nurses: The Parallel Indirect Associations of Perceived Physical and Mental Health",
-   "authors": [
-    "Lu HF",
-    "Lin TY",
-    "Yang CC"
-   ],
-   "more_authors": 0,
-   "published": "2026-12-22",
-   "field": "運動と脳",
-   "source": "PubMed",
-   "venue": "Journal of occupational health",
-   "peer_reviewed": true,
-   "abstract": "Objectives This study examined the association between total work stress as the explanatory variable and relative autonomous exercise motivation as the primary outcome among public health nurses. An exploratory model evaluated parallel indirect associations through perceived physical and mental health. Methods A cross-sectional survey included 183 public health nurses in district health centres in Tainan City. Self-administered questionnaires assessed work stress, perceived health, and exercise motivation. Relative autonomous exercise motivation was quantified using the Relative Autonomy Index. Pearson correlations and an unadjusted regression-based parallel indirect-association model were used. The 95% percentile bootstrap confidence intervals for indirect associations were estimated using 5,000 nonparametric resamples of participants. Results The mean Relative Autonomy Index was 10.26 ± 9.41. Total work stress was negatively correlated with perceived physical health (r = -0.406), perceived mental health (r = -0.557), and Relative Autonomy Index (r = -0.211). The total association with Relative Autonomy Index was significant (B = -3.088, 95% confidence interval: -5.192 to -0.985), whereas the direct association after including perceived health was not. The total indirect association was -2.230 (95% confidence interval: -3.804 to -0.699). The physical-health indirect interval excluded zero, whereas the mental-health interval included zero. Conclusions Total work stress and perceived physical health were associated with relative autonomous exercise motivation among public health nurses. Longitudinal studies should examine these relationships alongside actual exercise behaviour. Workplace health-promotion strategies require evaluation in intervention studies.",
-   "url": "https://doi.org/10.1093/joccuh/uiag089",
-   "added": "2026-12-23"
   }
  ],
  "skipped": []
